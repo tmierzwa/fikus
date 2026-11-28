@@ -502,4 +502,4 @@
           quote: "ponad do 120 000 12% minus kwota zmniejszająca podatek 3 600 zł 120 000 10 800 zł + 32% nadwyżki ponad 120 000 zł"
           confirms: [prog, stawka_do_progu, kwota_zmniejszajaca, podatek_od_progu, stawka_ponad_prog]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
