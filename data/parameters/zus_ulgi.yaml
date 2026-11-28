@@ -50,22 +50,26 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
           article: art. 18c ust. 11a–11c
           quote: "maksymalnie przez 36 miesięcy kalendarzowych w każdym okresie 60 miesięcy kalendarzowych prowadzenia pozarolniczej działalności gospodarczej"
+          confirms: [months, period_months]
         - title: Dz.U. 2025 poz. 769, ustawa z 21 maja 2025 r. o zmianie niektórych ustaw w celu deregulacji prawa gospodarczego i administracyjnego (wejście w życie)
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/769/text.pdf
           article: art. 11 i art. 48 pkt 1
           quote: "art. 6, art. 11, art. 18, art. 22, art. 24 pkt 4, 7 i 9, art. 38 oraz art. 40 ust. 1 i 2, które wchodzą w życie z dniem 1 stycznia 2026 r."
+          confirms: [period]
           as_of: 2025-06-12
         - title: ZUS, „Mały ZUS plus” – nowe zasady od 2026 r. (22 grudnia 2025 r.)
           url: https://www.zus.pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.
           independent: true
           quote: "możesz począwszy od stycznia 2026 r. w każdym okresie 60 miesięcy kalendarzowych prowadzenia pozarolniczej działalności gospodarczej płacić mniejsze składki przez 36 miesięcy kalendarzowych"
+          confirms: [months, period_months, period]
           as_of: 2026-11-26
         - title: biznes.gov.pl, Mały ZUS Plus, aktualizacja 31.12.2025
           url: https://www.biznes.gov.pl/pl/portal/00284
           kind: control
           quote: "Niższe składki na ubezpieczenia społeczne będzie można płacić maksymalnie przez 36 miesięcy w każdym okresie 60 miesięcy kalendarzowych prowadzenia działalności gospodarczej"
+          confirms: [months, period_months]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+      verification: {checked_at: 2026-11-28}
 
 - id: zasada.maly_zus_plus
   name: Mały ZUS Plus, czyli podstawa składek społecznych zależna od dochodu z poprzedniego roku

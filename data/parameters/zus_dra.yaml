@@ -380,10 +380,12 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/518/text.pdf
           article: § 2, załącznik nr 24 część XII
           quote: "6 - dla deklaracji składanych do 20. dnia następnego miesiąca - dla pozostałych płatników składek"
+          confirms: [pozostali_platnicy]
         - title: Dz.U. 2026 poz. 518, załącznik nr 24 (kod 3)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/518/text.pdf
           article: załącznik nr 24 część XII
           quote: "3 - dla deklaracji składanych do 15. dnia następnego miesiąca - dla płatników składek posiadających osobowość prawną"
+          confirms: [osobowosc_prawna]
         - title: Dz.U. 2026 poz. 518 (dokumenty wypełnia się kodami z załącznika nr 24)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/518/text.pdf
           article: § 2
@@ -392,8 +394,9 @@
           url: https://www.zus.pl/documents/10182/167567/poradnik+ZUS+DRA.pdf
           independent: true
           quote: "3 – dla deklaracji składanych do 15. dnia następnego miesiąca za miesiąc poprzedni (dotyczy płatników składek posiadających osobowość prawną), 6 – dla deklaracji składanych do 20. dnia następnego miesiąca za miesiąc poprzedni (dotyczy pozostałych płatników składek)."
+          confirms: [osobowosc_prawna, pozostali_platnicy]
           as_of: 2026-05-01
-      verification: {checked_at: 2026-11-27, agent_check: 2026-11-27}
+      verification: {checked_at: 2026-11-28}
 
 - id: zus.kod.tytul_ubezpieczenia
   name: Kod tytułu ubezpieczenia osoby prowadzącej działalność (ZUS DRA, blok X, pole 01)
