@@ -45,7 +45,7 @@ claude plugin marketplace add tmierzwa/fikus
 claude plugin install fikus@fikus
 ```
 
-Sam serwer, bez skilla:
+Sam serwer, bez skilla (zamiast pluginu, nie razem z nim, bo agent dostałby te same narzędzia dwa razy):
 
 ```bash
 claude mcp add fikus -- uvx fikus@latest

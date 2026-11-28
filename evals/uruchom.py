@@ -193,7 +193,7 @@ def run_task(task: dict, server: str, model: str, budget: float, plugin: str | N
 
 
 def parse_stream(out: str, err: str, seconds: float) -> dict:
-    calls, results, final, names = [], [], {}, {}
+    calls, results, final, names, servers = [], [], {}, {}, None
     for line in out.splitlines():
         try:
             e = json.loads(line)
@@ -209,6 +209,8 @@ def parse_stream(out: str, err: str, seconds: float) -> dict:
                 size = len(body) if isinstance(body, str) else len(json.dumps(body, ensure_ascii=False))
                 results.append({"tool": names.get(c.get("tool_use_id"), "?"),
                                 "error": bool(c.get("is_error")), "chars": size})
+        if e.get("type") == "system" and e.get("subtype") == "init":
+            servers = sorted(s.get("name", "?") for s in e.get("mcp_servers", []))
         if e.get("type") == "result":
             final = e
     usage = final.get("usage", {})
@@ -218,7 +220,7 @@ def parse_stream(out: str, err: str, seconds: float) -> dict:
         "input_tokens": usage.get("input_tokens", 0) + usage.get("cache_read_input_tokens", 0)
         + usage.get("cache_creation_input_tokens", 0),
         "output_tokens": usage.get("output_tokens", 0),
-        "calls": calls, "results": results,
+        "calls": calls, "results": results, "mcp_servers": servers,
     }
 
 
@@ -229,6 +231,8 @@ def summarize(task: dict, run: dict) -> dict:
         failed.append("brak wywołania Fikusa")
     if not run["ok"]:
         failed.append("przebieg przerwany")
+    if run.get("mcp_servers") not in (None, ["fikus"]):    # np. serwer z .mcp.json pluginu obok lokalnego
+        failed.append(f"inne serwery MCP: {run['mcp_servers']}")
     own = [r for r in run["results"] if r.get("tool", "mcp__fikus__").startswith("mcp__fikus__")]  # bez sieci
     sizes = [r["chars"] for r in own]
     return {"id": task["id"], "group": task["group"], "passed": not failed, "failed": failed,
@@ -288,6 +292,7 @@ def main() -> int:
     ap.add_argument("--powtorzenia", type=int, default=1)
     ap.add_argument("--budzet-zadania", type=float, default=0.6, help="limit kosztu jednego przebiegu w USD")
     ap.add_argument("--plugin", nargs="?", const=str(ROOT / "plugin"), metavar="KATALOG",
+                    type=lambda p: str(Path(p).resolve()),     # agent działa w katalogu tymczasowym
                     help="wczytaj plugin ze skillem (domyślnie plugin/) i daj agentowi narzędzie Skill")
     ap.add_argument("--zapisz", action="store_true", help="dopisz wiersz do evals/wyniki.md")
     ap.add_argument("--ocen-ponownie", metavar="PLIK", help="oceń zapisany przebieg z .cache/evale/ "
@@ -325,7 +330,8 @@ def report(jobs: list[dict], runs: list[dict], args, label: str) -> int:
     RAW.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     (RAW / f"{stamp}-{re.sub(r'[^A-Za-z0-9.]+', '_', label)}.json").write_text(
-        json.dumps({"label": label, "model": args.model, "totals": t, "rows": rows,
+        json.dumps({"label": label, "model": args.model, "plugin": getattr(args, "plugin", None),
+                    "totals": t, "rows": rows,
                     "raw": runs}, ensure_ascii=False, indent=1), encoding="utf-8")
     if args.zapisz:
         append_results(label, args.model, t)
