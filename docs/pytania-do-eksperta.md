@@ -1012,6 +1012,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 
 ## P68. Składki na ubezpieczenie samochodu osobowego: limit z art. 23 ust. 1 pkt 47 i wyłączenie 25% z pkt 46a
 
+- Dyskusja: https://github.com/tmierzwa/fikus/discussions/169
 - Wpis: `koszty.samochod.limity` (od 2026-01-01), pola kwoty przy ubezpieczeniu (150 000 zł) i 25% przy użytku mieszanym.
 - Zgłoszone: 2026-11-28.
 - Ustawa o PIT (Dz.U. 2026 poz. 592), art. 23 ust. 1 pkt 47: nie są kosztem „składek na ubezpieczenie samochodu
