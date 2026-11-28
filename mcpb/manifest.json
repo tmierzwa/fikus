@@ -26,10 +26,10 @@
   "tools": [
     {"name": "get_parameter", "description": "Wartość albo zasada obowiązująca danego dnia, ze źródłami i pewnością"},
     {"name": "list_profiles", "description": "Profile przykładowe: forma opodatkowania, VAT, rodzaj ZUS"},
-    {"name": "list_parameters", "description": "Wszystkie parametry, które dotyczą profilu"},
+    {"name": "list_parameters", "description": "Wyszukiwanie parametrów po słowach z nazwy, profilu albo identyfikatorach, w skrócie albo pełnej postaci"},
     {"name": "deadlines", "description": "Reguły terminów, dni wolne i zasada przesunięcia terminu"},
     {"name": "get_schema", "description": "Wersja schematu XSD deklaracji albo wzoru formularza"},
-    {"name": "changes", "description": "Wersje sprawdzone od podanej daty"}
+    {"name": "changes", "description": "Wersje sprawdzone od podanej daty (data sprawdzenia, nie wejścia w życie)"}
   ],
   "keywords": ["jdg", "podatki", "zus", "vat", "pit", "ryczałt", "jpk", "polska"],
   "license": "Apache-2.0",

@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 
 from .model import Parameter, Profile
+from .widok import matches_query, shape
 
 _REPO_DATA = Path(__file__).resolve().parents[2] / "data"   # kopia robocza repozytorium
 _PKG_DATA = Path(__file__).resolve().parent / "data"        # paczka zainstalowana z wheel
@@ -105,6 +106,74 @@ class Store:
                                 "checked_at": str(v.verification.checked_at), "value": v.value,
                                 "confidence": v.confidence()["level"]})
         return sorted(out, key=lambda x: x["checked_at"], reverse=True)
+
+    # --- Wyszukiwanie i poziomy szczegółowości (decyzje z 28 listopada 2026 r.) ------------
+
+    def view(self, pid: str, d: date, detail: str = "full") -> dict:
+        """Wersja na dzień d na wybranym poziomie szczegółowości (index, summary, standard, full)."""
+        if detail == "index":
+            return self.index_entry(pid, d)
+        return shape(self.get(pid, d), detail, self.params[pid].kind)
+
+    def related(self, d: date) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+        """Powiązania wersji z dnia d: co parametr wskazuje (kroki zasady i odsyłacze) i kto wskazuje jego."""
+        out: dict[str, list[str]] = {}
+        back: dict[str, list[str]] = {pid: [] for pid in self.params}
+        for p in self.params.values():
+            v = p.at(d)
+            refs: list[str] = []
+            if v is not None:
+                if p.kind == "rule":
+                    refs += [r for step in v.value["steps"] for r in step.get("uses", [])]
+                refs += v.see_also
+            out[p.id] = list(dict.fromkeys(refs))
+            for r in out[p.id]:
+                if p.kind == "rule":
+                    back[r].append(p.id)
+        return out, back
+
+    def index_entry(self, pid: str, d: date, links: tuple[dict, dict] | None = None) -> dict:
+        """Spis: co to za parametr, okres wersji z dnia d i powiązania, bez wartości."""
+        p = self.params[pid]
+        v = p.at(d)
+        related, used_by = links or self.related(d)
+        return {"id": pid, "name": p.name, "kind": p.kind, "unit": p.unit, "found": v is not None,
+                "valid_from": str(v.valid_from) if v else None,
+                "valid_to": str(v.valid_to) if v and v.valid_to else None,
+                "related": related[pid], "used_by": used_by[pid]}
+
+    def search(self, d: date, *, ids: list[str] | None = None, query: str | None = None,
+               kind: str | None = None, profile: dict[str, str] | None = None) -> list[str]:
+        """Identyfikatory parametrów spełniających wszystkie podane filtry, posortowane."""
+        out = []
+        for pid in sorted(self.params):
+            p = self.params[pid]
+            if ids is not None and pid not in ids:
+                continue
+            if kind is not None and p.kind != kind:
+                continue
+            if profile is not None and not p.matches(profile):
+                continue
+            if query and not matches_query(query, pid, p.name):
+                continue
+            out.append(pid)
+        return out
+
+    def list_view(self, d: date, detail: str, **filters) -> list[dict]:
+        pids = self.search(d, **filters)
+        if detail == "index":
+            links = self.related(d)
+            return [self.index_entry(pid, d, links) for pid in pids]
+        return [self.view(pid, d, detail) for pid in pids]
+
+    def changes_view(self, since: date, detail: str = "summary", ids: list[str] | None = None,
+                     profile: dict[str, str] | None = None) -> list[dict]:
+        """Jak changes, z filtrami; skrót bez wartości."""
+        keep = set(self.search(since, ids=ids, profile=profile)) if (ids is not None or profile is not None) else None
+        out = [c for c in self.changes(since) if keep is None or c["id"] in keep]
+        if detail != "full":
+            out = [{k: v for k, v in c.items() if k != "value"} for c in out]
+        return out
 
     def deadlines(self, profile_id: str, year: int, month: int) -> dict:
         """Reguły terminów przypadających w miesiącu i dni wolne tego miesiąca. Bez wyliczania dat."""
