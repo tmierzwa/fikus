@@ -404,7 +404,9 @@
       note: >-
         Data początku obowiązywania (2024-01-01) to data odcięcia danych, a nie dzień wejścia stawki w życie.
         Teksty jednolite Dz.U. 2024 poz. 226 (przepisy ogłoszone przed 6 lutego 2024 r.) i Dz.U. 2026 poz. 592 (stan prawny na 1 kwietnia
-        2026 r.) mają to samo brzmienie art. 30c ust. 1.
+        2026 r.) mają to samo brzmienie art. 30c ust. 1. Stawka obowiązuje z zastrzeżeniem art. 29 (ryczałt od niektórych
+        przychodów nierezydentów) i art. 30. Dochodów opodatkowanych tą stawką nie łączy się z dochodami opodatkowanymi
+        na zasadach określonych w art. 27, art. 30b, art. 30ca, art. 30da, art. 30e i art. 30f (art. 30c ust. 6).
         Korekta z 27 listopada 2026 r.: zmieniona data początku obowiązywania.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych
@@ -421,7 +423,7 @@
           kind: control
           quote: "Podatek wynosi 19% dochodu bez względu na to, jak wysoki dochód osiągasz"
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-27}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: podatek.liniowy.limit_skladki_zdrowotnej
   name: Roczny limit składki zdrowotnej odliczanej od dochodu albo zaliczanej do kosztów przy podatku liniowym
