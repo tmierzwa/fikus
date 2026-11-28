@@ -364,7 +364,7 @@
               Danymi autoryzującymi nie podpiszesz deklaracji ani podania, których nie przesyła podatnik, płatnik
               albo podmiot będący osobą fizyczną, ani księgi (także JPK_V7M, JPK_V7K, JPK_EWP i JPK_PKPIR), której nie przesyła
               podatnik będący osobą fizyczną. MF podaje, że w niektórych formularzach online, gdy podatnikiem jest osoba
-              fizyczna, a formularz składa osoba niefizyczna albo pełnomocnik osoby fizycznej, nie można użyć danych
+              fizyczna, a formularz składa podmiot inny niż osoba fizyczna albo pełnomocnik osoby fizycznej, nie można użyć danych
               autoryzujących, a wyłącznie podpisu kwalifikowanego. Deklaracji i podań spoza
               wykazu w § 11 nie podpiszesz danymi autoryzującymi; kwalifikowanym podpisem elektronicznym możesz opatrzyć
               wszystkie rodzaje deklaracji i podań.
@@ -461,7 +461,6 @@
           as_of: 2026-11-26
       verification:
         checked_at: 2026-11-28
-        agent_check: 2026-11-28
         open_issue: >-
           P42: którą kwotę przychodu podaje się w danych autoryzujących, gdy za rok podatkowy o dwa lata wcześniejszy
           podatnik złożył kilka z wymienionych zeznań (na przykład PIT-36L i PIT-38), także przy podpisywaniu plików
@@ -506,7 +505,7 @@
               Danymi autoryzującymi nie podpiszesz deklaracji ani podania, których nie przesyła podatnik, płatnik
               albo podmiot będący osobą fizyczną, ani księgi (także JPK_V7M, JPK_V7K, JPK_EWP i JPK_PKPIR), której nie przesyła
               podatnik będący osobą fizyczną. MF podaje, że w niektórych formularzach online, gdy podatnikiem jest osoba
-              fizyczna, a formularz składa osoba niefizyczna albo pełnomocnik osoby fizycznej, nie można użyć danych
+              fizyczna, a formularz składa podmiot inny niż osoba fizyczna albo pełnomocnik osoby fizycznej, nie można użyć danych
               autoryzujących, a wyłącznie podpisu kwalifikowanego. Pełnomocnictwo do podpisywania deklaracji składanej
               za pomocą środków komunikacji elektronicznej, udzielone na podstawie działu III rozdziału 9a Ordynacji
               podatkowej, obejmuje też podpisywanie podatkowej księgi przychodów i rozchodów, ksiąg rachunkowych
@@ -633,7 +632,6 @@
           as_of: 2026-11-26
       verification:
         checked_at: 2026-11-28
-        agent_check: 2026-11-28
         open_issue: >-
           P42: którą kwotę przychodu podaje się w danych autoryzujących, gdy za rok podatkowy o dwa lata wcześniejszy
           podatnik złożył kilka z wymienionych zeznań (na przykład PIT-36L i PIT-38), także przy podpisywaniu plików
