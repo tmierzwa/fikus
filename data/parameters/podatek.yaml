@@ -468,7 +468,7 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 30c ust. 2c
           quote: "Minister właściwy do spraw finansów publicznych ogłasza, do końca roku poprzedzającego rok podatkowy, w drodze obwieszczenia"
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: podatek.skala
   name: Skala podatkowa (próg, stawki i kwota zmniejszająca podatek)

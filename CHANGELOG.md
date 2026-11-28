@@ -18,9 +18,9 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 ### Zmienione
 
 - Sam brak drugiego dokumentu nie wymaga otwartego pytania ani pytania do eksperta. Wersja ma wtedy niską pewność,
-  a odpowiedź pokazuje brakujący dowód (przy wartości złożonej i zasadzie w `confidence.unconfirmed_fields`).
-  Pytania P30, P65 i P66, które dotyczyły tylko braku drugiego dokumentu, są wycofane, a ich wpisy nie mają już
-  `open_issue` (decyzja z 28 listopada 2026 r.).
+  a `confidence.evidence` podaje dowody, które wersja ma (przy wartości złożonej i zasadzie z `confirms` pola albo
+  kroki bez drugiego dokumentu są w `confidence.unconfirmed_fields`). Pytania P30 i P65, które dotyczyły tylko braku
+  drugiego dokumentu, są wycofane, a ich wpisy nie mają już `open_issue` (decyzja z 28 listopada 2026 r.).
 
 ## [0.5.5] - 2026-11-28
 

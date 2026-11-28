@@ -5,7 +5,8 @@ i pewność niską albo średnią, gdy wpis ma pełny komplet dowodów, a pytani
 brzegowego.
 
 Pytanie zadajemy, gdy źródła się różnią albo przepis wymaga interpretacji. Sam brak drugiego dokumentu nie jest
-pytaniem: wpis ma wtedy niską pewność, a odpowiedź serwera pokazuje, którego dowodu brakuje.
+pytaniem: wpis ma wtedy niską pewność, a odpowiedź serwera podaje dowody, które wpis ma. Pytanie, które dotyczyło
+tylko braku drugiego dokumentu, wycofujemy, a jego dyskusję zamykamy jako nieaktualną.
 
 Każde otwarte pytanie oprócz P0 ma dyskusję w kategorii
 [Pytania do ekspertów](https://github.com/tmierzwa/fikus/discussions/categories/pytania-do-ekspert%C3%B3w)
@@ -988,6 +989,24 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   kwalifikowanych praw własności intelektualnej, ustalonego zgodnie z art. 30ca ust. 7”, a zmiana „umożliwi bowiem ich symultaniczne stosowanie”. Uzasadnienie nie wspomina objaśnień MF ani ich akapitu 151. Uzasadnienie nie mówi wprost, że
   wskaźnik z ust. 4 stosuje się po odliczeniu, ani nic o art. 26i ust. 1. To uzasadnienie projektu, nie objaśnienia MF.
 
+## P66. Kody tytułu ubezpieczenia z rozporządzenia Dz.U. 2026 poz. 518: drugi dokument z datą początku obowiązywania wykazu
+
+- Wpis: `zus.kod.tytul_ubezpieczenia` (od 2026-04-30).
+- Zgłoszone: 2026-11-27.
+- Rozporządzenie MRPiPS z 9 kwietnia 2026 r. w sprawie wzorów dokumentów ubezpieczeniowych (Dz.U. 2026 poz. 518)
+  podaje wykaz kodów w załączniku nr 24 i wchodzi w życie „po upływie 14 dni od dnia ogłoszenia”, czyli 30 kwietnia 2026 r.
+  Do dokumentów za okresy sprzed tego dnia stosuje się kody z rozporządzenia z 20 grudnia 2020 r. (§ 5).
+- Poza rozporządzeniem wykaz zgodny z nim podaje tylko portal pit.pl (źródło kontrolne), bez daty obowiązywania i bez
+  pozycji rozporządzenia w Dz.U. Poradnik ZUS „Ogólne zasady wypełniania i korygowania dokumentów ubezpieczeniowych”
+  (wydanie z sierpnia 2023 r.) ma wykaz ze stanem na styczeń 2022 r., bez kodów 05 14, 05 74 i 05 94. Specyfikacja ZUS
+  dla oprogramowania interfejsowego (wersja 2.27) nie zawiera wykazu kodów.
+- Brak drugiego dokumentu, który sam podaje, od kiedy obowiązuje wykaz z 2026 r. To pytanie o dokument, a nie
+  o interpretację przepisów.
+- Pytanie: czy wykaz kodów tytułu ubezpieczenia z załącznika nr 24 do rozporządzenia Dz.U. 2026 poz. 518 stosuje się
+  od 30 kwietnia 2026 r.? Czy jest aktualny poradnik albo komunikat ZUS, który podaje ten wykaz i datę wprost?
+- Ponowne wyszukiwanie 2026-11-28: Komunikat ZUS z 29 kwietnia 2026 r. o nowych wzorach DRA i RCA i załącznik nr 1 do
+  specyfikacji EWD 2.27 nie podają wykazu kodów z datą.
+
 ## P67. Darowizny na kościelną działalność charytatywno-opiekuńczą przy podatku liniowym
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/129
@@ -1052,26 +1071,6 @@ Pytania wycofane (bez rozstrzygnięcia, bo nie były pytaniami do eksperta) maj�
   25 kwietnia 2026 r. (podaje ją tylko strona w BIP). To pytanie o dokument, a nie o interpretację przepisów.
 - Pytanie: czy jest komunikat ZUS, informacja dla płatników albo dokumentacja programu Płatnik, która podaje wprost nazwę
   pliku kedu_5_7.xsd i datę, od której obowiązuje schemat KEDU 5.7?
-- Wycofane 2026-11-28 decyzją opiekuna: pytanie dotyczyło tylko braku drugiego dokumentu, a sam ten brak nie
-  wymaga pytania. Wpis nie ma już otwartego pytania i ma niską pewność, dopóki nie dostanie drugiego dowodu.
-
-### P66. Kody tytułu ubezpieczenia z rozporządzenia Dz.U. 2026 poz. 518: drugi dokument z datą początku obowiązywania wykazu (wycofane 2026-11-28, bez eksperta)
-
-- Wpis: `zus.kod.tytul_ubezpieczenia` (od 2026-04-30).
-- Zgłoszone: 2026-11-27.
-- Rozporządzenie MRPiPS z 9 kwietnia 2026 r. w sprawie wzorów dokumentów ubezpieczeniowych (Dz.U. 2026 poz. 518)
-  podaje wykaz kodów w załączniku nr 24 i wchodzi w życie „po upływie 14 dni od dnia ogłoszenia”, czyli 30 kwietnia 2026 r.
-  Do dokumentów za okresy sprzed tego dnia stosuje się kody z rozporządzenia z 20 grudnia 2020 r. (§ 5).
-- Poza rozporządzeniem wykaz zgodny z nim podaje tylko portal pit.pl (źródło kontrolne), bez daty obowiązywania i bez
-  pozycji rozporządzenia w Dz.U. Poradnik ZUS „Ogólne zasady wypełniania i korygowania dokumentów ubezpieczeniowych”
-  (wydanie z sierpnia 2023 r.) ma wykaz ze stanem na styczeń 2022 r., bez kodów 05 14, 05 74 i 05 94. Specyfikacja ZUS
-  dla oprogramowania interfejsowego (wersja 2.27) nie zawiera wykazu kodów.
-- Brak drugiego dokumentu, który sam podaje, od kiedy obowiązuje wykaz z 2026 r. To pytanie o dokument, a nie
-  o interpretację przepisów.
-- Pytanie: czy wykaz kodów tytułu ubezpieczenia z załącznika nr 24 do rozporządzenia Dz.U. 2026 poz. 518 stosuje się
-  od 30 kwietnia 2026 r.? Czy jest aktualny poradnik albo komunikat ZUS, który podaje ten wykaz i datę wprost?
-- Ponowne wyszukiwanie 2026-11-28: Komunikat ZUS z 29 kwietnia 2026 r. o nowych wzorach DRA i RCA i załącznik nr 1 do
-  specyfikacji EWD 2.27 nie podają wykazu kodów z datą.
 - Wycofane 2026-11-28 decyzją opiekuna: pytanie dotyczyło tylko braku drugiego dokumentu, a sam ten brak nie
   wymaga pytania. Wpis nie ma już otwartego pytania i ma niską pewność, dopóki nie dostanie drugiego dowodu.
 
