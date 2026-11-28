@@ -23,8 +23,8 @@
         pojazdów mniej niż 50 g CO2 na kilometr, oraz dla samochodu z emisją równą lub wyższą niż 50 g na kilometr.
         Te same kwoty stosuje się do opłat z umowy leasingu, najmu, dzierżawy lub podobnej, z wyjątkiem opłat z tytułu
         składek na ubezpieczenie samochodu (art. 23 ust. 1 pkt 47a, w związku z pkt 4 lit. b i c oraz ust. 5e); przy leasingu ograniczenie dotyczy tylko części opłaty, która stanowi
-        spłatę wartości samochodu (art. 23 ust. 5c), a przy umowie krótszej niż 6 miesięcy wartością samochodu jest
-        wartość przyjęta dla celów ubezpieczenia (ust. 5d). Kwota przy ubezpieczeniu dotyczy składek na ubezpieczenie
+        spłatę wartości samochodu (art. 23 ust. 5c), a przy umowie najmu, dzierżawy lub podobnej zawartej na okres krótszy
+        niż 6 miesięcy wartością samochodu jest wartość przyjęta dla celów ubezpieczenia (ust. 5d). Kwota przy ubezpieczeniu dotyczy składek na ubezpieczenie
         samochodu, który nie jest prywatnym samochodem z art. 23 ust. 1 pkt 46 (pkt 47), i nie zależy od emisji CO2.
         Przy samochodzie innym niż z pkt 46, wykorzystywanym również do celów niezwiązanych z działalnością, 25% wydatków
         na jego używanie nie jest kosztem, z zastrzeżeniem pkt 36 (pkt 46a); gdy opłata z umowy leasingu, najmu, dzierżawy lub podobnej obejmuje koszty eksploatacji
@@ -297,9 +297,9 @@
           - text: Od nabytych fabrycznie nowych środków trwałych z grup 3–6 i 8 Klasyfikacji możesz dokonać jednorazowych odpisów w roku wprowadzenia ich do ewidencji, do limitu w złotych, który obejmuje także wpłatę na poczet nabycia środka trwałego zaliczoną do kosztów (art. 22 ust. 1s). Warunki wartości początkowej określa art. 22k ust. 15. Jeżeli do tego samego środka masz prawo do obu odpisów jednorazowych, dokonujesz odpisu na podstawie art. 22k ust. 7 albo ust. 14.
             uses: [amortyzacja.jednorazowa.limit_nowe_srodki]
             basis: art. 22k ust. 14–20 ustawy o PIT
-          - text: Odpisy od samochodu osobowego w części ustalonej od wartości przewyższającej limit właściwy dla tego samochodu nie są kosztem uzyskania przychodów.
+          - text: Odpisy od samochodu osobowego w części ustalonej od wartości przewyższającej limit właściwy dla tego samochodu nie są kosztem uzyskania przychodów. Nie dotyczy to samochodu oddanego przez ciebie do odpłatnego używania na podstawie umowy leasingu, najmu, dzierżawy lub innej umowy o podobnym charakterze, jeżeli takie oddawanie stanowi przedmiot twojej działalności.
             uses: [koszty.samochod.limity]
-            basis: art. 23 ust. 1 pkt 4 ustawy o PIT
+            basis: art. 23 ust. 1 pkt 4 i ust. 5b ustawy o PIT
           - text: Gdy do działalności wykorzystujesz, wynajmujesz lub wydzierżawiasz tylko część nieruchomości lub lokalu użytkowego, odpisów dokonujesz od wartości początkowej odpowiadającej stosunkowi powierzchni użytkowej tak wykorzystywanej do ogólnej powierzchni użytkowej.
             uses: []
             basis: art. 22f ust. 4 ustawy o PIT
@@ -308,9 +308,9 @@
         obowiązuje art. 22j ust. 7 w brzmieniu z ustawy Dz.U. 2025 poz. 1817 (odnośnik 30 w tekście jednolitym). Tekst
         jednolity Dz.U. 2026 poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r. Nowelizacje ogłoszone później
         (Dz.U. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371, 1541, 1542 i 1556) nie zmieniają
-        art. 22d–22k ani art. 23 ust. 1 pkt 4. Strona biznes.gov.pl „Podstawowe informacje o księgowości i ewidencjach
+        art. 22d–22k ani art. 23 ust. 1 pkt 4 i ust. 5b. Strona biznes.gov.pl „Podstawowe informacje o księgowości i ewidencjach
         w przedsiębiorstwie” (aktualizacja 14.03.2026) potwierdza tylko część kroków 1 i 2, więc nie jest drugim źródłem zasady.
-        Korekta z 28 listopada 2026 r.: usunięty krok 12.
+        Korekta z 28 listopada 2026 r.: usunięty krok 12, zmieniony krok 10.
       not_covered: >-
         Ustalania wartości początkowej (art. 22g), amortyzacji wartości niematerialnych i prawnych (art. 22m), taboru
         transportu morskiego (art. 22l), amortyzacji przy zmianie formy prawnej i podobnych zdarzeniach (art. 22h ust. 3–3e),
@@ -369,6 +369,10 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 23 ust. 1 pkt 4
           quote: "odpisów z tytułu zużycia samochodu osobowego, dokonywanych według zasad określonych w art. 22a–22o, w części ustalonej od wartości samochodu przewyższającej kwotę"
+        - title: Dz.U. 2026 poz. 592 (krok 10, samochód oddawany w odpłatne używanie)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          article: art. 23 ust. 5b
+          quote: "Przepisu ust. 1 pkt 4 nie stosuje się do odpisów z tytułu zużycia samochodu osobowego, jeżeli ten samochód został oddany przez podatnika do odpłatnego używania"
         - title: Dz.U. 2026 poz. 592 (krok 11)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 22f ust. 4

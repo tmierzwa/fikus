@@ -35,17 +35,7 @@ Potrzebny jest [uv](https://docs.astral.sh/uv/getting-started/installation/) (po
 [![Zainstaluj w VS Code](https://img.shields.io/badge/VS_Code-Zainstaluj-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fikus&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fikus%40latest%22%5D%7D)
 [![Zainstaluj w VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Zainstaluj-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fikus&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fikus%40latest%22%5D%7D&quality=insiders)
 
-**Claude Code.** Plugin instaluje serwer razem ze skillem `parametry-jdg`, który mówi agentowi, jak korzystać z narzędzi:
-
-```bash
-claude plugin marketplace add tmierzwa/fikus
-```
-
-```bash
-claude plugin install fikus@fikus
-```
-
-Sam serwer, bez skilla (zamiast pluginu, nie razem z nim, bo agent dostałby te same narzędzia dwa razy). `-s user` udostępnia go we wszystkich projektach:
+**Claude Code.** `-s user` udostępnia serwer we wszystkich projektach:
 
 ```bash
 claude mcp add -s user fikus -- uvx fikus@latest
@@ -93,13 +83,13 @@ Bez uv: Python 3.11 lub nowszy, `pip install fikus` i polecenie `fikus`.
 
 ### Wersje i aktualizacje
 
-Dane są częścią paczki, więc nowe wartości przychodzą z nowymi wersjami. `fikus@latest` przy każdym starcie sprawdza, czy na PyPI jest nowsza wersja; bez `@latest` uv może uruchamiać wersję z pamięci podręcznej. Żeby aktualizować świadomie, przypnij wersję (`uvx fikus@X.Y.Z`) i zmieniaj ją po przeczytaniu [listy zmian](https://github.com/tmierzwa/fikus/blob/main/CHANGELOG.md). Plugin Claude Code przypina wersję, z którą go wydano; nową wersję pluginu instaluje `claude plugin update fikus@fikus`. Serwer jest też w [MCP Registry](https://registry.modelcontextprotocol.io) jako `io.github.tmierzwa/fikus`.
+Dane są częścią paczki, więc nowe wartości przychodzą z nowymi wersjami. `fikus@latest` przy każdym starcie sprawdza, czy na PyPI jest nowsza wersja; bez `@latest` uv może uruchamiać wersję z pamięci podręcznej. Żeby aktualizować świadomie, przypnij wersję (`uvx fikus@X.Y.Z`) i zmieniaj ją po przeczytaniu [listy zmian](https://github.com/tmierzwa/fikus/blob/main/CHANGELOG.md). Serwer jest też w [MCP Registry](https://registry.modelcontextprotocol.io) jako `io.github.tmierzwa/fikus`.
 
 ### Sprawdzenie, problemy i odinstalowanie
 
 - Czy działa: w Claude Code `claude mcp list` (albo `/mcp` w sesji) pokazuje serwer `fikus` jako połączony. Potem zapytaj agenta na przykład o limit zwolnienia z VAT.
 - Klient nie widzi `uvx` (częste w aplikacjach okienkowych na macOS): wpisz w polu `command` pełną ścieżkę z `which uvx`.
-- Odinstalowanie: `claude plugin uninstall fikus@fikus` albo `claude mcp remove -s user fikus`; w innych klientach usuń wpis `fikus` z konfiguracji.
+- Odinstalowanie: `claude mcp remove -s user fikus`; w innych klientach usuń wpis `fikus` z konfiguracji.
 
 ## Przykładowe pytania
 
@@ -121,7 +111,7 @@ Po instalacji wystarczy zapytać agenta zwykłym językiem:
 4. Termin bierze z `deadlines` i sam przesuwa go z dnia wolnego według zasady przesunięcia.
 5. W odpowiedzi podaje źródło i poziom pewności. Przy pewności `niska` mówi, że wartość trzeba sprawdzić.
 
-Instrukcje serwera opisują ten sposób pracy w skrócie każdemu klientowi MCP. Skill `parametry-jdg` w pluginie Claude Code opisuje go dokładniej.
+Ten sposób pracy opisują w skrócie instrukcje serwera, które dostaje każdy klient MCP.
 
 ## Narzędzia
 
@@ -280,7 +270,7 @@ store.deadlines("przyklad_ryczalt", 2027, 1)                  # terminy miesiąc
 store.changes(date(2026, 11, 1))                              # wersje sprawdzone od dnia
 ```
 
-To interfejs wewnętrzny serwera; kształt wyników może się zmienić między wersjami, a zmiany opisuje lista zmian.
+Te cztery metody to wspierany interfejs biblioteki: kształt ich wyników zmienia się tylko w nowej wersji, z opisem w liście zmian. Pozostałe metody `Store` służą serwerowi i mogą się zmienić bez zapowiedzi.
 
 ## Dane
 
