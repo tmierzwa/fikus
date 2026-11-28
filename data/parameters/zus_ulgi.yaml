@@ -43,9 +43,12 @@
         zaczyna się od pierwszego miesiąca, w którym podstawę ustalono według art. 18c; każdy miesiąc z choćby jednym dniem
         ulgi albo działalności liczy się jako pełny. Brzmienie z art. 11 ustawy Dz.U. 2025 poz. 769, które obowiązuje
         od 1 stycznia 2026 r. (art. 48 pkt 1 tej ustawy). Wcześniejszej wersji tego parametru w danych nie ma: wcześniejszy limit z art. 18c ust. 11 pkt 6 istniał, uchylił go
-        art. 11 pkt 1 tej ustawy. Czy miesiące sprzed 2026 r. wliczają się
-        do tych okresów, opisuje zasada.maly_zus_plus. Do praw do dodatkowych 12 miesięcy z art. 112a stosuje się art. 18c
-        w brzmieniu dotychczasowym (art. 38 tej ustawy); to też opisuje zasada.maly_zus_plus.
+        art. 11 pkt 1 tej ustawy. Do praw do dodatkowych 12 miesięcy z art. 112a stosuje się art. 18c w brzmieniu
+        dotychczasowym (art. 38 tej ustawy).
+      not_covered: >-
+        Czy miesiące korzystania z ulgi sprzed 2026 r. wliczają się do okresów 36 i 60 miesięcy (art. 18c ust. 11a–11c)
+        i jak dodatkowe 12 miesięcy z art. 112a mają się do tych okresów; opisuje to zasada Małego ZUS Plus.
+      see_also: [zasada.maly_zus_plus]
       sources:
         - title: Dz.U. 2026 poz. 1474, tekst jednolity ustawy o systemie ubezpieczeń społecznych
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
