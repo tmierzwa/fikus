@@ -308,8 +308,10 @@ class Parameter(BaseModel):
     def at(self, d: date) -> Version | None:
         return next((v for v in self.versions if v.covers(d)), None)
 
-    def matches(self, profile: dict[str, str]) -> bool:
-        return all(profile.get(k) in allowed for k, allowed in self.applies_to.items())
+    def matches(self, profile: dict[str, str], partial: bool = False) -> bool:
+        """Czy parametr dotyczy profilu. Przy profilu częściowym brakujące pole niczego nie wyklucza."""
+        return all((partial and k not in profile) or profile.get(k) in allowed
+                   for k, allowed in self.applies_to.items())
 
 
 class Profile(BaseModel):
@@ -321,6 +323,11 @@ class Profile(BaseModel):
 
     def as_dict(self) -> dict[str, str]:
         return {"tax_form": self.tax_form, "vat": self.vat, "zus": self.zus, "zaliczki": self.zaliczki}
+
+
+def profile_values() -> dict[str, tuple[str, ...]]:
+    """Pola profilu i ich dozwolone wartości, w kolejności pól."""
+    return _profile_values()
 
 
 def _profile_values() -> dict[str, tuple[str, ...]]:
