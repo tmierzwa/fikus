@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 from .model import Parameter, Profile
-from .widok import matches_query, shape
+from .widok import matches_query, query_score, shape
 
 _REPO_DATA = Path(__file__).resolve().parents[2] / "data"   # kopia robocza repozytorium
 _PKG_DATA = Path(__file__).resolve().parent / "data"        # paczka zainstalowana z wheel
@@ -116,20 +116,16 @@ class Store:
         return shape(self.get(pid, d), detail, self.params[pid].kind)
 
     def related(self, d: date) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
-        """Powiązania wersji z dnia d: co parametr wskazuje (kroki zasady i odsyłacze) i kto wskazuje jego."""
+        """Powiązania wersji z dnia d: co parametr wskazuje (kroki zasady i odsyłacze) i które zasady
+        używają go w krokach."""
         out: dict[str, list[str]] = {}
         back: dict[str, list[str]] = {pid: [] for pid in self.params}
         for p in self.params.values():
             v = p.at(d)
-            refs: list[str] = []
-            if v is not None:
-                if p.kind == "rule":
-                    refs += [r for step in v.value["steps"] for r in step.get("uses", [])]
-                refs += v.see_also
-            out[p.id] = list(dict.fromkeys(refs))
-            for r in out[p.id]:
-                if p.kind == "rule":
-                    back[r].append(p.id)
+            uses = [r for step in v.value["steps"] for r in step.get("uses", [])] if v and p.kind == "rule" else []
+            out[p.id] = list(dict.fromkeys(uses + (v.see_also if v else [])))
+            for r in dict.fromkeys(uses):
+                back[r].append(p.id)
         return out, back
 
     def index_entry(self, pid: str, d: date, links: tuple[dict, dict] | None = None) -> dict:
@@ -142,13 +138,13 @@ class Store:
                 "valid_to": str(v.valid_to) if v and v.valid_to else None,
                 "related": related[pid], "used_by": used_by[pid]}
 
-    def search(self, d: date, *, ids: list[str] | None = None, query: str | None = None,
+    def search(self, *, ids: list[str] | None = None, query: str | None = None,
                kind: str | None = None, profile: dict[str, str] | None = None) -> list[str]:
         """Identyfikatory parametrów spełniających wszystkie podane filtry, posortowane."""
         out = []
         for pid in sorted(self.params):
             p = self.params[pid]
-            if ids is not None and pid not in ids:
+            if ids and pid not in ids:
                 continue
             if kind is not None and p.kind != kind:
                 continue
@@ -157,10 +153,17 @@ class Store:
             if query and not matches_query(query, pid, p.name):
                 continue
             out.append(pid)
+        if query and out:
+            # Najlepiej dopasowane najpierw. Przy jednym albo dwóch słowach tylko najlepsze, przy dłuższym
+            # zapytaniu także o jedno słowo gorsze (agent często dopisuje słowa, których nazwa nie ma).
+            score = {pid: query_score(query, pid, self.params[pid].name) for pid in out}
+            best, words = max(s for s, _ in score.values()), next(iter(score.values()))[1]
+            floor = best if words <= 2 else best - 1
+            out = sorted((pid for pid in out if score[pid][0] >= floor), key=lambda pid: -score[pid][0])
         return out
 
     def list_view(self, d: date, detail: str, **filters) -> list[dict]:
-        pids = self.search(d, **filters)
+        pids = self.search(**filters)
         if detail == "index":
             links = self.related(d)
             return [self.index_entry(pid, d, links) for pid in pids]
@@ -169,7 +172,7 @@ class Store:
     def changes_view(self, since: date, detail: str = "summary", ids: list[str] | None = None,
                      profile: dict[str, str] | None = None) -> list[dict]:
         """Jak changes, z filtrami; skrót bez wartości."""
-        keep = set(self.search(since, ids=ids, profile=profile)) if (ids is not None or profile is not None) else None
+        keep = set(self.search(ids=ids, profile=profile)) if (ids or profile is not None) else None
         out = [c for c in self.changes(since) if keep is None or c["id"] in keep]
         if detail != "full":
             out = [{k: v for k, v in c.items() if k != "value"} for c in out]

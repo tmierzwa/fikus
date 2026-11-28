@@ -23,8 +23,10 @@ def size(obj) -> int:
 
 def shape(full: dict, detail: str, kind: str) -> dict:
     """Wynik Store.get przycięty do poziomu. Poziom index buduje Store.index_entry."""
-    if detail == "full" or not full["found"]:
+    if detail == "full" or (not full["found"] and detail == "standard"):
         return full
+    if not full["found"]:
+        return full | {"kind": kind}
     if detail == "standard":
         out = {k: v for k, v in full.items() if k != "verification"}
         out["sources"] = [{k: s[k] for k in _SOURCE_BRIEF if k in s} for s in full["sources"]]
@@ -55,14 +57,32 @@ def fold(text: str) -> str:
     return " ".join("".join(c if c.isalnum() else " " for c in text).split())
 
 
+# Słowa, które nic nie mówią o parametrze („limit dla ryczałtu”, „kiedy zapłacić ZUS”).
+STOP_WORDS = {"dla", "do", "od", "na", "w", "we", "z", "ze", "za", "przy", "po", "o", "i", "a", "oraz", "lub",
+              "albo", "czy", "jak", "jaki", "jaka", "jakie", "kiedy", "ile", "jest", "sa", "to", "mam", "moj",
+              "moja", "moje", "wysokosc", "kwota", "ilosc", "the", "of", "for"}
+
+
+def _stem(word: str) -> str:
+    """Rdzeń bez końcówki odmiany: „ryczałtowy” → „ryczalt”, „składki” → „skla”."""
+    return word if len(word) <= 4 else word[:max(4, len(word) - 3)]
+
+
+def _words(query: str) -> list[str]:
+    return [w for w in fold(query).split() if len(w) > 1 and w not in STOP_WORDS]
+
+
+def query_score(query: str, *texts: str) -> tuple[int, int]:
+    """Ile słów zapytania występuje na początku słów identyfikatora albo nazwy, na ile słów."""
+    hay = fold(" ".join(texts)).split()
+    words = _words(query)
+    return sum(any(h.startswith(_stem(w)) for h in hay) for w in words), len(words)
+
+
 def matches_query(query: str, *texts: str) -> bool:
-    """Każde słowo zapytania (bez końcówki odmiany) występuje w identyfikatorze albo nazwie."""
-    hay = fold(" ".join(texts))
-    for word in fold(query).split():
-        stem = word if len(word) <= 4 else word[:max(4, len(word) - 2)]
-        if stem not in hay:
-            return False
-    return True
+    """Pasuje co najmniej połowa słów zapytania: agent często dopisuje słowa, których nazwa nie ma."""
+    hit, total = query_score(query, *texts)
+    return hit > 0 and 2 * hit >= total
 
 
 def paginate(items: list, cursor: str | None, budget: int = PAGE_BUDGET,
