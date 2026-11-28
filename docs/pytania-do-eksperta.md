@@ -1010,6 +1010,21 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   charytatywno-opiekuńczą. Trop niesprawdzony: interpretacja KIS 0113-KDIPT2-3.4011.749.2022.1.IR (znana z prasy) ma
   odmawiać odliczenia.
 
+## P68. Limit składek na ubezpieczenie samochodu osobowego: których składek dotyczy (art. 23 ust. 1 pkt 47)
+
+- Wpis: `koszty.samochod.limity` (od 2026-01-01), pole kwoty przy ubezpieczeniu (150 000 zł).
+- Zgłoszone: 2026-11-28.
+- Ustawa o PIT (Dz.U. 2026 poz. 592), art. 23 ust. 1 pkt 47: nie są kosztem „składek na ubezpieczenie samochodu
+  osobowego, innego niż określony w pkt 46, w wysokości przekraczającej ich część ustaloną w takiej proporcji, w jakiej
+  kwota 150 000 zł pozostaje do wartości samochodu przyjętej dla celów ubezpieczenia”. Przepis nie rozróżnia rodzajów
+  ubezpieczenia.
+- Interpretacja indywidualna Dyrektora KIS z 19 czerwca 2026 r., sygn. 0114-KDWP.4011.213.2026.3.ŁZ
+  (https://eureka.mf.gov.pl/informacje/podglad/697060; wiąże tylko wnioskodawcę): ograniczenie „dotyczy wyłącznie
+  składek, których wysokość jest bezpośrednio uzależniona od wartości samochodu (AC). Nie dotyczy to zatem składek OC,
+  NNW oraz Assistance.” Organ nie podaje innej podstawy niż brzmienie przepisu.
+- Pytanie: czy ograniczenie z art. 23 ust. 1 pkt 47 dotyczy wszystkich składek na ubezpieczenie samochodu osobowego,
+  czy tylko składek zależnych od wartości samochodu (AC)? Na jakiej podstawie?
+
 ## Numeracja
 
 Numerów pytań nie używamy ponownie, także po rozstrzygnięciu pytania. Numery z luk w numeracji
