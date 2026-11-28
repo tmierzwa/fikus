@@ -248,38 +248,34 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/95
 - Wpis: `zasada.ulga_na_start` (od 2026-01-01), kroki 3, 5 i 6. Wartość `zus.ulga_na_start.okres` (6 miesięcy) od 2026-11-27
   nie ma tego pytania: podaje tylko liczbę miesięcy i odsyła do zasady (rozdzielenie wartości i sposobu stosowania).
-- Zgłoszone: 2026-11-26.
+- Zgłoszone: 2026-11-26. Zawężone: 2026-11-28 (krok 3 podaje teraz sposób liczenia ZUS, z oznaczeniem „(ZUS)”).
 - Prawo przedsiębiorców (Dz.U. 2026 poz. 1484), art. 18 ust. 1: przedsiębiorca „nie podlega obowiązkowym
   ubezpieczeniom społecznym przez okres 6 miesięcy od dnia podjęcia działalności gospodarczej”.
-- ZUS (wyjaśnienie „Ulga na start, preferencyjna podstawa, działalność nieewidencjonowana”) i biznes.gov.pl
-  (https://www.biznes.gov.pl/pl/portal/00285): jeżeli działalność zaczyna się w trakcie miesiąca, tego miesiąca
-  nie wlicza się do 6 miesięcy, więc ulga trwa do końca szóstego pełnego miesiąca kalendarzowego.
-- Pytanie: czy okres z art. 18 ust. 1 kończy się z upływem 6 miesięcy od dnia podjęcia działalności, czy z końcem
-  szóstego pełnego miesiąca kalendarzowego, jak podaje ZUS? Na jakiej podstawie?
+- ZUS (wyjaśnienie „Ulga na start, preferencyjna podstawa, działalność nieewidencjonowana”,
+  https://www.zus.pl/-/ulga-na-start-preferencyjna-podstawa-dzialalnosc-nieewidencjonowana-jakie-sa-warunki-uprawnienia-i-skutk-1)
+  i biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00285): jeżeli działalność zaczyna się w trakcie miesiąca,
+  okres ulgi liczy się od kolejnego miesiąca kalendarzowego.
+- Wyrok SN z 27 kwietnia 2023 r., III USKP 34/22 (znany z omówienia w „Rachunkowości”,
+  https://rachunkowosc.com.pl/jak-zus-liczy-miesiace-przy-uldze-na-start; pełnego tekstu nie udało się pobrać ze strony SN):
+  60 miesięcy przerwy z art. 18 ust. 1 Prawa przedsiębiorców to nie miesiące kalendarzowe, bo przepis, inaczej niż art. 18a
+  ustawy o systemie ubezpieczeń społecznych, nie dodaje słowa „kalendarzowych”; okres liczy się według art. 57 Kpa.
+  Wyrok dotyczy okresu przerwy, ale ten sam przepis mówi o „okresie 6 miesięcy” bez słowa „kalendarzowych”.
+- Pytanie 1: czy przy wyroku III USKP 34/22 okres 6 miesięcy z art. 18 ust. 1 liczy się w miesiącach kalendarzowych
+  od miesiąca następującego po podjęciu działalności, jak podaje ZUS, czy od dnia podjęcia działalności według art. 57 Kpa?
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 18aa ust. 1 i 3: po rezygnacji z ulgi albo
   po jej upływie okres 24 miesięcy kalendarzowych podstawy preferencyjnej liczy się „od dnia objęcia ubezpieczeniami”.
+  Przepis nie mówi, jak liczyć miesiąc, w którym objęcie ubezpieczeniami następuje w trakcie miesiąca.
 - biznes.gov.pl (portal/00285): po rezygnacji z ulgi w połowie miesiąca okres obniżonych składek zaczyna się „dopiero od
-  kolejnego miesiąca”. ZUS liczy tak samo (zobacz materiały niżej). Przepis wprost nie mówi, jak liczyć
-  miesiąc, w którym objęcie ubezpieczeniami następuje w trakcie miesiąca.
-- Pytanie: jak liczyć 24 miesiące z art. 18aa ust. 1 i 3, gdy objęcie ubezpieczeniami następuje w trakcie miesiąca?
-- Materiały znalezione 2026-11-26 (nie rozstrzygają pytania, bo przepisy nie mówią wprost, jak liczyć niepełny miesiąc):
-  - ZUS, bieżące wyjaśnienie komórek merytorycznych „Zmiany w ubezpieczeniach wprowadzone przez »Konstytucję biznesu«”
-    (12 kwietnia 2018 r.,
-    https://www.zus.pl/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezacewyjasnieniakomorekmerytorycznych/content/id/1540038):
-    ulga trwa „maksymalnie 6 miesięcy kalendarzowych”, miesiąca rozpoczęcia działalności w trakcie miesiąca nie wlicza się;
-    tak samo dla 24 miesięcy: „Jeśli przypada w trakcie miesiąca kalendarzowego, miesiąca tego nie wliczaj.” Przykład
-    w obecnej informacji ZUS o uldze na start (rezygnacja i objęcie ubezpieczeniami w trakcie miesiąca) daje ten sam wynik.
-    ZUS i biznes.gov.pl liczą więc oba okresy tak samo.
+  kolejnego miesiąca”. ZUS w bieżącym wyjaśnieniu komórek merytorycznych „Zmiany w ubezpieczeniach wprowadzone przez
+  »Konstytucję biznesu«” (12 kwietnia 2018 r.,
+  https://www.zus.pl/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezacewyjasnieniakomorekmerytorycznych/content/id/1540038)
+  liczy tak samo: „Jeśli przypada w trakcie miesiąca kalendarzowego, miesiąca tego nie wliczaj.”
+- Pytanie 2: jak liczyć 24 miesiące z art. 18aa ust. 1 i 3, gdy przedsiębiorca zrezygnował z ulgi na start w trakcie
+  miesiąca i od tego dnia jest objęty ubezpieczeniami? Czy miesiąc objęcia ubezpieczeniami wlicza się do 24 miesięcy?
+- Materiały dla eksperta (nie rozstrzygają pytań):
   - Uzasadnienie projektu Prawa przedsiębiorców (druk sejmowy VIII kadencji nr 2051, https://api.sejm.gov.pl/sejm/term8/prints/2051/2051-uzas.docx):
-    okres 6 miesięcy „powinien być liczony od momentu podjęcia” działalności, czyli od pierwszej czynności w obrocie
-    gospodarczym. O pełnych miesiącach uzasadnienie nie mówi. Uzasadnienie przepisów wprowadzających (druk nr 2055)
-    nie mówi, jak liczyć 24 miesiące z art. 18aa.
-  - Wyrok SN z 27 kwietnia 2023 r., III USKP 34/22 (znany z omówienia w „Rachunkowości”,
-    https://rachunkowosc.com.pl/jak-zus-liczy-miesiace-przy-uldze-na-start; pełnego tekstu nie udało się pobrać ze strony SN):
-    60 miesięcy przerwy z art. 18 ust. 1 Prawa przedsiębiorców to nie miesiące kalendarzowe, bo przepis, inaczej niż art. 18a
-    ustawy o systemie ubezpieczeń społecznych, nie dodaje słowa „kalendarzowych”; okres liczy się według art. 57 Kpa.
-    Wyrok dotyczy okresu przerwy, nie 6 miesięcy ulgi, ale ten sam przepis mówi o „okresie 6 miesięcy” bez słowa
-    „kalendarzowych”.
+    okres 6 miesięcy „powinien być liczony od momentu podjęcia” działalności. O pełnych miesiącach uzasadnienie nie mówi.
+    Uzasadnienie przepisów wprowadzających (druk nr 2055) nie mówi, jak liczyć 24 miesiące z art. 18aa.
   - Niesprawdzone: interpretacje indywidualne ZUS w BIP (wyszukiwarka https://bip.zus.pl/inne/interpretacje nie daje
     wyników bez formularza, a archiwa są w plikach RAR), pismo Centrali ZUS DI/100000/43/164/2022 (dostępne tylko w LEX),
     artykuł „Ulga na start – krytyczna analiza instytucji z art. 18 ustawy Prawo przedsiębiorców” (Palestra 4/2020).
@@ -287,39 +283,23 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P10. Mały ZUS Plus: skutek zgłoszenia po terminie i liczenie okresów od 2026 r.
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/96
-- Wpis: `zasada.maly_zus_plus` (od 2026-01-01), kroki 3, 4 i ostatni.
-- Zgłoszone: 2026-11-26.
+- Wpis: `zasada.maly_zus_plus` (od 2026-01-01), ostatni krok.
+- Zgłoszone: 2026-11-26. Zawężone: 2026-11-28: liczenie okresów od 2026 r. (miesiące sprzed 2026 r. i dodatkowe
+  12 miesięcy z art. 112a) podaje ZUS w informacji „„Mały ZUS plus” – nowe zasady od 2026 r.” z 22 grudnia 2025 r.
+  (https://www.zus.pl/pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.); kroki 3 i 4 podają to z oznaczeniem „(ZUS)”.
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 36 ust. 4b i 14a: zgłoszenie do ubezpieczeń
   (albo wyrejestrowanie i ponowne zgłoszenie przy zmianie tytułu ubezpieczenia) do końca stycznia, a w innych
   przypadkach w ciągu 7 dni. Przepisy nie mówią, co oznacza zgłoszenie po terminie.
-- ZUS („Mały ZUS plus” – nowe zasady od 2026 r., 22 grudnia 2025 r.): bez zgłoszenia w terminie ZUS uznaje, że
-  przedsiębiorca zrezygnował z ulgi. biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00284): bez dokumentów
-  w terminie z ulgi nie można skorzystać przez cały rok.
-- Pytanie: czy zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus do końca roku
-  kalendarzowego? Z jakiego przepisu to wynika?
-- Ustawa z 21 maja 2025 r. (Dz.U. 2025 poz. 769) od 1 stycznia 2026 r. zastąpiła art. 18c ust. 11 pkt 6 przepisami
-  ust. 11a–11c (36 miesięcy w każdym okresie 60 miesięcy; pierwszy okres zaczyna się od pierwszego miesiąca, w którym
-  podstawę ustalono według art. 18c). Przepisu przejściowego o miesiącach sprzed 2026 r. nie ma; art. 38 tej ustawy
-  dotyczy tylko dodatkowych 12 miesięcy z art. 112a.
-- ZUS (ta sama informacja z 22 grudnia 2025 r.) i biznes.gov.pl: od stycznia 2026 r. przysługuje 36 miesięcy ulgi
-  „niezależnie od tego, czy wykorzystałeś ją przed 2026 rokiem”. Sam ZUS dodaje, że niewykorzystane dodatkowe
-  miesiące z art. 112a można wykorzystać dopiero po upływie 36 miesięcy; biznes.gov.pl podaje tylko, że można je
-  wykorzystać po 2025 r.
-- Pytania: czy miesiące korzystania z ulgi i prowadzenia działalności sprzed 1 stycznia 2026 r. wlicza się do okresów
-  36 i 60 miesięcy z art. 18c ust. 11a–11c? Jak dodatkowe 12 miesięcy z art. 112a mają się do limitu 36 miesięcy?
-- Materiały znalezione 2026-11-26 (nie rozstrzygają pytań, bo źródła się różnią):
-  - Uzasadnienie rządowego projektu (druk sejmowy X kadencji nr 1108, https://api.sejm.gov.pl/sejm/term10/prints/1108/1108-uzasadnienie.docx,
-    część o ustawie o systemie ubezpieczeń społecznych): po 36 miesiącach ulgi następuje „karencja” 24 miesięcy, a nowe
-    ust. 11a–11c, przy planowanym w projekcie wejściu w życie 1 stycznia 2025 r., „znajdą zastosowanie zarówno do osób,
-    które już w przeszłości skorzystały z Małego ZUS Plus (i znajdują się obecnie w okresie »karencji«), jak i tych, które
-    są w trakcie korzystania z niego”. To sugeruje, że okresy liczy się także z miesięcy sprzed wejścia w życie, inaczej niż
-    podają ZUS i biznes.gov.pl („niezależnie od tego, czy wykorzystałeś ją przed 2026 rokiem”). Uchwalona ustawa wchodzi
-    w tej części w życie 1 stycznia 2026 r. (art. 48 pkt 1). Uzasadnienie art. 38 mówi tylko, że do praw z art. 112a stosuje
-    się dotychczasowy art. 18c ust. 11 pkt 6.
-  - Zgłoszenie po terminie: wyrok SN z 24 kwietnia 2024 r., III USKP 47/23 (znany z tezy w INFORLEX; pełnego tekstu nie udało
-    się pobrać): złożenie po terminie deklaracji rozliczeniowej uprawniającej do ulgi uniemożliwia skorzystanie z niej.
-    Sprawa dotyczyła deklaracji za luty 2020 r., czyli przepisów sprzed 2026 r. i terminu deklaracji, a nie zgłoszenia
-    z art. 36 ust. 4b lub 14a. Niesprawdzone: wyroki sądów okręgowych i apelacyjnych w Portalu Orzeczeń Sądów Powszechnych.
+- ZUS (ta sama informacja): bez zgłoszenia w terminie „Zakład uzna, że zrezygnowałeś z ulgi »mały ZUS plus«” i do końca
+  roku kalendarzowego nie ma do niej prawa. Ostatni krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje
+  przepisu. biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00284): bez dokumentów w terminie z ulgi nie można
+  skorzystać przez cały rok.
+- Pytanie: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus
+  do końca roku kalendarzowego?
+- Materiał dla eksperta: wyrok SN z 24 kwietnia 2024 r., III USKP 47/23 (znany z tezy w INFORLEX; pełnego tekstu nie udało
+  się pobrać): złożenie po terminie deklaracji rozliczeniowej uprawniającej do ulgi uniemożliwia skorzystanie z niej.
+  Sprawa dotyczyła deklaracji za luty 2020 r., czyli przepisów sprzed 2026 r. i terminu deklaracji, a nie zgłoszenia
+  z art. 36 ust. 4b lub 14a. Niesprawdzone: wyroki sądów okręgowych i apelacyjnych w Portalu Orzeczeń Sądów Powszechnych.
 
 ## P11. Jak długo podatnik jest „rozpoczynającym działalność” przy zaliczkach kwartalnych PIT i kwartalnym ryczałcie
 
@@ -428,43 +408,35 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/101
 - Wpis: `zasada.opodatkowanie_laczne_wylaczenia` (od 2025-01-01), ostatni krok.
-- Zgłoszone: 2026-11-26.
+- Zgłoszone: 2026-11-26. Zawężone: 2026-11-28: rok bez przychodów, kosztów i odliczeń przy podatku liniowym opisuje MF;
+  ostatni krok podaje to z oznaczeniem „(MF)”.
 - Ustawa o PIT (Dz.U. 2026 poz. 592), art. 6 ust. 8 pkt 1: wspólnego opodatkowania małżonków i sposobu
   opodatkowania osoby samotnie wychowującej dzieci nie stosuje się, gdy choćby jeden z małżonków (osoba
   samotnie wychowująca dziecko lub jej dziecko) stosuje art. 30c albo ustawę o zryczałtowanym podatku
   dochodowym (z wyjątkiem jej art. 6 ust. 1a) „w zakresie osiągniętych w roku podatkowym przychodów,
   poniesionych kosztów uzyskania przychodów, zobowiązania lub uprawnienia do zwiększania lub pomniejszenia
-  podstawy opodatkowania” albo innych doliczeń lub odliczeń.
-- podatki.gov.pl (Wspólne rozliczenie małżonków, aktualizacja 24.06.2026): rok, w którym przy działalności
-  na podatku liniowym nie było przychodów, kosztów ani odliczeń („zerowy” PIT-36L), nie wyklucza wspólnego
-  rozliczenia. biznes.gov.pl (strona 00264) pisze tylko ogólnie, że wspólnego rozliczenia „nie wyłącza złożenie
-  PIT zero”, i że zmiana w trakcie roku z podatku liniowego albo ryczałtu od przychodów ewidencjonowanych na zasady ogólne wyklucza wspólne
-  rozliczenie za ten rok. W ogólnym warunku biznes.gov.pl wymienia też kartę podatkową (wspólne rozliczenie nie jest
-  możliwe, gdy przy liniowym, ryczałcie lub karcie podatkowej osiąga się jakiekolwiek przychody, ponosi koszty albo
-  korzysta z odliczeń lub ulg); o zmianie karty podatkowej na skalę w trakcie roku nie pisze.
-- Pytania: czy oba te wyjaśnienia wynikają z art. 6 ust. 8 i czy można je dopisać do zasady jako kroki?
-  Czy tak samo jest przy ryczałcie od przychodów ewidencjonowanych (rok bez przychodów i kosztów) i przy
-  karcie podatkowej?
-- Przeszukane źródła urzędowe (2026-11-26), bez rozstrzygnięcia:
+  podstawy opodatkowania” albo innych doliczeń lub odliczeń. Przepis obejmuje też kartę podatkową, bo odsyła do całej
+  ustawy o zryczałtowanym podatku dochodowym (zasada to opisuje).
+- podatki.gov.pl (Wspólne rozliczenie małżonków; Osoba samotnie wychowująca dziecko; aktualizacja 24.06.2026): rok,
+  w którym przy działalności na podatku liniowym nie było przychodów, kosztów ani odliczeń („zerowy” PIT-36L), nie wyklucza
+  łącznego opodatkowania. O ryczałcie od przychodów ewidencjonowanych, karcie podatkowej i zmianie formy w trakcie roku
+  strony MF nie piszą.
+- biznes.gov.pl (strona 00264, portal, nie źródło pierwotne): zmiana w trakcie roku z podatku liniowego albo ryczałtu od
+  przychodów ewidencjonowanych na zasady ogólne wyklucza wspólne rozliczenie za ten rok; ogólnie wspólnego rozliczenia
+  „nie wyłącza złożenie PIT zero”. O zmianie karty podatkowej na skalę w trakcie roku nie pisze.
+- Pytania:
+  1. Czy rok, w którym przy ryczałcie od przychodów ewidencjonowanych albo karcie podatkowej nie było przychodów, kosztów,
+     doliczeń ani odliczeń, wyklucza łączne opodatkowanie?
+  2. Czy łączne opodatkowanie wyklucza zmiana w trakcie roku podatku liniowego, ryczałtu od przychodów ewidencjonowanych
+     albo karty podatkowej na skalę podatkową? Na jakiej podstawie?
+- Materiały dla eksperta (nie rozstrzygają pytań):
   - Objaśnienia podatkowe MF z 18 stycznia 2019 r. (Eureka, ID 482279,
     https://eureka.mf.gov.pl/informacje/podglad/482279) powtarzają wyłączenia z art. 6 ust. 8 ogólnie, bez roku bez
     przychodów i bez zmiany formy w trakcie roku.
-  - Materiał dla eksperta: „Pigułka wiedzy” KIS „Rozliczenie wspólne małżonków” (Eureka, ID 525130,
-    https://eureka.mf.gov.pl/informacje/podglad/525130), pytanie 5: „Wspólne rozliczenie z małżonkiem jest możliwe,
-    jeśli do któregoś z małżonków mają zastosowanie przepisy dot. działalności gospodarczej opodatkowanej podatkiem
-    liniowym, ale ma on „zerowy” PIT-36L”. Nie dotyczy ryczałtu, karty podatkowej ani zmiany formy w trakcie roku.
-    „Pigułka wiedzy” nie jest objaśnieniem podatkowym ani interpretacją ogólną.
-- Ustalone 2026-11-26 (bez eksperta, z brzmienia przepisu): art. 6 ust. 8 pkt 1 lit. b odsyła do całej ustawy
-  o zryczałtowanym podatku dochodowym (art. 5a pkt 15 ustawy o PIT) z wyjątkiem tylko jej art. 6 ust. 1a, więc obejmuje
-  też kartę podatkową (art. 2 ust. 1 pkt 2 i rozdział 3 tej ustawy). Zasada to opisuje. Otwarte zostaje, jak przy ryczałcie
-  od przychodów ewidencjonowanych i karcie podatkowej ocenia się rok bez przychodów i zmianę formy w trakcie roku.
-- Dalsze źródła sprawdzone 2026-11-27, bez rozstrzygnięcia:
   - Interpretacja indywidualna KIS z 24 lutego 2026 r., sygn. 0115-KDIT2.4011.734.2025.3.ŁS
     (https://eureka.mf.gov.pl/informacje/podglad/680608), wiąże tylko wnioskodawcę. Dotyczy działalności opodatkowanej kartą
     podatkową, zawieszonej przez cały rok, bez przychodów, kosztów, doliczeń i odliczeń; taki stan „nie powoduje utraty prawa
-    do wspólnego opodatkowania dochodów małżonków”, a „Istotą nie jest zatem kwestia braku ewidencjonowania przychodu czy też
-    kosztów uzyskania przychodów lecz rzeczywisty ich brak.” Nie dotyczy ryczałtu od przychodów ewidencjonowanych ani zmiany
-    formy w trakcie roku.
+    do wspólnego opodatkowania dochodów małżonków”.
   - Interpretacja indywidualna Dyrektora Izby Skarbowej w Warszawie z 16 listopada 2010 r., sygn. IPPB1/415-854/10-2/JB
     (https://eureka.mf.gov.pl/informacje/podglad/94867), wiąże tylko wnioskodawcę: podatnik, który stracił w trakcie roku prawo
     do podatku liniowego (art. 9a ust. 3), „poprzez utratę prawa do opodatkowania tzw. podatkiem liniowym uzyska prawo do
@@ -474,42 +446,24 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P16. Wniosek o łączne opodatkowanie w zeznaniu złożonym po terminie albo w korekcie; okres samotnego wychowywania dzieci
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/102
-- Materiał urzędowy znaleziony 2026-11-26 (pytanie zostaje otwarte): objaśnienia podatkowe MF z 18 stycznia 2019 r.
-  (Eureka, ID 482279, https://eureka.mf.gov.pl/informacje/podglad/482279) podają, że po uchyleniu art. 6 ust. 10 ustawy
-  o PIT możliwość „opodatkowania dochodów małżonków, wdów i wdowców albo osób samotnie wychowujących dzieci nie jest już
-  uzależniona od terminu złożenia wniosku o wyborze preferencyjnego sposobu opodatkowania zawartego w zeznaniu
-  podatkowym”, a małżonkowie, którzy złożyli zeznanie po terminie, „nie tracą uprawnienia do wspólnego opodatkowania
-  dochodów mimo upływu terminu na złożenie zeznania” (Przykład 2). Objaśnienia mówią też o podatnikach, którzy złożyli
-  zeznanie w terminie, ale nie skorzystali z preferencyjnego opodatkowania i „nie mogąc tego dokonać po terminie” czuli
-  się pokrzywdzeni („Wprowadzona zmiana eliminuje tę niedogodność”), a Przykład 1 (stan sprzed zmiany) opisuje korektę
-  wspólnego zeznania na odrębne zeznania. Objaśnienia opisują stan prawny z 2019 r.; w innych punktach (zawarcie
-  małżeństwa w trakcie roku, śmierć małżonka, dochody uczącego się dziecka) są nieaktualne. Objaśnienia nie mówią,
-  czy w obecnym stanie prawnym można dobrowolnie zrezygnować korektą z łącznego opodatkowania (sprawdzone 2026-11-26);
-  Przykład 1 opisuje korektę wspólnego zeznania na odrębne zeznania w stanie prawnym sprzed 2019 r. Kroki o wniosku
-  w obu zasadach opisują to (2026-11-26) jako niewyjaśnione, z odesłaniem do tego pytania.
-
-- Wpisy: `zasada.malzonkowie_wspolne_opodatkowanie` i `zasada.samotny_rodzic_opodatkowanie` (od 2025-01-01),
-  krok o wniosku; przy osobie samotnie wychowującej dzieci także ostatni krok.
-- Zgłoszone: 2026-11-26.
-- Ustawa o PIT (Dz.U. 2026 poz. 592), art. 6 ust. 2 i ust. 4c: wniosek wyraża się w zeznaniu podatkowym
-  (przy osobie samotnie wychowującej dzieci: w rocznym zeznaniu). Przepis nie mówi o terminie wniosku ani
-  o korekcie. Zeznanie składa się w terminie z art. 45 ust. 1.
-- podatki.gov.pl (Wspólne rozliczenie małżonków; Osoba samotnie wychowująca dziecko; aktualizacja
-  24.06.2026): wniosek można wyrazić w korekcie zeznania, można też zmienić wspólne rozliczenie na
-  indywidualne korektą, a złożenie zeznania po terminie nie pozbawia prawa do wspólnego rozliczenia.
-- Pytania: czy wniosek o łączne opodatkowanie (i o sposób opodatkowania dla osoby samotnie wychowującej
-  dzieci) można skutecznie wyrazić w korekcie zeznania i na jakiej podstawie (art. 81 Ordynacji podatkowej?),
-  oraz czy korektą można z niego zrezygnować? Czy objaśnienia z 18 stycznia 2019 r. (wyżej) pozwalają opisać w zasadzie
-  wniosek w zeznaniu złożonym po terminie?
-- Art. 6 ust. 4c: sposób opodatkowania dotyczy rodzica, który „w roku podatkowym samotnie wychowuje dzieci”.
-  Przepis nie mówi, czy przez cały rok. podatki.gov.pl (Osoba samotnie wychowująca dziecko) podaje, że nie
-  trzeba samotnie wychowywać dziecka przez cały rok (przykład rozwodu w trakcie roku).
-- Pytanie: czy warunek samotnego wychowywania dzieci jest spełniony, gdy trwał tylko przez część roku
-  podatkowego, i czy można to dopisać do zasady?
-- Przeszukane źródła urzędowe (2026-11-26), bez rozstrzygnięcia pozostałych pytań: objaśnienia z 18 stycznia 2019 r. nie
-  mówią o okresie samotnego wychowywania; Eureka nie ma w tych sprawach innych objaśnień ani
-  interpretacji ogólnej. Odpowiedzi MF dla mediów z 9 lutego 2024 r. (Eureka, ID 578092 i 578172) dotyczą opieki
-  naprzemiennej, nie okresu w roku.
+- Wpis: `zasada.samotny_rodzic_opodatkowanie` (od 2025-01-01), krok o wniosku (krok 5).
+- Zgłoszone: 2026-11-26. Zawężone: 2026-11-28: zeznanie po terminie, korektę zeznań małżonków w obie strony,
+  korektę zeznania indywidualnego na rozliczenie osoby samotnie wychowującej dzieci i to, że dzieci nie trzeba samotnie
+  wychowywać przez cały rok, opisuje MF (podatki.gov.pl, Wspólne rozliczenie małżonków; Osoba samotnie wychowująca dziecko;
+  aktualizacja 24.06.2026). Obie zasady podają to w krokach z oznaczeniem „(MF)”.
+- Ustawa o PIT (Dz.U. 2026 poz. 592), art. 6 ust. 4c: podatek ustala się na wniosek wyrażony w rocznym zeznaniu
+  podatkowym. Przepis nie mówi o korekcie.
+- podatki.gov.pl (Osoba samotnie wychowująca dziecko): po złożeniu zeznania indywidualnego „możesz dokonać korekty
+  i rozliczyć się jako osoba samotnie wychowująca dziecko”. Korekty w drugą stronę strona nie opisuje. Strona o małżonkach
+  opisuje obie strony („możecie dokonać korekty i rozliczyć się indywidualnie”).
+- Pytanie: czy osoba, która w zeznaniu rozliczyła się jako osoba samotnie wychowująca dzieci, może korektą zeznania
+  zrezygnować z tego sposobu opodatkowania i rozliczyć się indywidualnie? Na jakiej podstawie?
+- Materiały dla eksperta (nie rozstrzygają pytania):
+  - Objaśnienia podatkowe MF z 18 stycznia 2019 r. (Eureka, ID 482279, https://eureka.mf.gov.pl/informacje/podglad/482279):
+    po uchyleniu art. 6 ust. 10 ustawy o PIT preferencyjne opodatkowanie „nie jest już uzależnione od terminu złożenia
+    wniosku”; Przykład 1 (stan sprzed 2019 r.) opisuje korektę wspólnego zeznania małżonków na odrębne zeznania. O korekcie
+    rezygnującej z rozliczenia osoby samotnie wychowującej dzieci objaśnienia nie mówią.
+  - Eureka nie ma w tej sprawie innych objaśnień ani interpretacji ogólnej (sprawdzone 2026-11-26).
 
 ## P17. Wariant JPK_V7K dla deklaracji za I kwartał 2026 r.
 

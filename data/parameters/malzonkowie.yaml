@@ -16,7 +16,7 @@
           - text: Te same zasady stosuje się do małżonków, którzy oboje mają miejsce zamieszkania dla celów podatkowych w innym państwie Unii Europejskiej, Europejskiego Obszaru Gospodarczego albo w Szwajcarii, oraz do małżonków, z których jeden podlega nieograniczonemu obowiązkowi podatkowemu w Polsce, a drugi ma takie miejsce zamieszkania za granicą. Warunki są trzy. Przychody podlegające opodatkowaniu w Polsce stanowią łącznie co najmniej 75% całkowitego przychodu obojga małżonków w roku podatkowym; całkowite przychody to przychody ze wszystkich źródeł z art. 10 ust. 1 bez względu na miejsce ich położenia. Miejsce zamieszkania jest udokumentowane certyfikatem rezydencji. Umowa o unikaniu podwójnego opodatkowania albo inna ratyfikowana umowa międzynarodowa daje organowi podatkowemu podstawę do uzyskania informacji podatkowych od państwa zamieszkania. Na żądanie organu podatkowego wysokość całkowitych przychodów dokumentuje się zaświadczeniem zagranicznego organu podatkowego albo innym dokumentem.
             uses: []
             basis: art. 6 ust. 3a i 11–13 ustawy o podatku dochodowym od osób fizycznych
-          - text: Łączne opodatkowanie następuje na wspólny wniosek wyrażony w zeznaniu podatkowym. Wniosek może wyrazić jeden z małżonków; jest to równoznaczne z jego oświadczeniem, złożonym pod rygorem odpowiedzialności karnej za fałszywe zeznania, że współmałżonek upoważnił go do złożenia wniosku. Zeznanie roczne składa się w terminie z art. 45 ust. 1. Czy wniosek można wyrazić w zeznaniu złożonym po terminie albo w korekcie zeznania i czy korektą zeznania można zrezygnować z łącznego opodatkowania (albo przejść na nie po złożeniu odrębnych zeznań), jest niewyjaśnione (otwarte pytanie do eksperta, P16).
+          - text: Łączne opodatkowanie następuje na wspólny wniosek wyrażony w zeznaniu podatkowym. Wniosek może wyrazić jeden z małżonków; jest to równoznaczne z jego oświadczeniem, złożonym pod rygorem odpowiedzialności karnej za fałszywe zeznania, że współmałżonek upoważnił go do złożenia wniosku. Zeznanie roczne składa się w terminie z art. 45 ust. 1. Złożenie zeznania po terminie nie pozbawia prawa do wspólnego rozliczenia (MF). Po złożeniu odrębnych zeznań małżonkowie mogą je skorygować i rozliczyć się wspólnie, a po złożeniu wspólnego zeznania mogą je skorygować i rozliczyć się indywidualnie (MF).
             uses: [termin.zeznanie_skala]
             basis: art. 6 ust. 2 i 2a oraz art. 45 ust. 1 ustawy o podatku dochodowym od osób fizycznych
           - text: Łączne opodatkowanie nie ma zastosowania w przypadkach wyłączonych przepisem o podatku liniowym, ryczałcie, podatku tonażowym i aktywizacji przemysłu okrętowego.
@@ -96,12 +96,20 @@
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
           quote: "złożycie wniosek o wspólne opodatkowanie dochodów, wyrażony w zeznaniu podatkowym PIT-37 lub PIT-36"
           as_of: 2026-11-26
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (zeznanie po terminie)
+          url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
+          quote: "Złożenie zeznania po ustawowym terminie nie pozbawia Cię prawa do skorzystania z preferencyjnego rozliczenia."
+          as_of: 2026-11-28
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (korekta na wspólne rozliczenie)
+          url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
+          quote: "Tak, możecie dokonać korekty i rozliczyć się wspólnie."
+          as_of: 2026-11-28
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (korekta na rozliczenie indywidualne)
+          url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
+          quote: "Tak, możecie dokonać korekty i rozliczyć się indywidualnie."
+          as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
-        agent_check: 2026-11-28
-        open_issue: >-
-          Przepis wymaga wniosku wyrażonego w zeznaniu, ale nie mówi, czy można go wyrazić w zeznaniu złożonym
-          po terminie albo w korekcie zeznania, ani czy korektą można z niego zrezygnować. Strona MF podaje, że tak; pytanie P16 w docs/pytania-do-eksperta.md.
 
 - id: zasada.samotny_rodzic_opodatkowanie
   name: Opodatkowanie dochodów osoby samotnie wychowującej dzieci (warunki i sposób ustalenia podatku)
@@ -123,13 +131,13 @@
           - text: Ten sam sposób stosuje się do osoby z ograniczonym obowiązkiem podatkowym, która samotnie wychowuje takie dzieci, jeżeli łącznie ma miejsce zamieszkania dla celów podatkowych w innym państwie Unii Europejskiej, Europejskiego Obszaru Gospodarczego albo w Szwajcarii, osiągnęła przychody podlegające opodatkowaniu w Polsce w wysokości co najmniej 75% całkowitego przychodu w roku podatkowym i udokumentowała miejsce zamieszkania certyfikatem rezydencji. Obowiązują wtedy te same warunki co do dzieci, wspólnego wychowywania i wyłączeń, a także warunek umowy o wymianie informacji podatkowych i obowiązek udokumentowania całkowitych przychodów na żądanie organu podatkowego.
             uses: [zasada.opodatkowanie_laczne_wylaczenia]
             basis: art. 6 ust. 4g, 4h i 11–13 oraz art. 3 ust. 2a ustawy o podatku dochodowym od osób fizycznych
-          - text: Podatek ustala się na wniosek wyrażony w rocznym zeznaniu podatkowym. Zeznanie składa się w terminie z art. 45 ust. 1. Czy wniosek można wyrazić w zeznaniu złożonym po terminie albo w korekcie zeznania i czy korektą zeznania można zrezygnować z tego sposobu opodatkowania (albo przejść na niego po złożeniu zeznania bez wniosku), jest niewyjaśnione (otwarte pytanie do eksperta, P16).
+          - text: Podatek ustala się na wniosek wyrażony w rocznym zeznaniu podatkowym. Zeznanie składa się w terminie z art. 45 ust. 1. Złożenie zeznania po terminie nie pozbawia prawa do tego sposobu opodatkowania (MF). Po złożeniu zeznania indywidualnego można je skorygować i rozliczyć się jako osoba samotnie wychowująca dziecko (MF). Czy korektą zeznania można zrezygnować z tego sposobu opodatkowania i rozliczyć się indywidualnie, jest niewyjaśnione (otwarte pytanie do eksperta, P16).
             uses: [termin.zeznanie_skala]
             basis: art. 6 ust. 4c i art. 45 ust. 1 ustawy o podatku dochodowym od osób fizycznych
           - text: Podatek to podwójna wysokość podatku obliczonego według skali od połowy dochodów osoby samotnie wychowującej dzieci, z uwzględnieniem doliczenia dochodów małoletnich dzieci według art. 7. Do sumy tych dochodów nie wlicza się dochodów (przychodów) opodatkowanych w sposób zryczałtowany na zasadach ustawy o podatku dochodowym od osób fizycznych.
             uses: [podatek.skala, zasada.skala_podatek]
             basis: art. 6 ust. 4d i art. 27 ust. 1 ustawy o podatku dochodowym od osób fizycznych
-          - text: Czy warunek samotnego wychowywania dzieci musi być spełniony przez cały rok podatkowy, jest niewyjaśnione (otwarte pytanie do eksperta, P16).
+          - text: Dzieci nie trzeba samotnie wychowywać przez cały rok podatkowy; gdy pozostałe warunki są spełnione, można się rozliczyć w ten sposób (MF).
             uses: []
             basis: art. 6 ust. 4c ustawy o podatku dochodowym od osób fizycznych
       note: >-
@@ -181,14 +189,25 @@
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
           quote: "złożysz wniosek o preferencyjne rozliczenie w zeznaniu PIT-37 lub PIT-36"
           as_of: 2026-11-26
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (zeznanie po terminie)
+          url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
+          quote: "Złożenie zeznania po ustawowym terminie nie pozbawia Cię prawa do skorzystania z preferencyjnego rozliczenia."
+          as_of: 2026-11-28
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (korekta na rozliczenie preferencyjne)
+          url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
+          quote: "Tak, możesz dokonać korekty i rozliczyć się jako osoba samotnie wychowująca dziecko."
+          as_of: 2026-11-28
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (część roku)
+          url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
+          quote: "Nie musisz przez cały rok samotnie wychowywać dziecka."
+          as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
-        agent_check: 2026-11-28
         open_issue: >-
-          Przepis wymaga wniosku wyrażonego w rocznym zeznaniu, ale nie mówi, czy można go wyrazić w zeznaniu złożonym
-          po terminie albo w korekcie zeznania, ani czy korektą można z niego zrezygnować. Strona MF podaje, że korekta jest możliwa. Przepis mówi też, że rodzic
-          „w roku podatkowym samotnie wychowuje dzieci”, ale nie mówi, czy przez cały rok; strona MF podaje, że nie musi
-          to być cały rok. Pytanie P16 w docs/pytania-do-eksperta.md.
+          Przepis wymaga wniosku wyrażonego w rocznym zeznaniu, ale nie mówi, czy korektą zeznania można z niego
+          zrezygnować. Strona MF podaje, że zeznanie po terminie nie odbiera prawa do tego sposobu opodatkowania i że
+          korektą można przejść z zeznania indywidualnego na ten sposób, ale nie opisuje korekty w drugą stronę.
+          Pytanie P16 w docs/pytania-do-eksperta.md.
 
 - id: zasada.opodatkowanie_laczne_wylaczenia
   name: Kiedy nie można się rozliczyć wspólnie z małżonkiem ani jako osoba samotnie wychowująca dzieci
@@ -209,7 +228,7 @@
           - text: Te wyłączenia stosuje się także do małżonków, z których oboje albo jeden mają miejsce zamieszkania dla celów podatkowych w innym państwie Unii Europejskiej, Europejskiego Obszaru Gospodarczego albo w Szwajcarii, do osób samotnie wychowujących dzieci, które mają takie miejsce zamieszkania, oraz do wspólnego rozliczenia po śmierci małżonka.
             uses: [zasada.malzonkowie_wspolne_opodatkowanie, zasada.samotny_rodzic_opodatkowanie]
             basis: art. 6 ust. 3a i 4h oraz art. 6a ust. 2 pkt 2 ustawy o podatku dochodowym od osób fizycznych
-          - text: Jak ocenić rok, w którym ktoś zmienił w trakcie roku podatek liniowy, ryczałt od przychodów ewidencjonowanych albo kartę podatkową na skalę podatkową, oraz rok, w którym przy działalności na podatku liniowym, ryczałcie od przychodów ewidencjonowanych albo karcie podatkowej nie było przychodów, kosztów ani odliczeń, jest niewyjaśnione (otwarte pytanie do eksperta, P15).
+          - text: Działalność na podatku liniowym, przy której przez cały rok podatkowy nie było przychodów, kosztów uzyskania przychodów, zwiększeń ani zmniejszeń podstawy opodatkowania albo przychodów, doliczeń ani odliczeń, nie wyklucza wspólnego rozliczenia małżonków ani rozliczenia jako osoba samotnie wychowująca dziecko (MF). Jak ocenić taki rok przy ryczałcie od przychodów ewidencjonowanych albo karcie podatkowej oraz rok, w którym ktoś zmienił w trakcie roku podatek liniowy, ryczałt od przychodów ewidencjonowanych albo kartę podatkową na skalę podatkową, jest niewyjaśnione (otwarte pytanie do eksperta, P15).
             uses: []
             basis: art. 6 ust. 8 pkt 1 ustawy o podatku dochodowym od osób fizycznych
       note: >-
@@ -270,17 +289,22 @@
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
           quote: "19% podatku liniowego lub przepisy ustawy o zryczałtowanym podatku dochodowym (z wyłączeniem przychodów z najmu lub dzierżawy prowadzonych poza działalnością gospodarczą)"
           as_of: 2026-11-26
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (rok bez przychodów na podatku liniowym)
+          url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
+          quote: "Tak, możecie złożyć wspólne zeznanie pod warunkiem, że w 2025 roku ze swojej działalności gospodarczej opodatkowanej podatkiem liniowym"
+          as_of: 2026-11-28
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (rok bez przychodów na podatku liniowym)
+          url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
+          quote: "Tak, możesz rozliczyć się preferencyjnie pod warunkiem, że w 2025 roku ze swojej działalności gospodarczej opodatkowanej podatkiem liniowym"
+          as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
-        agent_check: 2026-11-28
         open_issue: >-
           Przepis wyłącza łączne opodatkowanie przy stosowaniu podatku liniowego albo ryczałtu „w zakresie” przychodów,
-          kosztów i odliczeń z roku podatkowego. Strona MF podaje, że nie wyklucza go rok bez przychodów, kosztów
-          i odliczeń przy działalności na podatku liniowym („zerowy” PIT-36L); biznes.gov.pl pisze ogólnie, że wspólnego
-          rozliczenia nie wyłącza złożenie „PIT zero”, i podaje, że wyklucza je zmiana w trakcie roku z podatku liniowego
-          albo ryczałtu od przychodów ewidencjonowanych na skalę. Żadne źródło nie mówi, czy zmiana karty podatkowej na skalę
-          w trakcie roku wyklucza łączne opodatkowanie. Rok bez przychodów, kosztów i odliczeń na ryczałcie od przychodów
-          ewidencjonowanych albo karcie podatkowej obejmują tylko zdania ogólne: warunki na stronach MF, które powtarzają
-          brzmienie przepisu, oraz zdania biznes.gov.pl o wyłączeniu, gdy przy liniowym, ryczałcie lub karcie podatkowej
-          osiąga się jakiekolwiek przychody, ponosi koszty albo korzysta z odliczeń, i o „PIT zero”. Żadne z nich tego
-          nie rozstrzyga. Pytanie P15 w docs/pytania-do-eksperta.md.
+          kosztów i odliczeń z roku podatkowego. Strony MF opisują tylko rok bez przychodów, kosztów i odliczeń przy
+          działalności na podatku liniowym. Żadne źródło pierwotne nie mówi, jak ocenić taki rok przy ryczałcie od
+          przychodów ewidencjonowanych albo karcie podatkowej ani rok, w którym ktoś zmienił w trakcie roku podatek
+          liniowy, ryczałt od przychodów ewidencjonowanych albo kartę podatkową na skalę podatkową. biznes.gov.pl podaje,
+          że zmiana z podatku liniowego albo ryczałtu od przychodów ewidencjonowanych na skalę wyklucza łączne
+          opodatkowanie, i pisze ogólnie, że nie wyklucza go „PIT zero”, ale to portal, nie źródło pierwotne.
+          Pytanie P15 w docs/pytania-do-eksperta.md.
