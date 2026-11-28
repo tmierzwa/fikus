@@ -281,12 +281,6 @@
           confirms: [powyzej_300000]
           quote: "180% przeciętnego miesięcznego wynagrodzenia (16 611,55 zł), jeżeli przychody z działalności gospodarczej przekroczyły 300 tys. zł"
           as_of: 2026-05-01
-        - title: ZUS, poradnik „ZUS DRA. Deklaracja rozliczeniowa. Jak wypełnić i skorygować”, maj 2026 (przykład, podstawa na ryczałcie za styczeń 2026 r.)
-          url: https://www.zus.pl/documents/10182/167567/poradnik+ZUS+DRA.pdf
-          kind: control
-          confirms: [period]
-          quote: "Pan Czesław za styczeń 2026 r. rozliczył składkę na ubezpieczenie zdrowotne od podstawy wymiaru wynoszącej 60% przeciętnego miesięcznego wynagrodzenia w IV kwartale 2025 r."
-          as_of: 2026-05-01
       verification: {checked_at: 2026-11-28}
 - id: zdrowotna.ryczalt.progi
   name: Progi przychodu dla składki zdrowotnej na ryczałcie
@@ -298,9 +292,9 @@
       note: >-
         Przychód (od początku roku albo roczny) pomniejszony o składki społeczne bez FP.
         Klucze odpowiadają kluczom w zdrowotna.ryczalt.skladka. Data początku obowiązywania (2024-01-01) to data
-        odcięcia danych. Ta wartość nie opisuje przychodów, których nie porównuje się z progami: w 2024 r. określały je
-        art. 81 ust. 2fa i ust. 2g zdanie drugie (wraz z pomniejszeniem o składki z ust. 2ga), uchylone z dniem
-        1 stycznia 2025 r., a od tego dnia określa je art. 81 ust. 2zd. Korekta z 28 listopada 2026 r.: zmieniony okres.
+        odcięcia danych. Wartość nie opisuje, których przychodów nie porównuje się z progami (art. 81 ust. 2zd, a w 2024 r.
+        także ust. 2fa i ust. 2g zdanie drugie, uchylone z dniem 1 stycznia 2025 r. ustawą Dz.U. 2024 poz. 1915), ani
+        wyłączenia z pomniejszenia składek opłaconych w miesiącach zwolnienia ze składki (ust. 2ga, w 2024 r.). Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
