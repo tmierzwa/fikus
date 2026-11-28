@@ -18,6 +18,11 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Zmienione
 
+- Wartość złożona z kilku pól (tabela stawek, kwot albo progów; poza terminem) zawsze potwierdza pola przez
+  `confirms`. Drugie źródło bez `confirms`, którego cytat podaje zwykle jedno pole, nie jest już dla niej
+  dowodem `drugie_zrodlo`. Skutek w danych: 13 wersji ma niską pewność, dopóki nie dostaną `confirms`
+  (decyzja z 28 listopada 2026 r.). Weryfikator źródeł sprawdza też, czy wpis nie pomija warunku, wyjątku
+  albo przepisu przejściowego z całego przepisu, a nie tylko z cytowanego fragmentu.
 - Dane zaczynają się 1 stycznia 2024 r. (data odcięcia). Początek wersji w tym dniu jest umowny i nie wymaga
   potwierdzenia dokumentami; `period` w `confirms` dotyczy wtedy tylko końca wersji, a wersja bez końca ma okres
   potwierdzony (decyzja z 27 listopada 2026 r.). Skutek w danych: `ryczalt.zakres_uslug` ma potwierdzony okres.

@@ -22,6 +22,9 @@ _CRWDE_XSD = re.compile(r"crd\.gov\.pl/wzor/(\d{4}/\d{2}/\d{2}/\d+)/schemat\.xsd
 STEP = "step_"         # w confirms zasady: step_1, step_2, … (numer kroku od 1)
 
 
+DEADLINE_KEYS = {"day_of_month", "month", "months"}
+
+
 def _fields(value) -> list[str]:
     """Co potwierdza się osobno: kroki zasady (step_N) albo klucze wartości złożonej."""
     steps = value.get("steps") if isinstance(value, dict) else None
@@ -155,11 +158,17 @@ class Version(BaseModel):
     def _unconfirmed_fields(self) -> list[str] | None:
         """Pola wartości złożonej (i okres), których nie podają co najmniej dwa różne dokumenty z cytatem,
         w tym źródło pierwotne. Jeden dokument (adres) liczy się raz, także przy kilku cytatach.
-        Wyjątki dla schematów z CRWDE opisuje _crwde_confirmed. None, gdy wersja nie potwierdza pól osobno."""
-        if not isinstance(self.value, dict) or not any(s.confirms for s in self.sources):
+        Wyjątki dla schematów z CRWDE opisuje _crwde_confirmed. Wartość złożona z kilku pól zawsze potwierdza
+        pola osobno: drugie źródło z jednym cytatem nie potwierdza całej tabeli. None, gdy wersja nie potwierdza
+        pól osobno (wartość prosta albo zasada bez confirms, którą potwierdza dokument podający wszystkie kroki)."""
+        if not isinstance(self.value, dict):
             return None
         # Okresu zasady nie potwierdza się osobno: wersje często zaczynają się na początku zakresu danych.
         is_rule = isinstance(self.value.get("steps"), list)
+        # Termin (dzień i miesiąc) to jedna wartość, a nie tabela pól.
+        is_deadline = set(self.value) <= DEADLINE_KEYS
+        if not any(s.confirms for s in self.sources) and (is_rule or is_deadline or len(self.value) < 2):
+            return None
         fields = [*_fields(self.value), *([] if is_rule else [PERIOD])]
         missing = [f for f in fields if not self._two_documents(f)]
         if not is_rule:
