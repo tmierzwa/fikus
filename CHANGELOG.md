@@ -10,7 +10,31 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 - Plugin Claude Code ze skillem `parametry-jdg` (z 0.6.0). W evalach skill nie poprawił wyników (bez niego
   31/31), a podniósł koszt przebiegu o około 57%. Sposób pracy z narzędziami opisują instrukcje serwera.
-  Instalacja w Claude Code: `claude mcp add -s user fikus -- uvx fikus@latest`.
+  Kto ma plugin z 0.6.0, usuwa go (`claude plugin uninstall fikus@fikus`, potem
+  `claude plugin marketplace remove fikus`), bo plugin uruchamia na stałe 0.6.0 i nie dostaje nowych danych.
+  Potem instaluje sam serwer: `claude mcp add -s user fikus -- uvx fikus@latest`.
+
+### Poprawione
+
+- Wyszukiwanie: „kwota” nie jest już pomijana („kwota wolna od podatku” znajduje skalę podatkową), przy równej
+  liczbie trafionych słów pierwsze są parametry z trafieniem w identyfikatorze, a przy pytaniu o termin
+  („kiedy zapłacić ZUS”) terminy. Symbol bez separatora („PIT36L”) znajduje schemat.
+- `get_schema` przyjmuje symbol ze spacją, bez separatora albo z przedrostkiem `schemat.` (PIT 36L, PIT36L,
+  schemat.pit_36l).
+- Pusty kursor oznacza pierwszą stronę; kursor z cyframi spoza ASCII daje polski komunikat zamiast błędu Pythona.
+- Opisy narzędzi: `changes` wskazuje `get_history` do pytań o zmiany od dnia, opis profilu jest jeden
+  we wszystkich narzędziach, opis dni wolnych mówi, że obejmuje też święta w sobotę i niedzielę, a opis pewności
+  wymienia poziom wysoki. README opisuje poziomy szczegółowości każdego narzędzia.
+- Opis argumentu `month` w `deadlines` mówi, że chodzi o miesiąc, w którym przypada termin, a nie okres
+  rozliczenia (agent pytał o listopad zamiast grudnia i nie widział grudniowych dni wolnych).
+- Zainstalowana paczka używa zawsze własnych danych, a nie katalogu `data` obok miejsca instalacji.
+- Paczka źródłowa zbudowana lokalnie ma tylko pliki projektu (lista w `pyproject.toml`), a nie pliki spoza gita.
+- Wydanie: workflow publikacji pomija wydania wstępne, sprawdza, że tag wskazuje commit z `main`, uruchamia
+  testy przed publikacją, przypina wersję uv dla paczki MCPB i pozwala ponowić jej wysłanie. Testy w CI nie
+  zostawiają tokenu w `.git/config`, a Dependabot aktualizuje `uv.lock`.
+- Manifest MCPB podaje obie licencje (kod i dane) i to, że przy pierwszym uruchomieniu uv pobiera zależności.
+- Evale: sprawdzenie zgadywanej kwoty łapie też kwoty z kropką dziesiętną; ponowna ocena zapisuje model
+  z zapisanego przebiegu i nie kończy się błędem, gdy filtry nic nie wybiorą.
 
 ## [0.6.0] - 2026-11-28
 

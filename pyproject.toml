@@ -29,6 +29,11 @@ fikus = "fikus.server:main"
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.sdist]
+# Tylko pliki projektu: pliki spoza gita (notatki, obrazy) nie trafiają do paczki źródłowej przy lokalnym budowaniu.
+only-include = ["src", "data", "tests", "scripts", "evals", "mcpb", "docs", "README.md", "LICENSE", "NOTICE",
+                "CHANGELOG.md", "CITATION.cff", "server.json", "uv.lock"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/fikus"]
 

@@ -8,11 +8,11 @@ from pathlib import Path
 import yaml
 
 from .model import Parameter, Profile, profile_values
-from .widok import matches_query, query_score, shape
+from .widok import asks_deadline, id_hits, matches_query, query_score, shape
 
 _REPO_DATA = Path(__file__).resolve().parents[2] / "data"   # kopia robocza repozytorium
 _PKG_DATA = Path(__file__).resolve().parent / "data"        # paczka zainstalowana z wheel
-DATA = _REPO_DATA if (_REPO_DATA / "parameters").is_dir() else _PKG_DATA
+DATA = _PKG_DATA if (_PKG_DATA / "parameters").is_dir() else _REPO_DATA   # dane paczki mają pierwszeństwo
 
 
 class _StrictLoader(yaml.SafeLoader):
@@ -159,7 +159,11 @@ class Store:
             score = {pid: query_score(query, pid, self.params[pid].name) for pid in out}
             best, words = max(s for s, _ in score.values()), next(iter(score.values()))[1]
             floor = best if words <= 2 else best - 1
-            out = sorted((pid for pid in out if score[pid][0] >= floor), key=lambda pid: -score[pid][0])
+            # Przy remisie: więcej trafień w identyfikatorze, a przy pytaniu o termin najpierw terminy.
+            deadline = asks_deadline(query)
+            out = sorted((pid for pid in out if score[pid][0] >= floor),
+                         key=lambda pid: (-score[pid][0], -id_hits(query, pid),
+                                          not (deadline and self.params[pid].kind == "deadline")))
         return out
 
     def list_view(self, d: date, detail: str, **filters) -> list[dict]:

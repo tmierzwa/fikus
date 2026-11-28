@@ -35,7 +35,7 @@ Potrzebny jest [uv](https://docs.astral.sh/uv/getting-started/installation/) (po
 [![Zainstaluj w VS Code](https://img.shields.io/badge/VS_Code-Zainstaluj-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fikus&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fikus%40latest%22%5D%7D)
 [![Zainstaluj w VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Zainstaluj-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fikus&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fikus%40latest%22%5D%7D&quality=insiders)
 
-**Claude Code.** `-s user` udostępnia serwer we wszystkich projektach:
+**Claude Code.** `-s user` udostępnia serwer we wszystkich projektach (jeśli masz plugin Fikusa z wersji 0.6.0, najpierw go usuń: `claude plugin uninstall fikus@fikus`):
 
 ```bash
 claude mcp add -s user fikus -- uvx fikus@latest
@@ -129,13 +129,13 @@ Wszystkie narzędzia tylko czytają dane (`readOnlyHint`) i zwracają wynik w `s
 
 - **Daty** mają format `RRRR-MM-DD`. Bez `as_of` obowiązuje dzisiejsza data w Polsce.
 - **Profil**, czyli sytuację z pytania, podajesz polami `tax_form`, `vat`, `zus` i `zaliczki`, także tylko tymi, które znasz, albo identyfikatorem profilu przykładowego (`profile`), gdy wszystkie jego pola pasują. Brakujące pole niczego nie wyklucza: wynik ma wtedy `profile_partial: true`, a `unresolved_fields` wymienia pola, od których zależy część wyniku (terminy mają też `applies_to`). Gdy dane nie mają osobnych parametrów dla podanej wartości (dziś: VAT zwolniony), wynik ma `scope_warning`. Pola to kategorie z przepisów, a nie dane podatnika.
-- **Poziomy szczegółowości** list (`detail`): `index` (spis z powiązaniami: `related` i `used_by`), `summary` (domyślny), `standard` (kroki, notatki i źródła bez cytatów) i `full`. Strona ma do 40 tys. znaków; dalszą część wskazuje `next_cursor`.
+- **Poziomy szczegółowości** (`detail`): `index` (tylko `list_parameters`: spis z powiązaniami `related` i `used_by`), `summary` (domyślny w `list_parameters`, `get_history` i `changes`), `standard` (kroki, notatki i źródła bez cytatów) i `full` (domyślny w `get_parameter`); `changes` ma tylko `summary` i `full`. Strona ma do 40 tys. znaków; dalszą część wskazuje `next_cursor`.
 - **Błędy.** Przy nieznanym parametrze komunikat podaje do pięciu najbliższych identyfikatorów i wskazuje wyszukiwanie. Zła wartość pola, profil razem z polami albo zła data dają błąd z opisem, co poprawić. Brak wersji na dany dzień nie jest błędem: wynik ma `found: false` i powód w `reason`. Tak samo `get_schema` odpowiada na symbol formularza, którego nie ma w danych.
 
 <details>
 <summary><b>Schematy deklaracji w <code>get_schema</code></b></summary>
 
-- `get_schema` zna schematy JPK_V7M, JPK_V7K, JPK_PKPIR, JPK_EWP, PIT-36, PIT-36L i PIT-28, schemat KEDU dokumentów ubezpieczeniowych ZUS i wzór formularza ZUS_DRA (bez schematu XSD). Przyjmuje symbol z łącznikiem albo podkreśleniem, wielkimi albo małymi literami (PIT-36L, pit_36l). Dla JPK_V7M i JPK_V7K dniem jest pierwszy dzień okresu rozliczeniowego, dla zeznań PIT pierwszy dzień roku podatkowego, a dla ZUS_DRA dzień złożenia dokumentu. Dla JPK_PKPIR, JPK_EWP i KEDU to, od kiedy stosuje się wersję, opisuje notatka wersji.
+- `get_schema` zna schematy JPK_V7M, JPK_V7K, JPK_PKPIR, JPK_EWP, PIT-36, PIT-36L i PIT-28, schemat KEDU dokumentów ubezpieczeniowych ZUS i wzór formularza ZUS_DRA (bez schematu XSD). Przyjmuje symbol z łącznikiem, podkreśleniem, spacją albo bez separatora, wielkimi albo małymi literami (PIT-36L, pit_36l, PIT36L). Dla JPK_V7M i JPK_V7K dniem jest pierwszy dzień okresu rozliczeniowego, dla zeznań PIT pierwszy dzień roku podatkowego, a dla ZUS_DRA dzień złożenia dokumentu. Dla JPK_PKPIR, JPK_EWP i KEDU to, od kiedy stosuje się wersję, opisuje notatka wersji.
 - `xsd_url` w `get_schema` to adres, pod którym urząd udostępnia plik XSD. Dla JPK_V7M, JPK_V7K i zeznań PIT to adres schematu w Centralnym Repozytorium Wzorów Dokumentów Elektronicznych, a dla JPK_PKPIR i JPK_EWP adres pliku na gov.pl. Nie jest to przestrzeń nazw schematu i może się zmienić bez nowej wersji struktury.
 
 </details>

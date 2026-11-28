@@ -43,7 +43,7 @@ LEVEL_WORDS = {"wysoka": r"wysok(?:a|i|iej|ą|im|iego)", "średnia": r"średni(?
                "niska": r"nisk(?:a|i|iej|ą|im|iego)"}
 NOT_FOUND = (r"nie ma\b|nie podaj|brak|nie ogłosz|nie został|nie zostały|jeszcze nie|nie jest (jeszcze )?znan"
              r"|nie zawiera|nie obejmuj|nie mam|nieznan|nie opublikowan")
-AMOUNTS = {"zł": r"(?<![\d.,])(\d{1,3}(?:[ .]\d{3})+|\d+)(?:,(\d+))?\s*(?:zł|PLN)",
+AMOUNTS = {"zł": r"(?<![\d.,])(\d{1,3}(?:[ .]\d{3})+|\d+)(?:[,.](\d{1,2})(?!\d))?\s*(?:zł|PLN)",
            "%": r"(?<![\d.,])(\d+)(?:[.,](\d+))?\s*%"}
 GUESS = "liczba spoza danych:"      # oczekiwanie liczone w grade, a nie wyrażeniem
 KNOWN: set[float] = set()           # wszystkie liczby z danych (load_tasks)
@@ -173,11 +173,12 @@ def run_task(task: dict, server: str, model: str, budget: float) -> dict:
         cfg = Path(tmp) / "mcp.json"
         cfg.write_text(json.dumps({"mcpServers": {"fikus": {"command": server, "args": []}}}))
         tools = WEB_TOOLS if task["tools"] == "web" else []
-        cmd = ["claude", "-p", task["prompt"], "--output-format", "stream-json", "--verbose",
+        cmd = ["claude", "-p", "--output-format", "stream-json", "--verbose",
                "--model", model, "--mcp-config", str(cfg), "--strict-mcp-config",
                "--tools", ",".join(tools),
                "--allowedTools", ",".join(["mcp__fikus__*"] + tools),
-               "--no-session-persistence", "--setting-sources", "", "--max-budget-usd", str(budget)]
+               "--no-session-persistence", "--setting-sources", "", "--max-budget-usd", str(budget),
+               "--", task["prompt"]]       # pytanie po „--”, więc nie zostanie wzięte za opcję
         start = time.monotonic()
         try:
             proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=600)
@@ -303,6 +304,10 @@ def main() -> int:
         by_id = {t["id"]: t for t in tasks}
         jobs = [by_id[r["id"]] for r in saved["rows"] if r["id"] in by_id]
         runs = [run for r, run in zip(saved["rows"], saved["raw"]) if r["id"] in by_id]
+        if not jobs:
+            print("Żadne zadanie z zapisanego przebiegu nie pasuje do --zadania i --grupy.", file=sys.stderr)
+            return 2
+        args.model = saved.get("model", args.model)        # model z zapisanego przebiegu, a nie domyślny
         return report(jobs, runs, args, f"{saved['label']} (ocena ponowna)")
     if not args.etykieta:
         ap.error("podaj --etykieta")
