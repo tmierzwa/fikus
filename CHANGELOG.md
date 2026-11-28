@@ -6,6 +6,11 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ## [Niewydane]
 
+### Poprawione
+
+- Opis argumentu `detail` w `get_parameter`: poziom `standard` pomija cytaty i szczegóły weryfikacji, ale zostawia
+  poziom pewności z listą dowodów (dotąd opis mówił „bez dowodów”).
+
 ### Usunięte
 
 - Plugin Claude Code ze skillem `parametry-jdg` (z 0.6.0). W evalach skill nie poprawił wyników (bez niego
