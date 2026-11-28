@@ -489,14 +489,17 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 27 ust. 1
           quote: "Podatek wynosi 12 % minus kwota zmniejszająca podatek 3600 zł 10 800 zł + 32 % nadwyżki ponad 120 000 zł"
+          confirms: [prog, stawka_do_progu, kwota_zmniejszajaca, podatek_od_progu, stawka_ponad_prog]
         - title: Dz.U. 2025 poz. 163, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (dla daty początku obowiązywania)
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/163/text.pdf
           article: art. 27 ust. 1
           quote: "Podatek wynosi 12 % minus kwota zmniejszająca podatek 3600 zł 10 800 zł + 32 % nadwyżki ponad 120 000 zł"
+          confirms: [prog, stawka_do_progu, kwota_zmniejszajaca, podatek_od_progu, stawka_ponad_prog]
           as_of: 2025-01-08
         - title: podatki.gov.pl (MF), Stawki i limity, aktualizacja 15.12.2025 (skala podatkowa)
           url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
           kind: control
           quote: "ponad do 120 000 12% minus kwota zmniejszająca podatek 3 600 zł 120 000 10 800 zł + 32% nadwyżki ponad 120 000 zł"
+          confirms: [prog, stawka_do_progu, kwota_zmniejszajaca, podatek_od_progu, stawka_ponad_prog]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+      verification: {checked_at: 2026-11-28}
