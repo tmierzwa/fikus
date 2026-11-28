@@ -192,48 +192,39 @@
       note: >-
         60, 100 i 180% przeciętnego miesięcznego wynagrodzenia w sektorze przedsiębiorstw w IV kw. 2024 r.
         (8549,18 zł). Klucze odpowiadają kluczom w zdrowotna.ryczalt.skladka i zdrowotna.ryczalt.progi.
-        Wcześniejszych wersji nie wprowadzono.
       sources:
-        - title: M.P. 2025 poz. 84, obwieszczenie Prezesa GUS z 22 stycznia 2025 r. (100% przeciętnego wynagrodzenia)
+        - title: M.P. 2025 poz. 84, obwieszczenie Prezesa GUS z 22 stycznia 2025 r.
           url: https://api.sejm.gov.pl/eli/acts/MP/2025/84/text.pdf
-          confirms: [do_300000]
           quote: "w czwartym kwartale w 2024 r. wyniosło 8549,18 zł"
         - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (podstawa wymiaru na ryczałcie)
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
           article: art. 81 ust. 2f
           quote: "kwota odpowiadająca 180 % przeciętnego miesięcznego wynagrodzenia w sektorze przedsiębiorstw w czwartym kwartale roku poprzedniego"
-        - title: Komunikat ZUS z 30 stycznia 2025 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2025 r., ryczałt (okres, podstawa do 60 000 zł)
+        - title: Komunikat ZUS z 30 stycznia 2025 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2025 r., ryczałt (okres)
           url: https://www.zus.pl/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2025-r.-dla-niekt%C3%B3rych-grup-ubezpieczonych
           independent: true
-          confirms: [period, do_60000]
-          quote: "stanowi od 1 stycznia 2025 r. kwota: 5.129,51 zł (60% przeciętnego miesięcznego wynagrodzenia)"
+          confirms: [period]
+          quote: "Podstawę wymiaru składki na ubezpieczenie zdrowotne w 2025 r. dla"
+          as_of: 2025-01-30
+        - title: Komunikat ZUS z 30 stycznia 2025 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2025 r., ryczałt (podstawa do 60 000 zł)
+          url: https://www.zus.pl/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2025-r.-dla-niekt%C3%B3rych-grup-ubezpieczonych
+          independent: true
+          confirms: [do_60000]
+          quote: "5.129,51 zł (60% przeciętnego miesięcznego wynagrodzenia) [1], jeżeli przychody z działalności gospodarczej w rozumieniu ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, osiągnięte od początku roku kalendarzowego, nie przekroczyły kwoty 60 000 zł"
           as_of: 2025-01-30
         - title: Komunikat ZUS z 30 stycznia 2025 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2025 r., ryczałt (podstawa do 300 000 zł)
           url: https://www.zus.pl/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2025-r.-dla-niekt%C3%B3rych-grup-ubezpieczonych
           independent: true
           confirms: [do_300000]
-          quote: "8.549,18 zł (100% przeciętnego miesięcznego wynagrodzenia)"
+          quote: "8.549,18 zł (100% przeciętnego miesięcznego wynagrodzenia) [3], jeżeli przychody z działalności gospodarczej w rozumieniu ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, osiągnięte od początku roku kalendarzowego, przekroczyły kwotę 60 000 zł i nie przekroczyły kwoty 300 000 zł"
           as_of: 2025-01-30
         - title: Komunikat ZUS z 30 stycznia 2025 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2025 r., ryczałt (podstawa powyżej 300 000 zł)
           url: https://www.zus.pl/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2025-r.-dla-niekt%C3%B3rych-grup-ubezpieczonych
           independent: true
           confirms: [powyzej_300000]
-          quote: "15.388,52 zł (180% przeciętnego miesięcznego wynagrodzenia)"
+          quote: "15.388,52 zł (180% przeciętnego miesięcznego wynagrodzenia) [4], jeżeli przychody z działalności gospodarczej w rozumieniu ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, osiągnięte od początku roku kalendarzowego, przekroczyły kwotę 300 000 zł"
           as_of: 2025-01-30
-        - title: ZUS, poradnik „ZUS DRA. Deklaracja rozliczeniowa. Jak wypełnić i skorygować”, maj 2026 (przykład rozliczenia rocznego za 2025 r., 60%)
-          url: https://www.zus.pl/documents/10182/167567/poradnik+ZUS+DRA.pdf
-          kind: control
-          confirms: [do_60000]
-          quote: "Roczna podstawa wymiaru wynosi zatem 10 259,02 zł (2 × 5129,51 = 10 259,02), tj. iloczyn 2 miesięcy i wysokości 60% przeciętnego wynagrodzenia w IV kwartale 2024 r."
-          as_of: 2026-05-01
-        - title: ZUS, poradnik „ZUS DRA. Deklaracja rozliczeniowa. Jak wypełnić i skorygować”, maj 2026 (przykład rozliczenia rocznego za 2025 r., 100%)
-          url: https://www.zus.pl/documents/10182/167567/poradnik+ZUS+DRA.pdf
-          kind: control
-          confirms: [do_300000, period]
-          quote: "Iloczyn liczby miesięcy podlegania ubezpieczeniu zdrowotnemu w 2025 r. i kwoty (8549,18 zł) odpowiadającej 100% przeciętnego miesięcznego wynagrodzenia w sektorze przedsiębiorstw"
-          as_of: 2026-05-01
       verification: {checked_at: 2026-11-28}
-
     - valid_from: 2026-01-01
       valid_to: 2026-12-31
       value: {do_60000: 5537.18, do_300000: 9228.64, powyzej_300000: 16611.55}
@@ -241,31 +232,36 @@
         60, 100 i 180% przeciętnego miesięcznego wynagrodzenia w sektorze przedsiębiorstw w IV kw. 2025 r.
         (9228,64 zł). Klucze odpowiadają kluczom w zdrowotna.ryczalt.skladka i zdrowotna.ryczalt.progi.
       sources:
-        - title: M.P. 2026 poz. 117, obwieszczenie Prezesa GUS z 22 stycznia 2026 r. (100% przeciętnego wynagrodzenia)
+        - title: M.P. 2026 poz. 117, obwieszczenie Prezesa GUS z 22 stycznia 2026 r.
           url: https://api.sejm.gov.pl/eli/acts/MP/2026/117/text.pdf
-          confirms: [do_300000]
           quote: "w czwartym kwartale w 2025 r. wyniosło 9228,64 zł"
         - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (podstawa wymiaru na ryczałcie)
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
           article: art. 81 ust. 2f
           quote: "kwota odpowiadająca 180 % przeciętnego miesięcznego wynagrodzenia w sektorze przedsiębiorstw w czwartym kwartale roku poprzedniego"
-        - title: Komunikat ZUS z 2 lutego 2026 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2026 r., ryczałt (okres, podstawa do 60 000 zł)
+        - title: Komunikat ZUS z 2 lutego 2026 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2026 r., ryczałt (okres)
           url: https://www.zus.pl/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2026-r.
           independent: true
-          confirms: [period, do_60000]
-          quote: "stanowi od 1 stycznia 2026 r. kwota: 5.537,18 zł (60% przeciętnego miesięcznego wynagrodzenia)"
+          confirms: [period]
+          quote: "Podstawę wymiaru składki na ubezpieczenie zdrowotne w 2026 r. dla"
+          as_of: 2026-02-02
+        - title: Komunikat ZUS z 2 lutego 2026 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2026 r., ryczałt (podstawa do 60 000 zł)
+          url: https://www.zus.pl/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2026-r.
+          independent: true
+          confirms: [do_60000]
+          quote: "5.537,18 zł (60% przeciętnego miesięcznego wynagrodzenia) [1], jeżeli przychody z działalności gospodarczej w rozumieniu ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, osiągnięte od początku roku kalendarzowego, nie przekroczyły kwoty 60 000 zł"
           as_of: 2026-02-02
         - title: Komunikat ZUS z 2 lutego 2026 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2026 r., ryczałt (podstawa do 300 000 zł)
           url: https://www.zus.pl/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2026-r.
           independent: true
           confirms: [do_300000]
-          quote: "9.228,64 zł (100% przeciętnego miesięcznego wynagrodzenia)"
+          quote: "9.228,64 zł (100% przeciętnego miesięcznego wynagrodzenia) [3], jeżeli przychody z działalności gospodarczej w rozumieniu ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, osiągnięte od początku roku kalendarzowego, przekroczyły kwotę 60 000 zł i nie przekroczyły kwoty 300 000 zł"
           as_of: 2026-02-02
         - title: Komunikat ZUS z 2 lutego 2026 r., informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2026 r., ryczałt (podstawa powyżej 300 000 zł)
           url: https://www.zus.pl/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2026-r.
           independent: true
           confirms: [powyzej_300000]
-          quote: "16.611,55 zł (180% przeciętnego miesięcznego wynagrodzenia)"
+          quote: "16.611,55 zł (180% przeciętnego miesięcznego wynagrodzenia) [4], jeżeli przychody z działalności gospodarczej w rozumieniu ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, osiągnięte od początku roku kalendarzowego, przekroczyły kwotę 300 000 zł"
           as_of: 2026-02-02
         - title: ZUS, poradnik „ZUS DRA. Deklaracja rozliczeniowa. Jak wypełnić i skorygować”, maj 2026 (ryczałt, do 60 000 zł)
           url: https://www.zus.pl/documents/10182/167567/poradnik+ZUS+DRA.pdf
@@ -285,7 +281,7 @@
           confirms: [powyzej_300000]
           quote: "180% przeciętnego miesięcznego wynagrodzenia (16 611,55 zł), jeżeli przychody z działalności gospodarczej przekroczyły 300 tys. zł"
           as_of: 2026-05-01
-        - title: ZUS, poradnik „ZUS DRA. Deklaracja rozliczeniowa. Jak wypełnić i skorygować”, maj 2026 (przykład, podstawa za styczeń 2026 r.)
+        - title: ZUS, poradnik „ZUS DRA. Deklaracja rozliczeniowa. Jak wypełnić i skorygować”, maj 2026 (przykład, podstawa na ryczałcie za styczeń 2026 r.)
           url: https://www.zus.pl/documents/10182/167567/poradnik+ZUS+DRA.pdf
           kind: control
           confirms: [period]
@@ -302,7 +298,9 @@
       note: >-
         Przychód (od początku roku albo roczny) pomniejszony o składki społeczne bez FP.
         Klucze odpowiadają kluczom w zdrowotna.ryczalt.skladka. Data początku obowiązywania (2024-01-01) to data
-        odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
+        odcięcia danych. Ta wartość nie opisuje przychodów, których nie porównuje się z progami: w 2024 r. określały je
+        art. 81 ust. 2fa i ust. 2g zdanie drugie (wraz z pomniejszeniem o składki z ust. 2ga), uchylone z dniem
+        1 stycznia 2025 r., a od tego dnia określa je art. 81 ust. 2zd. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
@@ -313,7 +311,7 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/146/text.pdf
           confirms: [do_60000, do_300000]
           quote: "przekroczyły w tym okresie kwotę 60 000 zł i nie przekroczyły kwoty 300 000 zł"
-          article: art. 81 ust. 2e i 2f
+          article: art. 81 ust. 2e, 2f i 2g
           as_of: 2024-01-14
         - title: ZUS, Informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2026 r.
           url: https://www.zus.pl/en/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2026-r.
