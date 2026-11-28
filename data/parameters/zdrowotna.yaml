@@ -297,17 +297,24 @@
   unit: PLN
   applies_to: {tax_form: [ryczalt]}
   versions:
-    - valid_from: 2025-01-01
+    - valid_from: 2024-01-01
       value: {do_60000: 60000, do_300000: 300000}
       note: >-
         Przychód (od początku roku albo roczny) pomniejszony o składki społeczne bez FP.
-        Klucze odpowiadają kluczom w zdrowotna.ryczalt.skladka. Wcześniejszych wersji nie wprowadzono.
+        Klucze odpowiadają kluczom w zdrowotna.ryczalt.skladka. Data początku obowiązywania (2024-01-01) to data
+        odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
           confirms: [do_60000, do_300000]
           quote: "przekroczyły w tym okresie kwotę 60 000 zł i nie przekroczyły kwoty 300 000 zł"
           article: art. 81 ust. 2e, 2f i 2g
+        - title: Dz.U. 2024 poz. 146, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/146/text.pdf
+          confirms: [do_60000, do_300000]
+          quote: "przekroczyły w tym okresie kwotę 60 000 zł i nie przekroczyły kwoty 300 000 zł"
+          article: art. 81 ust. 2e i 2f
+          as_of: 2024-01-14
         - title: ZUS, Informacja w sprawie podstawy wymiaru składki oraz kwoty składki na ubezpieczenie zdrowotne w 2026 r.
           url: https://www.zus.pl/en/-/informacja-w-sprawie-podstawy-wymiaru-sk%C5%82adki-oraz-kwoty-sk%C5%82adki-na-ubezpieczenie-zdrowotne-w-2026-r.
           kind: control
