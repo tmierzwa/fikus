@@ -182,14 +182,11 @@ class Store:
     def deadlines_year(self, prof: dict | None, year: int, partial: bool = False) -> dict:
         """Terminy całego roku miesiąc po miesiącu, dni wolne roku i wersje zasady przesunięcia w tym roku."""
         months = [self.deadlines_for(prof, year, m, partial) for m in range(1, 13)]
-        start, end = date(year, 1, 1), date(year, 12, 31)
-        shift = self.params["zasada.przesuniecie_terminu"]
-        later = [v for v in shift.versions if start < v.valid_from <= end]
         return {"year": year, "month": None, "deadlines": self._group_months(m["deadlines"] for m in months),
                 "non_working_days": [h for m in months for h in m["non_working_days"]],
                 "calendar_found": all(m["calendar_found"] for m in months),
                 "shift_rule": months[0]["shift_rule"],
-                "shift_rule_changes": [self.get(shift.id, v.valid_from) for v in later]}
+                "shift_rule_changes": self._shift_changes(date(year, 1, 1), date(year, 12, 31))}
 
     @staticmethod
     def _group_months(per_month) -> list[dict]:
@@ -283,4 +280,10 @@ class Store:
         holidays = [str(x) for x in (cal.value if cal else []) if str(x).startswith(f"{year}-{month:02d}")]
         return {"year": year, "month": month, "deadlines": rules,
                 "non_working_days": holidays, "calendar_found": cal is not None,
-                "shift_rule": self.get("zasada.przesuniecie_terminu", d)}
+                "shift_rule": self.get("zasada.przesuniecie_terminu", d),
+                "shift_rule_changes": self._shift_changes(d, last)}
+
+    def _shift_changes(self, start: date, end: date) -> list[dict]:
+        """Wersje zasady przesunięcia, które zaczynają się po pierwszym dniu okresu, a przed jego końcem."""
+        shift = self.params["zasada.przesuniecie_terminu"]
+        return [self.get(shift.id, v.valid_from) for v in shift.versions if start < v.valid_from <= end]

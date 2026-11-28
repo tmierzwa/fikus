@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .model import Profile, Source
 from .store import Store
-from .widok import Detail, paginate
+from .widok import Detail, paginate, shape
 
 POLAND = ZoneInfo("Europe/Warsaw")
 
@@ -253,8 +253,9 @@ class DeadlineRule(BaseModel):
     model_config = STRICT
     id: str
     name: str
-    months: list[int] = Field(description="Miesiące, w których przypada termin tej wersji reguły "
-                                          "(przy jednym miesiącu: tylko on).")
+    months: list[int] = Field(description="Miesiące, w których przypada termin tej reguły i w których ta wersja "
+                                          "obowiązuje choćby jeden dzień. Gdy wersja zaczyna się albo kończy w "
+                                          "środku miesiąca, sprawdź jej okres względem dnia terminu.")
     day_of_month: int = Field(description="Dzień miesiąca przed ewentualnym przesunięciem.")
     applies_to: dict[str, list[str]] = Field(description="Wartości pól profilu, których termin dotyczy; puste: "
                                                          "wszystkich.")
@@ -271,10 +272,11 @@ class DeadlinesResult(BaseModel):
     deadlines: list[DeadlineRule] = Field(description="Reguły terminów przypadających w tym okresie.")
     non_working_days: list[date] = Field(description="Dni ustawowo wolne w tym okresie (bez sobót i zwykłych niedziel).")
     calendar_found: bool = Field(description="False, gdy w danych nie ma kalendarza na cały ten okres.")
-    shift_rule: ParameterResult = Field(description="Zasada przesunięcia terminu, gdy wypada w dzień wolny, "
+    shift_rule: ParameterResult = Field(description="Zasada przesunięcia terminu, gdy wypada w dzień wolny "
+                                                    "(poziom standard: źródła bez cytatów), "
                                                     "w wersji z pierwszego dnia okresu.")
     shift_rule_changes: list[ParameterResult] = Field([], description="Późniejsze wersje zasady przesunięcia, "
-                                                                      "które zaczynają się w tym roku.")
+                                                                      "które zaczynają się w tym okresie.")
     profile: dict[str, str] | None = Field(None, description="Pola profilu, według których wybrano parametry.")
     profile_partial: bool = Field(False, description="True: podano tylko część pól profilu; brakujące pole "
                                                      "niczego nie wyklucza, więc wynik może mieć parametry innych "
@@ -386,7 +388,8 @@ def get_parameter(
     Użyj, gdy znasz identyfikator i potrzebujesz wartości do rozliczenia: wynik ma źródła z cytatami,
     okres obowiązywania i poziom pewności (confidence.level). Identyfikator znajdziesz przez
     list_parameters z argumentem query. Gdy w tym dniu nie obowiązuje żadna wersja, wynik ma
-    found=false i powód: nie zgaduj wtedy wartości. Serwer niczego nie liczy.
+    found=false i powód: nie zgaduj wtedy wartości. Wersje z dłuższego okresu (np. całego roku)
+    zwraca get_history. Serwer niczego nie liczy.
     """
     _require_parameter(id)
     return ParameterResult.model_validate(store.view(id, as_of or _today(), detail))
@@ -478,6 +481,8 @@ def deadlines(
         result = store.deadlines_year(prof, year, partial)
     else:
         result = store.deadlines_for(prof, year, month, partial)
+    result["shift_rule"] = shape(result["shift_rule"], "standard", "rule")
+    result["shift_rule_changes"] = [shape(c, "standard", "rule") for c in result["shift_rule_changes"]]
     for r in result["deadlines"]:
         r["sources"] = _brief(r["sources"])
         r["applies_to"] = store.params[r["id"]].applies_to
@@ -497,6 +502,7 @@ class HistoryResult(BaseModel):
     total: int
     next_cursor: str | None
     items: list[ParameterSummary | ParameterResult] = Field(description="Wersje od najstarszej.")
+    reason: str | None = Field(None, description="Wyjaśnienie, gdy w okresie nie ma żadnej wersji.")
 
 
 @mcp.tool(title="Historia parametru", annotations=READ_ONLY)
@@ -517,12 +523,19 @@ def get_history(
     """
     _require_parameter(id)
     if end is not None and end < start:
-        raise ToolError("Koniec okresu (end) jest wcześniejszy niż początek (start).")
+        raise ToolError("Koniec okresu jest wcześniejszy niż jego początek.")
     p = store.params[id]
     entries = store.history(id, start, end, detail)
     page, nxt = _page([_item(e, detail) for e in entries], cursor)
+    reason = None
+    if not entries:
+        first, last = p.versions[0], p.versions[-1]
+        span = f"od {first.valid_from.isoformat()} " + (f"do {last.valid_to.isoformat()}" if last.valid_to
+                                                         else "bez daty końca")
+        reason = (f"W tym okresie nie obowiązuje żadna wersja tego parametru; dane mają wersje {span}. "
+                  "Nie zgaduj wartości.")
     return HistoryResult(id=id, name=p.name, kind=p.kind, unit=p.unit, start=start, end=end, detail=detail,
-                         total=len(entries), next_cursor=nxt, items=page)
+                         total=len(entries), next_cursor=nxt, items=page, reason=reason)
 
 
 def _form_symbol(pid: str) -> str:

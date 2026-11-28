@@ -437,7 +437,37 @@ def test_year_deadlines_equal_the_twelve_months():
     assert _call("deadlines", args | {"year": 2027}).structured_content["shift_rule_changes"] == []
 
 
-def test_year_deadlines_fit_one_result():
+def test_year_deadlines_fit_the_default_budget():
     for prof in (None, "przyklad_ryczalt"):
-        args = {"year": 2026} | ({"profile": prof} if prof else {})
-        assert _text_len("deadlines", args) <= HARD_LIMIT, prof
+        for year in (2026, 2027):
+            args = {"year": year} | ({"profile": prof} if prof else {})
+            assert _text_len("deadlines", args) <= DEFAULT_BUDGET, (prof, year)
+
+
+def test_deadlines_shift_rule_is_standard_and_mid_month_change_is_listed():
+    sc = _call("deadlines", {"year": 2026, "month": 1}).structured_content
+    assert sc["shift_rule"].get("verification") is None and all("quote" not in s for s in sc["shift_rule"]["sources"])
+    assert sc["shift_rule_changes"] == []
+    oct_ = _call("deadlines", {"year": 2026, "month": 10}).structured_content
+    assert oct_["shift_rule"]["valid_from"] == "2026-10-01" and oct_["shift_rule_changes"] == []
+    full = _call("get_parameter", {"id": "zasada.przesuniecie_terminu", "as_of": "2026-01-15"}).structured_content
+    assert full["sources"][0]["quote"]
+
+
+def test_year_without_calendar_says_so():
+    sc = _call("deadlines", {"year": 2025}).structured_content
+    assert sc["calendar_found"] is False and sc["non_working_days"] == []
+
+
+def test_history_edge_cases():
+    pid = "zus.podstawa_minimalna"
+    empty = _call("get_history", {"id": pid, "start": "2024-01-01", "end": "2024-12-31"}).structured_content
+    assert empty["total"] == 0 and empty["items"] == [] and "Nie zgaduj" in empty["reason"]
+    open_end = _call("get_history", {"id": "zasada.przesuniecie_terminu", "start": "2020-01-01"}).structured_content
+    assert open_end["reason"] is None and open_end["items"][-1]["valid_to"] is None
+    assert [i["valid_from"] for i in open_end["items"]] == sorted(i["valid_from"] for i in open_end["items"])
+    rule = open_end["items"][0]
+    assert rule["value"] is None and rule["steps_count"] >= 1
+    std = _call("get_history", {"id": pid, "start": "2026-01-01", "detail": "standard"}).structured_content
+    assert all("quote" not in s for i in std["items"] for s in i["sources"])
+    assert _call("get_history", {"id": pid, "start": "2026-01-01", "cursor": "x"}).is_error

@@ -35,8 +35,8 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Zmienione
 
-- **Zmiana niezgodna dla klientów MCP.** Terminy z `deadlines` mają źródła bez cytatów i dowodów (pełne źródła
-  zwraca `get_parameter`), a pole `months` z miesiącami, w których przypadają.
+- **Zmiana niezgodna dla klientów MCP.** Terminy z `deadlines` i zasada przesunięcia mają źródła bez cytatów i
+  dowodów (pełne źródła zwraca `get_parameter`), a pole `months` z miesiącami, w których przypadają.
 - **Zmiana niezgodna dla klientów MCP.** `list_profiles` zwraca obiekt `{profiles, fields}` zamiast listy: profile przykładowe oraz pola profilu z dozwolonymi
   wartościami i informacją, czy dane je obejmują. `deadlines` przyjmuje profil jako argument opcjonalny.
 - **Zmiana niezgodna dla klientów MCP.** `list_parameters` i `changes` zwracają obiekt `{detail, total,
