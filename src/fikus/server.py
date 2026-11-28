@@ -474,8 +474,9 @@ def deadlines(
     Terminy są dobrane do profilu (identyfikator przykładu albo pola, także część z nich; bez profilu
     wszystkie terminy): termin JPK według rozliczenia VAT, termin zaliczki według sposobu wpłacania
     zaliczek. Serwer nie podaje gotowych dat: termin, który wypada w sobotę, niedzielę albo dzień wolny, przesuwasz sam według
-    shift_rule i non_working_days tego miesiąca, w którym przypada termin; termin za dany miesiąc
-    zwykle przypada w następnym, więc pytaj o ten następny.
+    shift_rule i non_working_days tego miesiąca, w którym przypada termin (a gdy przesunięcie wychodzi
+    poza miesiąc, także następnego); termin za dany miesiąc zwykle przypada w następnym, więc pytaj
+    o ten następny.
     Bez miesiąca dostajesz cały rok: każda wersja reguły występuje raz, z listą miesięcy (months),
     a późniejsze wersje zasady przesunięcia z tego roku są w shift_rule_changes.
     """
@@ -573,7 +574,7 @@ Dla pozostałych symboli to, od kiedy stosuje się wersję, opisuje notatka wers
 def _schema_id(form: str) -> str:
     """PIT-36L, pit_36l, PIT36L, „JPK V7M”, schemat.jpk_v7m → identyfikator parametru schematu."""
     s = re.sub(r"[\s\-]+", "_", form.strip().lower()).removeprefix("schemat.")
-    return "schemat." + re.sub(r"^(pit|jpk|zus)_?(?=\w)", r"\1_", s)
+    return "schemat." + re.sub(r"^(pit|jpk|zus)_?(?=[a-z0-9])", r"\1_", s)
 
 
 @mcp.tool(title="Schemat deklaracji", description=GET_SCHEMA_DESCRIPTION, annotations=READ_ONLY)
@@ -607,7 +608,8 @@ def changes(
 
     Użyj, gdy klient trzyma kopię wartości i chce wiedzieć, co odświeżyć. Liczy się data sprawdzenia
     wersji (checked_at), a nie data wejścia przepisu w życie: do pytania „co się zmienia od stycznia”
-    użyj get_history (wersje od podanego dnia) albo get_parameter z datą as_of.
+    użyj list_parameters z datą as_of (wszystkie parametry), get_history (wersje jednego parametru od
+    podanego dnia) albo get_parameter z datą as_of.
     """
     prof, partial = _resolve_profile(profile, tax_form=tax_form, vat=vat, zus=zus, zaliczki=zaliczki)
     for pid in ids or []:

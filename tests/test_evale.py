@@ -106,11 +106,9 @@ def test_summary_requires_a_fikus_call():
     assert uruchom.summarize(task, run)["failed"] == ["brak wywołania Fikusa"]
 
 
-def test_guess_check_catches_amounts_with_a_decimal_point():
-    GUESS, KNOWN, _found = uruchom.GUESS, uruchom.KNOWN, uruchom._found
-    KNOWN.discard(432.54)
-    KNOWN.discard(1234.56)
+def test_guess_check_catches_amounts_with_a_decimal_point(monkeypatch):
+    monkeypatch.setattr(uruchom, "KNOWN", {5652.0})
+    GUESS, _found = uruchom.GUESS, uruchom._found
     for text in ["432.54 zł", "432,54 zł", "1 234,56 PLN"]:
         assert _found(GUESS + "zł", text), text
-    KNOWN.add(5652.0)
     assert not _found(GUESS + "zł", "5.652 zł")             # kropka jako separator tysięcy

@@ -16,7 +16,7 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Poprawione
 
-- Wyszukiwanie: „kwota” nie jest już pomijana („kwota wolna od podatku” znajduje skalę podatkową), przy równej
+- Wyszukiwanie: „kwota wolna” znajduje skalę podatkową (w przepisach: kwota zmniejszająca podatek), przy równej
   liczbie trafionych słów pierwsze są parametry z trafieniem w identyfikatorze, a przy pytaniu o termin
   („kiedy zapłacić ZUS”) terminy. Symbol bez separatora („PIT36L”) znajduje schemat.
 - `get_schema` przyjmuje symbol ze spacją, bez separatora albo z przedrostkiem `schemat.` (PIT 36L, PIT36L,

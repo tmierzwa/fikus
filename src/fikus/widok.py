@@ -63,7 +63,7 @@ def fold(text: str) -> str:
 # Słowa, które nic nie mówią o parametrze („limit dla ryczałtu”, „kiedy zapłacić ZUS”).
 STOP_WORDS = {"dla", "do", "od", "na", "w", "we", "z", "ze", "za", "przy", "po", "o", "i", "a", "oraz", "lub",
               "albo", "czy", "jak", "jaki", "jaka", "jakie", "kiedy", "ile", "jest", "sa", "to", "mam", "moj",
-              "moja", "moje", "wysokosc", "ilosc", "the", "of", "for"}
+              "moja", "moje", "wysokosc", "kwota", "ilosc", "the", "of", "for"}
 
 
 def _stem(word: str) -> str:
@@ -71,8 +71,15 @@ def _stem(word: str) -> str:
     return word if len(word) <= 4 else word[:max(4, len(word) - 3)]
 
 
+# Potoczne nazwy, których dane nie używają: „kwota wolna” to w przepisach kwota zmniejszająca podatek.
+PHRASES = {"kwota wolna": "zmniejszajaca"}
+
+
 def _words(query: str) -> list[str]:
-    return [w for w in fold(query).split() if len(w) > 1 and w not in STOP_WORDS]
+    q = fold(query)
+    for phrase, term in PHRASES.items():
+        q = q.replace(phrase, term)
+    return [w for w in q.split() if len(w) > 1 and w not in STOP_WORDS]
 
 
 def query_score(query: str, *texts: str) -> tuple[int, int]:
@@ -88,7 +95,7 @@ def id_hits(query: str, pid: str) -> int:
     return sum(any(h.startswith(_stem(w)) for h in hay) for w in _words(query))
 
 
-DEADLINE_WORDS = ("kiedy", "termin", "zaplac", "zloz", "wplac")
+DEADLINE_WORDS = ("kiedy", "termin", "zapla", "zloz", "wpla", "platn")
 
 
 def asks_deadline(query: str) -> bool:
