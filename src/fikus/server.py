@@ -9,6 +9,7 @@ Serwer działa przez stdio, więc nic nie pisze na stdout poza protokołem.
 from __future__ import annotations
 
 import difflib
+import re
 from datetime import date, datetime
 from importlib.metadata import PackageNotFoundError, version
 from typing import Annotated, Any, Literal
@@ -136,7 +137,8 @@ STRICT = ConfigDict(extra="forbid")
 
 class Confidence(BaseModel):
     model_config = STRICT
-    level: Level = Field(description="'średnia': pełny komplet dowodów i otwarte pytanie o przypadek brzegowy; "
+    level: Level = Field(description="'wysoka': cytat ze źródła pierwotnego, co najmniej dwa inne dowody, bez "
+                                     "otwartych pytań; 'średnia': pełny komplet dowodów i otwarte pytanie o przypadek brzegowy; "
                                      "'niska': niepełny komplet dowodów albo otwarte pytanie o samą wartość lub rdzeń zasady.")
     evidence: list[str] = Field(description="Rodzaje dowodów: cytat, drugie_zrodlo, agent, deklaracje, ekspert.")
     open_issue: str | None = Field(description="Otwarte pytanie, które blokuje wysoką pewność.")
@@ -246,7 +248,7 @@ class ParameterList(BaseModel):
                                                         "podanej wartości pola profilu.")
     unresolved_fields: list[str] = Field([], description="Pola profilu, których nie podano, a od których zależy "
                                                          "część wyniku (zob. applies_to). Zapytaj o nie użytkownika, "
-                                                         "zanim wybierzesz parametr.")
+                                                         "zanim wybierzesz parametr. Bez profilu puste.")
 
 
 class DeadlineRule(BaseModel):
@@ -270,7 +272,8 @@ class DeadlinesResult(BaseModel):
     year: int
     month: int | None = Field(description="Miesiąc albo brak, gdy wynik obejmuje cały rok.")
     deadlines: list[DeadlineRule] = Field(description="Reguły terminów przypadających w tym okresie.")
-    non_working_days: list[date] = Field(description="Dni ustawowo wolne w tym okresie (bez sobót i zwykłych niedziel).")
+    non_working_days: list[date] = Field(description="Dni ustawowo wolne w tym okresie, także te, które wypadają w sobotę "
+                                                      "albo niedzielę (bez zwykłych sobót i niedziel).")
     calendar_found: bool = Field(description="False, gdy w danych nie ma kalendarza na cały ten okres.")
     shift_rule: ParameterResult = Field(description="Zasada przesunięcia terminu, gdy wypada w dzień wolny "
                                                     "(poziom standard: źródła bez cytatów), "
@@ -286,7 +289,7 @@ class DeadlinesResult(BaseModel):
                                                         "podanej wartości pola profilu.")
     unresolved_fields: list[str] = Field([], description="Pola profilu, których nie podano, a od których zależy "
                                                          "część wyniku (zob. applies_to). Zapytaj o nie użytkownika, "
-                                                         "zanim wybierzesz parametr.")
+                                                         "zanim wybierzesz parametr. Bez profilu puste.")
 
 
 class ChangeBrief(BaseModel):
@@ -316,7 +319,7 @@ class ChangesResult(BaseModel):
                                                         "podanej wartości pola profilu.")
     unresolved_fields: list[str] = Field([], description="Pola profilu, których nie podano, a od których zależy "
                                                          "część wyniku (zob. applies_to). Zapytaj o nie użytkownika, "
-                                                         "zanim wybierzesz parametr.")
+                                                         "zanim wybierzesz parametr. Bez profilu puste.")
 
 
 class FieldValue(BaseModel):
@@ -401,14 +404,13 @@ def list_parameters(
                                                    "\"składka zdrowotna ryczałt\" albo \"limit VAT\". Wielkość liter "
                                                    "i polskie znaki nie mają znaczenia, a większość końcówek odmiany "
                                                    "też nie; najlepiej dopasowane są pierwsze.")] = None,
-    profile: Annotated[str | None, Field(description="Identyfikator profilu przykładowego z list_profiles, np. "
-                                                     "przyklad_ryczalt: tylko parametry, które go dotyczą. Zamiast "
-                                                     "niego możesz podać pola profilu.")] = None,
+    profile: ProfileId = None,
     tax_form: TaxForm = None,
     vat: Vat = None,
     zus: Zus = None,
     zaliczki: Zaliczki = None,
-    ids: Annotated[list[str] | None, Field(description="Konkretne identyfikatory (kilka parametrów naraz).")] = None,
+    ids: Annotated[list[str] | None, Field(description="Konkretne identyfikatory (kilka parametrów naraz); pusta "
+                                                       "lista nie filtruje.")] = None,
     kind: Annotated[Kind | None, Field(description="Rodzaj: value (wartość), deadline (termin), rule (zasada "
                                                    "obliczeń) albo calendar (dni wolne).")] = None,
     as_of: AsOf = None,
@@ -420,11 +422,11 @@ def list_parameters(
     """Wyszukuje parametry i zwraca je w wersji obowiązującej w danym dniu.
 
     Zacznij tu, gdy nie znasz identyfikatora: query szuka słów w identyfikatorach i nazwach
-    (np. „składka zdrowotna”, „limit VAT”, „termin JPK”). Filtry łączą się: profil, rodzaj i lista
-    identyfikatorów. Profil podajesz identyfikatorem przykładu albo polami (tax_form, vat, zus,
-    zaliczki), także tylko tymi, które znasz z pytania. Bez filtrów zwraca wszystkie parametry. Skrót nie ma źródeł ani kroków zasad:
-    zanim użyjesz wartości w rozliczeniu, pobierz ją przez get_parameter. Długa lista przychodzi
-    stronami (next_cursor).
+    (np. „składka zdrowotna”, „limit VAT”, „termin JPK”). Filtry (query, profil, rodzaj, ids) łączą się.
+    Profil podajesz polami (tax_form, vat, zus, zaliczki), także tylko tymi, które znasz z pytania,
+    albo identyfikatorem przykładu. Bez filtrów zwraca wszystkie parametry. Skrót nie ma źródeł ani
+    kroków zasad: zanim użyjesz wartości w rozliczeniu, pobierz ją przez get_parameter. Długa lista
+    przychodzi stronami (next_cursor).
     """
     prof, partial = _resolve_profile(profile, tax_form=tax_form, vat=vat, zus=zus, zaliczki=zaliczki)
     for pid in ids or []:
@@ -457,8 +459,9 @@ def list_profiles() -> ProfilesResult:
 @mcp.tool(title="Terminy w miesiącu albo w roku", annotations=READ_ONLY)
 def deadlines(
     year: Annotated[int, Field(ge=1900, le=2100, description="Rok, np. 2026.")],
-    month: Annotated[int | None, Field(ge=1, le=12, description="Numer miesiąca, od 1 do 12. Brak: cały rok "
-                                                                "(każda reguła raz, z listą miesięcy).")] = None,
+    month: Annotated[int | None, Field(ge=1, le=12, description="Miesiąc, w którym przypada termin, a nie miesiąc, za który się "
+                                                                "rozliczasz (termin JPK za listopad jest w grudniu). Od 1 do 12. "
+                                                                "Brak: cały rok (każda reguła raz, z listą miesięcy).")] = None,
     profile: ProfileId = None,
     tax_form: TaxForm = None,
     vat: Vat = None,
@@ -470,9 +473,10 @@ def deadlines(
     Użyj przy pytaniu „do kiedy zapłacić albo złożyć”: składki ZUS, zaliczki, JPK, zeznania roczne.
     Terminy są dobrane do profilu (identyfikator przykładu albo pola, także część z nich; bez profilu
     wszystkie terminy): termin JPK według rozliczenia VAT, termin zaliczki według sposobu wpłacania
-    zaliczek. Serwer nie podaje
-    gotowych dat: termin, który wypada w sobotę, niedzielę albo dzień wolny, przesuwasz sam według
-    shift_rule i non_working_days. Pamiętaj, że termin za dany miesiąc zwykle przypada w następnym.
+    zaliczek. Serwer nie podaje gotowych dat: termin, który wypada w sobotę, niedzielę albo dzień wolny, przesuwasz sam według
+    shift_rule i non_working_days tego miesiąca, w którym przypada termin (a gdy przesunięcie wychodzi
+    poza miesiąc, także następnego); termin za dany miesiąc zwykle przypada w następnym, więc pytaj
+    o ten następny.
     Bez miesiąca dostajesz cały rok: każda wersja reguły występuje raz, z listą miesięcy (months),
     a późniejsze wersje zasady przesunięcia z tego roku są w shift_rule_changes.
     """
@@ -558,13 +562,19 @@ GET_SCHEMA_DESCRIPTION = f"""Zwraca wersję schematu XSD deklaracji albo wzór f
 
 Użyj, gdy przygotowujesz plik deklaracji (JPK, PIT, ZUS) i potrzebujesz wariantu, kodu systemowego,
 wersji schematu albo adresu pliku XSD. Symbol można podać z łącznikiem albo podkreśleniem, wielkimi
-albo małymi literami (PIT-36L, pit_36l).
+albo małymi literami, także bez separatora (PIT-36L, pit_36l, PIT36L).
 Dla JPK_V7M i JPK_V7K dniem jest pierwszy dzień okresu rozliczeniowego, za który składa się plik.
 Dla PIT-36, PIT-36L i PIT-28 dniem jest pierwszy dzień roku podatkowego, za który składa się zeznanie.
 Dla ZUS_DRA (wzór formularza, bez schematu XSD) dniem jest dzień złożenia dokumentu.
-Dla pozostałych symboli (JPK_PKPIR, JPK_EWP, KEDU) to, od kiedy stosuje się wersję, opisuje notatka wersji.
+Dla pozostałych symboli to, od kiedy stosuje się wersję, opisuje notatka wersji.
 {_forms_sentence(FORMS)}
 """
+
+
+def _schema_id(form: str) -> str:
+    """PIT-36L, pit_36l, PIT36L, „JPK V7M”, schemat.jpk_v7m → identyfikator parametru schematu."""
+    s = re.sub(r"[\s\-]+", "_", form.strip().lower()).removeprefix("schemat.")
+    return "schemat." + re.sub(r"^(pit|jpk|zus)_?(?=[a-z0-9])", r"\1_", s)
 
 
 @mcp.tool(title="Schemat deklaracji", description=GET_SCHEMA_DESCRIPTION, annotations=READ_ONLY)
@@ -573,7 +583,7 @@ def get_schema(
     as_of: AsOf = None,
 ) -> ParameterResult:
     # Opis narzędzia: GET_SCHEMA_DESCRIPTION (lista symboli pochodzi z danych).
-    pid = "schemat." + form.strip().lower().replace("-", "_")
+    pid = _schema_id(form)
     if pid not in store.params:
         return ParameterResult(id=pid, found=False,
                                reason=f"brak schematu {form} w danych; dostępne: {', '.join(FORMS)}")
@@ -583,9 +593,9 @@ def get_schema(
 @mcp.tool(title="Zmiany od daty", annotations=READ_ONLY)
 def changes(
     since: Annotated[date, Field(description="Pierwszy dzień okresu w formacie RRRR-MM-DD.")],
-    ids: Annotated[list[str] | None, Field(description="Tylko te parametry, np. te, których używasz.")] = None,
-    profile: Annotated[str | None, Field(description="Tylko parametry tego profilu z list_profiles; zamiast "
-                                                     "niego możesz podać pola profilu.")] = None,
+    ids: Annotated[list[str] | None, Field(description="Tylko te parametry, np. te, których używasz; pusta lista "
+                                                       "nie filtruje.")] = None,
+    profile: ProfileId = None,
     tax_form: TaxForm = None,
     vat: Vat = None,
     zus: Zus = None,
@@ -598,7 +608,8 @@ def changes(
 
     Użyj, gdy klient trzyma kopię wartości i chce wiedzieć, co odświeżyć. Liczy się data sprawdzenia
     wersji (checked_at), a nie data wejścia przepisu w życie: do pytania „co się zmienia od stycznia”
-    użyj get_parameter albo list_parameters z datą as_of.
+    użyj list_parameters z datą as_of (wszystkie parametry), get_history (wersje jednego parametru od
+    podanego dnia) albo get_parameter z datą as_of.
     """
     prof, partial = _resolve_profile(profile, tax_form=tax_form, vat=vat, zus=zus, zaliczki=zaliczki)
     for pid in ids or []:

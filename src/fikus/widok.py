@@ -7,6 +7,7 @@ pokazać go modelowi, więc lista dłuższa niż budżet przychodzi stronami.
 from __future__ import annotations
 
 import json
+import re
 import unicodedata
 from typing import Callable, Literal
 
@@ -54,7 +55,9 @@ def fold(text: str) -> str:
     """Małe litery bez polskich znaków i separatorów: „Składka_zdrowotna” → „skladka zdrowotna”."""
     text = text.casefold().replace("ł", "l")
     text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
-    return " ".join("".join(c if c.isalnum() else " " for c in text).split())
+    text = " ".join("".join(c if c.isalnum() else " " for c in text).split())
+    # „pit36l” → „pit 36l”, jak w identyfikatorze schemat.pit_36l; krótkich członów („v7m”) nie dzieli
+    return re.sub(r"\b([a-z]{3,})(?=\d)", r"\1 ", text)
 
 
 # Słowa, które nic nie mówią o parametrze („limit dla ryczałtu”, „kiedy zapłacić ZUS”).
@@ -68,8 +71,15 @@ def _stem(word: str) -> str:
     return word if len(word) <= 4 else word[:max(4, len(word) - 3)]
 
 
+# Potoczne nazwy, których dane nie używają: „kwota wolna” to w przepisach kwota zmniejszająca podatek.
+PHRASES = {"kwota wolna": "zmniejszajaca"}
+
+
 def _words(query: str) -> list[str]:
-    return [w for w in fold(query).split() if len(w) > 1 and w not in STOP_WORDS]
+    q = fold(query)
+    for phrase, term in PHRASES.items():
+        q = q.replace(phrase, term)
+    return [w for w in q.split() if len(w) > 1 and w not in STOP_WORDS]
 
 
 def query_score(query: str, *texts: str) -> tuple[int, int]:
@@ -77,6 +87,20 @@ def query_score(query: str, *texts: str) -> tuple[int, int]:
     hay = fold(" ".join(texts)).split()
     words = _words(query)
     return sum(any(h.startswith(_stem(w)) for h in hay) for w in words), len(words)
+
+
+def id_hits(query: str, pid: str) -> int:
+    """Ile słów zapytania pasuje do identyfikatora: przy równej liczbie trafień rozstrzyga o kolejności."""
+    hay = fold(pid).split()
+    return sum(any(h.startswith(_stem(w)) for h in hay) for w in _words(query))
+
+
+DEADLINE_WORDS = ("kiedy", "termin", "zapla", "zloz", "wpla", "platn")
+
+
+def asks_deadline(query: str) -> bool:
+    """Pytanie o termin („kiedy zapłacić ZUS”): przy remisie terminy idą najpierw."""
+    return any(w.startswith(DEADLINE_WORDS) for w in fold(query).split())
 
 
 def matches_query(query: str, *texts: str) -> bool:
@@ -89,8 +113,8 @@ def paginate(items: list, cursor: str | None, budget: int = PAGE_BUDGET,
              measure: Callable[[object], int] = size) -> tuple[list, str | None]:
     """Kolejne pozycje od kursora, póki mieszczą się w budżecie (zawsze co najmniej jedna)."""
     start = 0
-    if cursor is not None:
-        if not cursor.isdigit() or int(cursor) > len(items):
+    if cursor:                          # pusty kursor znaczy to samo co brak kursora
+        if not (cursor.isascii() and cursor.isdecimal()) or int(cursor) > len(items):
             raise ValueError(f"nieprawidłowy kursor {cursor!r}; użyj wartości next_cursor z poprzedniej strony")
         start = int(cursor)
     page, used = [], 2

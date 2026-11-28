@@ -14,6 +14,8 @@ permissions:
 
 jobs:
   build:
+    # Wydanie wstępne (prerelease) nie trafia na PyPI.
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -23,9 +25,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Tag wskazuje commit z gałęzi main
+        run: |
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::tag nie wskazuje commitu z main"; exit 1; }
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.13"
+      - name: Testy przed publikacją
+        run: |
+          pip install -e ".[dev]"
+          pytest -q
       - run: pip install "build==1.6.1"
       - run: python -m build
       - name: Wersja z tagu, pyproject.toml i server.json jest ta sama, README ma mcp-name
@@ -102,9 +113,11 @@ jobs:
           name: dist
           path: dist/
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          version: "0.13.10"     # ta sama wersja uv przy każdym budowaniu uv.lock w paczce
       - run: python3 scripts/zbuduj_mcpb.py dist/*.whl mcpb-dist
       - name: Paczka do wydania
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" mcpb-dist/*.mcpb --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" mcpb-dist/*.mcpb --repo "$GITHUB_REPOSITORY" --clobber

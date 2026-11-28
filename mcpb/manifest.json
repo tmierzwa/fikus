@@ -3,7 +3,7 @@
   "name": "fikus",
   "display_name": "Fikus",
   "description": "Parametry przepisów dla JDG w Polsce: stawki, progi, terminy i dni wolne, ze źródłami i poziomem pewności.",
-  "long_description": "Fikus podaje stawki, progi, terminy i dni wolne potrzebne do rozliczenia jednoosobowej działalności gospodarczej. Każda wartość ma okres obowiązywania, źródło pierwotne z dosłownym cytatem i poziom pewności. Serwer niczego nie liczy: zasady obliczeń opisuje krokami z podstawą prawną. Działa lokalnie, tylko czyta dołączone dane i nie łączy się z siecią.\n\nFikus nie jest doradztwem podatkowym ani prawnym. Przed złożeniem deklaracji lub zapłatą sprawdź wartość w podanym źródle.",
+  "long_description": "Fikus podaje stawki, progi, terminy i dni wolne potrzebne do rozliczenia jednoosobowej działalności gospodarczej. Każda wartość ma okres obowiązywania, źródło pierwotne z dosłownym cytatem i poziom pewności. Serwer niczego nie liczy: zasady obliczeń opisuje krokami z podstawą prawną. Działa lokalnie, tylko czyta dołączone dane i nie łączy się z siecią; przy pierwszym uruchomieniu Claude Desktop pobiera przez uv Pythona i zależności.\n\nFikus nie jest doradztwem podatkowym ani prawnym. Przed złożeniem deklaracji lub zapłatą sprawdź wartość w podanym źródle.",
   "author": {
     "name": "Autorzy projektu Fikus",
     "url": "https://github.com/tmierzwa/fikus"
@@ -29,11 +29,11 @@
     {"name": "list_profiles", "description": "Profile przykładowe i pola profilu (forma opodatkowania, VAT, ZUS, zaliczki) z dozwolonymi wartościami"},
     {"name": "list_parameters", "description": "Wyszukiwanie parametrów po słowach, profilu, rodzaju albo identyfikatorach"},
     {"name": "deadlines", "description": "Reguły terminów w miesiącu albo w roku, dni wolne i zasada przesunięcia terminu"},
-    {"name": "get_schema", "description": "Wersja schematu XSD deklaracji albo wzoru formularza"},
+    {"name": "get_schema", "description": "Wersja schematu XSD deklaracji albo wzór formularza"},
     {"name": "changes", "description": "Wersje sprawdzone od podanej daty (data sprawdzenia, nie wejścia w życie)"}
   ],
   "keywords": ["jdg", "podatki", "zus", "vat", "pit", "ryczałt", "jpk", "polska"],
-  "license": "Apache-2.0",
+  "license": "Apache-2.0 AND CC-BY-4.0",
   "compatibility": {
     "platforms": ["darwin", "win32", "linux"],
     "runtimes": {"python": ">=3.11"}

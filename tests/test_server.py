@@ -471,3 +471,27 @@ def test_history_edge_cases():
     std = _call("get_history", {"id": pid, "start": "2026-01-01", "detail": "standard"}).structured_content
     assert all("quote" not in s for i in std["items"] for s in i["sources"])
     assert _call("get_history", {"id": pid, "start": "2026-01-01", "cursor": "x"}).is_error
+
+
+# --- Poprawki przed 0.6.1 ----------------------------------------------------------------------
+
+@pytest.mark.parametrize("form", ["PIT-36L", "pit_36l", "PIT36L", "PIT 36L", "schemat.pit_36l"])
+def test_get_schema_accepts_common_spellings(form):
+    sc = _call("get_schema", {"form": form}).structured_content
+    assert sc["found"] and sc["id"] == "schemat.pit_36l"
+    assert _call("get_schema", {"form": "JPK V7M"}).structured_content["id"] == "schemat.jpk_v7m"
+
+
+@pytest.mark.parametrize("query, first", [("kiedy zapłacić ZUS", "termin.zus"),
+                                          ("kwota wolna od podatku", "podatek.skala"),
+                                          ("PIT36L", "schemat.pit_36l")])
+def test_search_ranks_the_expected_parameter_first(query, first):
+    sc = _call("list_parameters", {"query": query, "detail": "index"}).structured_content
+    assert sc["items"][0]["id"] == first
+
+
+def test_empty_cursor_means_first_page_and_odd_digits_are_rejected():
+    first = _call("list_parameters", {"detail": "index"}).structured_content
+    assert _call("list_parameters", {"detail": "index", "cursor": ""}).structured_content == first
+    r = _call("list_parameters", {"detail": "index", "cursor": "²"})
+    assert r.is_error and "kursor" in r.content[0].text
