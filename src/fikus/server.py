@@ -380,7 +380,7 @@ def get_parameter(
                                          "Nie znasz go: list_parameters z argumentem query.")],
     as_of: AsOf = None,
     detail: Annotated[Literal["standard", "full"], Field(
-        description="full (domyślnie): ze źródłami, cytatami i dowodami; standard: bez cytatów i dowodów. "
+        description="full (domyślnie): ze źródłami, cytatami i szczegółami weryfikacji; standard: źródła bez cytatów, bez szczegółów weryfikacji, z poziomem pewności i listą dowodów. "
                     "Skrót kilku parametrów naraz: list_parameters z ids.")] = "full",
 ) -> ParameterResult:
     """Zwraca wartość parametru albo opis zasady obliczeń (kind=rule) obowiązujące w danym dniu.

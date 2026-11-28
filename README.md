@@ -120,7 +120,7 @@ Wszystkie narzędzia tylko czytają dane (`readOnlyHint`) i zwracają wynik w `s
 | Narzędzie | Co zwraca |
 | --- | --- |
 | `list_parameters(query, profil, ids, kind, as_of, detail, cursor)` | wyszukiwanie parametrów po słowach (bez względu na wielkość liter, polskie znaki i końcówki; najlepiej dopasowane najpierw), sytuacji, rodzaju albo identyfikatorach. Domyślnie skrót: wartość, okres i pewność |
-| `get_parameter(id, as_of, detail)` | wartość albo zasadę obowiązującą danego dnia, ze źródłami, cytatami i pewnością; `detail="standard"` bez cytatów i dowodów |
+| `get_parameter(id, as_of, detail)` | wartość albo zasadę obowiązującą danego dnia, ze źródłami, cytatami i pewnością; `detail="standard"` bez cytatów i szczegółów weryfikacji (z listą dowodów pewności) |
 | `get_history(id, start, end, detail, cursor)` | wszystkie wersje parametru, które obowiązują choćby jeden dzień w okresie (np. w roku rozliczenia), od najstarszej. Domyślnie skrót; bez wersji w okresie wynik ma powód w `reason` |
 | `deadlines(year, month, profil)` | reguły terminów w miesiącu albo, bez `month`, w całym roku (każda reguła raz z listą miesięcy `months`), dni wolne i zasadę przesunięcia z jej późniejszymi wersjami (`shift_rule_changes`). Datę liczy klient. Termin JPK zależy od rozliczenia VAT, a termin zaliczki od sposobu jej wpłacania; bez profilu wynik ma wszystkie terminy. Źródła są bez cytatów (pełne daje `get_parameter`) |
 | `get_schema(form, as_of)` | wersję schematu XSD deklaracji z adresem pliku (`xsd_url`) albo wzór formularza |
