@@ -322,7 +322,7 @@
         (kedu_5_7.xsd) wynika ze zmiany struktury dokumentów ZUS DRA i ZUS RCA. Datę początku obowiązywania
         (25 kwietnia 2026 r.) podaje strona ZUS w BIP; wzór papierowy ZUS DRA z rozporządzenia Dz.U. 2026 poz. 518
         obowiązuje od 1 maja 2026 r. (schemat.zus_dra). Plik XSD pod adresem z BIP podaje tę samą przestrzeń nazw
-        (targetNamespace) i wersję 5.7.0, tak jak schemat XML w załączniku nr 1 do specyfikacji; wersja 5.7 w wartości to wersja 5.7.0 z atrybutu version. Nazwę pliku kedu_5_7.xsd podaje tylko specyfikacja, a datę początku obowiązywania tylko strona w BIP. Poprzedniej wersji (kedu_5_6.xsd, od specyfikacji 2.23) nie wprowadzono.
+        (targetNamespace) i wersję 5.7.0, tak jak schemat XML w załączniku nr 1 do specyfikacji; wartość 5.7 to skrócone oznaczenie wersji, a dosłowna wartość atrybutu version w pliku XSD to 5.7.0. Nazwę pliku kedu_5_7.xsd podaje tylko specyfikacja, a datę początku obowiązywania tylko strona w BIP. Poprzedniej wersji (kedu_5_6.xsd, od specyfikacji 2.23) nie wprowadzono.
       sources:
         - title: ZUS, EWD Elektroniczna Wymiana Dokumentów. Specyfikacja wejścia – wyjścia, wersja 2.27 (przestrzeń nazw w przykładzie pliku)
           url: https://www.zus.pl/documents/493361/13983870/EWD+Elektroniczna+Wymiana+Dokument%C3%B3w.+Specyfikacja+wej%C5%9Bcia+-+wyj%C5%9Bcia.+Wersja+2.27+%5Bpdf+2%2C1+MB%5D.pdf/6f967072-4d65-3dd7-be04-00b05ebd506a

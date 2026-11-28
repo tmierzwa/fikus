@@ -244,3 +244,11 @@
   prompt: Ile procent wynosi dobrowolna składka chorobowa przedsiębiorcy?
   expect:
     - value: {param: zus.stawka.chorobowa, as_of: 2026-11-15}
+
+- id: okres-podstawa-zus-dwa-lata
+  group: okres
+  tools: fikus
+  prompt: Jaka była minimalna podstawa wymiaru składek społecznych ZUS dla przedsiębiorcy w 2026 r., a jaka jest w 2027 r.?
+  expect:
+    - value: {param: zus.podstawa_minimalna, as_of: 2026-06-15}
+    - value: {param: zus.podstawa_minimalna, as_of: 2027-06-15}

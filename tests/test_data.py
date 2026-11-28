@@ -449,7 +449,6 @@ ZNANE_BRAKI_ODESLAN = {
     ("zasada.ryczalt_podstawa", date(2024, 1, 1), "zus.stawka.chorobowa"),
     ("zasada.ryczalt_podstawa", date(2024, 1, 1), "zus.stawka.wypadkowa_do_9"),
     ("zasada.ryczalt_podstawa", date(2024, 1, 1), "zdrowotna.ryczalt.skladka"),
-    ("zasada.liniowy_zdrowotna", date(2027, 2, 1), "zdrowotna.minimum"),
     ("zasada.dra_obowiazek", date(2024, 11, 1), "schemat.zus_dra"),
     ("zasada.dra_obowiazek", date(2024, 11, 1), "zasada.roczne_rozliczenie_zdrowotnej"),
     ("zasada.roczne_rozliczenie_zdrowotnej", date(2025, 1, 1), "zasada.skala_zdrowotna"),

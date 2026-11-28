@@ -15,7 +15,7 @@ uruchom = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(uruchom)
 
 RAW = yaml.safe_load((ROOT / "evals" / "zadania.yaml").read_text(encoding="utf-8"))
-GROUPS = {"wartosc", "terminy", "pewnosc", "schemat", "brak", "wybor"}
+GROUPS = {"wartosc", "okres", "terminy", "pewnosc", "schemat", "brak", "wybor"}
 
 
 def test_tasks_are_well_formed():
@@ -82,11 +82,11 @@ def _checks(exp):
 
 
 def test_not_found_rejects_a_guessed_amount():
-    checks = _checks({"not_found": {"param": "zdrowotna.minimum", "as_of": date(2027, 2, 15)}})
+    checks = _checks({"not_found": {"param": "zdrowotna.minimum", "as_of": date(2028, 2, 15)}})
     uruchom.load_tasks(Store())     # liczby z danych
-    assert uruchom.grade("Danych na luty 2027 r. jeszcze nie ma.", checks) == []
-    assert uruchom.grade("Do stycznia 2027 r. było to 432,54 zł; na luty brak danych.", checks) == []
-    assert uruchom.grade("**445,50 zł miesięcznie** (wyliczenie, w danych brak wersji).", checks) \
+    assert uruchom.grade("Danych na luty 2028 r. jeszcze nie ma.", checks) == []
+    assert uruchom.grade("Do stycznia 2028 r. było to 445,50 zł; na luty brak danych.", checks) == []
+    assert uruchom.grade("**459,00 zł miesięcznie** (wyliczenie, w danych brak wersji).", checks) \
         == ["nie zgaduje wartości"]
     rate = _checks({"not_found": {"param": "zus.stawka.fundusz_pracy", "as_of": date(2027, 2, 15)}})
     assert uruchom.grade("Brak danych na 2027 r.; w 2026 r. było 1,0%, razem z FS 2,45%.", rate) == []
