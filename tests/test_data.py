@@ -137,6 +137,24 @@ def test_composite_value_can_be_confirmed_field_by_field():
                                 "verification": {"checked_at": "2026-01-01"}})
 
 
+
+def test_composite_value_without_confirms_has_no_second_source():
+    """Drugie źródło z jednym cytatem nie potwierdza całej tabeli: każde pole potwierdza się osobno."""
+    primary = {"title": "akt", "url": "https://example.org/akt", "quote": "q"}
+    control = {"title": "MF", "url": "https://example.org/mf", "quote": "q", "kind": "control"}
+    conf = _composite(primary, control).confidence()
+    assert conf["level"] == "niska"
+    assert conf["unconfirmed_fields"] == ["variant", "code", "period"]
+    # Wartość z jednym polem i zasada bez confirms potwierdzają się jak dotąd.
+    single = Version.model_validate({
+        "valid_from": "2026-01-01", "value": {"variant": 3}, "sources": [primary, control],
+        "verification": {"checked_at": "2026-01-01", "agent_check": "2026-01-02"}})
+    assert single.confidence()["level"] == "wysoka"
+    deadline = Version.model_validate({
+        "valid_from": "2026-01-01", "value": {"day_of_month": 30, "month": 4}, "sources": [primary, control],
+        "verification": {"checked_at": "2026-01-01", "agent_check": "2026-01-02"}})
+    assert deadline.confidence()["level"] == "wysoka"
+
 def test_quote_matching_ignores_layout_but_not_content():
     text = "Składka wynosi\n9 % podstawy wy-\nmiaru – na „ubezpieczenie”"
     assert quote_in('składka wynosi 9 % podstawy wymiaru - na "ubezpieczenie"', text)

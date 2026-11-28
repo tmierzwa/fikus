@@ -92,7 +92,7 @@ class Confidence(BaseModel):
         None, description="Czego dotyczy otwarte pytanie: value (wartość albo rdzeń zasady) "
                           "albo edge_case (tylko przypadek brzegowy).")
     unconfirmed_fields: list[str] | None = Field(
-        None, description="Przy wartości złożonej potwierdzanej pole po polu: pola (i period, czyli okres), "
+        None, description="Przy wartości złożonej z kilku pól (poza terminem): pola (i period, czyli okres), "
                           "a przy zasadzie potwierdzanej krok po kroku: kroki (step_1, step_2, …), "
                           "których nie podają jeszcze dwa różne dokumenty.")
 
