@@ -115,7 +115,7 @@
           url: https://www.zus.pl/documents/10182/167561/ABC_platnika_skladek_skladki_na_ubezpieczenia_wlasne.pdf/cd145d00-c406-48b9-991a-4a427769282a
           quote: "Składkę na to ubezpieczenie musisz zawsze opłacić w pełnej wysokości za cały miesiąc. Nawet jeśli wykonywałeś działalność gospodarczą przez część miesiąca"
           as_of: 2026-11-28
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: zasada.roczne_rozliczenie_zdrowotnej
   name: Roczne rozliczenie składki zdrowotnej (skala, podatek liniowy, ryczałt)
