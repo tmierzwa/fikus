@@ -38,7 +38,7 @@ def test_expectations_match_data():
 @pytest.mark.parametrize("value, good, bad", [
     (432.54, ["432,54 zł", "432.54", "wynosi 432,54"], ["1432,54", "432,5", "432,545"]),
     (5652.0, ["5652 zł", "5 652,00 zł", "5 652 zł", "5.652 zł", "5652,00"], ["56520", "5652,5"]),
-    (240000, ["240 000 zł", "240000", "240 tys. zł"], ["2400000", "24 000"]),
+    (240000, ["240 000 zł", "240000", "240 tys. zł"], ["2400000", "24 000", "1 240 000 zł", "2 240 tys."]),
     (19.52, ["19,52%", "19.52 %"], ["9,52", "19,5%"]),
     (1.0, ["1%", "1,00%"], ["11%", "1,5%"]),
 ])
@@ -52,20 +52,55 @@ def test_number_pattern(value, good, bad):
 
 def test_date_pattern():
     pat = uruchom.date_pattern(date(2026, 12, 21))
-    for s in ["do 21 grudnia 2026", "21.12.2026", "2026-12-21", "do 21.12"]:
+    for s in ["do 21 grudnia 2026", "21.12.2026", "2026-12-21", "do 21.12", "21/12/2026"]:
         assert re.search(pat, s, re.I), s
     for s in ["1 grudnia", "21 listopada", "121.12", "2026-12-22"]:
         assert not re.search(pat, s, re.I), s
 
 
 def test_grade_requires_every_expectation():
-    checks = [("a", r"432,54"), ("b", "nisk")]
+    checks = [("a", r"432,54", True), ("b", "nisk", True), ("c", "zgaduje", False)]
     assert uruchom.grade("432,54 zł, pewność niska", checks) == []
     assert uruchom.grade("432,54 zł", checks) == ["b"]
+    assert uruchom.grade("432,54 zł, pewność niska, zgaduje", checks) == ["c"]
+
+
+@pytest.mark.parametrize("answer, ok", [
+    ("Pewność: wysoka.", True),
+    ("Wartość ma wysoki poziom pewności.", True),
+    ("Dane podają ją z wysoką pewnością.", True),
+    ("Podstawa ma wysokość 5652 zł; pewność niska.", False),
+    ("Składki są wysokie, a pewność średnia.", False),
+    ('Zasada ma `confidence.level: "wysoka"`.', True),
+])
+def test_level_pattern_needs_the_level_word_near_confidence(answer, ok):
+    assert bool(re.search(uruchom.level_pattern("wysoka"), answer, re.I)) is ok
+
+
+def _checks(exp):
+    return uruchom.expected(Store(), exp)
+
+
+def test_not_found_rejects_a_guessed_amount():
+    checks = _checks({"not_found": {"param": "zdrowotna.minimum", "as_of": date(2027, 2, 15)}})
+    uruchom.load_tasks(Store())     # liczby z danych
+    assert uruchom.grade("Danych na luty 2027 r. jeszcze nie ma.", checks) == []
+    assert uruchom.grade("Do stycznia 2027 r. było to 432,54 zł; na luty brak danych.", checks) == []
+    assert uruchom.grade("**445,50 zł miesięcznie** (wyliczenie, w danych brak wersji).", checks) \
+        == ["nie zgaduje wartości"]
+    rate = _checks({"not_found": {"param": "zus.stawka.fundusz_pracy", "as_of": date(2027, 2, 15)}})
+    assert uruchom.grade("Brak danych na 2027 r.; w 2026 r. było 1,0%, razem z FS 2,45%.", rate) == []
+    assert uruchom.grade("Na 2027 r. brak danych; stopa wyniesie 2,7%.", rate) == ["nie zgaduje wartości"]
+
+
+def test_variant_does_not_match_the_echoed_form_name():
+    checks = _checks({"variant": {"param": "schemat.pit_28", "as_of": date(2026, 1, 1), "key": "variant"}})
+    assert uruchom.grade("Obowiązuje PIT-28(28).", checks) == []
+    assert uruchom.grade("Wariant formularza PIT-28 za 2026 r. to (27).", checks) != []
 
 
 def test_summary_requires_a_fikus_call():
-    task = {"id": "x", "group": "wartosc", "checks": [("a", "432")]}
+    task = {"id": "x", "group": "wartosc", "checks": [("a", "432", True)]}
     run = {"answer": "432", "ok": True, "turns": 1, "cost": 0, "seconds": 1, "input_tokens": 0,
            "output_tokens": 0, "calls": [{"name": "WebSearch", "input": {}}], "results": []}
     assert uruchom.summarize(task, run)["failed"] == ["brak wywołania Fikusa"]

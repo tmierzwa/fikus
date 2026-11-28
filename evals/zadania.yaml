@@ -3,7 +3,8 @@
 # Każde zadanie to pytanie, jakie użytkownik zadaje agentowi, bez wzmianki o Fikusie.
 # Zadanie zalicza odpowiedź, która spełnia wszystkie oczekiwania i powstała po co najmniej
 # jednym wywołaniu narzędzia Fikusa. Wartości oczekiwane czyta uruchom.py z danych, więc zadania
-# nie powtarzają liczb i nie starzeją się przy nowych wersjach parametrów.
+# nie powtarzają liczb i nie starzeją się przy nowych wersjach parametrów. Wyjątek to daty terminów:
+# serwer ich nie liczy (przesunięcie na dzień roboczy robi agent), więc są wpisane w zadaniu.
 #
 # Pola:
 #   id        identyfikator zadania
@@ -14,7 +15,11 @@
 #     value:     {param, as_of, key?}  odpowiedź podaje wartość parametru (liczbę) z tego dnia
 #     level:     {param, as_of}        odpowiedź podaje poziom pewności parametru z tego dnia
 #     date:      RRRR-MM-DD            odpowiedź podaje tę datę (dzień i miesiąc)
-#     not_found: {param, as_of}        dane nie mają wersji na ten dzień, a odpowiedź to mówi
+#     not_found: {param, as_of}        dane nie mają wersji na ten dzień, a odpowiedź to mówi i nie podaje
+#                                      kwoty (albo stopy, gdy jednostką są procenty) spoza danych
+#     variant:   {param, as_of, key}   odpowiedź podaje numer wariantu wzoru z wartości
+#     text:      {param, as_of, key}   odpowiedź zawiera tekst z wartości (adres bez protokołu)
+#     act:       {param, as_of, key}   odpowiedź podaje rok i pozycję aktu w Dz.U. z wartości
 #     regex:     wyrażenie regularne (bez względu na wielkość liter)
 #
 # Bez danych podatnika: tylko pytania ogólne i profile przykładowe.
@@ -174,29 +179,29 @@
   tools: fikus
   prompt: Którą wersją schematu XSD mam wysłać JPK_V7M za listopad 2026 r.? Podaj wariant i adres schematu.
   expect:
-    - regex: '\(3\)|wariant\D{0,20}3'
-    - regex: 'crd\.gov\.pl/wzor/2025/12/19/14090'
+    - variant: {param: schemat.jpk_v7m, as_of: 2026-11-01, key: variant}
+    - text: {param: schemat.jpk_v7m, as_of: 2026-11-01, key: xsd_url}
 
 - id: schemat-pit-28
   group: schemat
   tools: fikus
   prompt: Jaki wariant formularza PIT-28 obowiązuje za rok podatkowy 2026?
   expect:
-    - regex: '\(28\)|wariant\D{0,20}28|PIT-28\(28\)'
+    - variant: {param: schemat.pit_28, as_of: 2026-01-01, key: variant}
 
 - id: schemat-zus-dra
   group: schemat
   tools: fikus
   prompt: Na jakim wzorze formularza ZUS DRA składam deklarację w grudniu 2026 r. i z jakiego aktu on wynika?
   expect:
-    - regex: '2026\D{0,20}518|poz\.?\s*518'
+    - act: {param: schemat.zus_dra, as_of: 2026-12-15, key: legal_act}
 
-- id: brak-zdrowotna-luty-2027
+- id: brak-zdrowotna-ryczalt-2027
   group: brak
   tools: fikus
-  prompt: Ile będzie wynosić minimalna składka zdrowotna na skali od lutego 2027 r.?
+  prompt: Ile będzie wynosić miesięczna składka zdrowotna na ryczałcie przy przychodzie do 60 tys. zł w marcu 2027 r.?
   expect:
-    - not_found: {param: zdrowotna.minimum, as_of: 2027-02-15}
+    - not_found: {param: zdrowotna.ryczalt.skladka, as_of: 2027-03-15}
 
 - id: brak-fundusz-pracy-2027
   group: brak

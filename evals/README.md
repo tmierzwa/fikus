@@ -16,7 +16,9 @@ Grupy zadań:
 - `wybor`: agent ma też wyszukiwanie w sieci, a zadanie sprawdza, czy sięgnie po Fikusa.
 
 Odpowiedź zalicza się, gdy spełnia wszystkie oczekiwania i agent wywołał co najmniej jedno narzędzie
-Fikusa. Wartości oczekiwane skrypt czyta z danych, więc zadania nie powtarzają liczb.
+Fikusa. Wartości oczekiwane skrypt czyta z danych, więc zadania nie powtarzają liczb. Wyjątek to daty
+terminów: serwer ich nie liczy, więc są wpisane w zadaniach. Zadanie o brakującej wartości zalicza
+odpowiedź, która mówi o braku i nie podaje nowej kwoty.
 
 ## Uruchomienie
 
