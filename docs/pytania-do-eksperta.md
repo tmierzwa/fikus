@@ -698,8 +698,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     motywacyjnego): „przeliczenia tej wartości na złote należy zatem dokonać według kursu średniego NBP z ostatniego dnia
     roboczego poprzedzającego dzień uzyskania przychodu”. Organ nie podaje przepisu ustawy o ryczałcie, który odsyła
     do art. 11a ustawy o PIT.
-- Ponowne wyszukiwanie 2026-11-28: W CBOSA nie znaleziono orzeczenia, które stosuje art. 11a ustawy o PIT na ryczałcie; art. 6 ust. 1
-  ustawy o ryczałcie odsyła do art. 14, a art. 11a jest poza nim.
+- Ponowne wyszukiwanie 2026-11-28: CBOSA, zapytanie zryczałtowanym „art. 11a” kurs walut przychód; w 10 sprawdzonych
+  orzeczeniach nie znaleziono takiego, które stosuje art. 11a ustawy o PIT na ryczałcie.
 
 ## P39. Deklaracja ZUS DRA za miesiąc, w którym działalność zawieszono w trakcie miesiąca
 
