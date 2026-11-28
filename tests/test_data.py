@@ -71,6 +71,15 @@ def test_quarterly_vat_deadlines():
         d["id"] for d in store.deadlines("przyklad_liniowy", 2026, 10)["deadlines"]}
 
 
+
+def test_advance_deadline_follows_profile_payment_frequency():
+    """Profil mówi, czy zaliczki są miesięczne, czy kwartalne; serwer zwraca tylko właściwy termin."""
+    ids = lambda p, m: {d["id"] for d in store.deadlines(p, 2026, m)["deadlines"]}
+    assert "termin.ryczalt_kwartal" in ids("przyklad_ryczalt", 10)
+    assert "termin.zaliczka_ryczalt" not in ids("przyklad_ryczalt", 10)
+    assert "termin.zaliczka_skala" in ids("przyklad_skala", 4)
+    assert "termin.zaliczka_kwartalna_pit" not in ids("przyklad_skala", 4)
+
 def test_ryczalt_health_follows_calendar_year():
     jan = store.get("zdrowotna.ryczalt.skladka", date(2026, 1, 1))
     assert jan["value"]["powyzej_300000"] == 1495.04
