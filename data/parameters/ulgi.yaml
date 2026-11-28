@@ -995,7 +995,9 @@
         czwarte_i_kolejne_dziecko: 225
       note: >-
         Kwoty za każdy miesiąc z art. 27f ust. 2; przy jednym dziecku ulga zależy od limitu dochodów
-        (ulga.dzieci.limit_dochodow). Ulgę odlicza się od podatku obliczonego według skali (art. 27), więc dotyczy
+        (ulga.dzieci.limit_dochodow). Wartość nie opisuje warunku ulgi na drugie i dalsze dziecko (art. 27f ust. 2b),
+        miesięcy, w których ulga nie przysługuje (ust. 2c), odliczenia 1/30 kwoty za każdy dzień, gdy w miesiącu władzę
+        lub opiekę sprawuje kilku podatników (ust. 3), ani podziału kwoty między rodziców (ust. 4). Ulgę odlicza się od podatku obliczonego według skali (art. 27), więc dotyczy
         dochodów na skali także u podatnika, który działalność rozlicza podatkiem liniowym albo ryczałtem.
         Tekst jednolity Dz.U. 2026 poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r.; zmiany wchodzące w życie
         między 1 stycznia a 1 kwietnia 2026 r. art. 27f nie dotyczą, a późniejsze nowelizacje (w tym poz. 1123, która
@@ -1048,7 +1050,7 @@
           confirms: [malzonkowie_przez_caly_rok]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (pozostali i samotnie wychowujący)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
-          article: art. 27f ust. 2 pkt 1 lit. b
+          article: art. 27f ust. 2 pkt 1 lit. a i b
           quote: "nie przekroczyły w roku podatkowym kwoty 112 000 zł, b) niepozostającego w związku małżeńskim, w tym również przez część roku podatkowego, nie przekroczyły w roku podatkowym kwoty 56 000 zł, za wyjątkiem podatnika samotnie wychowującego małoletnie dziecko wymienionego w art. 6 ust. 4c i 4g, do którego ma zastosowanie kwota dochodu określona w lit. a"
           confirms: [pozostali, samotnie_wychowujacy]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (jakie dochody)
@@ -1063,7 +1065,7 @@
           as_of: 2026-11-27
         - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (limity dochodów, to samo brzmienie od początku okresu)
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
-          article: art. 27f ust. 2 pkt 1
+          article: art. 27f ust. 2 pkt 1 lit. a i b
           quote: "nie przekroczyły w roku podatkowym kwoty 112 000 zł, b) niepozostającego w związku małżeńskim, w tym również przez część roku podatkowego, nie przekroczyły w roku podatkowym kwoty 56 000 zł, za wyjątkiem podatnika samotnie wychowującego małoletnie dziecko wymienionego w art. 6 ust. 4c i 4g, do którego ma zastosowanie kwota dochodu określona w lit. a"
           as_of: 2024-02-05
       verification: {checked_at: 2026-11-28}
@@ -1253,7 +1255,9 @@
         pozostałych (art. 13a ust. 1). Wpłaty odlicza się od dochodu na skali (art. 26 ust. 1 pkt 2b), od dochodu przy
         podatku liniowym (art. 30c ust. 2 pkt 3) i od przychodu na ryczałcie (art. 11 ust. 1 ustawy o ryczałcie),
         tylko w zeznaniu. Wpłaty małoletniego nie mogą przekroczyć jego dochodów z umowy o pracę w danym roku ani kwoty
-        limitu (art. 13a ust. 7 ustawy o IKE i IKZE).
+        z art. 13a ust. 1, czyli niższego limitu (art. 13a ust. 7 ustawy o IKE i IKZE). Limitów nie stosuje się do
+        przyjmowanych wypłat transferowych (art. 13a ust. 6), a przy IKZE w umowie ubezpieczenia na życie
+        z ubezpieczeniowym funduszem kapitałowym dotyczą części składki stanowiącej wpłatę na IKZE (art. 13a ust. 3).
       sources:
         - title: M.P. 2025 poz. 1156, obwieszczenie Ministra Rodziny, Pracy i Polityki Społecznej z 10 listopada 2025 r. (działalność)
           url: https://api.sejm.gov.pl/eli/acts/MP/2025/1156/text.pdf
@@ -1287,7 +1291,8 @@
         pozostali: 12039.60
       note: >-
         Kwoty z obwieszczenia ministra właściwego do spraw zabezpieczenia społecznego na rok 2027. Zasady jak
-        w poprzedniej wersji, także ograniczenie wpłat małoletniego (art. 13a ust. 7 ustawy o IKE i IKZE). Tekst jednolity ustawy o IKE i IKZE (Dz.U. 2026 poz. 91) nie ma późniejszych nowelizacji
+        w poprzedniej wersji: niższy limit dla wpłat małoletniego (art. 13a ust. 7), brak limitów dla wypłat transferowych
+        (ust. 6) i limit części składki przy ubezpieczeniowym funduszu kapitałowym (ust. 3 ustawy o IKE i IKZE). Tekst jednolity ustawy o IKE i IKZE (Dz.U. 2026 poz. 91) nie ma późniejszych nowelizacji
         art. 13a.
       sources:
         - title: M.P. 2026 poz. 1062, obwieszczenie Ministra Rodziny, Pracy i Polityki Społecznej z 27 października 2026 r. (działalność)
