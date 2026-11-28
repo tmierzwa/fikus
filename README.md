@@ -270,7 +270,7 @@ store.deadlines("przyklad_ryczalt", 2027, 1)                  # terminy miesiąc
 store.changes(date(2026, 11, 1))                              # wersje sprawdzone od dnia
 ```
 
-To interfejs wewnętrzny serwera; kształt wyników może się zmienić między wersjami, a zmiany opisuje lista zmian.
+Te cztery metody to wspierany interfejs biblioteki: kształt ich wyników zmienia się tylko w nowej wersji, z opisem w liście zmian. Pozostałe metody `Store` służą serwerowi i mogą się zmienić bez zapowiedzi.
 
 ## Dane
 
