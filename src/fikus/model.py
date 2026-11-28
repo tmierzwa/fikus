@@ -317,9 +317,10 @@ class Profile(BaseModel):
     tax_form: Literal["ryczalt", "liniowy", "skala"]
     vat: Literal["czynny_miesiecznie", "czynny_kwartalnie", "zwolniony"]
     zus: Literal["pelny", "preferencyjny", "maly_zus_plus", "ulga_na_start"]
+    zaliczki: Literal["miesieczne", "kwartalne"]    # sposób wpłacania zaliczek na podatek (PIT albo ryczałt)
 
     def as_dict(self) -> dict[str, str]:
-        return {"tax_form": self.tax_form, "vat": self.vat, "zus": self.zus}
+        return {"tax_form": self.tax_form, "vat": self.vat, "zus": self.zus, "zaliczki": self.zaliczki}
 
 
 def _profile_values() -> dict[str, tuple[str, ...]]:

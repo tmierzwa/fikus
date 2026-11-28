@@ -54,7 +54,7 @@ Serwer działa lokalnie przez stdio, tylko czyta dołączone dane i nie łączy 
 | Narzędzie | Co zwraca |
 | --- | --- |
 | `get_parameter(id, as_of)` | wartość albo zasadę obowiązującą danego dnia, ze źródłami i pewnością |
-| `list_profiles()` | profile przykładowe: forma opodatkowania, VAT, rodzaj ZUS |
+| `list_profiles()` | profile przykładowe: forma opodatkowania, VAT, rodzaj ZUS, zaliczki miesięczne albo kwartalne |
 | `list_parameters(profile, as_of)` | wszystkie parametry, które dotyczą profilu |
 | `deadlines(profile, year, month)` | reguły terminów, dni wolne i zasadę przesunięcia; datę liczy klient |
 | `get_schema(form, as_of)` | wersję schematu XSD deklaracji (JPK_V7M, JPK_V7K, JPK_PKPIR, JPK_EWP, PIT-36, PIT-36L, PIT-28) z adresem pliku XSD (`xsd_url`), schemat KEDU dokumentów ubezpieczeniowych ZUS (KEDU) albo wzór formularza (ZUS_DRA) |
