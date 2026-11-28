@@ -15,6 +15,13 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
   jednym kliknięciem; Pythona i zależności instaluje Claude Desktop przez uv. Manifest jest w `mcpb/`,
   a paczkę buduje `scripts/zbuduj_mcpb.py` z koła wydania.
 
+### Zmienione
+
+- Sam brak drugiego dokumentu nie wymaga otwartego pytania ani pytania do eksperta. Wersja ma wtedy niską pewność,
+  a odpowiedź pokazuje brakujący dowód (przy wartości złożonej i zasadzie w `confidence.unconfirmed_fields`).
+  Pytania P30, P65 i P66, które dotyczyły tylko braku drugiego dokumentu, są wycofane, a ich wpisy nie mają już
+  `open_issue` (decyzja z 28 listopada 2026 r.).
+
 ## [0.5.5] - 2026-11-28
 
 ### Dodane
