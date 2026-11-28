@@ -245,7 +245,7 @@
   unit: "% poniesionych kosztów kwalifikowanych (górna granica)"
   applies_to: {tax_form: [skala, liniowy]}
   versions:
-    - valid_from: 2026-01-01
+    - valid_from: 2024-01-01
       value:
         koszty_osobowe: 200
         pozostale_koszty: 100
@@ -256,8 +256,7 @@
         pkt 1 i 1a, a pozostałe koszty to koszty z ust. 2 pkt 2–5, ust. 2a i 3. Co obejmują te grupy, limit odliczenia
         do wysokości dochodu i to, że ulga nie dotyczy ryczałtu, opisuje zasada ulgi badawczo-rozwojowej. Tekst jednolity Dz.U. 2026 poz. 592
         uwzględnia stan prawny na 1 kwietnia 2026 r.; zmiany ustawy o PIT, które weszły w życie po 1 stycznia 2026 r., a przed 1 kwietnia 2026 r., zmieniają tylko art. 21 i 52zr. Z późniejszych nowelizacji tylko Dz.U. 2026 poz. 1542 zmienia
-        art. 26e, i to wyłącznie ust. 6 od 1 stycznia 2027 r.; ust. 1, 2 i 7 się nie zmieniają. Wcześniejszych wersji
-        nie wprowadzono.
+        art. 26e, i to wyłącznie ust. 6 od 1 stycznia 2027 r.; ust. 1, 2 i 7 się nie zmieniają. Data początku obowiązywania (2024-01-01) to data odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
@@ -274,6 +273,11 @@
           quote: "200% kosztów wynagrodzeń pracowników i osób zatrudnionych na podstawie umowy zlecenia i umowy o dzieło oraz składek od tych wynagrodzeń 100% pozostałych kosztów kwalifikowanych."
           confirms: [koszty_osobowe, pozostale_koszty]
           as_of: 2026-11-26
+        - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (ulga badawczo-rozwojowa, to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          article: art. 26e ust. 7 pkt 3
+          quote: "w przypadku pozostałych podatników – 100% kosztów, o których mowa w ust. 2 pkt 2–5, ust. 2a i 3, oraz 200% kosztów, o których mowa w ust. 2 pkt 1 i 1a"
+          as_of: 2024-02-05
       verification: {checked_at: 2026-11-28}
 
 - id: zasada.ulga_br

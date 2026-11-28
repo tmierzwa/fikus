@@ -987,7 +987,7 @@
   name: Miesięczne kwoty ulgi na dzieci odliczane od podatku według skali
   unit: PLN/miesiąc na dziecko
   versions:
-    - valid_from: 2026-01-01
+    - valid_from: 2024-01-01
       value:
         pierwsze_dziecko: 92.67
         drugie_dziecko: 92.67
@@ -999,7 +999,7 @@
         dochodów na skali także u podatnika, który działalność rozlicza podatkiem liniowym albo ryczałtem.
         Tekst jednolity Dz.U. 2026 poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r.; zmiany wchodzące w życie
         między 1 stycznia a 1 kwietnia 2026 r. art. 27f nie dotyczą, a późniejsze nowelizacje (w tym poz. 1123, która
-        odsyła do art. 27f ust. 1 w art. 21 ust. 1 pkt 67b i art. 22 ust. 1p) go nie zmieniają. Wcześniejszych wersji nie wprowadzono.
+        odsyła do art. 27f ust. 1 w art. 21 ust. 1 pkt 67b i art. 22 ust. 1p) go nie zmieniają. Data początku obowiązywania (2024-01-01) to data odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (jedno dziecko)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
@@ -1017,13 +1017,18 @@
           quote: "92,67 zł – na pierwsze dziecko (rocznie 1112,04 zł), 92,67 zł – na drugie dziecko (rocznie 1112,04 zł), 166,67 zł – na trzecie dziecko (rocznie 2000,04 zł), 225,00 zł – na czwarte i każde kolejne dziecko"
           confirms: [pierwsze_dziecko, drugie_dziecko, trzecie_dziecko, czwarte_i_kolejne_dziecko]
           as_of: 2026-11-27
+        - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (ulga na dzieci, to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          article: art. 27f ust. 2 pkt 3
+          quote: "92,67 zł odpowiednio na pierwsze i drugie dziecko, b) 166,67 zł na trzecie dziecko, c) 225 zł na czwarte i każde kolejne dziecko"
+          as_of: 2024-02-05
       verification: {checked_at: 2026-11-28}
 
 - id: ulga.dzieci.limit_dochodow
   name: Roczne limity dochodów dla ulgi na jedno małoletnie dziecko
   unit: PLN/rok
   versions:
-    - valid_from: 2026-01-01
+    - valid_from: 2024-01-01
       value:
         malzonkowie_przez_caly_rok: 112000
         samotnie_wychowujacy: 112000
@@ -1033,7 +1038,7 @@
         liczy się łączne dochody obojga; samotnie wychowujący dziecko (art. 6 ust. 4c i 4g) ma limit taki jak małżonkowie.
         Dochodami są dochody opodatkowane według art. 27, 30b i 30c, pomniejszone o składki z art. 26 ust. 1 pkt 2 i 2a
         oraz art. 30c ust. 2 pkt 2 (art. 27f ust. 2a). Limitów nie stosuje się przy dziecku z orzeczeniem albo decyzją
-        z art. 26 ust. 7d (art. 27f ust. 2e). Okres i nowelizacje jak przy ulga.dzieci.kwoty.
+        z art. 26 ust. 7d (art. 27f ust. 2e). Nowelizacje jak przy ulga.dzieci.kwoty. Data początku obowiązywania (2024-01-01) to data odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (małżonkowie)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
@@ -1055,6 +1060,11 @@
           quote: "112 000 zł - jeśli przez cały rok pozostajesz w związku małżeńskim; w tym przypadku bierzesz pod uwagę łączne dochody Twoje i Twojego męża lub Twojej żony, 112 000 zł - jeśli jesteś osobą samotnie wychowującą dziecko, 56 000 zł - jeśli nie pozostajesz w związku małżeńskim, w tym również przez część roku, a nie jesteś osobą samotnie wychowującą dziecko"
           confirms: [malzonkowie_przez_caly_rok, samotnie_wychowujacy, pozostali]
           as_of: 2026-11-27
+        - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (limity dochodów, to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          article: art. 27f ust. 2 pkt 1
+          quote: "nie przekroczyły w roku podatkowym kwoty 56 000 zł, za wyjątkiem podatnika samotnie wychowującego małoletnie dziecko wymienionego w art. 6 ust. 4c i 4g, do którego ma zastosowanie kwota dochodu określona w lit. a"
+          as_of: 2024-02-05
       verification: {checked_at: 2026-11-28}
 
 - id: ulga.termomodernizacja.limit
@@ -1169,7 +1179,7 @@
   unit: PLN
   applies_to: {tax_form: [ryczalt, skala]}
   versions:
-    - valid_from: 2026-01-01
+    - valid_from: 2024-01-01
       value:
         wyroby_chlonne_rocznie: 2280
         przewodnik_rocznie: 2280
@@ -1185,8 +1195,7 @@
         socjalnej z grudnia) nie jest tu podany. Odliczenie przysługuje na skali i na ryczałcie (art. 11 ust. 1
         ustawy o ryczałcie), przy podatku liniowym nie (art. 30c ust. 2 go nie wymienia). Tekst jednolity Dz.U. 2026
         poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r.; wcześniejsze w 2026 r. i późniejsze nowelizacje
-        (w tym poz. 1556, która zmienia tylko art. 21) art. 26 ust. 7a nie zmieniają. Wcześniejszych wersji nie
-        wprowadzono.
+        (w tym poz. 1556, która zmienia tylko art. 21) art. 26 ust. 7a nie zmieniają. Data początku obowiązywania (2024-01-01) to data odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (wyroby chłonne)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
@@ -1219,6 +1228,11 @@
           quote: "pieluchomajtki, pieluchy anatomiczne, chłonne majtki, podkłady, wkłady anatomiczne , nie więcej niż 2280 zł w roku podatkowym, opłacenie przewodników osób niewidomych I lub II grupy inwalidztwa oraz osób z niepełnosprawnością narządu ruchu zaliczonych do I grupy inwalidztwa , nie więcej niż 2280 zł w roku podatkowym, utrzymanie psa asystującego , o którym mowa w ustawie o rehabilitacji zawodowej, nie więcej niż 2280 zł w roku podatkowym, używanie samochodu osobowego , stanowiącego własność (współwłasność) osoby niepełnosprawnej lub podatnika mającego na utrzymaniu osobę niepełnosprawną albo dziecko niepełnosprawne, które nie ukończyło 16 roku życia, nie więcej niż 2280 zł w roku podatkowym, zakup leków , o których mowa w ustawie z dnia 6 września 2001 r. – Prawo farmaceutyczne– w wysokości stanowiącej różnicę pomiędzy faktycznie poniesionymi wydatkami w danym miesiącu a kwotą 100 zł"
           confirms: [wyroby_chlonne_rocznie, przewodnik_rocznie, pies_asystujacy_rocznie, samochod_rocznie, leki_kwota_miesieczna_nieodliczana]
           as_of: 2026-11-27
+        - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (ulga rehabilitacyjna, to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          article: art. 26 ust. 7a pkt 3a
+          quote: "pieluchomajtki, pieluchy anatomiczne, chłonne majtki, podkłady, wkłady anatomiczne, w kwocie nieprzekraczającej w roku podatkowym 2280 zł"
+          as_of: 2024-02-05
       verification: {checked_at: 2026-11-28}
 
 - id: ikze.limit_wplat
