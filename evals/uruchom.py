@@ -168,16 +168,18 @@ def _found(pat: str, text: str) -> bool:
 
 # --- Przebieg --------------------------------------------------------------------------------
 
-def run_task(task: dict, server: str, model: str, budget: float) -> dict:
+def run_task(task: dict, server: str, model: str, budget: float, plugin: str | None = None) -> dict:
     with tempfile.TemporaryDirectory(prefix="fikus-eval-") as tmp:
         cfg = Path(tmp) / "mcp.json"
         cfg.write_text(json.dumps({"mcpServers": {"fikus": {"command": server, "args": []}}}))
-        web = task["tools"] == "web"
+        tools = (WEB_TOOLS if task["tools"] == "web" else []) + (["Skill"] if plugin else [])
         cmd = ["claude", "-p", task["prompt"], "--output-format", "stream-json", "--verbose",
                "--model", model, "--mcp-config", str(cfg), "--strict-mcp-config",
-               "--tools", ",".join(WEB_TOOLS) if web else "",
-               "--allowedTools", ",".join(["mcp__fikus__*"] + (WEB_TOOLS if web else [])),
+               "--tools", ",".join(tools),
+               "--allowedTools", ",".join(["mcp__fikus__*"] + tools),
                "--no-session-persistence", "--setting-sources", "", "--max-budget-usd", str(budget)]
+        if plugin:      # skill z pluginu; serwer zostaje lokalny, bo --strict-mcp-config pomija .mcp.json pluginu
+            cmd += ["--plugin-dir", plugin]
         start = time.monotonic()
         try:
             proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=600)
@@ -262,6 +264,7 @@ def totals(rows: list[dict]) -> dict:
         "najwiekszy_wynik": max(r["max_result_chars"] for r in rows),
         "tokeny_wejscia_srednio": round(sum(r["input_tokens"] for r in rows) / n),
         "koszt_usd": round(sum(r["cost"] for r in rows), 2),
+        "uzycie_skilla": sum("Skill" in r["tools_used"] for r in rows),
     }
 
 
@@ -284,6 +287,8 @@ def main() -> int:
     ap.add_argument("--rownolegle", type=int, default=4)
     ap.add_argument("--powtorzenia", type=int, default=1)
     ap.add_argument("--budzet-zadania", type=float, default=0.6, help="limit kosztu jednego przebiegu w USD")
+    ap.add_argument("--plugin", nargs="?", const=str(ROOT / "plugin"), metavar="KATALOG",
+                    help="wczytaj plugin ze skillem (domyślnie plugin/) i daj agentowi narzędzie Skill")
     ap.add_argument("--zapisz", action="store_true", help="dopisz wiersz do evals/wyniki.md")
     ap.add_argument("--ocen-ponownie", metavar="PLIK", help="oceń zapisany przebieg z .cache/evale/ "
                     "według obecnych oczekiwań, bez uruchamiania agenta")
@@ -307,7 +312,7 @@ def main() -> int:
         return 2
     jobs = [t for t in tasks for _ in range(args.powtorzenia)]
     with ThreadPoolExecutor(args.rownolegle) as pool:
-        runs = list(pool.map(lambda t: run_task(t, args.serwer, args.model, args.budzet_zadania), jobs))
+        runs = list(pool.map(lambda t: run_task(t, args.serwer, args.model, args.budzet_zadania, args.plugin), jobs))
     label = args.etykieta if args.powtorzenia == 1 else f"{args.etykieta} (×{args.powtorzenia})"
     return report(jobs, runs, args, label)
 

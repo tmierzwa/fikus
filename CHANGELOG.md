@@ -8,6 +8,9 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Dodane
 
+- Plugin Claude Code (`plugin/`, marketplace w `.claude-plugin/`): serwer uruchamiany przez `uvx` w wersji
+  pluginu i skill `parametry-jdg` ze sposobem pracy z narzędziami (kolejność wywołań, pewność, brak wartości,
+  granice porad). Instalacja: `/plugin marketplace add tmierzwa/fikus`, potem `/plugin install fikus@fikus`.
 - `get_history(id, start, end)`: wszystkie wersje parametru, które obowiązują w okresie (np. w roku rozliczenia),
   na poziomie summary, standard albo full, stronami.
 - `deadlines` bez miesiąca podaje terminy całego roku: każda wersja reguły raz, z listą miesięcy (`months`),

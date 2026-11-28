@@ -26,7 +26,17 @@ Serwer niczego nie liczy: zasady obliczeń opisuje krokami z podstawą prawną, 
 
 Potrzebny jest [uv](https://docs.astral.sh/uv/).
 
-Claude Code:
+Claude Code, plugin z serwerem i skillem `parametry-jdg`, który mówi agentowi, jak korzystać z narzędzi:
+
+```bash
+claude plugin marketplace add tmierzwa/fikus
+```
+
+```bash
+claude plugin install fikus@fikus
+```
+
+Claude Code, sam serwer:
 
 ```bash
 claude mcp add fikus -- uvx fikus@latest

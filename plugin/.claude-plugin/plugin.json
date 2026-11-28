@@ -1,0 +1,13 @@
+{
+  "name": "fikus",
+  "version": "0.5.5",
+  "description": "Parametry przepisów dla JDG w Polsce ze źródłami i poziomem pewności (serwer MCP) oraz skill, który mówi agentowi, jak z nich korzystać.",
+  "author": {
+    "name": "Autorzy projektu Fikus",
+    "url": "https://github.com/tmierzwa/fikus"
+  },
+  "homepage": "https://github.com/tmierzwa/fikus",
+  "repository": "https://github.com/tmierzwa/fikus",
+  "license": "Apache-2.0",
+  "keywords": ["jdg", "podatki", "zus", "vat", "pit", "ryczałt", "jpk", "polska"]
+}
