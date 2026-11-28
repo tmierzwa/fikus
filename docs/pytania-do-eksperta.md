@@ -272,7 +272,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - ZUS (wyjaśnienie „Ulga na start, preferencyjna podstawa, działalność nieewidencjonowana”,
   https://www.zus.pl/-/ulga-na-start-preferencyjna-podstawa-dzialalnosc-nieewidencjonowana-jakie-sa-warunki-uprawnienia-i-skutk-1)
   i biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00285): jeżeli działalność zaczyna się w trakcie miesiąca,
-  okres ulgi liczy się od kolejnego miesiąca kalendarzowego.
+  okres ulgi liczy się od kolejnego miesiąca kalendarzowego. Według tej samej strony ZUS przy rozpoczęciu pierwszego dnia
+  miesiąca ten miesiąc jest pierwszym z 6, a zawieszenie działalności w czasie ulgi jej nie przedłuża; krok 3 podaje to
+  z oznaczeniem „(ZUS)”.
 - Wyrok SN z 27 kwietnia 2023 r., III USKP 34/22 (znany z omówienia w „Rachunkowości”,
   https://rachunkowosc.com.pl/jak-zus-liczy-miesiace-przy-uldze-na-start; pełnego tekstu nie udało się pobrać ze strony SN):
   60 miesięcy przerwy z art. 18 ust. 1 Prawa przedsiębiorców to nie miesiące kalendarzowe, bo przepis, inaczej niż art. 18a
@@ -317,8 +319,12 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   i wyrejestrowaniu ponowne zgłoszenie przekazano po terminie z datą obowiązku od 1 stycznia: brak prawa do ulgi „od stycznia 2026 r.
   do końca roku kalendarzowego” (także w lutym, za który wcześniej zgłoszono się w terminie); ostatni krok też to podaje. biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00284): bez dokumentów w terminie z ulgi nie można
   skorzystać przez cały rok.
+- ZUS (ta sama informacja, przykład 6): przedsiębiorca zgłoszony w terminie od 1 lutego zawiesza działalność od 1 marca,
+  wznawia ją od 1 czerwca, a zgłoszenie przekazuje 15 czerwca. „Ponieważ Pan Jan robi to w tym samym roku kalendarzowym
+  co zgłoszenie od 1 lutego, Pan Jan ma prawo do ulgi także po wznowieniu działalności o ile nie wykorzystał jeszcze
+  limitu 36 miesięcy.” Według ZUS nie każde zgłoszenie po terminie oznacza więc rezygnację z ulgi.
 - Pytanie 1: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus,
-  i od którego miesiąca do końca roku kalendarzowego?
+  kiedy go nie wyłącza (jak w przykładzie 6 ZUS) i od którego miesiąca do końca roku kalendarzowego?
 - Art. 112a ustawy o systemie ubezpieczeń społecznych i art. 38 ustawy z 21 maja 2025 r. (Dz.U. 2025 poz. 769) zachowują
   prawo do dodatkowych 12 miesięcy według dotychczasowego art. 18c. ZUS pisze ogólnie, że niewykorzystane miesiące
   „możesz wykorzystać te miesiące po 2025 r.”, a termin „najwcześniej w 2029 r., tj. po upływie 36 miesięcy korzystania
