@@ -179,6 +179,41 @@ class Store:
             out = [{k: v for k, v in c.items() if k != "value"} for c in out]
         return out
 
+    def deadlines_year(self, prof: dict | None, year: int, partial: bool = False) -> dict:
+        """Terminy całego roku miesiąc po miesiącu, dni wolne roku i wersje zasady przesunięcia w tym roku."""
+        months = [self.deadlines_for(prof, year, m, partial) for m in range(1, 13)]
+        start, end = date(year, 1, 1), date(year, 12, 31)
+        shift = self.params["zasada.przesuniecie_terminu"]
+        later = [v for v in shift.versions if start < v.valid_from <= end]
+        return {"year": year, "month": None, "deadlines": self._group_months(m["deadlines"] for m in months),
+                "non_working_days": [h for m in months for h in m["non_working_days"]],
+                "calendar_found": all(m["calendar_found"] for m in months),
+                "shift_rule": months[0]["shift_rule"],
+                "shift_rule_changes": [self.get(shift.id, v.valid_from) for v in later]}
+
+    @staticmethod
+    def _group_months(per_month) -> list[dict]:
+        """Ta sama wersja reguły z kolejnych miesięcy staje się jednym wpisem z listą miesięcy."""
+        grouped: dict[tuple, dict] = {}
+        for rules in per_month:
+            for r in rules:
+                key = (r["id"], r["valid_from"])
+                if key in grouped:
+                    grouped[key]["months"] += r["months"]
+                else:
+                    grouped[key] = r | {"months": list(r["months"])}
+        return list(grouped.values())
+
+    def history(self, pid: str, start: date, end: date | None, detail: str = "summary") -> list[dict]:
+        """Wersje parametru, które obowiązują choćby jeden dzień w okresie od start do end (None: bez końca)."""
+        p = self.params[pid]
+        out = []
+        for v in p.versions:
+            if (end is not None and v.valid_from > end) or (v.valid_to is not None and v.valid_to < start):
+                continue
+            out.append(self.view(pid, v.valid_from, detail))
+        return out
+
     def resolve_profile(self, profile_id: str | None, fields: dict[str, str | None]) -> tuple[dict | None, bool]:
         """Profil z identyfikatora albo z pól (także części z nich). Zwraca pola i to, czy profil jest częściowy."""
         given = {k: v for k, v in fields.items() if v is not None}
@@ -242,6 +277,8 @@ class Store:
                               "valid_to": str(v.valid_to) if v.valid_to else None,
                               "sources": [s.model_dump(mode="json", exclude_none=True) for s in v.sources],
                               "confidence": v.confidence()["level"]})
+        for r in rules:
+            r["months"] = [month]
         cal = self.params["kalendarz.dni_wolne"].at(d)
         holidays = [str(x) for x in (cal.value if cal else []) if str(x).startswith(f"{year}-{month:02d}")]
         return {"year": year, "month": month, "deadlines": rules,
