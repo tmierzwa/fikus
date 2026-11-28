@@ -38,6 +38,7 @@
         - title: Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (stawka 5%)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
           quote: "Dla towarów i usług wymienionych w załączniku nr 10 do ustawy, innych niż klasyfikowane według Polskiej Klasyfikacji Wyrobów i Usług w grupowaniu usługi związane z wyżywieniem (PKWiU 56), stawka podatku wynosi 5 %"
+          confirms: [obnizona_5]
           article: art. 41 ust. 2a
         - title: Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (okres podwyższonych stawek)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
@@ -46,10 +47,12 @@
         - title: Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (23% w okresie z art. 146ef)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
           quote: "stawka podatku, o której mowa w art. 41 ust. 1 i 13, art. 109 ust. 2, art. 110, art. 120 ust. 3a i art. 138i ust. 4, wynosi 23 %"
+          confirms: [podstawowa]
           article: art. 146ef ust. 1 pkt 1
         - title: Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (8% w okresie z art. 146ef)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
           quote: "stawka podatku, o której mowa w art. 41 ust. 2, art. 120 ust. 2 i 3 oraz tytule załącznika nr 3 do ustawy, wynosi 8 %"
+          confirms: [obnizona_8]
           article: art. 146ef ust. 1 pkt 2
         - title: Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (ogłoszenie końca okresu)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
@@ -64,13 +67,15 @@
           url: https://www.podatki.gov.pl/podatki-firmowe/vat/stawki-i-limity
           kind: control
           quote: "Podstawowa stawka podatku VAT wynosi 22% (od 1 stycznia 2011 r. - stawka ta wynosi 23%) . Stawki obniżone 5% i 7% (obecnie 8%)"
+          confirms: [podstawowa, obnizona_8, obnizona_5]
           as_of: 2026-11-26
         - title: biznes.gov.pl, Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (podaje 23%, 8% i 5%)
           url: https://www.biznes.gov.pl/pl/portal/00232
           kind: control
           quote: "23% – tyle wynosi podstawowa stawka podatku od towarów i usług 8% – stawka obniżona, dotyczy m.in. budownictwa objętego społecznym programem mieszkaniowym, niektórych usług związanych z kulturą, sportem, rekreacją 5% – stawka obniżona, obejmuje m.in. podstawowe produkty żywnościowe (np. pieczywo, nabiał), niektóre artykuły dla niemowląt, książki i e-booki"
+          confirms: [podstawowa, obnizona_8, obnizona_5]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+      verification: {checked_at: 2026-11-28}
 
 - id: vat.limit_zwolnienia
   name: Limit wartości sprzedaży dla zwolnienia podmiotowego z VAT
