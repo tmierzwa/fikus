@@ -46,6 +46,11 @@ Fikus to serwer MCP z parametrami przepisów dla JDG. To samodzielny projekt spo
 - Nowelizacja, która zmienia wartość, termin albo zasadę, to nowa wersja parametru (skill `dodaj-parametr`).
 - Nowelizacja, która nie dotyka naszych parametrów, to wpis w `data/zmiany_sprawdzone.yaml`: identyfikator ELI aktu, data przejrzenia i notatka z dokładną listą zmienianych artykułów. Pole `for` dodajesz, gdy nowelizacja zmienia kilka aktów, a wpis dotyczy tylko jednego. Listę artykułów sprawdza `weryfikator-zrodel`.
 
+## Evale
+
+- Zmianę w narzędziach, ich opisach albo instrukcjach serwera sprawdzasz evalami ([`evals/README.md`](evals/README.md)): przebieg przed zmianą i po niej, z wierszem w `evals/wyniki.md`. Przebieg kosztuje, więc uruchamiasz go tylko za zgodą opiekuna i w ustalonym budżecie.
+- Zadanie to pytanie użytkownika bez wzmianki o Fikusie i bez danych podatnika, z oczekiwaniem, które da się sprawdzić automatycznie.
+
 ## Git i pull requesty
 
 - Każda zmiana powstaje na osobnej gałęzi wyprowadzonej z `origin/main` (najpierw `git fetch`). Przy pracy równoległej używasz osobnego worktree, nie przełączasz gałęzi we wspólnej kopii.

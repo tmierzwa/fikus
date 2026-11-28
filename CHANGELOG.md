@@ -8,6 +8,9 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Dodane
 
+- Evale w `evals/`: zadania dla agentów (pytania o rozliczanie JDG bez wzmianki o Fikusie) i skrypt
+  `evals/uruchom.py`, który zadaje je agentowi Claude Code z serwerem Fikusa i sprawdza odpowiedzi.
+  Wyniki przebiegów są w `evals/wyniki.md` (decyzja z 28 listopada 2026 r.).
 - Paczka MCPB dla Claude Desktop (`fikus-X.Y.Z.mcpb`) w każdym wydaniu na GitHubie. Instaluje się ją
   jednym kliknięciem; Pythona i zależności instaluje Claude Desktop przez uv. Manifest jest w `mcpb/`,
   a paczkę buduje `scripts/zbuduj_mcpb.py` z koła wydania.
