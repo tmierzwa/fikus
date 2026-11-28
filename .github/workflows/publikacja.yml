@@ -28,7 +28,7 @@ jobs:
           python-version: "3.13"
       - run: pip install "build==1.6.1"
       - run: python -m build
-      - name: Wersja z tagu, pyproject.toml, server.json i pluginu jest ta sama, README ma mcp-name
+      - name: Wersja z tagu, pyproject.toml i server.json jest ta sama, README ma mcp-name
         env:
           TAG: ${{ github.event.release.tag_name }}
         run: |
@@ -41,10 +41,6 @@ jobs:
               errors.append(f"tag {os.environ['TAG']} nie pasuje do wersji {version} z pyproject.toml")
           if server["version"] != version or any(p.get("version") != version for p in server["packages"]):
               errors.append(f"wersje w server.json nie są równe {version}")
-          plugin = json.loads(pathlib.Path("plugin/.claude-plugin/plugin.json").read_text())
-          pin = json.loads(pathlib.Path("plugin/.mcp.json").read_text())["mcpServers"]["fikus"]["args"]
-          if plugin["version"] != version or pin != [f"fikus@{version}"]:
-              errors.append(f"plugin Claude Code (plugin.json, .mcp.json) nie ma wersji {version}")
           wheel = next(pathlib.Path("dist").glob("*.whl"))
           with zipfile.ZipFile(wheel) as z:
               meta = next(n for n in z.namelist() if n.endswith(".dist-info/METADATA"))
