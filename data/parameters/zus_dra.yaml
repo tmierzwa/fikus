@@ -396,7 +396,7 @@
           quote: "3 – dla deklaracji składanych do 15. dnia następnego miesiąca za miesiąc poprzedni (dotyczy płatników składek posiadających osobowość prawną), 6 – dla deklaracji składanych do 20. dnia następnego miesiąca za miesiąc poprzedni (dotyczy pozostałych płatników składek)."
           confirms: [osobowosc_prawna, pozostali_platnicy]
           as_of: 2026-05-01
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: zus.kod.tytul_ubezpieczenia
   name: Kod tytułu ubezpieczenia osoby prowadzącej działalność (ZUS DRA, blok X, pole 01)
