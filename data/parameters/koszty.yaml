@@ -160,7 +160,7 @@
           quote: "Wówczas odliczysz 20% wydatków na jego użytkowanie."
           confirms: [prywatny_koszt_procent]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: amortyzacja.srodek_niskocenny.limit
   name: Wartość początkowa, do której nie musisz amortyzować składnika majątku
