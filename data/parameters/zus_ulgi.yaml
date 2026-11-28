@@ -242,7 +242,7 @@
           - text: Ulgi nie stosuje się do przedsiębiorcy, który spełnia warunki z art. 5a ustawy o ubezpieczeniu społecznym rolników.
             uses: []
             basis: art. 18 ust. 3 ustawy – Prawo przedsiębiorców
-          - text: Przez okres ulgi, liczony od dnia podjęcia działalności, nie podlegasz obowiązkowym ubezpieczeniom społecznym. Gdy działalność zaczyna się w trakcie miesiąca, okres ulgi liczysz od kolejnego miesiąca kalendarzowego (ZUS). Ustawa mówi o okresie 6 miesięcy „od dnia podjęcia działalności”, a Sąd Najwyższy według omówienia wyroku (pełnego tekstu nie pobrano) podobne sformułowanie w tym samym przepisie (okres 60 miesięcy przerwy) czyta nie jako miesiące kalendarzowe; czy tak samo liczy się 6 miesięcy ulgi, jest niewyjaśnione (otwarte pytanie do eksperta).
+          - text: Przez okres ulgi, liczony od dnia podjęcia działalności, nie podlegasz obowiązkowym ubezpieczeniom społecznym. Gdy działalność zaczyna się w trakcie miesiąca, okres ulgi liczysz od kolejnego miesiąca kalendarzowego (ZUS). Ustawa mówi o okresie 6 miesięcy „od dnia podjęcia działalności” i nie dodaje słowa „kalendarzowych”; czy okres ulgi liczy się w miesiącach kalendarzowych, jak podaje ZUS, jest niewyjaśnione (otwarte pytanie do eksperta).
             uses: [zus.ulga_na_start.okres]
             basis: art. 18 ust. 1 ustawy – Prawo przedsiębiorców
           - text: Ulga nie obejmuje ubezpieczenia zdrowotnego. W okresie ulgi podlegasz obowiązkowo ubezpieczeniu zdrowotnemu, chyba że zawiesiłeś wykonywanie działalności gospodarczej na podstawie Prawa przedsiębiorców.
@@ -259,8 +259,8 @@
         Tekst jednolity Prawa przedsiębiorców (Dz.U. 2026 poz. 1484) potwierdza brzmienie art. 18 według stanu prawnego na
         28 października 2026 r.; późniejsza nowelizacja (Dz.U. 2026 poz. 1542, art. 19) zmienia w nim tylko art. 47. Brzmienie art. 18aa
         potwierdza tekst jednolity ustawy o systemie ubezpieczeń społecznych (stan prawny na 4 października 2026 r.), a art. 66
-        tekst jednolity ustawy o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461). Wyrok SN z 27 kwietnia 2023 r.,
-        III USKP 34/22, dotyczy okresu 60 miesięcy przerwy z art. 18 ust. 1. Korekta z 28 listopada 2026 r.: zmienione kroki 3, 5 i 6.
+        tekst jednolity ustawy o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461).
+        Korekta z 28 listopada 2026 r.: zmienione kroki 3, 5 i 6.
       sources:
         - title: Dz.U. 2026 poz. 1484, tekst jednolity ustawy – Prawo przedsiębiorców (warunki i okres)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1484/text.pdf
@@ -303,6 +303,5 @@
         open_issue: >-
           Art. 18 ust. 1 Prawa przedsiębiorców mówi o „okresie 6 miesięcy od dnia podjęcia działalności gospodarczej”. ZUS
           podaje, że przy rozpoczęciu działalności w trakcie miesiąca okres ulgi liczy się od kolejnego miesiąca kalendarzowego.
-          Wyrok SN III USKP 34/22 (znany z omówienia, bez pełnego tekstu) dotyczy innego okresu z tego samego przepisu (60 miesięcy przerwy) i liczy go nie jako
-          miesiące kalendarzowe; daje to tylko argument z analogii, a przepis o 6 miesiącach wymaga wykładni. Od sposobu liczenia okresu ulgi zależy też początek 24 miesięcy podstawy preferencyjnej po jej
+          Przepis nie dodaje słowa „kalendarzowych” i wymaga wykładni. Od sposobu liczenia okresu ulgi zależy też początek 24 miesięcy podstawy preferencyjnej po jej
           upływie (art. 18aa ust. 3 ustawy o systemie ubezpieczeń społecznych). Pytanie do eksperta: docs/pytania-do-eksperta.md, P9.
