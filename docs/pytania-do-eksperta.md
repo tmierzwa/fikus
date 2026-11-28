@@ -263,7 +263,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P9. Ulga na start: jak liczyć 6 miesięcy ulgi i następne 24 miesiące podstawy preferencyjnej
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/95
-- Wpis: `zasada.ulga_na_start` (od 2026-01-01), kroki 3, 5 i 6. Wartość `zus.ulga_na_start.okres` (6 miesięcy) od 2026-11-27
+- Wpis: `zasada.ulga_na_start` (od 2026-01-01), kroki 3 i 6. Wartość `zus.ulga_na_start.okres` (6 miesięcy) od 2026-11-27
   nie ma tego pytania: podaje tylko liczbę miesięcy i odsyła do zasady (rozdzielenie wartości i sposobu stosowania).
 - Zgłoszone: 2026-11-26. Zawężone: 2026-11-28 (kroki 3, 5 i 6 podają teraz sposób liczenia ZUS, z oznaczeniem „(ZUS)”;
   pytanie o miesiąc objęcia ubezpieczeniami przy 24 miesiącach rozstrzyga wyjaśnienie ZUS z 2018 r.).
@@ -278,8 +278,10 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   60 miesięcy przerwy z art. 18 ust. 1 Prawa przedsiębiorców to nie miesiące kalendarzowe, bo przepis, inaczej niż art. 18a
   ustawy o systemie ubezpieczeń społecznych, nie dodaje słowa „kalendarzowych”; okres liczy się według art. 57 Kpa.
   Wyrok dotyczy okresu przerwy, ale ten sam przepis mówi o „okresie 6 miesięcy” bez słowa „kalendarzowych”.
-- Pytanie: czy przy wyroku III USKP 34/22 okres 6 miesięcy z art. 18 ust. 1 liczy się w miesiącach kalendarzowych
-  od miesiąca następującego po podjęciu działalności, jak podaje ZUS, czy od dnia podjęcia działalności według art. 57 Kpa?
+  To argument z analogii: żadne ze sprawdzonych źródeł urzędowych nie liczy 6 miesięcy ulgi inaczej niż ZUS.
+- Pytanie: czy przy wyroku III USKP 34/22 okres 6 miesięcy z art. 18 ust. 1 liczy się w miesiącach kalendarzowych,
+  jak podaje ZUS (przy rozpoczęciu działalności w trakcie miesiąca od kolejnego miesiąca, a przy rozpoczęciu pierwszego
+  dnia miesiąca od tego miesiąca), czy od dnia podjęcia działalności według art. 57 Kpa?
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 18aa ust. 1 i 3: okres 24 miesięcy kalendarzowych
   podstawy preferencyjnej liczy się „od dnia objęcia ubezpieczeniami”. ZUS w bieżącym wyjaśnieniu komórek merytorycznych
   „Zmiany w ubezpieczeniach wprowadzone przez »Konstytucję biznesu«” (12 kwietnia 2018 r.,
@@ -308,9 +310,12 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 36 ust. 4b i 14a: zgłoszenie do ubezpieczeń
   (albo wyrejestrowanie i ponowne zgłoszenie przy zmianie tytułu ubezpieczenia) do końca stycznia, a w innych
   przypadkach w ciągu 7 dni. Przepisy nie mówią, co oznacza zgłoszenie po terminie.
-- ZUS (ta sama informacja): bez zgłoszenia w terminie „Zakład uzna, że zrezygnowałeś z ulgi »mały ZUS plus«”. Ostatni
-  krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje przepisu ani miesiąca, od którego działa rezygnacja;
-  okres do końca roku wynika tylko z przykładu ZUS dla obowiązku powstałego 1 stycznia. biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00284): bez dokumentów w terminie z ulgi nie można
+- ZUS (ta sama informacja): bez zgłoszenia w terminie albo przy zgłoszeniu z innym kodem tytułu ubezpieczenia właściwym dla osób prowadzących
+  działalność niż kod ulgi (zaczynający się od 05 90 albo 05 92) „Zakład
+  uzna, że zrezygnowałeś z ulgi »mały ZUS plus«”. Ostatni krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje
+  przepisu. Miesiąc, od którego działa skutek, podaje tylko w przykładzie 5, w którym po zgłoszeniu w terminie
+  i wyrejestrowaniu ponowne zgłoszenie przekazano po terminie z datą obowiązku od 1 stycznia: brak prawa do ulgi „od stycznia 2026 r.
+  do końca roku kalendarzowego” (także w lutym, za który wcześniej zgłoszono się w terminie); ostatni krok też to podaje. biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00284): bez dokumentów w terminie z ulgi nie można
   skorzystać przez cały rok.
 - Pytanie 1: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus,
   i od którego miesiąca do końca roku kalendarzowego?
@@ -701,38 +706,6 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Ponowne wyszukiwanie 2026-11-28: CBOSA, zapytanie zryczałtowanym „art. 11a” kurs walut przychód; w 10 sprawdzonych
   orzeczeniach nie znaleziono takiego, które stosuje art. 11a ustawy o PIT na ryczałcie.
 
-## P39. Deklaracja ZUS DRA za miesiąc, w którym działalność zawieszono w trakcie miesiąca
-
-- Dyskusja: https://github.com/tmierzwa/fikus/discussions/110
-- Wpis: `zasada.dra_obowiazek` (od 2024-11-01), krok o zawieszeniu działalności.
-- Zgłoszone: 2026-11-26.
-- Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 36a ust. 3: „Za okres zawieszenia wykonywania
-  działalności gospodarczej przedsiębiorca będący płatnikiem składek wyłącznie za siebie nie ma obowiązku składania
-  deklaracji rozliczeniowej”. Art. 36a ust. 2: obowiązek ubezpieczeń społecznych ustaje od dnia rozpoczęcia zawieszenia
-  do dnia poprzedzającego wznowienie. Art. 46 ust. 1 i art. 47 ust. 1 każą rozliczać składki i przesyłać deklarację
-  za każdy miesiąc kalendarzowy.
-- Materiał (portal, nie rozstrzyga): biznes.gov.pl, „Jak składać deklaracje i raporty ZUS”
-  (https://www.biznes.gov.pl/pl/portal/00287): „Co do zasady deklaracje ZUS DRA i raporty imienne: ZUS RCA i ZUS RSA
-  składasz co miesiąc. Dotyczy to cię, jeżeli: […] zawieszasz lub wznawiasz działalność gospodarczą.” Ta sama strona:
-  „Jeśli wznawiasz działalność w trakcie miesiąca, deklarację ZUS DRA
-  składasz za niepełny okres rozliczeniowy i drugą - za kolejny pełny miesiąc.” Strona nie opisuje zawieszenia
-  od połowy miesiąca ani składki zdrowotnej za taki miesiąc.
-- Pytanie: czy płatnik składek wyłącznie za siebie, który zawiesza działalność od dnia innego niż pierwszy dzień miesiąca,
-  składa deklarację rozliczeniową za ten miesiąc za dni przed zawieszeniem? Jak wykazuje w niej składkę zdrowotną
-  za ten miesiąc?
-- Dalsze źródła sprawdzone 2026-11-27, bez rozstrzygnięcia:
-  - Poradnik ZUS „ABC płatnika składek – jednoosobowa działalność gospodarcza” (kwiecień 2026,
-    https://www.zus.pl/documents/10182/167561/ABC_platnika_skladek_skladki_na_ubezpieczenia_wlasne.pdf/cd145d00-c406-48b9-991a-4a427769282a):
-    „Składki rozliczaj i opłacaj za każdy miesiąc, w którym jako płatnik byłeś zgłoszony do ubezpieczeń przez przynajmniej
-    jeden dzień.” O składce zdrowotnej: „Nawet jeśli wykonywałeś działalność gospodarczą przez część miesiąca (…) składka
-    na to ubezpieczenie nie zmniejsza się proporcjonalnie.” Rozdział o zawieszeniu mówi tylko o wyrejestrowaniu i nie omawia
-    deklaracji za miesiąc rozpoczęcia zawieszenia.
-  - Ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 2: „Składka jest miesięczna i niepodzielna, z zastrzeżeniem
-    art. 79a oraz art. 81 ust. 2 i 2e.” Przepis nie wymienia zawieszenia.
-- Ponowne wyszukiwanie 2026-11-28: Zielona Linia (portal, źródło kontrolne): przy zawieszeniu nie składa się deklaracji,
-  „wyjątek stanowi jedynie miesiąc, w trakcie którego doszło do zawieszenia”; o składce zdrowotnej za ten miesiąc nic
-  nie ma.
-
 ## P40. Wzór ZUS DRA dla deklaracji za kwiecień 2026 r. złożonej przed 1 maja 2026 r.
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/111
@@ -1038,6 +1011,46 @@ Numerów pytań nie używamy ponownie, także po rozstrzygnięciu pytania. Numer
 Pytania rozstrzygnięte zostają tu z opisem źródeł, które je rozstrzygnęły. Częściowo rozstrzygnięte
 pytanie P19 jest wyżej, bo część jego pytań jest nadal otwarta.
 Pytania wycofane (bez rozstrzygnięcia, bo nie były pytaniami do eksperta) mają dopisek „wycofane”.
+
+### P39. Deklaracja ZUS DRA za miesiąc, w którym działalność zawieszono w trakcie miesiąca (rozstrzygnięte 2026-11-28, bez eksperta)
+
+- Dyskusja: https://github.com/tmierzwa/fikus/discussions/110
+- Wpis: `zasada.dra_obowiazek` (od 2024-11-01), krok o zawieszeniu działalności.
+- Zgłoszone: 2026-11-26.
+- Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 36a ust. 3: „Za okres zawieszenia wykonywania
+  działalności gospodarczej przedsiębiorca będący płatnikiem składek wyłącznie za siebie nie ma obowiązku składania
+  deklaracji rozliczeniowej”. Art. 36a ust. 2: obowiązek ubezpieczeń społecznych ustaje od dnia rozpoczęcia zawieszenia
+  do dnia poprzedzającego wznowienie. Art. 46 ust. 1 i art. 47 ust. 1 każą rozliczać składki i przesyłać deklarację
+  za każdy miesiąc kalendarzowy.
+- Materiał (portal, nie rozstrzyga): biznes.gov.pl, „Jak składać deklaracje i raporty ZUS”
+  (https://www.biznes.gov.pl/pl/portal/00287): „Co do zasady deklaracje ZUS DRA i raporty imienne: ZUS RCA i ZUS RSA
+  składasz co miesiąc. Dotyczy to cię, jeżeli: […] zawieszasz lub wznawiasz działalność gospodarczą.” Ta sama strona:
+  „Jeśli wznawiasz działalność w trakcie miesiąca, deklarację ZUS DRA
+  składasz za niepełny okres rozliczeniowy i drugą - za kolejny pełny miesiąc.” Strona nie opisuje zawieszenia
+  od połowy miesiąca ani składki zdrowotnej za taki miesiąc.
+- Pytanie: czy płatnik składek wyłącznie za siebie, który zawiesza działalność od dnia innego niż pierwszy dzień miesiąca,
+  składa deklarację rozliczeniową za ten miesiąc za dni przed zawieszeniem? Jak wykazuje w niej składkę zdrowotną
+  za ten miesiąc?
+- Dalsze źródła sprawdzone 2026-11-27, bez rozstrzygnięcia:
+  - Poradnik ZUS „ABC płatnika składek – jednoosobowa działalność gospodarcza” (kwiecień 2026,
+    https://www.zus.pl/documents/10182/167561/ABC_platnika_skladek_skladki_na_ubezpieczenia_wlasne.pdf/cd145d00-c406-48b9-991a-4a427769282a):
+    „Składki rozliczaj i opłacaj za każdy miesiąc, w którym jako płatnik byłeś zgłoszony do ubezpieczeń przez przynajmniej
+    jeden dzień.” O składce zdrowotnej: „Nawet jeśli wykonywałeś działalność gospodarczą przez część miesiąca (…) składka
+    na to ubezpieczenie nie zmniejsza się proporcjonalnie.” Rozdział o zawieszeniu mówi tylko o wyrejestrowaniu i nie omawia
+    deklaracji za miesiąc rozpoczęcia zawieszenia.
+  - Ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 2: „Składka jest miesięczna i niepodzielna, z zastrzeżeniem
+    art. 79a oraz art. 81 ust. 2 i 2e.” Przepis nie wymienia zawieszenia.
+- Ponowne wyszukiwanie 2026-11-28: Zielona Linia (portal, źródło kontrolne): przy zawieszeniu nie składa się deklaracji,
+  „wyjątek stanowi jedynie miesiąc, w trakcie którego doszło do zawieszenia”; o składce zdrowotnej za ten miesiąc nic
+  nie ma.
+- Rozstrzygnięte 2026-11-28 źródłami ZUS: poradnik „Ogólne zasady wypełniania i korygowania dokumentów ubezpieczeniowych”
+  (sierpień 2023 r., https://www.zus.pl/documents/10182/167567/Ogolne_dok_ubezp.pdf): „Jeśli wykreślasz lub zawieszasz
+  działalność w trakcie miesiąca, jako płatnik składek złóż za ten miesiąc deklarację rozliczeniową ZUS DRA.”; poradnik
+  „ABC płatnika składek – jednoosobowa działalność gospodarcza” (kwiecień 2026 r.): składkę zdrowotną „musisz zawsze
+  opłacić w pełnej wysokości za cały miesiąc”, także gdy działalność trwała przez część miesiąca. Krok zasady
+  `zasada.dra_obowiazek` podaje to z oznaczeniem „(ZUS)”, bez otwartego pytania. Pola deklaracji opisują zasady bloków
+  DRA (`zasada.dra_bloki_zdrowotne`). Dobrowolnych ubezpieczeń emerytalnych i rentowych w okresie zawieszenia
+  (art. 36a ust. 1) ta zasada nie opisuje.
 
 ### P30. Limit odliczenia składki zdrowotnej przy podatku liniowym na 2027 r. (wycofane 2026-11-28, bez eksperta)
 
