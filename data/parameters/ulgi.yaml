@@ -987,7 +987,7 @@
   name: Miesięczne kwoty ulgi na dzieci odliczane od podatku według skali
   unit: PLN/miesiąc na dziecko
   versions:
-    - valid_from: 2026-01-01
+    - valid_from: 2024-01-01
       value:
         pierwsze_dziecko: 92.67
         drugie_dziecko: 92.67
@@ -995,32 +995,42 @@
         czwarte_i_kolejne_dziecko: 225
       note: >-
         Kwoty za każdy miesiąc z art. 27f ust. 2; przy jednym dziecku ulga zależy od limitu dochodów
-        (ulga.dzieci.limit_dochodow). Ulgę odlicza się od podatku obliczonego według skali (art. 27), więc dotyczy
+        (ulga.dzieci.limit_dochodow). Wartość nie opisuje warunku ulgi na drugie i dalsze dziecko (art. 27f ust. 2b),
+        miesięcy, w których ulga nie przysługuje (ust. 2c), odliczenia 1/30 kwoty za każdy dzień, gdy w miesiącu władzę
+        lub opiekę sprawuje kilku podatników (ust. 3), ani podziału kwoty między rodziców (ust. 4). Ulgę odlicza się od podatku obliczonego według skali (art. 27), więc dotyczy
         dochodów na skali także u podatnika, który działalność rozlicza podatkiem liniowym albo ryczałtem.
         Tekst jednolity Dz.U. 2026 poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r.; zmiany wchodzące w życie
         między 1 stycznia a 1 kwietnia 2026 r. art. 27f nie dotyczą, a późniejsze nowelizacje (w tym poz. 1123, która
-        odsyła do art. 27f ust. 1 w art. 21 ust. 1 pkt 67b i art. 22 ust. 1p) go nie zmieniają. Wcześniejszych wersji nie wprowadzono.
+        odsyła do art. 27f ust. 1 w art. 21 ust. 1 pkt 67b i art. 22 ust. 1p) go nie zmieniają. Data początku obowiązywania (2024-01-01) to data odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (jedno dziecko)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 27f ust. 2 pkt 1
           quote: "jednego małoletniego dziecka – kwota 92,67 zł, jeżeli dochody podatnika"
+          confirms: [pierwsze_dziecko]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (troje i więcej dzieci)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 27f ust. 2 pkt 3
           quote: "92,67 zł odpowiednio na pierwsze i drugie dziecko, b) 166,67 zł na trzecie dziecko, c) 225 zł na czwarte i każde kolejne dziecko"
+          confirms: [pierwsze_dziecko, drugie_dziecko, trzecie_dziecko, czwarte_i_kolejne_dziecko]
         - title: podatki.gov.pl (MF), Ulga na dziecko PIT, aktualizacja 13.10.2026 (miesięczne kwoty na kolejne dzieci)
           url: https://podatki.gov.pl/ulgi-i-odliczenia/ulga-na-dziecko-pit
           kind: control
           quote: "92,67 zł – na pierwsze dziecko (rocznie 1112,04 zł), 92,67 zł – na drugie dziecko (rocznie 1112,04 zł), 166,67 zł – na trzecie dziecko (rocznie 2000,04 zł), 225,00 zł – na czwarte i każde kolejne dziecko"
+          confirms: [pierwsze_dziecko, drugie_dziecko, trzecie_dziecko, czwarte_i_kolejne_dziecko]
           as_of: 2026-11-27
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+        - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (ulga na dzieci, to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          article: art. 27f ust. 2 pkt 3
+          quote: "92,67 zł odpowiednio na pierwsze i drugie dziecko, b) 166,67 zł na trzecie dziecko, c) 225 zł na czwarte i każde kolejne dziecko"
+          as_of: 2024-02-05
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: ulga.dzieci.limit_dochodow
   name: Roczne limity dochodów dla ulgi na jedno małoletnie dziecko
   unit: PLN/rok
   versions:
-    - valid_from: 2026-01-01
+    - valid_from: 2024-01-01
       value:
         malzonkowie_przez_caly_rok: 112000
         samotnie_wychowujacy: 112000
@@ -1030,16 +1040,19 @@
         liczy się łączne dochody obojga; samotnie wychowujący dziecko (art. 6 ust. 4c i 4g) ma limit taki jak małżonkowie.
         Dochodami są dochody opodatkowane według art. 27, 30b i 30c, pomniejszone o składki z art. 26 ust. 1 pkt 2 i 2a
         oraz art. 30c ust. 2 pkt 2 (art. 27f ust. 2a). Limitów nie stosuje się przy dziecku z orzeczeniem albo decyzją
-        z art. 26 ust. 7d (art. 27f ust. 2e). Okres i nowelizacje jak przy ulga.dzieci.kwoty.
+        z art. 26 ust. 7d (art. 27f ust. 2e). Za pozostającego w związku małżeńskim nie uważa się osoby, wobec której orzeczono separację, ani osoby,
+        której małżonek został pozbawiony praw rodzicielskich lub odbywa karę pozbawienia wolności (art. 27f ust. 2d). Nowelizacje jak przy ulga.dzieci.kwoty. Data początku obowiązywania (2024-01-01) to data odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (małżonkowie)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 27f ust. 2 pkt 1 lit. a
           quote: "pozostającego przez cały rok podatkowy w związku małżeńskim i jego małżonka, nie przekroczyły w roku podatkowym kwoty 112 000 zł"
+          confirms: [malzonkowie_przez_caly_rok]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (pozostali i samotnie wychowujący)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
-          article: art. 27f ust. 2 pkt 1 lit. b
-          quote: "nie przekroczyły w roku podatkowym kwoty 56 000 zł, za wyjątkiem podatnika samotnie wychowującego małoletnie dziecko wymienionego w art. 6 ust. 4c i 4g, do którego ma zastosowanie kwota dochodu określona w lit. a"
+          article: art. 27f ust. 2 pkt 1 lit. a i b
+          quote: "nie przekroczyły w roku podatkowym kwoty 112 000 zł, b) niepozostającego w związku małżeńskim, w tym również przez część roku podatkowego, nie przekroczyły w roku podatkowym kwoty 56 000 zł, za wyjątkiem podatnika samotnie wychowującego małoletnie dziecko wymienionego w art. 6 ust. 4c i 4g, do którego ma zastosowanie kwota dochodu określona w lit. a"
+          confirms: [pozostali, samotnie_wychowujacy]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (jakie dochody)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 27f ust. 2a
@@ -1048,8 +1061,14 @@
           url: https://podatki.gov.pl/ulgi-i-odliczenia/ulga-na-dziecko-pit
           kind: control
           quote: "112 000 zł - jeśli przez cały rok pozostajesz w związku małżeńskim; w tym przypadku bierzesz pod uwagę łączne dochody Twoje i Twojego męża lub Twojej żony, 112 000 zł - jeśli jesteś osobą samotnie wychowującą dziecko, 56 000 zł - jeśli nie pozostajesz w związku małżeńskim, w tym również przez część roku, a nie jesteś osobą samotnie wychowującą dziecko"
+          confirms: [malzonkowie_przez_caly_rok, samotnie_wychowujacy, pozostali]
           as_of: 2026-11-27
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+        - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (limity dochodów, to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          article: art. 27f ust. 2 pkt 1 lit. a i b
+          quote: "nie przekroczyły w roku podatkowym kwoty 112 000 zł, b) niepozostającego w związku małżeńskim, w tym również przez część roku podatkowego, nie przekroczyły w roku podatkowym kwoty 56 000 zł, za wyjątkiem podatnika samotnie wychowującego małoletnie dziecko wymienionego w art. 6 ust. 4c i 4g, do którego ma zastosowanie kwota dochodu określona w lit. a"
+          as_of: 2024-02-05
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: ulga.termomodernizacja.limit
   name: Limit odliczenia wydatków na przedsięwzięcia termomodernizacyjne
@@ -1163,7 +1182,7 @@
   unit: PLN
   applies_to: {tax_form: [ryczalt, skala]}
   versions:
-    - valid_from: 2026-01-01
+    - valid_from: 2024-01-01
       value:
         wyroby_chlonne_rocznie: 2280
         przewodnik_rocznie: 2280
@@ -1179,35 +1198,45 @@
         socjalnej z grudnia) nie jest tu podany. Odliczenie przysługuje na skali i na ryczałcie (art. 11 ust. 1
         ustawy o ryczałcie), przy podatku liniowym nie (art. 30c ust. 2 go nie wymienia). Tekst jednolity Dz.U. 2026
         poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r.; wcześniejsze w 2026 r. i późniejsze nowelizacje
-        (w tym poz. 1556, która zmienia tylko art. 21) art. 26 ust. 7a nie zmieniają. Wcześniejszych wersji nie
-        wprowadzono.
+        (w tym poz. 1556, która zmienia tylko art. 21) art. 26 ust. 7a nie zmieniają. Data początku obowiązywania (2024-01-01) to data odcięcia danych. Korekta z 28 listopada 2026 r.: zmieniony okres.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (wyroby chłonne)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 26 ust. 7a pkt 3a
           quote: "pieluchomajtki, pieluchy anatomiczne, chłonne majtki, podkłady, wkłady anatomiczne, w kwocie nieprzekraczającej w roku podatkowym 2280 zł"
+          confirms: [wyroby_chlonne_rocznie]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (przewodnik)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 26 ust. 7a pkt 7
-          quote: "ruchu zaliczonych do I grupy inwalidztwa, w kwocie nieprzekraczającej w roku podatkowym 2280 zł"
+          quote: "opłacenie przewodników osób niewidomych I lub II grupy inwalidztwa oraz osób z niepełnosprawnością narządu ruchu zaliczonych do I grupy inwalidztwa, w kwocie nieprzekraczającej w roku podatkowym 2280 zł"
+          confirms: [przewodnik_rocznie]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (pies asystujący)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 26 ust. 7a pkt 8
           quote: "utrzymanie psa asystującego, o którym mowa w ustawie o rehabilitacji zawodowej, w kwocie nieprzekraczającej w roku podatkowym 2280 zł"
+          confirms: [pies_asystujacy_rocznie]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (samochód)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 26 ust. 7a pkt 14
-          quote: "w wysokości nieprzekraczającej w roku podatkowym kwoty 2280 zł"
+          quote: "używanie samochodu osobowego, stanowiącego własność (współwłasność) osoby niepełnosprawnej lub podatnika mającego na utrzymaniu osobę niepełnosprawną albo dziecko niepełnosprawne, które nie ukończyło 16. roku życia – w wysokości nieprzekraczającej w roku podatkowym kwoty 2280 zł"
+          confirms: [samochod_rocznie]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (leki)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 26 ust. 7a pkt 12
-          quote: "w wysokości stanowiącej różnicę pomiędzy faktycznie poniesionymi wydatkami w danym miesiącu a kwotą 100 zł"
+          quote: "w wysokości stanowiącej różnicę pomiędzy faktycznie poniesionymi wydatkami w danym miesiącu a kwotą 100 zł, jeżeli lekarz specjalista stwierdzi, że osoba niepełnosprawna powinna stosować stale lub czasowo te leki"
+          confirms: [leki_kwota_miesieczna_nieodliczana]
         - title: podatki.gov.pl (MF), Ulga rehabilitacyjna PIT, aktualizacja 26.10.2026 (limity roczne i leki)
           url: https://podatki.gov.pl/ulgi-i-odliczenia/ulga-rehabilitacyjna-pit
           kind: control
           quote: "pieluchomajtki, pieluchy anatomiczne, chłonne majtki, podkłady, wkłady anatomiczne , nie więcej niż 2280 zł w roku podatkowym, opłacenie przewodników osób niewidomych I lub II grupy inwalidztwa oraz osób z niepełnosprawnością narządu ruchu zaliczonych do I grupy inwalidztwa , nie więcej niż 2280 zł w roku podatkowym, utrzymanie psa asystującego , o którym mowa w ustawie o rehabilitacji zawodowej, nie więcej niż 2280 zł w roku podatkowym, używanie samochodu osobowego , stanowiącego własność (współwłasność) osoby niepełnosprawnej lub podatnika mającego na utrzymaniu osobę niepełnosprawną albo dziecko niepełnosprawne, które nie ukończyło 16 roku życia, nie więcej niż 2280 zł w roku podatkowym, zakup leków , o których mowa w ustawie z dnia 6 września 2001 r. – Prawo farmaceutyczne– w wysokości stanowiącej różnicę pomiędzy faktycznie poniesionymi wydatkami w danym miesiącu a kwotą 100 zł"
+          confirms: [wyroby_chlonne_rocznie, przewodnik_rocznie, pies_asystujacy_rocznie, samochod_rocznie, leki_kwota_miesieczna_nieodliczana]
           as_of: 2026-11-27
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+        - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (ulga rehabilitacyjna, to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          article: art. 26 ust. 7a pkt 3a
+          quote: "pieluchomajtki, pieluchy anatomiczne, chłonne majtki, podkłady, wkłady anatomiczne, w kwocie nieprzekraczającej w roku podatkowym 2280 zł"
+          as_of: 2024-02-05
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: ikze.limit_wplat
   name: Roczny limit wpłat na indywidualne konto zabezpieczenia emerytalnego (górna granica odliczenia)
@@ -1225,16 +1254,21 @@
         w rozumieniu art. 8 ust. 6 ustawy o systemie ubezpieczeń społecznych (art. 13a ust. 1a), niższy (1,2-krotność)
         pozostałych (art. 13a ust. 1). Wpłaty odlicza się od dochodu na skali (art. 26 ust. 1 pkt 2b), od dochodu przy
         podatku liniowym (art. 30c ust. 2 pkt 3) i od przychodu na ryczałcie (art. 11 ust. 1 ustawy o ryczałcie),
-        tylko w zeznaniu.
+        tylko w zeznaniu. Wpłaty małoletniego nie mogą przekroczyć jego dochodów z umowy o pracę w danym roku ani kwoty
+        z art. 13a ust. 1, czyli niższego limitu (art. 13a ust. 7 ustawy o IKE i IKZE). Limitów nie stosuje się do
+        przyjmowanych wypłat transferowych (art. 13a ust. 6), a przy IKZE w umowie ubezpieczenia na życie
+        z ubezpieczeniowym funduszem kapitałowym dotyczą części składki stanowiącej wpłatę na IKZE (art. 13a ust. 3).
       sources:
         - title: M.P. 2025 poz. 1156, obwieszczenie Ministra Rodziny, Pracy i Polityki Społecznej z 10 listopada 2025 r. (działalność)
           url: https://api.sejm.gov.pl/eli/acts/MP/2025/1156/text.pdf
           article: pkt 2 obwieszczenia
           quote: "o której mowa w art. 13a ust. 1a wymienionej ustawy, w roku 2026 wynosi 16 956 zł"
+          confirms: [prowadzacy_dzialalnosc, period]
         - title: M.P. 2025 poz. 1156 (pozostali)
           url: https://api.sejm.gov.pl/eli/acts/MP/2025/1156/text.pdf
           article: pkt 1 obwieszczenia
           quote: "o której mowa w art. 13a ust. 1 wymienionej ustawy, w roku 2026 wynosi 11 304 zł"
+          confirms: [pozostali, period]
         - title: Dz.U. 2026 poz. 91, tekst jednolity ustawy o indywidualnych kontach emerytalnych oraz indywidualnych kontach zabezpieczenia emerytalnego (podstawa, prowadzący działalność)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/91/text.pdf
           article: art. 13a ust. 1a
@@ -1246,9 +1280,10 @@
         - title: podatki.gov.pl (MF), Ulga na IKZE PIT, aktualizacja 23.10.2026
           url: https://podatki.gov.pl/ulgi-i-odliczenia/ulga-na-ikze-pit
           kind: control
-          quote: "Maksymalny limit wpłat na IKZE w roku 2026 wynosi: 11 304 zł lub 16 956 zł"
+          quote: "Maksymalny limit wpłat na IKZE w roku 2026 wynosi: 11 304 zł lub 16 956 zł (dla osób, które prowadzą pozarolniczą działalność"
+          confirms: [prowadzacy_dzialalnosc, pozostali, period]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
     - valid_from: 2027-01-01
       valid_to: 2027-12-31
       value:
@@ -1256,17 +1291,20 @@
         pozostali: 12039.60
       note: >-
         Kwoty z obwieszczenia ministra właściwego do spraw zabezpieczenia społecznego na rok 2027. Zasady jak
-        w poprzedniej wersji. Tekst jednolity ustawy o IKE i IKZE (Dz.U. 2026 poz. 91) nie ma późniejszych nowelizacji
+        w poprzedniej wersji: niższy limit dla wpłat małoletniego (art. 13a ust. 7), brak limitów dla wypłat transferowych
+        (ust. 6) i limit części składki przy ubezpieczeniowym funduszu kapitałowym (ust. 3 ustawy o IKE i IKZE). Tekst jednolity ustawy o IKE i IKZE (Dz.U. 2026 poz. 91) nie ma późniejszych nowelizacji
         art. 13a.
       sources:
         - title: M.P. 2026 poz. 1062, obwieszczenie Ministra Rodziny, Pracy i Polityki Społecznej z 27 października 2026 r. (działalność)
           url: https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf
           article: pkt 2 obwieszczenia
           quote: "o której mowa w art. 13a ust. 1a wymienionej ustawy, w roku 2027 wynosi 18 059,40 zł"
+          confirms: [prowadzacy_dzialalnosc, period]
         - title: M.P. 2026 poz. 1062 (pozostali)
           url: https://api.sejm.gov.pl/eli/acts/MP/2026/1062/text.pdf
           article: pkt 1 obwieszczenia
           quote: "o której mowa w art. 13a ust. 1 wymienionej ustawy, w roku 2027 wynosi 12 039,60 zł"
+          confirms: [pozostali, period]
         - title: Dz.U. 2026 poz. 91, tekst jednolity ustawy o indywidualnych kontach emerytalnych oraz indywidualnych kontach zabezpieczenia emerytalnego (podstawa, prowadzący działalność)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/91/text.pdf
           article: art. 13a ust. 1a
@@ -1278,6 +1316,7 @@
         - title: analizy.pl, Znamy limity wpłat na IKE i IKZE w 2027 roku
           url: https://www.analizy.pl/puls-rynku/41139/wiecej-pieniedzy-bez-podatku-znamy-limity-wplat-na-ike-i-ikze-w-2027-roku
           kind: control
-          quote: "IKZE: 12 039,60 zł IKZE – działalność gospodarcza: 18 059,40 zł"
+          quote: "Limity IKE, IKZE i OIPE na 2027 rok: IKE: 30 099 zł OIPE: 30 099 zł IKZE: 12 039,60 zł IKZE – działalność gospodarcza: 18 059,40 zł"
+          confirms: [prowadzacy_dzialalnosc, pozostali, period]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
