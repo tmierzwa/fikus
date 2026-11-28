@@ -14,3 +14,4 @@ Koszt to suma dla całego przebiegu według Claude Code.
 | 2026-11-28 | PR 4: ze skillem | sonnet | 31/32 | brak 1/2, okres 1/1, pewnosc 4/4, schemat 3/3, terminy 5/5, wartosc 12/12, wybor 5/5 | 2.12 | 0 | 7413 | 15641 | 90455 | 3.16 |
 | 2026-11-28 | poprawki przed 0.6.1 | sonnet | 31/32 | brak 2/2, okres 1/1, pewnosc 4/4, schemat 3/3, terminy 4/5, wartosc 12/12, wybor 5/5 | 1.53 | 0 | 7219 | 28282 | 46718 | 2.09 |
 | 2026-11-28 | poprawki przed 0.6.1 po przeglądzie | sonnet | 32/32 | brak 2/2, okres 1/1, pewnosc 4/4, schemat 3/3, terminy 5/5, wartosc 12/12, wybor 5/5 | 1.66 | 1 | 7399 | 29750 | 48277 | 2.19 |
+| 2026-11-28 | 0.6.1 | sonnet | 32/32 | brak 2/2, okres 1/1, pewnosc 4/4, schemat 3/3, terminy 5/5, wartosc 12/12, wybor 5/5 | 1.66 | 0 | 7333 | 28282 | 50069 | 2.16 |
