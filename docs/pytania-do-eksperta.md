@@ -322,9 +322,10 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - ZUS (ta sama informacja, przykład 6): przedsiębiorca zgłoszony w terminie od 1 lutego zawiesza działalność od 1 marca,
   wznawia ją od 1 czerwca, a zgłoszenie przekazuje 15 czerwca. „Ponieważ Pan Jan robi to w tym samym roku kalendarzowym
   co zgłoszenie od 1 lutego, Pan Jan ma prawo do ulgi także po wznowieniu działalności o ile nie wykorzystał jeszcze
-  limitu 36 miesięcy.” Według ZUS nie każde zgłoszenie po terminie oznacza więc rezygnację z ulgi.
+  limitu 36 miesięcy.” ZUS nie odnosi się w tym przykładzie do terminu 7 dni, który podaje na tej samej stronie.
 - Pytanie 1: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus,
-  kiedy go nie wyłącza (jak w przykładzie 6 ZUS) i od którego miesiąca do końca roku kalendarzowego?
+  i od którego miesiąca do końca roku kalendarzowego? Czy w przykładzie 6 ZUS zgłoszenie po wznowieniu było po terminie
+  z art. 36 i dlaczego prawo do ulgi zostaje?
 - Art. 112a ustawy o systemie ubezpieczeń społecznych i art. 38 ustawy z 21 maja 2025 r. (Dz.U. 2025 poz. 769) zachowują
   prawo do dodatkowych 12 miesięcy według dotychczasowego art. 18c. ZUS pisze ogólnie, że niewykorzystane miesiące
   „możesz wykorzystać te miesiące po 2025 r.”, a termin „najwcześniej w 2029 r., tj. po upływie 36 miesięcy korzystania
