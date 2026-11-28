@@ -19,37 +19,48 @@
         Okres obowiązywania dotyczy okresów rozliczeniowych od stycznia 2022 r. do stycznia 2026 r.
         Wzór opublikowano w Centralnym Repozytorium Wzorów Dokumentów Elektronicznych 27 grudnia 2021 r. pod
         numerem 2021/12/27/11148; adres schematu pochodzi z wyróżnika wzoru (tak jak w rejestrze, z http). Żaden
-        dokument nie podaje sam całej wartości: okres podają strona KAS i broszura MF z 2026 r., wariant i datę
-        początku wyróżnik wzoru, kod systemowy broszura KAS z 2023 r., a wersję schematu 1-0E broszura KAS z 2023 r.
-        i zestawienie zmian MF. Dlatego wersja nie ma drugiego niezależnego dowodu.
+        dokument nie podaje sam całej wartości: okres podają strona KAS, broszura MF z 2026 r. i wyróżnik wzoru
+        (początek), kod systemowy broszura KAS z 2023 r. i atrybuty pliku XSD spod adresu schematu, wersję schematu
+        1-0E zestawienie zmian MF i plik XSD, a adres schematu wyróżnik wzoru i sam plik.
       sources:
         - title: gov.pl (KAS), Struktury JPK
           url: https://www.gov.pl/web/kas/struktury-jpk
+          confirms: [period]
           quote: "obowiązują za okresy do rozliczenia za styczeń 2026 roku"
           article: art. 99 ust. 11c i 13a ustawy o VAT
           as_of: 2026-11-26
         - title: CRWDE (ePUAP), wyróżnik wzoru 2021/12/27/11148, twórca wzoru Ministerstwo Finansów
           url: https://crd.gov.pl/wzor/2021/12/27/11148/wyroznik.xml
+          confirms: [form, variant, period]
           quote: "2022-01-01 JPK_V7M(2) DEKLARACJA MIESIĘCZNA I EWIDENCJA DLA PODATKU OD TOWARÓW I USŁUG"
           article: art. 99 ust. 13a ustawy o VAT
           as_of: 2026-11-26
         - title: CRWDE (ePUAP), wyróżnik wzoru 2021/12/27/11148 (adres schematu)
           url: https://crd.gov.pl/wzor/2021/12/27/11148/wyroznik.xml
+          confirms: [xsd_url]
           quote: "http://crd.gov.pl/wzor/2021/12/27/11148/schemat.xsd"
           as_of: 2026-11-26
+        - title: CRWDE (ePUAP), plik XSD wzoru 2021/12/27/11148 (kod systemowy, wersja schematu i wariant z atrybutów pliku)
+          url: https://crd.gov.pl/wzor/2021/12/27/11148/schemat.xsd
+          confirms: [form, variant, system_code, schema_version, xsd_url]
+          quote: "kodSystemowy xsd:string required JPK_V7M (2) wersjaSchemy xsd:string required 1-0E WariantFormularza xsd:byte 2"
+          as_of: 2026-11-28
         - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (okresy wersji 2)
           url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [variant, period]
           quote: "Wzór w wersji (2) należy stosować za okresy rozliczeniowe od stycznia 2022 roku do stycznia 2026 roku."
           as_of: 2026-11-26
-        - title: gov.pl (KAS), Broszura – JPK_VAT z deklaracją od 1 kwietnia 2023 (kod systemowy i wersja schematu)
+        - title: gov.pl (KAS), Broszura – JPK_VAT z deklaracją od 1 kwietnia 2023 (kod systemowy)
           url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [form, variant, system_code]
           quote: "kodSystemowy: JPK_V7M (2) [dla podatników rozliczających się miesięcznie]"
           as_of: 2026-11-26
         - title: podatki.gov.pl (MF), Zmiany w strukturze JPK_V7M(3) w porównaniu do JPK_V7M(2) (wersja schematu)
           url: https://podatki.gov.pl/media/hwsb3pqh/zmiany_w_schemie_jpk_v7m3-2.pdf
+          confirms: [form, variant, schema_version]
           quote: "Schema JPK_V7M (2) (1-0E)"
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
     - valid_from: 2026-02-01
       value:
         form: JPK_V7M
