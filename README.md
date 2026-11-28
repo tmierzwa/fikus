@@ -36,7 +36,7 @@ claude plugin marketplace add tmierzwa/fikus
 claude plugin install fikus@fikus
 ```
 
-Claude Code, sam serwer:
+Claude Code, sam serwer (zamiast pluginu, nie razem z nim: dwa serwery dawałyby agentowi te same narzędzia dwa razy):
 
 ```bash
 claude mcp add fikus -- uvx fikus@latest

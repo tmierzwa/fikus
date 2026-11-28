@@ -60,3 +60,21 @@ def test_skills_have_no_numbers_or_formulas():
         text = meta["description"] + re.sub(r"(?m)^\d+\. ", "", body)     # numery kroków listy
         assert not re.search(r"\d", text), path
         assert not re.search(r"[=×÷]", text), path     # bez formuł; gwiazdki to markdown
+
+
+def test_skills_name_only_existing_fields():
+    # Nazwy pól w skillu muszą istnieć w modelach wyników albo argumentach narzędzi.
+    import inspect
+    from pydantic import BaseModel
+    from fikus import server as srv
+    fields = {f for _, m in inspect.getmembers(srv, inspect.isclass) if issubclass(m, BaseModel)
+              for f in m.model_fields}
+    tools = srv.mcp._tool_manager.list_tools()
+    args = {a for t in tools for a in t.parameters.get("properties", {})}
+    names = {t.name for t in tools}
+    for path, _, body in _skills():
+        for name in set(re.findall(r"`([a-z_.]+)`", body)) - names:
+            if name in {"rule", "uses", "text"}:    # wartość pola kind; pola kroku zasady w wartości
+                continue
+            head, *rest = name.split(".")
+            assert head in fields | args, (path, name)
