@@ -1,32 +1,41 @@
 <h1 align="center">
-  <img src="docs/fikus-logo.png" width="200" alt="Fikus">
+  <img src="https://raw.githubusercontent.com/tmierzwa/fikus/main/docs/fikus-logo.png" width="200" alt="Fikus">
 </h1>
 
 <p align="center">
-  Serwer MCP dla przepisów dotyczących JDG w Polsce, ze źródłami.
+  Serwer MCP z parametrami przepisów dla JDG w Polsce. Każda wartość ma źródło, cytat i poziom pewności.
 </p>
 
 <p align="center">
   <a href="https://pypi.org/project/fikus/"><img src="https://img.shields.io/pypi/v/fikus" alt="PyPI"></a>
   <a href="https://github.com/tmierzwa/fikus/actions/workflows/testy.yml"><img src="https://github.com/tmierzwa/fikus/actions/workflows/testy.yml/badge.svg" alt="testy"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/kod-Apache%202.0-blue" alt="Kod: Apache 2.0"></a>
-  <a href="data/LICENSE"><img src="https://img.shields.io/badge/dane-CC%20BY%204.0-green" alt="Dane: CC BY 4.0"></a>
+  <a href="https://github.com/tmierzwa/fikus/blob/main/LICENSE"><img src="https://img.shields.io/badge/kod-Apache%202.0-blue" alt="Kod: Apache 2.0"></a>
+  <a href="https://github.com/tmierzwa/fikus/blob/main/data/LICENSE"><img src="https://img.shields.io/badge/dane-CC%20BY%204.0-green" alt="Dane: CC BY 4.0"></a>
 </p>
 
-Fikus podaje stawki, progi, terminy i dni wolne potrzebne do rozliczenia jednoosobowej działalności gospodarczej. Każda wartość ma okres obowiązywania, źródło pierwotne z dosłownym cytatem i poziom pewności. 
+Fikus daje agentowi AI i aplikacji księgowej stawki, progi, terminy, dni wolne i zasady obliczeń potrzebne do rozliczenia jednoosobowej działalności gospodarczej: składki ZUS i zdrowotną, ryczałt, podatek liniowy i skalę, VAT, JPK i zeznania roczne.
 
-Serwer niczego nie liczy: zasady obliczeń opisuje krokami z podstawą prawną, a liczy klient, na przykład aplikacja księgowa albo agent AI.
+- Każda wartość ma okres obowiązywania i źródło pierwotne (Dz.U., M.P., komunikat ZUS albo MF) z dosłownym cytatem, który skrypt co tydzień sprawdza w oficjalnym tekście.
+- Każda wartość ma poziom pewności wyliczony z dowodów. Agent wie, kiedy wartość trzeba jeszcze sprawdzić.
+- Serwer niczego nie liczy. Zasady obliczeń opisuje krokami z podstawą prawną, a liczy klient. Nie ma tu kalkulatora, który mógłby się pomylić po cichu.
+- Działa lokalnie, tylko czyta dołączone dane i nie wysyła nigdzie pytań.
+
+*In English: Fikus is an MCP server with Polish tax and social-security parameters for sole proprietors (JDG): rates, thresholds, deadlines and calculation rules, each with its period of validity, a primary source with a verbatim quote and a confidence level. Content is in Polish.*
 
 > [!WARNING]
 > Fikus nie jest doradztwem podatkowym ani prawnym. Dane mogą być błędne, niepełne albo nieaktualne i są udostępnione „tak jak są”, bez gwarancji. Przed złożeniem deklaracji lub zapłatą sprawdź wartość w podanym źródle, zwłaszcza gdy pewność jest `niska` albo `średnia`.
 >
 > *Fikus is not tax or legal advice. The data may be wrong or out of date and is provided as is, without warranty. Always check the cited source.*
 
-## Szybki start
+## Instalacja
 
-Potrzebny jest [uv](https://docs.astral.sh/uv/).
+Potrzebny jest [uv](https://docs.astral.sh/uv/getting-started/installation/) (poza Claude Desktop z paczką `.mcpb`).
 
-Claude Code, plugin z serwerem i skillem `parametry-jdg`, który mówi agentowi, jak korzystać z narzędzi:
+[![Zainstaluj w Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=fikus&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJmaWt1c0BsYXRlc3QiXX0%3D)
+[![Zainstaluj w VS Code](https://img.shields.io/badge/VS_Code-Zainstaluj-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fikus&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fikus%40latest%22%5D%7D)
+[![Zainstaluj w VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Zainstaluj-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=fikus&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22fikus%40latest%22%5D%7D&quality=insiders)
+
+**Claude Code.** Plugin instaluje serwer razem ze skillem `parametry-jdg`, który mówi agentowi, jak korzystać z narzędzi:
 
 ```bash
 claude plugin marketplace add tmierzwa/fikus
@@ -36,15 +45,36 @@ claude plugin marketplace add tmierzwa/fikus
 claude plugin install fikus@fikus
 ```
 
-Claude Code, sam serwer:
+Sam serwer, bez skilla:
 
 ```bash
 claude mcp add fikus -- uvx fikus@latest
 ```
 
-Claude Desktop: pobierz plik `fikus-X.Y.Z.mcpb` z [ostatniego wydania](https://github.com/tmierzwa/fikus/releases/latest) i otwórz go dwuklikiem: Claude Desktop zaproponuje instalację. Pythona i zależności instaluje sam Claude Desktop przy pierwszym uruchomieniu. Paczka ma dane z jednej wersji, więc po nowym wydaniu trzeba zainstalować nowy plik.
+**Claude Desktop.** Pobierz plik `fikus-X.Y.Z.mcpb` z [ostatniego wydania](https://github.com/tmierzwa/fikus/releases/latest) i otwórz go dwuklikiem albo przez Ustawienia → Rozszerzenia. Pythona i zależności Claude Desktop instaluje sam. Paczka ma dane z jednej wersji, więc po nowym wydaniu instalujesz nowy plik.
 
-Inny klient MCP (Cursor i inne) albo Claude Desktop bez paczki:
+<details>
+<summary><b>Inne klienty: VS Code, Codex, Gemini CLI, plik konfiguracyjny</b></summary>
+
+VS Code z wiersza poleceń:
+
+```bash
+code --add-mcp '{"name":"fikus","command":"uvx","args":["fikus@latest"]}'
+```
+
+Codex:
+
+```bash
+codex mcp add fikus -- uvx fikus@latest
+```
+
+Gemini CLI:
+
+```bash
+gemini mcp add fikus uvx fikus@latest
+```
+
+Każdy klient MCP z konfiguracją w pliku JSON (także Claude Desktop bez paczki):
 
 ```json
 {
@@ -57,30 +87,62 @@ Inny klient MCP (Cursor i inne) albo Claude Desktop bez paczki:
 }
 ```
 
-Dane są częścią paczki, więc nowe wartości przychodzą z nowymi wersjami. `fikus@latest` sprawdza przy każdym starcie, czy na PyPI jest nowsza wersja. Bez `@latest` uv może uruchamiać wersję z pamięci podręcznej. Bez uv: `pip install fikus` i polecenie `fikus`.
+Bez uv: `pip install fikus` i polecenie `fikus`.
 
-Serwer działa lokalnie przez stdio, tylko czyta dołączone dane i nie łączy się z siecią. Z siecią łączy się tylko uv, gdy przy starcie sprawdza i pobiera nową wersję. Żeby aktualizować świadomie, przypnij wersję (`uvx fikus@X.Y.Z`) i zmieniaj ją po przeczytaniu [CHANGELOG.md](CHANGELOG.md). Serwer jest też w [MCP Registry](https://registry.modelcontextprotocol.io) jako `io.github.tmierzwa/fikus`.
+</details>
+
+### Wersje i aktualizacje
+
+Dane są częścią paczki, więc nowe wartości przychodzą z nowymi wersjami. `fikus@latest` przy każdym starcie sprawdza, czy na PyPI jest nowsza wersja; bez `@latest` uv może uruchamiać wersję z pamięci podręcznej. Żeby aktualizować świadomie, przypnij wersję (`uvx fikus@X.Y.Z`) i zmieniaj ją po przeczytaniu [listy zmian](https://github.com/tmierzwa/fikus/blob/main/CHANGELOG.md). Plugin Claude Code przypina wersję, z którą go wydano. Serwer jest też w [MCP Registry](https://registry.modelcontextprotocol.io) jako `io.github.tmierzwa/fikus`.
+
+## Przykładowe pytania
+
+Po instalacji wystarczy zapytać agenta zwykłym językiem:
+
+- Ile wynosi minimalna składka zdrowotna w 2027 r. i skąd jest ta kwota?
+- Jakie terminy mam w styczniu na ryczałcie z VAT kwartalnym?
+- Do kiedy trzeba złożyć JPK_V7M za grudzień, jeśli termin wypada w dzień wolny?
+- Jak obliczyć składkę zdrowotną na podatku liniowym? Podaj kroki i przepisy.
+- Jak zmieniała się minimalna podstawa składek ZUS między 2026 a 2027 r.?
+- Jaki jest limit zwolnienia z VAT i czy ta wartość jest w pełni potwierdzona?
+- Która wersja schematu JPK_V7M obowiązuje za luty?
+
+## Jak agent korzysta z Fikusa
+
+1. Szuka parametru po słowach: `list_parameters(query="składka zdrowotna", tax_form="liniowy")`. Dostaje skrót: wartość, okres i pewność.
+2. Pobiera wartość, której użyje, na dzień, którego dotyczy obowiązek: `get_parameter(id, as_of)`. Wynik ma źródła z cytatami i pewność.
+3. Przy zasadzie obliczeń wykonuje kroki sam i pobiera wartości, których kroki używają. Parametry z `see_also` opisują sprawy, których zasada nie rozstrzyga.
+4. Termin bierze z `deadlines` i sam przesuwa go z dnia wolnego według zasady przesunięcia.
+5. W odpowiedzi podaje źródło i poziom pewności. Przy pewności `niska` mówi, że wartość trzeba sprawdzić.
+
+Instrukcje serwera mówią to każdemu klientowi MCP. Skill `parametry-jdg` w pluginie Claude Code opisuje ten sposób pracy dokładniej.
 
 ## Narzędzia
 
+Wszystkie narzędzia tylko czytają dane (`readOnlyHint`) i zwracają wynik w `structuredContent` zgodny z `outputSchema`.
+
 | Narzędzie | Co zwraca |
 | --- | --- |
-| `get_parameter(id, as_of, detail)` | wartość albo zasadę obowiązującą danego dnia, ze źródłami i pewnością; `detail="standard"` bez cytatów i dowodów |
-| `get_history(id, start, end, detail, cursor)` | wszystkie wersje parametru, które obowiązują choćby jeden dzień w okresie (np. w roku rozliczenia), od najstarszej; domyślnie skrót: wartość, okres i pewność każdej wersji; bez wersji w okresie wynik ma powód w `reason` |
-| `list_profiles()` | profile przykładowe i pola profilu (`tax_form`, `vat`, `zus`, `zaliczki`) z dozwolonymi wartościami; `covered: false` przy wartości, dla której dane nie mają osobnych parametrów |
-| `list_parameters(query, profile albo pola profilu, ids, kind, as_of, detail, cursor)` | wyszukiwanie parametrów: `query` szuka słów w identyfikatorach i nazwach (bez względu na wielkość liter, polskie znaki i końcówki; najlepiej dopasowane najpierw), `profile` zostawia parametry, które dotyczą profilu (te bez ograniczeń i te, których forma opodatkowania, rozliczenie VAT, rodzaj ZUS i sposób wpłacania zaliczek pasują do profilu), `ids` wybiera konkretne, `kind` rodzaj. Domyślnie skrót: wartość, okres i pewność |
-| `deadlines(year, month, profile albo pola profilu)` | reguły terminów przypadających w miesiącu (bez `month`: w całym roku, każda reguła raz z listą miesięcy `months`), dni wolne i zasadę przesunięcia (z późniejszymi wersjami z tego okresu w `shift_rule_changes`); datę liczy klient. Terminy są dobrane do profilu tak jak w `list_parameters`: termin JPK według rozliczenia VAT, a termin zaliczki według sposobu wpłacania zaliczek (miesięczne albo kwartalne). Źródła terminów są bez cytatów (pełne daje `get_parameter`). Bez profilu: wszystkie terminy |
-| `get_schema(form, as_of)` | wersję schematu XSD deklaracji z adresem pliku (`xsd_url`) albo wzór formularza; symbole są pod tabelą |
-| `changes(since, ids, profile albo pola profilu, detail, cursor)` | wersje parametrów sprawdzone od podanej daty; liczy się data sprawdzenia, a nie data wejścia przepisu w życie. Domyślnie bez wartości |
+| `list_parameters(query, pola profilu, ids, kind, as_of, detail, cursor)` | wyszukiwanie parametrów po słowach (bez względu na wielkość liter, polskie znaki i końcówki; najlepiej dopasowane najpierw), sytuacji, rodzaju albo identyfikatorach. Domyślnie skrót: wartość, okres i pewność |
+| `get_parameter(id, as_of, detail)` | wartość albo zasadę obowiązującą danego dnia, ze źródłami, cytatami i pewnością; `detail="standard"` bez cytatów i dowodów |
+| `get_history(id, start, end, detail, cursor)` | wszystkie wersje parametru, które obowiązują choćby jeden dzień w okresie (np. w roku rozliczenia), od najstarszej; bez wersji w okresie wynik ma powód w `reason` |
+| `deadlines(year, month, pola profilu)` | reguły terminów w miesiącu albo, bez `month`, w całym roku (każda reguła raz z listą miesięcy `months`), dni wolne i zasadę przesunięcia z jej późniejszymi wersjami (`shift_rule_changes`). Datę liczy klient. Termin JPK zależy od rozliczenia VAT, a termin zaliczki od sposobu jej wpłacania |
+| `get_schema(form, as_of)` | wersję schematu XSD deklaracji z adresem pliku (`xsd_url`) albo wzór formularza |
+| `list_profiles()` | pola profilu (`tax_form`, `vat`, `zus`, `zaliczki`) z dozwolonymi wartościami i profile przykładowe |
+| `changes(since, ids, pola profilu, detail, cursor)` | wersje parametrów sprawdzone od podanej daty (liczy się data sprawdzenia, a nie wejścia przepisu w życie), dla klientów, które przechowują kopię wartości |
 
-- Daty mają format `RRRR-MM-DD`. Bez `as_of` obowiązuje dzisiejsza data w Polsce.
-- Profil podajesz identyfikatorem profilu przykładowego (`profile`) albo polami `tax_form`, `vat`, `zus` i `zaliczki`, także tylko częścią z nich. Przy profilu częściowym brakujące pole niczego nie wyklucza, a wynik ma `profile_partial: true` i w `unresolved_fields` pola, od których zależy część wyniku (terminy z `deadlines` mają też `applies_to`). Przykładu używaj tylko wtedy, gdy wszystkie jego pola pasują. Gdy dane nie mają osobnych parametrów dla podanej wartości (dziś: VAT zwolniony), wynik ma `scope_warning`. Pola to kategorie z przepisów, a nie dane podatnika.
-- Listy mają poziomy szczegółowości (`detail`): `index` (spis bez wartości, z powiązaniami: `related` to parametry używane w krokach zasady i odsyłacze, `used_by` to zasady, które używają parametru w krokach), `summary` (domyślny: wartość, okres i pewność, bez źródeł i kroków zasad), `standard` (także kroki, notatki i źródła bez cytatów) i `full` (wszystko). Strona listy ma do 40 tys. znaków; dalszą część wskazuje `next_cursor`, który podajesz jako `cursor`.
-- Wyniki są w `structuredContent` zgodnie z `outputSchema` narzędzia. Wszystkie narzędzia mają `readOnlyHint`.
-- Błędny argument daje błąd narzędzia. Przy nieznanym parametrze komunikat podaje do pięciu najbliższych identyfikatorów i wskazuje wyszukiwanie, przy nieznanym profilu wymienia profile, przy profilu podanym razem z polami profilu prosi o jedno z nich, przy złej wartości pola wymienia dozwolone wartości, a przy złej dacie albo miesiącu spoza zakresu od 1 do 12 mówi, co poprawić. Brak wersji na dany dzień nie jest błędem: wynik ma `found: false` i powód w `reason`. Tak samo `get_schema` odpowiada na symbol formularza, którego nie ma w danych.
-- Pola `quote`, `note` i opisy kroków to dane z repozytorium. Klient nie powinien ich traktować jak poleceń dla modelu.
+- **Daty** mają format `RRRR-MM-DD`. Bez `as_of` obowiązuje dzisiejsza data w Polsce.
+- **Sytuację** podajesz polami `tax_form`, `vat`, `zus` i `zaliczki`, także tylko tymi, które znasz, albo identyfikatorem profilu przykładowego (`profile`). Brakujące pole niczego nie wyklucza: wynik ma wtedy `profile_partial: true`, a `unresolved_fields` wymienia pola, od których zależy część wyniku (terminy mają też `applies_to`). Gdy dane nie mają osobnych parametrów dla podanej wartości (dziś: VAT zwolniony), wynik ma `scope_warning`. Pola to kategorie z przepisów, a nie dane podatnika.
+- **Poziomy szczegółowości** list (`detail`): `index` (spis z powiązaniami: `related` i `used_by`), `summary` (domyślny), `standard` (kroki, notatki i źródła bez cytatów) i `full`. Strona ma do 40 tys. znaków; dalszą część wskazuje `next_cursor`.
+- **Błędy.** Przy nieznanym parametrze komunikat podaje do pięciu najbliższych identyfikatorów i wskazuje wyszukiwanie. Zła wartość pola, profil razem z polami albo zła data dają błąd z opisem, co poprawić. Brak wersji na dany dzień nie jest błędem: wynik ma `found: false` i powód w `reason`.
+
+<details>
+<summary><b>Schematy deklaracji w <code>get_schema</code></b></summary>
+
 - `get_schema` zna schematy JPK_V7M, JPK_V7K, JPK_PKPIR, JPK_EWP, PIT-36, PIT-36L i PIT-28, schemat KEDU dokumentów ubezpieczeniowych ZUS i wzór formularza ZUS_DRA (bez schematu XSD). Przyjmuje symbol z łącznikiem albo podkreśleniem, wielkimi albo małymi literami (PIT-36L, pit_36l). Dla JPK_V7M i JPK_V7K dniem jest pierwszy dzień okresu rozliczeniowego, dla zeznań PIT pierwszy dzień roku podatkowego, a dla ZUS_DRA dzień złożenia dokumentu. Dla JPK_PKPIR, JPK_EWP i KEDU to, od kiedy stosuje się wersję, opisuje notatka wersji.
 - `xsd_url` w `get_schema` to adres, pod którym urząd udostępnia plik XSD. Dla JPK_V7M, JPK_V7K i zeznań PIT to adres schematu w Centralnym Repozytorium Wzorów Dokumentów Elektronicznych, a dla JPK_PKPIR i JPK_EWP adres pliku na gov.pl. Nie jest to przestrzeń nazw schematu i może się zmienić bez nowej wersji struktury.
+
+</details>
 
 Odpowiedź `get_parameter("zdrowotna.minimum")` w skrócie:
 
@@ -100,36 +162,28 @@ Odpowiedź `get_parameter("zdrowotna.minimum")` w skrócie:
 
 ## Pewność danych
 
-Pole `confidence.level` wynika z dowodów zapisanych przy wersji parametru:
+| Poziom | Co znaczy dla Ciebie |
+| --- | --- |
+| `wysoka` | cytat ze źródła pierwotnego i co najmniej dwa inne dowody, bez otwartych pytań |
+| `średnia` | ten sam komplet dowodów, ale otwarte pytanie (`confidence.open_issue`) o przypadek brzegowy; jeśli Cię nie dotyczy, wartość jest pewna |
+| `niska` | niepełny komplet dowodów albo otwarte pytanie o samą wartość; sprawdź źródło, zanim na niej oprzesz rozliczenie |
 
 | Dowód | Znaczenie |
 | --- | --- |
 | `cytat` | dosłowny fragment źródła pierwotnego (ISAP/ELI, M.P., komunikat ZUS lub MF), sprawdzany skryptem w oficjalnym tekście |
-| `drugie_zrodlo` | niezależne albo kontrolne źródło z własnym cytatem, które samo podaje tę samą wartość i jest innym dokumentem niż źródło pierwotne z cytatem |
+| `drugie_zrodlo` | inny dokument z własnym cytatem, który sam podaje tę samą wartość |
 | `agent` | sprawdzenie przez osobnego agenta, który porównał wpis ze źródłami |
 | `deklaracje` | zgodność z deklaracją przyjętą przez urząd |
 | `ekspert` | odpowiedź doradcy podatkowego lub księgowej |
 
-| Poziom | Kiedy |
-| --- | --- |
-| `wysoka` | cytat i co najmniej dwa inne dowody, bez otwartego pytania |
-| `średnia` | ten sam komplet dowodów, ale otwarte pytanie dotyczy tylko przypadku brzegowego (`open_issue_scope: edge_case`) |
-| `niska` | mniej dowodów albo otwarte pytanie o samą wartość lub rdzeń zasady (`open_issue_scope: value`) |
-
-- Pewność `średnia` znaczy, że otwarte pytanie (`confidence.open_issue`) dotyczy tylko przypadku brzegowego. Jeśli ten przypadek Cię nie dotyczy, wartość ma pełny komplet dowodów. Otwarte pytanie bez podanego zakresu liczy się jak pytanie o samą wartość.
-- Pole `not_covered` mówi, czego wartość nie rozstrzyga, na przykład od jakiej podstawy liczy się limit. Pewność dotyczy wtedy tylko samej wartości. Resztę opisują parametry z `see_also`, każdy z własną pewnością; sprawdź je, zanim użyjesz wartości.
-- Przy zasadzie obliczeń `not_covered` wylicza sprawy, których zasada nie opisuje (na przykład deklaracji korygujących). Pewność zasady ich nie obejmuje; jeśli Cię dotyczą, zasada Ci nie wystarczy. Niepuste `see_also` wskazuje parametry, które te sprawy opisują.
-- Zasadę obliczeń i wartość złożoną z kilku pól (na przykład schemat JPK) można potwierdzać po kawałku. Źródło wymienia w `confirms` kroki (`step_1`, `step_2`, …) albo pola (klucze wartości i `period` dla okresu), które samo podaje, i musi mieć cytat. Dowód `drugie_zrodlo` jest spełniony, gdy każdy krok albo pole podają co najmniej dwa różne dokumenty z cytatem, w tym źródło pierwotne; jeden dokument liczy się raz. Kroki i pola bez drugiego dokumentu są w `confidence.unconfirmed_fields`, a otwarte pytanie nadal obniża pewność.
-  - Wartość złożona z kilku pól (na przykład tabela stawek albo kwot) zawsze potwierdza pola przez `confirms`; bez nich ma wszystkie pola i okres w `unconfirmed_fields`. Nie dotyczy to terminu (dzień i miesiąc), który jest jedną wartością.
-  - Bez `confirms` zasadę potwierdza jeden dokument, który sam podaje wszystkie jej kroki. Gdy któreś źródło wersji używa `confirms`, liczy się tylko potwierdzenie po kawałku, a źródło kontrolne bez `confirms` go nie zastępuje.
-  - Okresu zasady nie potwierdza się osobno, bo wiele wersji zaczyna się na początku zakresu danych; opisuje go notatka.
-  - Dane zaczynają się 1 stycznia 2024 r. (data odcięcia). Wersja, która zaczyna się tego dnia, ma umowny początek, którego nie potwierdza się dokumentami; notatka wersji to mówi. Przy takiej wersji `period` w `confirms` dotyczy tylko jej końca, a wersja bez końca ma okres potwierdzony.
-  - Adres pliku schematu (`xsd_url`) potwierdza też sam plik spod tego adresu, jeśli cytat z pliku podaje kod systemowy formularza. Skrypt cytatów dopisuje na końcu tekstu źródła wartości atrybutów z plików XML i XSD oraz adresy linków ze stron, więc je też można cytować.
-  - Przy schemacie z CRWDE plik schematu, którego adres podają już dwa dokumenty, sam potwierdza kod systemowy i wersję schematu, gdy wymienia je w `confirms`, a wyróżnik wzoru o tym samym numerze sam potwierdza okres. Koniec okresu zamkniętej wersji wynika z potwierdzonego początku następnej wersji, która zaczyna się dzień później.
+Pole `not_covered` mówi, czego wartość albo zasada nie rozstrzyga; pewność dotyczy wtedy tylko reszty, a sprawy z `not_covered` opisują parametry z `see_also`, każdy z własną pewnością. Przy zasadzie obliczeń i wartości złożonej z kilku pól kroki albo pola bez drugiego dokumentu są w `confidence.unconfirmed_fields`. Szczegółowe zasady potwierdzania są w [docs/pewnosc.md](https://github.com/tmierzwa/fikus/blob/main/docs/pewnosc.md).
 
 ## Zakres
 
-Dane obejmują trzy formy opodatkowania: ryczałt od przychodów ewidencjonowanych, podatek liniowy i skalę podatkową.
+Dane obejmują trzy formy opodatkowania: ryczałt od przychodów ewidencjonowanych, podatek liniowy i skalę podatkową, od 1 stycznia 2024 r.
+
+<details>
+<summary><b>Lista parametrów</b></summary>
 
 Dostępne parametry:
 
@@ -183,6 +237,8 @@ Dostępne parametry:
   - stopy i zasady obliczenia na podatku liniowym i skali, z rozliczeniem rocznym;
   - minimalna składka.
 
+</details>
+
 Wartości na 2027 rok są tam, gdzie urząd już je ogłosił. Pozostałe wersje kończą się z końcem okresu, na który je
 ogłoszono, a zapytanie o późniejszy dzień daje `found: false`.
 
@@ -193,20 +249,45 @@ Brakuje między innymi:
 - kwot ulg na robotyzację, ekspansję i innych ulg innowacyjnych (zasady ulg tylko je wymieniają);
 - specyfikacji technicznych poza wersją schematu KEDU (treść specyfikacji EWD w ZUS, interfejsy JPK i e-Deklaracji).
 
-Każda zasada wymienia przepisy, których nie opisuje. Pytania, których źródła nie rozstrzygają, są w [docs/pytania-do-eksperta.md](docs/pytania-do-eksperta.md).
+Każda zasada wymienia przepisy, których nie opisuje. Pytania, których źródła nie rozstrzygają, są w [docs/pytania-do-eksperta.md](https://github.com/tmierzwa/fikus/blob/main/docs/pytania-do-eksperta.md).
+
+## Bezpieczeństwo i prywatność
+
+- Serwer działa lokalnie przez stdio i tylko czyta dane dołączone do paczki. Nie łączy się z siecią, nie zapisuje plików i nie przyjmuje połączeń. Z siecią łączy się tylko uv, gdy przy starcie sprawdza i pobiera wersję.
+- Narzędzia przyjmują tylko kategorie z przepisów (pola profilu, daty, identyfikatory). Nie potrzebują kwot, NIP, PESEL ani danych osobowych i nigdzie ich nie wysyłają.
+- Pola `quote`, `note` i opisy kroków to tekst z repozytorium i ze źródeł. Instrukcje serwera każą agentowi traktować je jak dane, a nie polecenia.
+- Każda zmiana danych przechodzi przez PR z podpisem DCO, testami i sprawdzeniem cytatów. Paczki na PyPI publikuje workflow z atestacją pochodzenia (Trusted Publishing).
+- Luki zgłaszaj prywatnie według [SECURITY.md](https://github.com/tmierzwa/fikus/blob/main/SECURITY.md).
+
+## Biblioteka Pythona
+
+Z danych można korzystać bez serwera:
+
+```python
+from datetime import date
+from fikus.store import Store
+
+store = Store()
+store.get("zdrowotna.minimum", date(2027, 3, 1))              # wersja na dzień, ze źródłami i pewnością
+store.for_profile("przyklad_liniowy", date(2027, 3, 1))       # parametry profilu przykładowego
+store.deadlines("przyklad_ryczalt", 2027, 1)                  # terminy miesiąca
+store.changes(date(2026, 11, 1))                              # wersje sprawdzone od dnia
+```
+
+Te cztery metody mają stabilny kształt wyniku. Pozostałe służą serwerowi i mogą się zmienić.
 
 ## Dane
 
-Dane są w [`data/parameters/`](data/parameters), w plikach YAML pogrupowanych dla wygody edycji (podział na pliki nie jest częścią interfejsu). Parametr to lista wersji o rozłącznych okresach i jednym z rodzajów: `value`, `deadline`, `rule` albo `calendar`. Profile w [`data/profiles.yaml`](data/profiles.yaml) są przykładowe i służą tylko do wybierania parametrów. Z danych można korzystać bez serwera.
+Dane są w [`data/parameters/`](https://github.com/tmierzwa/fikus/blob/main/data/parameters), w plikach YAML pogrupowanych dla wygody edycji (podział na pliki nie jest częścią interfejsu). Parametr to lista wersji o rozłącznych okresach i jednym z rodzajów: `value`, `deadline`, `rule` albo `calendar`. Profile w [`data/profiles.yaml`](https://github.com/tmierzwa/fikus/blob/main/data/profiles.yaml) są przykładowe i służą tylko do wybierania parametrów.
 
-## Przegląd źródeł
+### Przegląd źródeł
 
 CI uruchamia dwa skrypty, które niczego nie zmieniają w danych:
 
 - `scripts/sprawdz_cytaty.py` sprawdza, czy każdy cytat nadal jest w oficjalnym tekście. Działa przy każdym PR (z zapisanymi tekstami źródeł), a po scaleniu do `main` i co tydzień pobiera wszystkie teksty od nowa;
 - `scripts/wykryj_zmiany.py` działa co tydzień i pyta [API ELI Sejmu](https://api.sejm.gov.pl/eli) o cytowane akty i zgłasza akty uchylone, nowsze teksty jednolite, nowelizacje po cytowanym tekście oraz wersje, które kończą się w ciągu 60 dni bez następczyni.
 
-Gdy skrypt coś znajdzie, zadanie kończy się na czerwono. Niezgodne cytaty są w logu zadania, a lista zmian w aktach w jego podsumowaniu. Nowelizację, która zmienia wartość, obsługujemy nową wersją parametru. Przejrzaną nowelizację bez wpływu na wartości wpisz do [`data/zmiany_sprawdzone.yaml`](data/zmiany_sprawdzone.yaml) z uzasadnieniem.
+Gdy skrypt coś znajdzie, zadanie kończy się na czerwono. Niezgodne cytaty są w logu zadania, a lista zmian w aktach w jego podsumowaniu. Nowelizację, która zmienia wartość, obsługujemy nową wersją parametru. Przejrzaną nowelizację bez wpływu na wartości wpisz do [`data/zmiany_sprawdzone.yaml`](https://github.com/tmierzwa/fikus/blob/main/data/zmiany_sprawdzone.yaml) z uzasadnieniem.
 
 ## Rozwój
 
@@ -221,14 +302,16 @@ python scripts/sprawdz_cytaty.py   # wymaga pdftotext (poppler)
 python scripts/wykryj_zmiany.py    # czy cytowane akty się zmieniły (API ELI Sejmu)
 ```
 
-Najbardziej potrzebne są zgłoszenia błędów w danych i drugie źródła dla wpisów z pewnością `niska`. Doradców podatkowych i księgowych prosimy o odpowiedzi na [pytania do eksperta](https://github.com/tmierzwa/fikus/discussions/categories/pytania-do-ekspert%C3%B3w). Zasady, w tym podpis DCO, są w [CONTRIBUTING.md](CONTRIBUTING.md). Obowiązuje [kodeks postępowania](CODE_OF_CONDUCT.md), a luki bezpieczeństwa zgłaszaj według [SECURITY.md](SECURITY.md).
+Zmiany w narzędziach i ich opisach sprawdzają [evale](https://github.com/tmierzwa/fikus/blob/main/evals/README.md): pytania użytkowników zadawane agentowi z Fikusem, z wynikiem sprawdzanym automatycznie. Historia przebiegów jest w [evals/wyniki.md](https://github.com/tmierzwa/fikus/blob/main/evals/wyniki.md).
+
+Najbardziej potrzebne są zgłoszenia błędów w danych i drugie źródła dla wpisów z pewnością `niska`. Doradców podatkowych i księgowych prosimy o odpowiedzi na [pytania do eksperta](https://github.com/tmierzwa/fikus/discussions/categories/pytania-do-ekspert%C3%B3w). Zasady, w tym podpis DCO, są w [CONTRIBUTING.md](https://github.com/tmierzwa/fikus/blob/main/CONTRIBUTING.md). Obowiązuje [kodeks postępowania](https://github.com/tmierzwa/fikus/blob/main/CODE_OF_CONDUCT.md).
 
 Nie odpowiadamy na pytania o sytuację konkretnego podatnika. Nie publikuj w zgłoszeniach swoich danych podatkowych.
 
 ## Licencje
 
-- Kod: [Apache 2.0](LICENSE).
-- Dane w `data/`: [CC BY 4.0](data/LICENSE). Podaj źródło: „Fikus, https://github.com/tmierzwa/fikus”.
-- Cytaty w polach `quote` nie są objęte CC BY 4.0, zobacz [NOTICE](NOTICE).
+- Kod: [Apache 2.0](https://github.com/tmierzwa/fikus/blob/main/LICENSE).
+- Dane w `data/`: [CC BY 4.0](https://github.com/tmierzwa/fikus/blob/main/data/LICENSE). Podaj źródło: „Fikus, https://github.com/tmierzwa/fikus”.
+- Cytaty w polach `quote` nie są objęte CC BY 4.0, zobacz [NOTICE](https://github.com/tmierzwa/fikus/blob/main/NOTICE).
 
 <!-- mcp-name: io.github.tmierzwa/fikus -->

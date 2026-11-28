@@ -43,3 +43,15 @@ def test_mcpb_manifest():
     from fikus import server as srv
     tools = {t.name for t in srv.mcp._tool_manager.list_tools()}
     assert {t["name"] for t in manifest["tools"]} == tools
+
+
+def test_readme_works_on_pypi_and_lists_every_tool():
+    # PyPI nie rozwija względnych odnośników, więc linki i obrazy mają pełne adresy.
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"\]\(([^)]+)\)|(?:src|href)=\"([^\"]+)\"", readme)
+    relative = [a or b for a, b in links if not (a or b).startswith(("https://", "#"))]
+    assert not relative, relative
+    assert readme.rstrip("\n").endswith(f"<!-- mcp-name: {server['name']} -->")
+    from fikus import server as srv
+    for t in srv.mcp._tool_manager.list_tools():
+        assert f"| `{t.name}(" in readme, t.name
