@@ -113,9 +113,9 @@
           - text: Formy opodatkowania, roczny przychód i dochód z poprzedniego roku oraz ustaloną podstawę na dany rok wykazujesz w imiennym raporcie miesięcznym albo, jeżeli płatnik opłaca składki wyłącznie za siebie i składa tylko deklarację rozliczeniową (art. 47 ust. 2), w tej deklaracji; składa się je za styczeń albo za pierwszy miesiąc rozpoczęcia lub wznowienia działalności w danym roku.
             uses: [termin.zus]
             basis: art. 18c ust. 9 i art. 47 ust. 2 ustawy o systemie ubezpieczeń społecznych
-          - text: Jeżeli rozpoczynasz albo wznawiasz działalność w styczniu, zgłaszasz się do ubezpieczeń społecznych do końca stycznia, a jeżeli zostaje mniej niż 7 dni, w ciągu 7 dni od powstania obowiązku ubezpieczenia. Zmianę tytułu ubezpieczenia związaną z ulgą zgłaszasz przez wyrejestrowanie i ponowne zgłoszenie do końca stycznia, gdy zmiana następuje w styczniu (z tym samym minimum 7 dni), a w pozostałych przypadkach w ciągu 7 dni od zmiany. Gdy nie przekażesz zgłoszenia w terminie albo przekażesz je z innym kodem tytułu ubezpieczenia właściwym dla osób prowadzących działalność niż kod ulgi (zaczynający się od 05 90 albo 05 92), ZUS uznaje, że zrezygnowałeś z ulgi (ZUS). W opisanym przez ZUS przypadku ponownego zgłoszenia po wyrejestrowaniu, przekazanego po terminie z datą powstania obowiązku ubezpieczeń od 1 stycznia, ZUS podaje, że prawa do ulgi nie masz od stycznia do końca roku kalendarzowego, także za miesiąc, za który wcześniej zgłosiłeś się w terminie (ZUS). W innym przykładzie ZUS podaje, że po zawieszeniu i wznowieniu działalności w tym samym roku kalendarzowym co zgłoszenie w terminie prawo do ulgi zostaje, o ile nie wykorzystałeś limitu 36 miesięcy; w przykładzie zgłoszenie po wznowieniu przekazano 14 dni po wznowieniu, a ZUS nie odnosi się do terminu 7 dni (ZUS). Z jakiego przepisu wynika skutek zgłoszenia po terminie, czy termin dotyczy zgłoszenia po wznowieniu w tym samym roku i od którego miesiąca skutek działa w innych przypadkach, jest niewyjaśnione (otwarte pytanie do eksperta).
+          - text: Jeżeli rozpoczynasz albo wznawiasz działalność w styczniu, zgłaszasz się do ubezpieczeń społecznych do końca stycznia, a jeżeli zostaje mniej niż 7 dni, w ciągu 7 dni od powstania obowiązku ubezpieczenia. Gdy rozpoczynasz albo wznawiasz działalność w innym miesiącu, zgłaszasz się w terminie 7 dni od daty powstania obowiązku ubezpieczenia. Zmianę tytułu ubezpieczenia związaną z ulgą zgłaszasz przez wyrejestrowanie i ponowne zgłoszenie do końca stycznia, gdy zmiana następuje w styczniu (z tym samym minimum 7 dni), a w pozostałych przypadkach w ciągu 7 dni od zmiany. Gdy nie przekażesz zgłoszenia w terminie albo przekażesz je z innym kodem tytułu ubezpieczenia właściwym dla osób prowadzących działalność niż kod ulgi (zaczynający się od 05 90 albo 05 92), ZUS uznaje, że zrezygnowałeś z ulgi (ZUS). W opisanym przez ZUS przypadku ponownego zgłoszenia po wyrejestrowaniu, przekazanego po terminie z datą powstania obowiązku ubezpieczeń od 1 stycznia, ZUS podaje, że prawa do ulgi nie masz od stycznia do końca roku kalendarzowego, także za miesiąc, za który wcześniej zgłosiłeś się w terminie (ZUS). W innym przykładzie ZUS podaje, że po zawieszeniu i wznowieniu działalności w tym samym roku kalendarzowym co zgłoszenie w terminie prawo do ulgi zostaje, o ile nie wykorzystałeś limitu 36 miesięcy; w przykładzie zgłoszenie po wznowieniu przekazano 14 dni po wznowieniu, a ZUS nie odnosi się do terminu 7 dni (ZUS). Z jakiego przepisu wynika skutek zgłoszenia po terminie, czy termin dotyczy zgłoszenia po wznowieniu w tym samym roku i od którego miesiąca skutek działa w innych przypadkach, jest niewyjaśnione (otwarte pytanie do eksperta).
             uses: []
-            basis: art. 36 ust. 4b i 14a ustawy o systemie ubezpieczeń społecznych
+            basis: art. 36 ust. 4, 4b i 14a ustawy o systemie ubezpieczeń społecznych
       note: >-
         Wersja zaczyna się 1 stycznia 2026 r., od kiedy obowiązuje limit okresu korzystania z ust. 11a–11c (Dz.U. 2025 poz. 769,
         art. 11 i art. 48 pkt 1). Tekst jednolity potwierdza brzmienie art. 18c i art. 36 według stanu prawnego na 4 października 2026 r.;
@@ -148,6 +148,10 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
           article: art. 18c ust. 10
           quote: "oraz pozostałe miesiące kalendarzowe do końca danego roku kalendarzowego ustala podstawę wymiaru składek na ubezpieczenia emerytalne i rentowe na zasadach określonych w art. 18 ust. 8"
+        - title: Dz.U. 2026 poz. 1474, tekst jednolity ustawy o systemie ubezpieczeń społecznych (termin zgłoszenia, zasada ogólna)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 36 ust. 4
+          quote: "Zgłoszeń, o których mowa w ust. 2 i 3, dokonuje się w terminie 7 dni od daty powstania obowiązku ubezpieczenia"
         - title: Dz.U. 2026 poz. 1474, tekst jednolity ustawy o systemie ubezpieczeń społecznych (termin zgłoszenia)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
           article: art. 36 ust. 4b
@@ -188,7 +192,7 @@
       verification:
         checked_at: 2026-11-28
         open_issue: >-
-          Art. 36 ust. 4b i 14a ustawy o systemie ubezpieczeń społecznych określają terminy zgłoszenia, ale nie mówią wprost,
+          Art. 36 ust. 4, 4b i 14a ustawy o systemie ubezpieczeń społecznych określają terminy zgłoszenia, ale nie mówią wprost,
           co oznacza zgłoszenie po terminie. ZUS („Mały ZUS plus” – nowe zasady od 2026 r.) uznaje wtedy rezygnację z ulgi,
           ale nie wskazuje przepisu; miesiąc, od którego skutek działa (styczeń, do końca roku), podaje tylko w jednym
           przykładzie: ponownego zgłoszenia po wyrejestrowaniu, przekazanego po terminie z datą obowiązku od 1 stycznia. W innym

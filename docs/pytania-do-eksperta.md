@@ -309,9 +309,11 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   z ulgi przed 2026 r.) i liczbę dodatkowych 12 miesięcy z art. 112a podaje ZUS w informacji „„Mały ZUS plus” – nowe
   zasady od 2026 r.” z 22 grudnia 2025 r. (https://www.zus.pl/pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.);
   kroki 3 i 4 podają to z oznaczeniem „(ZUS)”.
-- Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 36 ust. 4b i 14a: zgłoszenie do ubezpieczeń
-  (albo wyrejestrowanie i ponowne zgłoszenie przy zmianie tytułu ubezpieczenia) do końca stycznia, a w innych
-  przypadkach w ciągu 7 dni. Przepisy nie mówią, co oznacza zgłoszenie po terminie.
+- Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474): przy rozpoczęciu albo wznowieniu działalności
+  w styczniu zgłoszenie do końca stycznia, a gdy zostaje mniej niż 7 dni, w ciągu 7 dni (art. 36 ust. 4b); przy
+  rozpoczęciu albo wznowieniu w innym miesiącu w ciągu 7 dni od powstania obowiązku ubezpieczenia (art. 36 ust. 4);
+  przy zmianie tytułu ubezpieczenia wyrejestrowanie i ponowne zgłoszenie do końca stycznia albo w ciągu 7 dni
+  (art. 36 ust. 14a). Przepisy nie mówią, co oznacza zgłoszenie po terminie.
 - ZUS (ta sama informacja): bez zgłoszenia w terminie albo przy zgłoszeniu z innym kodem tytułu ubezpieczenia właściwym dla osób prowadzących
   działalność niż kod ulgi (zaczynający się od 05 90 albo 05 92) „Zakład
   uzna, że zrezygnowałeś z ulgi »mały ZUS plus«”. Ostatni krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje
@@ -323,7 +325,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   wznawia ją od 1 czerwca, a zgłoszenie przekazuje 15 czerwca. „Ponieważ Pan Jan robi to w tym samym roku kalendarzowym
   co zgłoszenie od 1 lutego, Pan Jan ma prawo do ulgi także po wznowieniu działalności o ile nie wykorzystał jeszcze
   limitu 36 miesięcy.” ZUS nie odnosi się w tym przykładzie do terminu 7 dni, który podaje na tej samej stronie.
-- Pytanie 1: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus,
+- Pytanie 1: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4, 4b lub 14a wyłącza prawo do Małego ZUS Plus,
   i od którego miesiąca do końca roku kalendarzowego? Czy w przykładzie 6 ZUS zgłoszenie po wznowieniu było po terminie
   z art. 36 i dlaczego prawo do ulgi zostaje?
 - Art. 112a ustawy o systemie ubezpieczeń społecznych i art. 38 ustawy z 21 maja 2025 r. (Dz.U. 2025 poz. 769) zachowują
