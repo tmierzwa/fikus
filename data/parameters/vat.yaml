@@ -75,7 +75,7 @@
           quote: "23% – tyle wynosi podstawowa stawka podatku od towarów i usług 8% – stawka obniżona, dotyczy m.in. budownictwa objętego społecznym programem mieszkaniowym, niektórych usług związanych z kulturą, sportem, rekreacją 5% – stawka obniżona, obejmuje m.in. podstawowe produkty żywnościowe (np. pieczywo, nabiał), niektóre artykuły dla niemowląt, książki i e-booki"
           confirms: [podstawowa, obnizona_8, obnizona_5]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: vat.limit_zwolnienia
   name: Limit wartości sprzedaży dla zwolnienia podmiotowego z VAT
