@@ -38,6 +38,9 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Zmienione
 
+- README od nowa: instalacja jednym kliknięciem (Cursor, VS Code) i poleceniem dla każdego klienta, przykładowe
+  pytania, opis pracy agenta z narzędziami, bezpieczeństwo i prywatność, biblioteka Pythona. Odnośniki mają pełne
+  adresy, więc działają też na PyPI. Szczegółowe zasady potwierdzania pewności są w `docs/pewnosc.md`.
 - **Zmiana niezgodna dla klientów MCP.** Terminy z `deadlines` i zasada przesunięcia mają źródła bez cytatów i
   dowodów (pełne źródła zwraca `get_parameter`), a pole `months` z miesiącami, w których przypadają.
 - **Zmiana niezgodna dla klientów MCP.** `list_profiles` zwraca obiekt `{profiles, fields}` zamiast listy: profile przykładowe oraz pola profilu z dozwolonymi

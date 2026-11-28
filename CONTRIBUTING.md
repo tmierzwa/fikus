@@ -79,6 +79,13 @@ Szczegółowy opis pól jest w [src/fikus/model.py](src/fikus/model.py), a proce
    którego w nich nie ma.
 3. W opisie PR podaj źródła, wynik skryptu cytatów i poziom pewności zmienionych wpisów.
 
+## Środowisko i sprawdzenia
+
+- Środowisko instaluj w katalogu `.venv` w repozytorium. Z niego korzystają `.mcp.json` (serwer `.venv/bin/fikus`) i hook Stop w `.claude/settings.json`, który po każdej odpowiedzi agenta uruchamia testy.
+- `python scripts/wykryj_zmiany.py` sprawdza w API ELI Sejmu, czy cytowane akty się zmieniły. Przejrzaną nowelizację bez wpływu na wartości wpisz do `data/zmiany_sprawdzone.yaml` z uzasadnieniem i listą zmienianych artykułów.
+- Zmiany w narzędziach, ich opisach, instrukcjach serwera i skillu w `plugin/` sprawdzają [evale](evals/README.md): pytania użytkowników zadawane agentowi z Fikusem, z wynikiem sprawdzanym automatycznie. Historia przebiegów jest w [evals/wyniki.md](evals/wyniki.md). Przebieg kosztuje, więc uruchamia się go za zgodą opiekuna.
+- Zasady liczenia pewności opisuje [docs/pewnosc.md](docs/pewnosc.md).
+
 ## Licencja wkładu i podpis (DCO)
 
 Wysyłając zmianę, zgadzasz się, że:
