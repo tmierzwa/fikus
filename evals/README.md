@@ -32,6 +32,8 @@ python evals/uruchom.py --etykieta test --grupy wybor       # jedna grupa
 python evals/uruchom.py --etykieta "0.6.0" --zapisz         # z wierszem w wyniki.md
 ```
 
+`--plugin` wczytuje plugin z `plugin/` (skill `parametry-jdg`) i daje agentowi narzędzie Skill; serwer zostaje ten z `--serwer`. Porównanie z przebiegiem bez `--plugin` pokazuje, co zmienia skill.
+
 `--serwer` wskazuje polecenie serwera (domyślnie `.venv/bin/fikus`), więc można porównać dwie wersje.
 Każde zadanie działa w pustym katalogu tymczasowym, bez ustawień projektu i użytkownika. Surowe
 przebiegi trafiają do `.cache/evale/`.

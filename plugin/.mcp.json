@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fikus": {
+      "command": "uvx",
+      "args": ["fikus@0.5.5"]
+    }
+  }
+}
