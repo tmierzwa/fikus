@@ -263,6 +263,7 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 26e ust. 7 pkt 3
           quote: "w przypadku pozostałych podatników – 100 % kosztów, o których mowa w ust. 2 pkt 2–5, ust. 2a i 3, oraz 200 % kosztów, o których mowa w ust. 2 pkt 1 i 1a"
+          confirms: [koszty_osobowe, pozostale_koszty]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (górna granica)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 26e ust. 7
@@ -271,8 +272,9 @@
           url: https://podatki.gov.pl/ulgi-i-odliczenia/ulga-badawczo-rozwojowa-pit
           kind: control
           quote: "200% kosztów wynagrodzeń pracowników i osób zatrudnionych na podstawie umowy zlecenia i umowy o dzieło oraz składek od tych wynagrodzeń 100% pozostałych kosztów kwalifikowanych."
+          confirms: [koszty_osobowe, pozostale_koszty]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-27}
+      verification: {checked_at: 2026-11-28}
 
 - id: zasada.ulga_br
   name: Ulga badawczo-rozwojowa (odliczenie kosztów kwalifikowanych)
