@@ -6,6 +6,8 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ## [Niewydane]
 
+## [0.6.0] - 2026-11-28
+
 ### Dodane
 
 - Plugin Claude Code (`plugin/`, marketplace w `.claude-plugin/`): serwer uruchamiany przez `uvx` w wersji
@@ -271,7 +273,8 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
   cytaty w oficjalnych tekstach.
 - Licencje: kod Apache 2.0, dane CC BY 4.0.
 
-[Niewydane]: https://github.com/tmierzwa/fikus/compare/v0.5.5...HEAD
+[Niewydane]: https://github.com/tmierzwa/fikus/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/tmierzwa/fikus/compare/v0.5.5...v0.6.0
 [0.5.5]: https://github.com/tmierzwa/fikus/compare/v0.5.0...v0.5.5
 [0.5.0]: https://github.com/tmierzwa/fikus/compare/v0.4.5...v0.5.0
 [0.4.5]: https://github.com/tmierzwa/fikus/compare/v0.4.0...v0.4.5

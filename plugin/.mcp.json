@@ -2,7 +2,7 @@
   "mcpServers": {
     "fikus": {
       "command": "uvx",
-      "args": ["fikus@0.5.5"]
+      "args": ["fikus@0.6.0"]
     }
   }
 }
