@@ -172,7 +172,7 @@ def list_parameters(profile: ProfileId, as_of: AsOf = None) -> list[ParameterRes
 
 @mcp.tool(title="Profile przykładowe", annotations=READ_ONLY)
 def list_profiles() -> list[Profile]:
-    """Zwraca profile przykładowe: formę opodatkowania, rozliczenie VAT i rodzaj ZUS.
+    """Zwraca profile przykładowe: formę opodatkowania, rozliczenie VAT, rodzaj ZUS i sposób wpłacania zaliczek.
 
     Profil służy tylko do wybrania parametrów. Nie opisuje żadnego prawdziwego podatnika.
     """

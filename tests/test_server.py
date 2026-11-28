@@ -83,7 +83,8 @@ def test_get_schema_jpk_ewp():
 def test_deadlines_list_revenue_record_entry_for_flat_rate_only():
     ids = {d["id"] for d in _call("deadlines", {"profile": "przyklad_ryczalt", "year": 2026, "month": 11})
            .structured_content["deadlines"]}
-    assert {"termin.ewidencja_przychodow_wpis", "termin.zaliczka_ryczalt"} <= ids
+    assert "termin.ewidencja_przychodow_wpis" in ids
+    assert "termin.zaliczka_ryczalt" not in ids        # profil płaci ryczałt kwartalnie
     ids = {d["id"] for d in _call("deadlines", {"profile": "przyklad_liniowy", "year": 2026, "month": 11})
            .structured_content["deadlines"]}
     assert "termin.ewidencja_przychodow_wpis" not in ids

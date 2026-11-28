@@ -18,6 +18,9 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Zmienione
 
+- Profil ma pole `zaliczki` (`miesieczne` albo `kwartalne`). `deadlines()` zwraca tylko termin zaliczki na PIT
+  albo ryczałt, który dotyczy profilu, zamiast terminu miesięcznego i kwartalnego naraz (decyzja z 28 listopada
+  2026 r.). Profile przykładowe: ryczałt z zaliczkami kwartalnymi, liniowy i skala z miesięcznymi.
 - Wartość złożona z kilku pól (tabela stawek, kwot albo progów; poza terminem) zawsze potwierdza pola przez
   `confirms`. Drugie źródło bez `confirms`, którego cytat podaje zwykle jedno pole, nie jest już dla niej
   dowodem `drugie_zrodlo`. Skutek w danych: 13 wersji ma niską pewność, dopóki nie dostaną `confirms`

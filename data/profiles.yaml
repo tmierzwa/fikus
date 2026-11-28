@@ -1,18 +1,21 @@
 # Profile przykładowe. Profil wybiera parametry, które dotyczą danej formy opodatkowania,
-# rozliczenia VAT i rodzaju składek ZUS (pole applies_to w parametrach).
+# rozliczenia VAT, rodzaju składek ZUS i sposobu wpłacania zaliczek (pole applies_to w parametrach).
 # To nie są dane konkretnych podatników.
 
 - id: przyklad_ryczalt
   tax_form: ryczalt
   vat: czynny_kwartalnie
   zus: pelny
+  zaliczki: kwartalne
 
 - id: przyklad_liniowy
   tax_form: liniowy
   vat: czynny_miesiecznie
   zus: preferencyjny
+  zaliczki: miesieczne
 
 - id: przyklad_skala
   tax_form: skala
   vat: czynny_miesiecznie
   zus: pelny
+  zaliczki: miesieczne

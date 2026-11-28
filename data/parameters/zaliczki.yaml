@@ -82,7 +82,7 @@
 - id: termin.zaliczka_kwartalna_pit
   name: Zaliczka kwartalna na PIT (skala albo liniowy) za kwartał
   kind: deadline
-  applies_to: {tax_form: [skala, liniowy]}
+  applies_to: {tax_form: [skala, liniowy], zaliczki: [kwartalne]}
   versions:
     - valid_from: 2024-01-01
       value: {day_of_month: 20, months: [1, 4, 7, 10]}
@@ -111,7 +111,7 @@
 - id: termin.ryczalt_kwartal
   name: Ryczałt za kwartał
   kind: deadline
-  applies_to: {tax_form: [ryczalt]}
+  applies_to: {tax_form: [ryczalt], zaliczki: [kwartalne]}
   versions:
     - valid_from: 2024-01-01
       value: {day_of_month: 20, months: [1, 4, 7, 10]}
