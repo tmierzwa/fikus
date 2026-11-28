@@ -26,8 +26,8 @@
         spłatę wartości samochodu (art. 23 ust. 5c), a przy umowie krótszej niż 6 miesięcy wartością samochodu jest
         wartość przyjęta dla celów ubezpieczenia (ust. 5d). Kwota przy ubezpieczeniu dotyczy składek na ubezpieczenie
         samochodu, który nie jest prywatnym samochodem z art. 23 ust. 1 pkt 46 (pkt 47), i nie zależy od emisji CO2.
-        Przy samochodzie wykorzystywanym również do celów niezwiązanych z działalnością 25% wydatków na jego używanie
-        nie jest kosztem (pkt 46a); gdy opłata z umowy leasingu, najmu, dzierżawy lub podobnej obejmuje koszty eksploatacji
+        Przy samochodzie innym niż z pkt 46, wykorzystywanym również do celów niezwiązanych z działalnością, 25% wydatków
+        na jego używanie nie jest kosztem, z zastrzeżeniem pkt 36 (pkt 46a); gdy opłata z umowy leasingu, najmu, dzierżawy lub podobnej obejmuje koszty eksploatacji
         samochodu, to ograniczenie stosuje się do tej części opłaty (art. 23 ust. 3b). Przy samochodzie stanowiącym własność
         podatnika, który nie jest składnikiem majątku związanym z działalnością, kosztem jest 20% wydatków i składek na
         ubezpieczenie, pod warunkiem że samochód jest wykorzystywany również do celów związanych z działalnością (pkt 46). Wydatki i kwoty
@@ -49,6 +49,9 @@
         początku tej wersji. Tekst jednolity Dz.U. 2026 poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r.; nowelizacje
         ogłoszone później (Dz.U. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371, 1541, 1542 i 1556)
         nie zmieniają art. 23 ust. 1 pkt 4, 46, 46a, 47 i 47a ani ust. 3b i 5a–5h.
+      not_covered: >-
+        Wydatków ponoszonych na rzecz pracowników z tytułu używania przez nich samochodów na potrzeby działalności
+        (art. 23 ust. 1 pkt 36).
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (pojazd elektryczny lub wodorowy)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
