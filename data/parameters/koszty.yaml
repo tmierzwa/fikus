@@ -160,7 +160,7 @@
           quote: "Wówczas odliczysz 20% wydatków na jego użytkowanie."
           confirms: [prywatny_koszt_procent]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: amortyzacja.srodek_niskocenny.limit
   name: Wartość początkowa, do której nie musisz amortyzować składnika majątku
@@ -377,7 +377,7 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 22f ust. 4
           quote: "odpowiadającej stosunkowi powierzchni użytkowej wykorzystywanej do prowadzenia działalności gospodarczej, wynajmowanej lub wydzierżawianej, do ogólnej powierzchni użytkowej"
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: zasada.platnosci_gotowkowe_koszty
   name: Wyłączenie z kosztów płatności dokonanych poza rachunkiem płatniczym
