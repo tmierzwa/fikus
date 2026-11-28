@@ -8,6 +8,16 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Dodane
 
+- `list_parameters` wyszukuje parametry: `query` szuka słów w identyfikatorach i nazwach (bez względu na
+  wielkość liter, polskie znaki i końcówki odmiany; najlepiej dopasowane najpierw), `ids` wybiera kilka parametrów naraz, `kind` filtruje
+  rodzaj, a profil jest opcjonalny (decyzja z 28 listopada 2026 r.: bez obszarów, wyszukiwanie i powiązania).
+- Poziomy szczegółowości `detail`: `index` (spis z powiązaniami `related` i `used_by`), `summary`, `standard`
+  (bez cytatów i dowodów) i `full`. `get_parameter` przyjmuje `standard` i `full`.
+- Listy dzielą się na strony do 40 tys. znaków (`next_cursor` i `cursor`), bo Claude Code wynik dłuższy niż
+  50 tys. znaków zapisuje do pliku zamiast pokazać go modelowi (według dokumentacji Claude Code). Testy
+  pilnują rozmiaru domyślnych odpowiedzi i twardego limitu dla każdego parametru.
+- `changes` filtruje po `ids` i profilu.
+- Test tekstów w danych: bez znaków niewidocznych, HTML i linków markdown.
 - Evale w `evals/`: zadania dla agentów (pytania o rozliczanie JDG bez wzmianki o Fikusie) i skrypt
   `evals/uruchom.py`, który zadaje je agentowi Claude Code z serwerem Fikusa i sprawdza odpowiedzi.
   Wyniki przebiegów są w `evals/wyniki.md` (decyzja z 28 listopada 2026 r.).
@@ -17,6 +27,13 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Zmienione
 
+- **Zmiana niezgodna dla klientów MCP.** `list_parameters` i `changes` zwracają obiekt `{detail, total,
+  next_cursor, items}` zamiast listy (posortowanej według identyfikatorów), a domyślnie skrót (`list_parameters`: bez źródeł i kroków zasad;
+  `changes`: bez wartości). Dawną pełną postać daje `detail="full"`. API biblioteki (`Store`) się nie zmienia.
+- Instrukcje serwera i opisy narzędzi mówią, kiedy użyć Fikusa (przed wyszukiwaniem w sieci) i jak znaleźć
+  parametr bez znajomości identyfikatora.
+- Nieznany identyfikator: komunikat podaje do pięciu najbliższych i wskazuje wyszukiwanie zamiast wszystkich
+  identyfikatorów (decyzja z 28 listopada 2026 r.). `get_schema` przy nieznanym symbolu podaje dostępne.
 - Sam brak drugiego dokumentu nie wymaga otwartego pytania ani pytania do eksperta. Wersja ma wtedy niską pewność,
   a `confidence.evidence` podaje dowody, które wersja ma (przy wartości złożonej i zasadzie z `confirms` pola albo
   kroki bez drugiego dokumentu są w `confidence.unconfirmed_fields`). Pytania P30 i P65, które dotyczyły tylko braku
