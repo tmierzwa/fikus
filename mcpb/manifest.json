@@ -25,7 +25,7 @@
   },
   "tools": [
     {"name": "get_parameter", "description": "Wartość albo zasada obowiązująca danego dnia, ze źródłami i pewnością"},
-    {"name": "list_profiles", "description": "Profile przykładowe: forma opodatkowania, VAT, rodzaj ZUS"},
+    {"name": "list_profiles", "description": "Profile przykładowe i pola profilu (forma opodatkowania, VAT, ZUS, zaliczki) z dozwolonymi wartościami"},
     {"name": "list_parameters", "description": "Wyszukiwanie parametrów po słowach, profilu, rodzaju albo identyfikatorach"},
     {"name": "deadlines", "description": "Reguły terminów, dni wolne i zasada przesunięcia terminu"},
     {"name": "get_schema", "description": "Wersja schematu XSD deklaracji albo wzoru formularza"},

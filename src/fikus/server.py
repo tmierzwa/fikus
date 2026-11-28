@@ -39,6 +39,8 @@ INSTRUCTIONS = (
     "Nie znasz identyfikatora? Wywołaj list_parameters z query (np. query=\"składka zdrowotna\"): szuka w "
     "identyfikatorach i nazwach i zwraca skrót z wartościami. Wartość, której używasz w rozliczeniu, pobierz "
     "przez get_parameter (pełny wynik ze źródłami). Terminy w miesiącu: deadlines. Schematy deklaracji: get_schema. "
+    "Sytuację z pytania (forma opodatkowania, VAT, rodzaj ZUS, zaliczki) podajesz polami profilu tax_form, vat, "
+    "zus i zaliczki, także tylko tymi, które znasz; dozwolone wartości zwraca list_profiles. "
     "Serwer niczego nie liczy, nawet dat terminów: podaje fakty i opisuje zasady obliczeń (kind=rule) krokami "
     "z podstawą prawną; liczy klient. To nie są porady podatkowe. "
     "Sprawdzaj confidence.level: 'wysoka' to cytat ze źródła pierwotnego, co najmniej dwa inne dowody i brak "
@@ -73,7 +75,21 @@ AsOf = Annotated[
     date | None,
     Field(description="Dzień w formacie RRRR-MM-DD. Domyślnie dzisiejsza data w Polsce."),
 ]
-ProfileId = Annotated[str, Field(description="Identyfikator profilu z list_profiles, np. przyklad_ryczalt.")]
+ProfileId = Annotated[str | None, Field(
+    description="Identyfikator profilu przykładowego z list_profiles, np. przyklad_ryczalt. Użyj go tylko wtedy, "
+                "gdy wszystkie cztery pola przykładu zgadzają się z pytaniem; inaczej podaj same znane pola.")]
+
+
+def _field(name: str, description: str):
+    """Typ argumentu z dozwolonymi wartościami pola z modelu Profile (jedno miejsce prawdy)."""
+    return Annotated[Profile.model_fields[name].annotation | None, Field(description=description)]
+
+
+TaxForm = _field("tax_form", "Pole profilu: forma opodatkowania (ryczałt, podatek liniowy, skala podatkowa).")
+Vat = _field("vat", "Pole profilu: rozliczenie VAT (czynny miesięcznie, czynny kwartalnie, zwolniony).")
+Zus = _field("zus", "Pole profilu: rodzaj składek ZUS (pełne, preferencyjne, Mały ZUS Plus, ulga na start).")
+Zaliczki = _field("zaliczki", "Pole profilu: sposób wpłacania zaliczek na podatek (PIT albo ryczałt), "
+                              "miesięcznie albo kwartalnie. Nie wynika z rozliczenia VAT; podaj tylko, gdy je znasz.")
 
 
 def _today() -> date:
@@ -84,6 +100,16 @@ def _today() -> date:
 def _require_profile(profile: str) -> None:
     if profile not in store.profiles:
         raise ToolError(f"Nieznany profil {profile!r}. Dostępne profile: {', '.join(sorted(store.profiles))}.")
+
+
+def _resolve_profile(profile: str | None, **fields: str | None) -> tuple[dict | None, bool]:
+    """Profil z identyfikatora albo z pól, także części z nich (decyzja z 28 listopada 2026 r.)."""
+    if profile is not None:
+        _require_profile(profile)
+    try:
+        return store.resolve_profile(profile, fields)
+    except ValueError as e:
+        raise ToolError(str(e)[0].upper() + str(e)[1:] + ".") from None
 
 
 def _require_parameter(pid: str) -> None:
@@ -195,6 +221,16 @@ class ParameterList(BaseModel):
     next_cursor: str | None = Field(description="Kursor następnej strony (argument cursor); brak: to ostatnia strona.")
     items: list[IndexEntry | ParameterSummary | ParameterResult]
     hint: str | None = Field(None, description="Podpowiedź, gdy nic nie pasuje.")
+    profile: dict[str, str] | None = Field(None, description="Pola profilu, według których wybrano parametry.")
+    profile_partial: bool = Field(False, description="True: podano tylko część pól profilu; brakujące pole "
+                                                     "niczego nie wyklucza, więc wynik może mieć parametry innych "
+                                                     "sytuacji. Bez profilu false, a profile jest puste: wynik "
+                                                     "obejmuje wszystkie sytuacje.")
+    scope_warning: str | None = Field(None, description="Ostrzeżenie, gdy dane nie mają parametrów osobno dla "
+                                                        "podanej wartości pola profilu.")
+    unresolved_fields: list[str] = Field([], description="Pola profilu, których nie podano, a od których zależy "
+                                                         "część wyniku (zob. applies_to). Zapytaj o nie użytkownika, "
+                                                         "zanim wybierzesz parametr.")
 
 
 class DeadlineRule(BaseModel):
@@ -202,6 +238,8 @@ class DeadlineRule(BaseModel):
     id: str
     name: str
     day_of_month: int = Field(description="Dzień miesiąca przed ewentualnym przesunięciem.")
+    applies_to: dict[str, list[str]] = Field(description="Wartości pól profilu, których termin dotyczy; puste: "
+                                                         "wszystkich.")
     valid_from: date
     valid_to: date | None
     sources: list[Source]
@@ -216,6 +254,16 @@ class DeadlinesResult(BaseModel):
     non_working_days: list[date] = Field(description="Dni ustawowo wolne w tym miesiącu (bez sobót i zwykłych niedziel).")
     calendar_found: bool = Field(description="False, gdy w danych nie ma kalendarza na ten miesiąc.")
     shift_rule: ParameterResult = Field(description="Zasada przesunięcia terminu, gdy wypada w dzień wolny.")
+    profile: dict[str, str] | None = Field(None, description="Pola profilu, według których wybrano parametry.")
+    profile_partial: bool = Field(False, description="True: podano tylko część pól profilu; brakujące pole "
+                                                     "niczego nie wyklucza, więc wynik może mieć parametry innych "
+                                                     "sytuacji. Bez profilu false, a profile jest puste: wynik "
+                                                     "obejmuje wszystkie sytuacje.")
+    scope_warning: str | None = Field(None, description="Ostrzeżenie, gdy dane nie mają parametrów osobno dla "
+                                                        "podanej wartości pola profilu.")
+    unresolved_fields: list[str] = Field([], description="Pola profilu, których nie podano, a od których zależy "
+                                                         "część wyniku (zob. applies_to). Zapytaj o nie użytkownika, "
+                                                         "zanim wybierzesz parametr.")
 
 
 class ChangeBrief(BaseModel):
@@ -236,6 +284,42 @@ class ChangesResult(BaseModel):
     total: int
     next_cursor: str | None
     items: list[ChangeBrief | ChangeEntry] = Field(description="Na poziomie summary bez wartości.")
+    profile: dict[str, str] | None = Field(None, description="Pola profilu, według których wybrano parametry.")
+    profile_partial: bool = Field(False, description="True: podano tylko część pól profilu; brakujące pole "
+                                                     "niczego nie wyklucza, więc wynik może mieć parametry innych "
+                                                     "sytuacji. Bez profilu false, a profile jest puste: wynik "
+                                                     "obejmuje wszystkie sytuacje.")
+    scope_warning: str | None = Field(None, description="Ostrzeżenie, gdy dane nie mają parametrów osobno dla "
+                                                        "podanej wartości pola profilu.")
+    unresolved_fields: list[str] = Field([], description="Pola profilu, których nie podano, a od których zależy "
+                                                         "część wyniku (zob. applies_to). Zapytaj o nie użytkownika, "
+                                                         "zanim wybierzesz parametr.")
+
+
+class FieldValue(BaseModel):
+    model_config = STRICT
+    value: str
+    covered: bool = Field(description="True: dane mają parametry osobno dla tej wartości; False: tylko wspólne.")
+
+
+class ProfileField(BaseModel):
+    model_config = STRICT
+    name: str
+    values: list[FieldValue]
+
+
+class ProfilesResult(BaseModel):
+    model_config = STRICT
+    profiles: list[Profile] = Field(description="Profile przykładowe.")
+    fields: list[ProfileField] = Field(description="Pola profilu i ich dozwolone wartości; pola możesz podać "
+                                                   "zamiast profilu w list_parameters, deadlines i changes.")
+
+
+def _profile_info(prof: dict | None, partial: bool, ids: list[str] = ()) -> dict:
+    unresolved = sorted({k for pid in ids for k in store.params[pid].applies_to if k not in (prof or {})}) \
+        if partial else []
+    return {"profile": prof, "profile_partial": partial, "scope_warning": store.scope_warning(prof),
+            "unresolved_fields": unresolved}
 
 
 def _item(entry: dict, detail: str) -> IndexEntry | ParameterSummary | ParameterResult:
@@ -293,8 +377,13 @@ def list_parameters(
                                                    "\"składka zdrowotna ryczałt\" albo \"limit VAT\". Wielkość liter "
                                                    "i polskie znaki nie mają znaczenia, a większość końcówek odmiany "
                                                    "też nie; najlepiej dopasowane są pierwsze.")] = None,
-    profile: Annotated[str | None, Field(description="Identyfikator profilu z list_profiles, np. przyklad_ryczalt: "
-                                                     "tylko parametry, które go dotyczą.")] = None,
+    profile: Annotated[str | None, Field(description="Identyfikator profilu przykładowego z list_profiles, np. "
+                                                     "przyklad_ryczalt: tylko parametry, które go dotyczą. Zamiast "
+                                                     "niego możesz podać pola profilu.")] = None,
+    tax_form: TaxForm = None,
+    vat: Vat = None,
+    zus: Zus = None,
+    zaliczki: Zaliczki = None,
     ids: Annotated[list[str] | None, Field(description="Konkretne identyfikatory (kilka parametrów naraz).")] = None,
     kind: Annotated[Kind | None, Field(description="Rodzaj: value (wartość), deadline (termin), rule (zasada "
                                                    "obliczeń) albo calendar (dni wolne).")] = None,
@@ -308,49 +397,64 @@ def list_parameters(
 
     Zacznij tu, gdy nie znasz identyfikatora: query szuka słów w identyfikatorach i nazwach
     (np. „składka zdrowotna”, „limit VAT”, „termin JPK”). Filtry łączą się: profil, rodzaj i lista
-    identyfikatorów. Bez filtrów zwraca wszystkie parametry. Skrót nie ma źródeł ani kroków zasad:
+    identyfikatorów. Profil podajesz identyfikatorem przykładu albo polami (tax_form, vat, zus,
+    zaliczki), także tylko tymi, które znasz z pytania. Bez filtrów zwraca wszystkie parametry. Skrót nie ma źródeł ani kroków zasad:
     zanim użyjesz wartości w rozliczeniu, pobierz ją przez get_parameter. Długa lista przychodzi
     stronami (next_cursor).
     """
-    if profile is not None:
-        _require_profile(profile)
+    prof, partial = _resolve_profile(profile, tax_form=tax_form, vat=vat, zus=zus, zaliczki=zaliczki)
     for pid in ids or []:
         _require_parameter(pid)
     entries = store.list_view(as_of or _today(), detail, ids=ids, query=query, kind=kind,
-                              profile=store._profile(profile) if profile else None)
+                              profile=prof, partial=partial)
     page, nxt = _page([_item(e, detail) for e in entries], cursor)
     hint = None
     if not entries and query:
         hint = ("Nic nie pasuje. Podaj jedno do trzech słów, które mogą być w nazwie parametru (np. „składka "
                 "zdrowotna”, „limit VAT”, „termin JPK”), albo przejrzyj spis: detail=\"index\" bez filtrów.")
-    return ParameterList(detail=detail, total=len(entries), next_cursor=nxt, items=page, hint=hint)
+    return ParameterList(detail=detail, total=len(entries), next_cursor=nxt, items=page, hint=hint,
+                         **_profile_info(prof, partial, [e["id"] for e in entries]))
 
 
 @mcp.tool(title="Profile przykładowe", annotations=READ_ONLY)
-def list_profiles() -> list[Profile]:
-    """Zwraca profile przykładowe: formę opodatkowania, rozliczenie VAT, rodzaj ZUS i sposób wpłacania zaliczek.
+def list_profiles() -> ProfilesResult:
+    """Zwraca profile przykładowe i pola profilu z dozwolonymi wartościami.
 
-    Profil służy tylko do wybrania parametrów w list_parameters i deadlines. Nie opisuje żadnego
-    prawdziwego podatnika. Wybierz profil najbliższy sytuacji z pytania.
+    Profil wybiera parametry, które dotyczą danej formy opodatkowania, rozliczenia VAT, rodzaju ZUS
+    i sposobu wpłacania zaliczek, w list_parameters, deadlines i changes. Zamiast profilu przykładowego
+    możesz tam podać same pola, także tylko te, które znasz. Wartość z covered=false oznacza, że dane
+    nie mają parametrów osobno dla niej. Profil nie opisuje żadnego prawdziwego podatnika.
     """
-    return list(store.profiles.values())
+    fields = [ProfileField(name=k, values=[FieldValue(value=v, covered=c) for v, c in vals.items()])
+              for k, vals in store.coverage().items()]
+    return ProfilesResult(profiles=list(store.profiles.values()), fields=fields)
 
 
 @mcp.tool(title="Terminy w miesiącu", annotations=READ_ONLY)
 def deadlines(
-    profile: ProfileId,
     year: Annotated[int, Field(ge=1900, le=2100, description="Rok, np. 2026.")],
     month: Annotated[int, Field(ge=1, le=12, description="Numer miesiąca, od 1 do 12.")],
+    profile: ProfileId = None,
+    tax_form: TaxForm = None,
+    vat: Vat = None,
+    zus: Zus = None,
+    zaliczki: Zaliczki = None,
 ) -> DeadlinesResult:
     """Zwraca reguły terminów w miesiącu, dni wolne tego miesiąca i zasadę przesunięcia terminu.
 
     Użyj przy pytaniu „do kiedy zapłacić albo złożyć”: składki ZUS, zaliczki, JPK, zeznania roczne.
-    Terminy są dobrane do profilu (rozliczenie VAT, sposób wpłacania zaliczek). Serwer nie podaje
+    Terminy są dobrane do profilu (identyfikator przykładu albo pola, także część z nich; bez profilu
+    wszystkie terminy): termin JPK według rozliczenia VAT, termin zaliczki według sposobu wpłacania
+    zaliczek. Serwer nie podaje
     gotowych dat: termin, który wypada w sobotę, niedzielę albo dzień wolny, przesuwasz sam według
     shift_rule i non_working_days. Pamiętaj, że termin za dany miesiąc zwykle przypada w następnym.
     """
-    _require_profile(profile)
-    return DeadlinesResult.model_validate(store.deadlines(profile, year, month))
+    prof, partial = _resolve_profile(profile, tax_form=tax_form, vat=vat, zus=zus, zaliczki=zaliczki)
+    result = store.deadlines_for(prof, year, month, partial)
+    for r in result["deadlines"]:
+        r["applies_to"] = store.params[r["id"]].applies_to
+    ids = [r["id"] for r in result["deadlines"]]
+    return DeadlinesResult.model_validate(result | _profile_info(prof, partial, ids))
 
 
 def _form_symbol(pid: str) -> str:
@@ -399,7 +503,12 @@ def get_schema(
 def changes(
     since: Annotated[date, Field(description="Pierwszy dzień okresu w formacie RRRR-MM-DD.")],
     ids: Annotated[list[str] | None, Field(description="Tylko te parametry, np. te, których używasz.")] = None,
-    profile: Annotated[str | None, Field(description="Tylko parametry tego profilu z list_profiles.")] = None,
+    profile: Annotated[str | None, Field(description="Tylko parametry tego profilu z list_profiles; zamiast "
+                                                     "niego możesz podać pola profilu.")] = None,
+    tax_form: TaxForm = None,
+    vat: Vat = None,
+    zus: Zus = None,
+    zaliczki: Zaliczki = None,
     detail: Annotated[Literal["summary", "full"], Field(description="summary (domyślnie): bez wartości; "
                                                                     "full: z wartością.")] = "summary",
     cursor: Cursor = None,
@@ -410,14 +519,14 @@ def changes(
     wersji (checked_at), a nie data wejścia przepisu w życie: do pytania „co się zmienia od stycznia”
     użyj get_parameter albo list_parameters z datą as_of.
     """
-    if profile is not None:
-        _require_profile(profile)
+    prof, partial = _resolve_profile(profile, tax_form=tax_form, vat=vat, zus=zus, zaliczki=zaliczki)
     for pid in ids or []:
         _require_parameter(pid)
-    entries = store.changes_view(since, detail, ids=ids, profile=store._profile(profile) if profile else None)
+    entries = store.changes_view(since, detail, ids=ids, profile=prof, partial=partial)
     model = ChangeEntry if detail == "full" else ChangeBrief
     page, nxt = _page([model.model_validate(e) for e in entries], cursor)
-    return ChangesResult(detail=detail, total=len(entries), next_cursor=nxt, items=page)
+    return ChangesResult(detail=detail, total=len(entries), next_cursor=nxt, items=page,
+                         **_profile_info(prof, partial, [e["id"] for e in entries]))
 
 
 def main() -> None:

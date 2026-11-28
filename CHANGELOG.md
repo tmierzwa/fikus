@@ -8,6 +8,10 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Dodane
 
+- Profil podany polami: `tax_form`, `vat`, `zus` i `zaliczki` w `list_parameters`, `deadlines` i `changes`
+  zamiast identyfikatora profilu przykładowego, także tylko częścią pól (decyzja z 28 listopada 2026 r.,
+  zmienia decyzję o dwóch profilach). Wynik podaje użyte pola, `profile_partial`, `unresolved_fields` (pola, od których zależy część wyniku) i `scope_warning`, gdy dane
+  nie mają osobnych parametrów dla podanej wartości. `deadlines` bez profilu podaje wszystkie terminy.
 - `list_parameters` wyszukuje parametry: `query` szuka słów w identyfikatorach i nazwach (bez względu na
   wielkość liter, polskie znaki i końcówki odmiany; najlepiej dopasowane najpierw), `ids` wybiera kilka parametrów naraz, `kind` filtruje
   rodzaj, a profil jest opcjonalny (decyzja z 28 listopada 2026 r.: bez obszarów, wyszukiwanie i powiązania).
@@ -27,6 +31,8 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ### Zmienione
 
+- **Zmiana niezgodna dla klientów MCP.** `list_profiles` zwraca obiekt `{profiles, fields}` zamiast listy: profile przykładowe oraz pola profilu z dozwolonymi
+  wartościami i informacją, czy dane je obejmują. `deadlines` przyjmuje profil jako argument opcjonalny.
 - **Zmiana niezgodna dla klientów MCP.** `list_parameters` i `changes` zwracają obiekt `{detail, total,
   next_cursor, items}` zamiast listy (posortowanej według identyfikatorów), a domyślnie skrót (`list_parameters`: bez źródeł i kroków zasad;
   `changes`: bez wartości). Dawną pełną postać daje `detail="full"`. API biblioteki (`Store`) się nie zmienia.

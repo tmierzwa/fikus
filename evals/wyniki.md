@@ -9,3 +9,4 @@ Koszt to suma dla całego przebiegu według Claude Code.
 | 2026-11-28 | 0.5.5 (przed refaktoryzacją) | sonnet | 31/31 | brak 2/2, pewnosc 4/4, schemat 3/3, terminy 5/5, wartosc 12/12, wybor 5/5 | 2.97 | 21 | 10780 | 16626 | 48202 | 2.15 |
 | 2026-11-28 | PR 1: poziomy i wyszukiwanie | sonnet | 31/31 | brak 2/2, pewnosc 4/4, schemat 3/3, terminy 5/5, wartosc 12/12, wybor 5/5 | 2.29 | 0 | 6654 | 15641 | 47331 | 2.02 |
 | 2026-11-28 | PR 1 po przeglądzie | sonnet | 31/31 | brak 2/2, pewnosc 4/4, schemat 3/3, terminy 5/5, wartosc 12/12, wybor 5/5 | 1.97 | 0 | 7452 | 15641 | 45819 | 2.04 |
+| 2026-11-28 | PR 2: pola profilu | sonnet | 31/31 | brak 2/2, pewnosc 4/4, schemat 3/3, terminy 5/5, wartosc 12/12, wybor 5/5 | 1.71 | 0 | 8465 | 30758 | 48403 | 2.18 |
