@@ -89,7 +89,7 @@
           article: § 1
           quote: "Od dnia 1 stycznia 2027 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4950 zł."
           as_of: 2026-09-15
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: zdrowotna.ryczalt.skladka
   name: Miesięczna składka zdrowotna na ryczałcie wg progu przychodu
