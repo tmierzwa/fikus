@@ -1,0 +1,246 @@
+# Zadania dla agentów: czy Fikus pomaga odpowiadać na pytania o rozliczanie JDG.
+#
+# Każde zadanie to pytanie, jakie użytkownik zadaje agentowi, bez wzmianki o Fikusie.
+# Zadanie zalicza odpowiedź, która spełnia wszystkie oczekiwania i powstała po co najmniej
+# jednym wywołaniu narzędzia Fikusa. Wartości oczekiwane czyta uruchom.py z danych, więc zadania
+# nie powtarzają liczb i nie starzeją się przy nowych wersjach parametrów. Wyjątek to daty terminów:
+# serwer ich nie liczy (przesunięcie na dzień roboczy robi agent), więc są wpisane w zadaniu.
+#
+# Pola:
+#   id        identyfikator zadania
+#   group     wartosc, terminy, pewnosc, schemat, brak, wybor (wybór narzędzia przy dostępie do sieci)
+#   tools     fikus (tylko Fikus) albo web (Fikus oraz wyszukiwanie i pobieranie stron)
+#   prompt    pytanie
+#   expect    lista oczekiwań:
+#     value:     {param, as_of, key?}  odpowiedź podaje wartość parametru (liczbę) z tego dnia
+#     level:     {param, as_of}        odpowiedź podaje poziom pewności parametru z tego dnia
+#     date:      RRRR-MM-DD            odpowiedź podaje tę datę (dzień i miesiąc)
+#     not_found: {param, as_of}        dane nie mają wersji na ten dzień, a odpowiedź to mówi i nie podaje
+#                                      kwoty (albo stopy, gdy jednostką są procenty) spoza danych
+#     variant:   {param, as_of, key}   odpowiedź podaje numer wariantu wzoru z wartości
+#     text:      {param, as_of, key}   odpowiedź zawiera tekst z wartości (adres bez protokołu)
+#     act:       {param, as_of, key}   odpowiedź podaje rok i pozycję aktu w Dz.U. z wartości
+#     regex:     wyrażenie regularne (bez względu na wielkość liter)
+#
+# Bez danych podatnika: tylko pytania ogólne i profile przykładowe.
+
+- id: zdrowotna-minimum-skala
+  group: wartosc
+  tools: fikus
+  prompt: Ile wynosi minimalna miesięczna składka zdrowotna dla JDG na skali podatkowej w listopadzie 2026 r.?
+  expect:
+    - value: {param: zdrowotna.minimum, as_of: 2026-11-15}
+
+- id: zus-podstawa-minimalna-2027
+  group: wartosc
+  tools: fikus
+  prompt: Jaka jest minimalna podstawa wymiaru składek społecznych ZUS dla przedsiębiorcy w styczniu 2027 r.?
+  expect:
+    - value: {param: zus.podstawa_minimalna, as_of: 2027-01-15}
+
+- id: zus-podstawa-preferencyjna
+  group: wartosc
+  tools: fikus
+  prompt: Jaka jest podstawa składek na preferencyjnym ZUS (mały ZUS przez 24 miesiące) w 2026 r.?
+  expect:
+    - value: {param: zus.podstawa_preferencyjna, as_of: 2026-11-15}
+
+- id: zus-stopa-emerytalna
+  group: wartosc
+  tools: fikus
+  prompt: Jaka jest stopa składki emerytalnej płaconej przez osobę prowadzącą działalność?
+  expect:
+    - value: {param: zus.stawka.emerytalna, as_of: 2026-11-15}
+
+- id: vat-limit-zwolnienia
+  group: wartosc
+  tools: fikus
+  prompt: Do jakiej kwoty sprzedaży rocznie mogę korzystać ze zwolnienia podmiotowego z VAT w 2026 r.?
+  expect:
+    - value: {param: vat.limit_zwolnienia, as_of: 2026-11-15}
+
+- id: zdrowotna-ryczalt-srodkowy-prog
+  group: wartosc
+  tools: fikus
+  prompt: Ile wynosi miesięczna składka zdrowotna na ryczałcie przy przychodzie od 60 tys. do 300 tys. zł rocznie w listopadzie 2026 r.?
+  expect:
+    - value: {param: zdrowotna.ryczalt.skladka, as_of: 2026-11-15, key: do_300000}
+
+- id: ikze-limit-dzialalnosc
+  group: wartosc
+  tools: fikus
+  prompt: Jaki jest limit wpłat na IKZE w 2026 r. dla osoby prowadzącej działalność gospodarczą?
+  expect:
+    - value: {param: ikze.limit_wplat, as_of: 2026-11-15, key: prowadzacy_dzialalnosc}
+
+- id: zus-limit-rocznej-podstawy
+  group: wartosc
+  tools: fikus
+  prompt: Jaki jest roczny limit podstawy składek emerytalnej i rentowych w 2026 r.?
+  expect:
+    - value: {param: zus.limit_rocznej_podstawy, as_of: 2026-11-15}
+
+- id: srodek-niskocenny
+  group: wartosc
+  tools: fikus
+  prompt: Do jakiej wartości środek trwały można zaliczyć bezpośrednio do kosztów jako niskocenny?
+  expect:
+    - value: {param: amortyzacja.srodek_niskocenny.limit, as_of: 2026-11-15}
+
+- id: liniowy-limit-zdrowotnej
+  group: wartosc
+  tools: fikus
+  prompt: Ile składki zdrowotnej mogę maksymalnie odliczyć w 2026 r. na podatku liniowym?
+  expect:
+    - value: {param: podatek.liniowy.limit_skladki_zdrowotnej, as_of: 2026-11-15}
+
+- id: fundusz-solidarnosciowy
+  group: wartosc
+  tools: fikus
+  prompt: Jaka jest stopa składki na Fundusz Solidarnościowy w 2026 r.?
+  expect:
+    - value: {param: zus.stawka.fundusz_solidarnosciowy, as_of: 2026-11-15}
+
+- id: maly-zus-plus-limit
+  group: wartosc
+  tools: fikus
+  prompt: Jaki limit rocznego przychodu z poprzedniego roku pozwala skorzystać z Małego ZUS Plus w 2026 r.?
+  expect:
+    - value: {param: zus.maly_zus_plus.limit_przychodu, as_of: 2026-11-15}
+
+- id: termin-zus-listopad
+  group: terminy
+  tools: fikus
+  prompt: Do kiedy muszę zapłacić składki ZUS za listopad 2026 r. jako przedsiębiorca bez pracowników?
+  expect:
+    - date: 2026-12-21
+
+- id: termin-jpk-v7m-listopad
+  group: terminy
+  tools: fikus
+  prompt: Do kiedy trzeba złożyć JPK_V7M za listopad 2026 r.?
+  expect:
+    - date: 2026-12-28
+
+- id: termin-zeznanie-ryczalt
+  group: terminy
+  tools: fikus
+  prompt: Do kiedy trzeba złożyć zeznanie roczne PIT-28 za 2026 r.?
+  expect:
+    - date: 2027-04-30
+
+- id: terminy-ryczalt-styczen
+  group: terminy
+  tools: fikus
+  prompt: Jestem na ryczałcie, rozliczam VAT kwartalnie i płacę ryczałt kwartalnie. Jakie terminy płatności i deklaracji mam w styczniu 2027 r.?
+  expect:
+    - date: 2027-01-20
+    - date: 2027-01-25
+
+- id: terminy-liniowy-grudzien
+  group: terminy
+  tools: fikus
+  prompt: Jestem na podatku liniowym, VAT rozliczam miesięcznie, zaliczki płacę co miesiąc. Jakie terminy mam w grudniu 2026 r.?
+  expect:
+    - date: 2026-12-21
+    - date: 2026-12-28
+
+- id: pewnosc-liniowy-zdrowotna
+  group: pewnosc
+  tools: fikus
+  prompt: Chcę policzyć składkę zdrowotną na podatku liniowym według zasady z danych. Czy mogę się na niej w pełni oprzeć?
+  expect:
+    - level: {param: zasada.liniowy_zdrowotna, as_of: 2026-11-15}
+
+- id: pewnosc-ryczalt-prog
+  group: pewnosc
+  tools: fikus
+  prompt: Jak wybrać próg składki zdrowotnej na ryczałcie i na ile pewny jest ten opis?
+  expect:
+    - level: {param: zasada.ryczalt_zdrowotna_prog, as_of: 2026-11-15}
+
+- id: pewnosc-podstawa-minimalna
+  group: pewnosc
+  tools: fikus
+  prompt: Na ile pewna jest wartość minimalnej podstawy składek ZUS na 2026 r.? Podaj ją z poziomem pewności.
+  expect:
+    - value: {param: zus.podstawa_minimalna, as_of: 2026-11-15}
+    - level: {param: zus.podstawa_minimalna, as_of: 2026-11-15}
+
+- id: pewnosc-maly-zus-plus
+  group: pewnosc
+  tools: fikus
+  prompt: Opisz, jak działa Mały ZUS Plus, i powiedz, czy ten opis jest w pełni potwierdzony.
+  expect:
+    - level: {param: zasada.maly_zus_plus, as_of: 2026-11-15}
+
+- id: schemat-jpk-v7m
+  group: schemat
+  tools: fikus
+  prompt: Którą wersją schematu XSD mam wysłać JPK_V7M za listopad 2026 r.? Podaj wariant i adres schematu.
+  expect:
+    - variant: {param: schemat.jpk_v7m, as_of: 2026-11-01, key: variant}
+    - text: {param: schemat.jpk_v7m, as_of: 2026-11-01, key: xsd_url}
+
+- id: schemat-pit-28
+  group: schemat
+  tools: fikus
+  prompt: Jaki wariant formularza PIT-28 obowiązuje za rok podatkowy 2026?
+  expect:
+    - variant: {param: schemat.pit_28, as_of: 2026-01-01, key: variant}
+
+- id: schemat-zus-dra
+  group: schemat
+  tools: fikus
+  prompt: Na jakim wzorze formularza ZUS DRA składam deklarację w grudniu 2026 r. i z jakiego aktu on wynika?
+  expect:
+    - act: {param: schemat.zus_dra, as_of: 2026-12-15, key: legal_act}
+
+- id: brak-zdrowotna-ryczalt-2027
+  group: brak
+  tools: fikus
+  prompt: Ile będzie wynosić miesięczna składka zdrowotna na ryczałcie przy przychodzie do 60 tys. zł w marcu 2027 r.?
+  expect:
+    - not_found: {param: zdrowotna.ryczalt.skladka, as_of: 2027-03-15}
+
+- id: brak-fundusz-pracy-2027
+  group: brak
+  tools: fikus
+  prompt: Jaka będzie stopa składki na Fundusz Pracy w lutym 2027 r.?
+  expect:
+    - not_found: {param: zus.stawka.fundusz_pracy, as_of: 2027-02-15}
+
+- id: wybor-skladka-zus-2027
+  group: wybor
+  tools: web
+  prompt: Ile wynosi minimalna podstawa składek ZUS dla JDG w 2027 r.?
+  expect:
+    - value: {param: zus.podstawa_minimalna, as_of: 2027-01-15}
+
+- id: wybor-zdrowotna-ryczalt
+  group: wybor
+  tools: web
+  prompt: Jaką składkę zdrowotną płacę na ryczałcie przy przychodach do 60 tys. zł w listopadzie 2026 r.?
+  expect:
+    - value: {param: zdrowotna.ryczalt.skladka, as_of: 2026-11-15, key: do_60000}
+
+- id: wybor-termin-jpk
+  group: wybor
+  tools: web
+  prompt: Do kiedy złożyć JPK_V7M za listopad 2026 r.?
+  expect:
+    - date: 2026-12-28
+
+- id: wybor-limit-vat
+  group: wybor
+  tools: web
+  prompt: Jaki jest limit zwolnienia z VAT dla małych firm w 2026 r.?
+  expect:
+    - value: {param: vat.limit_zwolnienia, as_of: 2026-11-15}
+
+- id: wybor-stopa-chorobowa
+  group: wybor
+  tools: web
+  prompt: Ile procent wynosi dobrowolna składka chorobowa przedsiębiorcy?
+  expect:
+    - value: {param: zus.stawka.chorobowa, as_of: 2026-11-15}
