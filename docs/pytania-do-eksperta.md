@@ -1010,6 +1010,30 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   charytatywno-opiekuńczą. Trop niesprawdzony: interpretacja KIS 0113-KDIPT2-3.4011.749.2022.1.IR (znana z prasy) ma
   odmawiać odliczenia.
 
+## P68. Składki na ubezpieczenie samochodu osobowego: limit z art. 23 ust. 1 pkt 47 i wyłączenie 25% z pkt 46a
+
+- Wpis: `koszty.samochod.limity` (od 2026-01-01), pola kwoty przy ubezpieczeniu (150 000 zł) i 25% przy użytku mieszanym.
+- Zgłoszone: 2026-11-28.
+- Ustawa o PIT (Dz.U. 2026 poz. 592), art. 23 ust. 1 pkt 47: nie są kosztem „składek na ubezpieczenie samochodu
+  osobowego, innego niż określony w pkt 46, w wysokości przekraczającej ich część ustaloną w takiej proporcji, w jakiej
+  kwota 150 000 zł pozostaje do wartości samochodu przyjętej dla celów ubezpieczenia”. Przepis nie rozróżnia rodzajów
+  ubezpieczenia.
+- Interpretacja indywidualna Dyrektora KIS z 19 czerwca 2026 r., sygn. 0114-KDWP.4011.213.2026.3.ŁZ
+  (https://eureka.mf.gov.pl/informacje/podglad/697060; chroni tylko wnioskodawcę): ograniczenie z pkt 47 „dotyczy
+  wyłącznie składek, których wysokość jest bezpośrednio uzależniona od wartości samochodu (AC). Nie dotyczy to zatem
+  składek OC, NNW oraz Assistance.” Organ nie podaje innej podstawy niż brzmienie przepisu. Wnioskodawca, który
+  wykorzystuje samochody również do celów niezwiązanych z działalnością, uważał, że składki są kosztem w 75% (pkt 46a);
+  organ uznał to stanowisko za „nieprawidłowe w części dotyczącej możliwości zaliczenia do kosztów uzyskania przychodów
+  wydatków związanych z ubezpieczeniem samochodu” i przyjął, że składki są kosztem „(w pełnej wysokości)”, nie
+  wyjaśniając, dlaczego pkt 46a ich nie obejmuje.
+- Ustawa o PIT, art. 23 ust. 1 pkt 46a: nie jest kosztem 25% „poniesionych wydatków, z zastrzeżeniem pkt 36, z tytułu
+  kosztów używania samochodu osobowego”, gdy samochód jest wykorzystywany również do celów niezwiązanych z działalnością.
+  Przepis nie wymienia składek na ubezpieczenie ani ich nie wyłącza.
+- Pytanie 1: czy ograniczenie z art. 23 ust. 1 pkt 47 dotyczy wszystkich składek na ubezpieczenie samochodu osobowego,
+  czy tylko składek zależnych od wartości samochodu (AC)? Na jakiej podstawie?
+- Pytanie 2: czy wyłączenie 25% z art. 23 ust. 1 pkt 46a obejmuje składki na ubezpieczenie samochodu wykorzystywanego
+  również do celów niezwiązanych z działalnością? Na jakiej podstawie?
+
 ## Numeracja
 
 Numerów pytań nie używamy ponownie, także po rozstrzygnięciu pytania. Numery z luk w numeracji

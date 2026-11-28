@@ -160,7 +160,16 @@
           quote: "Wówczas odliczysz 20% wydatków na jego użytkowanie."
           confirms: [prywatny_koszt_procent]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+      verification:
+        checked_at: 2026-11-28
+        agent_check: 2026-11-28
+        open_issue: >-
+          Art. 23 ust. 1 pkt 47 ustawy o PIT ogranicza „składki na ubezpieczenie samochodu osobowego” bez rozróżnienia
+          rodzajów ubezpieczenia. KIS w interpretacji indywidualnej stosuje to ograniczenie tylko do składek, których
+          wysokość zależy od wartości samochodu (AC), a nie do OC, NNW i assistance, a przy samochodzie wykorzystywanym
+          również do celów niezwiązanych z działalnością uznaje te składki za koszt w pełnej wysokości, bez wyłączenia
+          25% z pkt 46a. Do jakich składek stosuje się kwotę z pola ubezpieczenie i czy wyłączenie 25% obejmuje składki
+          na ubezpieczenie, wymaga wykładni. Pytanie do eksperta: docs/pytania-do-eksperta.md, P68.
 
 - id: amortyzacja.srodek_niskocenny.limit
   name: Wartość początkowa, do której nie musisz amortyzować składnika majątku
