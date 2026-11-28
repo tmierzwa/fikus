@@ -15,7 +15,7 @@ nie zapisuje plików i nie przyjmuje połączeń z zewnątrz, więc nie ma uwier
 zapytań: jedynym klientem jest proces, który go uruchomił. Narzędzia przyjmują tylko kategorie
 z przepisów, daty i identyfikatory, a nie dane podatnika. Z siecią łączy się uv przy uruchomieniu
 `uvx fikus@latest`, gdy sprawdza i pobiera wersję z PyPI. Przy przypiętej wersji
-(`uvx fikus@X.Y.Z`) pobiera paczkę tylko wtedy, gdy nie ma jej w pamięci podręcznej. Plugin Claude Code przypina wersję, z którą go wydano. Paczki na PyPI mają
+(`uvx fikus@X.Y.Z`) pobiera paczkę tylko wtedy, gdy nie ma jej w pamięci podręcznej. Paczki na PyPI mają
 atestację pochodzenia, a publikuje je workflow wydania przez Trusted Publishing.
 
 Pola `quote`, `note` i opisy kroków pochodzą z repozytorium i ze źródeł. Instrukcje serwera każą

@@ -51,11 +51,6 @@ Fikus to serwer MCP z parametrami przepisów dla JDG. To samodzielny projekt spo
 - Zmianę w narzędziach, ich opisach albo instrukcjach serwera sprawdzasz evalami ([`evals/README.md`](evals/README.md)): przebieg przed zmianą i po niej, z wierszem w `evals/wyniki.md`. Przebieg kosztuje, więc uruchamiasz go tylko za zgodą opiekuna i w ustalonym budżecie.
 - Zadanie to pytanie użytkownika bez wzmianki o Fikusie i bez danych podatnika, z oczekiwaniem, które da się sprawdzić automatycznie.
 
-## Skill dla użytkowników
-
-- Plugin Claude Code w `plugin/` (marketplace w `.claude-plugin/marketplace.json`) dostarcza serwer i skill `parametry-jdg`, który mówi agentowi użytkownika, jak korzystać z Fikusa. Skill opisuje sposób pracy z narzędziami, a nie przepisy: bez wartości, liczb, formuł i porad podatkowych.
-- Zmianę w skillu sprawdzasz evalami z `--plugin` i bez niego, na tych samych zasadach co zmianę w narzędziach.
-
 ## Git i pull requesty
 
 - Każda zmiana powstaje na osobnej gałęzi wyprowadzonej z `origin/main` (najpierw `git fetch`). Przy pracy równoległej używasz osobnego worktree, nie przełączasz gałęzi we wspólnej kopii.
@@ -65,8 +60,8 @@ Fikus to serwer MCP z parametrami przepisów dla JDG. To samodzielny projekt spo
 
 ## Wydanie
 
-1. W PR wydania podnosisz wersję w `pyproject.toml`, w `server.json` (dwa pola `version`), w pluginie (`plugin/.claude-plugin/plugin.json` i wersja `fikus@X.Y.Z` w `plugin/.mcp.json`) i w `CITATION.cff` (razem z datą wydania), a sekcję „Niewydane” w `CHANGELOG.md` przenosisz pod nową wersję.
-2. Po scaleniu tworzysz wydanie na GitHubie z tagiem `vX.Y.Z`. Workflow `publikacja.yml` sprawdza, czy tag, wersja w `pyproject.toml`, obie wersje w `server.json` i wersje pluginu są te same i czy README ma linię `mcp-name`, a potem publikuje paczkę na PyPI (Trusted Publishing, środowisko `pypi`) i dołącza do wydania paczkę MCPB dla Claude Desktop (`scripts/zbuduj_mcpb.py`, manifest w `mcpb/`). `CITATION.cff` i `CHANGELOG.md` sprawdzasz sam.
+1. W PR wydania podnosisz wersję w `pyproject.toml`, w `server.json` (dwa pola `version`) i w `CITATION.cff` (razem z datą wydania), a sekcję „Niewydane” w `CHANGELOG.md` przenosisz pod nową wersję.
+2. Po scaleniu tworzysz wydanie na GitHubie z tagiem `vX.Y.Z`. Workflow `publikacja.yml` sprawdza, czy tag, wersja w `pyproject.toml` i obie wersje w `server.json` są te same i czy README ma linię `mcp-name`, a potem publikuje paczkę na PyPI (Trusted Publishing, środowisko `pypi`) i dołącza do wydania paczkę MCPB dla Claude Desktop (`scripts/zbuduj_mcpb.py`, manifest w `mcpb/`). `CITATION.cff` i `CHANGELOG.md` sprawdzasz sam.
 3. Na końcu aktualizujesz wpis w MCP Registry: `mcp-publisher login github` i `mcp-publisher publish`. Logowanie robi opiekun.
 
 ## Decyzje

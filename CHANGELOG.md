@@ -6,6 +6,12 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ## [Niewydane]
 
+### Usunięte
+
+- Plugin Claude Code ze skillem `parametry-jdg` (z 0.6.0). W evalach skill nie poprawił wyników (bez niego
+  31/31), a podniósł koszt przebiegu o około 57%. Sposób pracy z narzędziami opisują instrukcje serwera.
+  Instalacja w Claude Code: `claude mcp add -s user fikus -- uvx fikus@latest`.
+
 ## [0.6.0] - 2026-11-28
 
 ### Dodane
