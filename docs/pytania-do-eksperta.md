@@ -81,6 +81,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     i nie wskazuje przepisu, z którego wynika wyjątek.
   - Ten sam poradnik, przykład 15 (ryczałt, likwidacja i nowa działalność w lipcu): „W lipcu 2023 r. suma przychodów
     liczonych od początku 2023 r. przekroczyła 60 000 zł”. Przykład nie dotyczy art. 81 ust. 2h.
+- Ponowne wyszukiwanie 2026-11-28: Kalkulator składki zdrowotnej ZUS (źródło kontrolne) podaje jako warunek podleganie
+  ubezpieczeniu z działalności „przez cały poprzedni rok kalendarzowy” i nie wymienia wyjątku z poradnika. Innych źródeł
+  urzędowych nie znaleziono.
 
 ## P5. Przesunięcie terminu z art. 12 § 5 Ordynacji podatkowej od 1 października 2026 r. a termin zapłaty
 
@@ -113,6 +116,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     Kalendarz Rzecznika MŚP (https://rzecznikmsp.gov.pl/kalendarz-przedsiebiorcy/) przesuwa składki ZUS płatników
     z osobowością prawną na 16 listopada 2026 r., bo „15. dzień miesiąca przypada na niedzielę”. Żadna z tych stron nie
     podaje przepisu, na podstawie którego przesuwa termin zapłaty.
+- Ponowne wyszukiwanie 2026-11-28: Sprawozdanie komisji z tekstem ustawy (druk z procesu nr 2287, X kadencja) nie mówi o
+  terminie zapłaty w art. 12 § 5; komunikatów MF, KAS ani ZUS o terminach zapłaty po 1 października 2026 r. nie
+  znaleziono. Portale traktują termin płatności jako termin do wykonania czynności (tylko trop).
 
 ## P6. Stawka ryczałtu bez ewidencji pozwalającej ustalić przychody z każdego rodzaju działalności
 
@@ -140,6 +146,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     Pana wniosku, znajdzie zastosowanie – zgodnie z art. 12 ust. 3 pkt 2 (…) – stawka ryczałtu w wysokości 15%”. Nie omawia
     wprost, którą stawkę stosuje się przy przychodach z kilku punktów art. 12 ust. 1, i stoi w opozycji do opisu
     z biznes.gov.pl.
+- Ponowne wyszukiwanie 2026-11-28: Strona MF „Rozliczenie przychodów opodatkowanych ryczałtem” (aktualizacja 26.11.2026, https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/rozliczenie-przychodow-opodatkowanych-ryczaltem)
+  mówi tylko, że ryczałt oblicza się „według stawki właściwej dla przychodów z każdego rodzaju działalności”; skutku
+  braku takiej ewidencji nie opisuje. Wyroki w CBOSA (2008–2018) dotyczą dawnego brzmienia art. 12 ust. 3.
 
 ## P7. Minimum rocznej składki zdrowotnej przy podatku liniowym: liczba miesięcy
 
@@ -191,6 +200,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   - Poradnik ZUS „ZUS DRA” (maj 2026), przykład 15: roczna podstawa „nie może być niższa niż kwota wyliczona jako iloczyn
     liczby miesięcy, w których korzystała z tej formy opodatkowania i 75% minimalnego wynagrodzenia w 2025 r.”. Przykład dotyczy
     tylko roku 2025, który ma osobny przepis.
+- Ponowne wyszukiwanie 2026-11-28: Pisma MZ z 20 lutego 2023 r. (DL.704.1.2023.MM, kopia na stronie prywatnej: https://akademialtca.pl/wp-content/uploads/2023/02/Ministerstwo-Zdrowia-1.pdf) i z 31
+  lipca 2023 r. (DLU.050.62.2023.AŻ, odpowiedź na oświadczenie senatorskie, senat.gov.pl) liczą minimum z art. 81 ust.
+  2b od liczby miesięcy podlegania ubezpieczeniu; art. 79a ust. 1 pkt 2 nie omawiają.
 
 ## P8. Od kiedy stosować art. 81 ust. 2zd pkt 2 bez art. 21 ust. 1 pkt 63a ustawy o PIT
 
@@ -242,6 +254,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     uzyskanych z działalności gospodarczej określonej w decyzji o wsparciu wydanej po dniu 31 grudnia 2026 r.”; art. 24 ust. 2:
     „Decyzje o wsparciu wydane przed dniem wejścia w życie niniejszej ustawy obowiązują przez oznaczony czas, na który zostały
     wydane.” Żaden przepis przejściowy nie wymienia pkt 63a ani art. 81 ust. 2zd.
+- Ponowne wyszukiwanie 2026-11-28: Komunikatów ZUS, MZ ani MF po ogłoszeniu ustawy Dz.U. 2026 poz. 1542 nie znaleziono.
 
 ## P9. Ulga na start: jak liczyć 6 miesięcy ulgi i następne 24 miesiące podstawy preferencyjnej
 
@@ -277,6 +290,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   - Niesprawdzone: interpretacje indywidualne ZUS w BIP (wyszukiwarka https://bip.zus.pl/inne/interpretacje nie daje
     wyników bez formularza, a archiwa są w plikach RAR), pismo Centrali ZUS DI/100000/43/164/2022 (dostępne tylko w LEX),
     artykuł „Ulga na start – krytyczna analiza instytucji z art. 18 ustawy Prawo przedsiębiorców” (Palestra 4/2020).
+- Ponowne wyszukiwanie 2026-11-28: Pełnego tekstu wyroku III USKP 34/22 nie udało się pobrać (sn.pl zwraca błąd albo
+  stronę 404; nie ma go w SAOS). Omówienie w „Rachunkowości” warto porównać z pełnym tekstem wyroku przed odpowiedzią (trop niesprawdzony).
 
 ## P10. Mały ZUS Plus: skutek zgłoszenia po terminie i dodatkowe 12 miesięcy ulgi po 2025 r.
 
@@ -305,6 +320,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   się pobrać): złożenie po terminie deklaracji rozliczeniowej uprawniającej do ulgi uniemożliwia skorzystanie z niej.
   Sprawa dotyczyła deklaracji za luty 2020 r., czyli przepisów sprzed 2026 r. i terminu deklaracji, a nie zgłoszenia
   z art. 36 ust. 4b lub 14a. Niesprawdzone: wyroki sądów okręgowych i apelacyjnych w Portalu Orzeczeń Sądów Powszechnych.
+- Ponowne wyszukiwanie 2026-11-28: Poza informacją ZUS z 22 grudnia 2025 r. nie znaleziono nowych źródeł; pełnego tekstu
+  III USKP 47/23 nie udało się pobrać.
 
 ## P11. Jak długo podatnik jest „rozpoczynającym działalność” przy zaliczkach kwartalnych PIT i kwartalnym ryczałcie
 
@@ -332,6 +349,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   - Strona MF o ryczałcie (podatki.gov.pl, aktualizacja 26.11.2026) nadal podaje tylko warunek „rozpoczynasz
     prowadzenie działalności gospodarczej”.
   - Eureka: brak interpretacji ogólnej w tej sprawie.
+- Ponowne wyszukiwanie 2026-11-28: Orzeczenia w CBOSA (np. II FSK 6/20, I SA/Gl 1357/21) nie mówią, jak długo trwa
+  status rozpoczynającego działalność w PIT. Materiał porównawczy: art. 25 ust. 1b ustawy o CIT ogranicza ten status do
+  „pierwszego roku podatkowego”; ustawa o PIT takiego zastrzeżenia nie ma.
 
 ## P12. Zaliczki uproszczone, gdy w roku poprzedzającym nie złożono zeznania PIT z działalności
 
@@ -351,6 +371,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   o wyborze zaliczek uproszczonych w zeznaniu. Sam art. 44 ust. 6b rozstrzyga tylko przypadek, w którym w obu
   zeznaniach nie wykazano dochodu albo wykazano dochód nieprzekraczający ilorazu („nie są możliwe wpłaty zaliczek
   w uproszczonej formie”), a nie przypadek braku zeznania.
+- Ponowne wyszukiwanie 2026-11-28: Orzeczenia w CBOSA (art. 44 ust. 6b) dotyczą innych spraw; nic o braku zeznania.
 
 ## P13. Limit odliczenia darowizn na ryczałcie: od jakiej kwoty przychodu
 
@@ -377,6 +398,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     https://api.sejm.gov.pl/sejm/term10/prints/3149/3149-uzasadnienie.docx), część o krwiodawstwie: odliczenie „nie
     może przekroczyć odpowiednio 6 % rocznego dochodu (przychodu)”.
   - Eureka: brak objaśnień podatkowych i interpretacji ogólnej o art. 26 ust. 5 na ryczałcie.
+- Ponowne wyszukiwanie 2026-11-28: W CBOSA brak orzeczeń o podstawie limitu darowizn na ryczałcie; strona MF o
+  rozliczeniu ryczałtu (26.11.2026) nie podaje podstawy limitu.
 
 ## P14. Limit ulgi internetowej w zeznaniu za 2027 r. po jej uchyleniu
 
@@ -408,6 +431,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     wprost limitu dla zeznania za 2027 r. Uzasadnienie nie jest objaśnieniem podatkowym, więc nie rozstrzyga pytań 1 i 2.
   - Strona MF „Ulga na Internet PIT” nadal ma aktualizację z 9.10.2026 (sprawdzone 2026-11-26), sprzed ogłoszenia ustawy.
   - Eureka: brak objaśnień podatkowych i interpretacji ogólnej o uldze internetowej po 2026 r.
+- Ponowne wyszukiwanie 2026-11-28: Strona MF „Ulga na Internet PIT” ma nadal datę aktualizacji 9.10.2026, sprzed ustawy
+  z 22 października 2026 r., i opisuje dawną zasadę dwóch kolejnych lat.
 
 ## P15. Wyłączenie łącznego opodatkowania przy podatku liniowym albo ryczałcie: rok bez przychodów i zmiana formy w trakcie roku
 
@@ -447,6 +472,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     do podatku liniowego (art. 9a ust. 3), „poprzez utratę prawa do opodatkowania tzw. podatkiem liniowym uzyska prawo do
     preferencyjnego opodatkowania”. Wydana według art. 6 ust. 8 w brzmieniu z 2010 r. i dotyczy przymusowej utraty prawa,
     nie dobrowolnej zmiany formy; różni się od opisu z biznes.gov.pl.
+- Ponowne wyszukiwanie 2026-11-28: Twój e-PIT, pytania i odpowiedzi o wspólnym rozliczeniu małżonków (aktualizacja
+  6.10.2026): jedyne pytanie o działalność dotyczy „zerowego” PIT-36L; o ryczałcie, karcie podatkowej i zmianie formy
+  nic nie ma. Broszura MF do PIT-36 za 2025 r. tylko powtarza art. 6 ust. 8.
 
 ## P16. Korekta zeznania rezygnująca z rozliczenia osoby samotnie wychowującej dzieci
 
@@ -469,6 +497,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     wniosku”; Przykład 1 (stan sprzed 2019 r.) opisuje korektę wspólnego zeznania małżonków na odrębne zeznania. O korekcie
     rezygnującej z rozliczenia osoby samotnie wychowującej dzieci objaśnienia nie mówią.
   - Eureka nie ma w tej sprawie innych objaśnień ani interpretacji ogólnej (sprawdzone 2026-11-26).
+- Ponowne wyszukiwanie 2026-11-28: Twój e-PIT, pytania i odpowiedzi o rozliczeniu osób samotnie wychowujących dzieci i o
+  korekcie zeznania: nic o korekcie rezygnującej z tego rozliczenia.
 
 ## P17. Wariant JPK_V7K dla deklaracji za I kwartał 2026 r.
 
@@ -503,6 +533,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   - Broszura MF o JPK_VAT od 1 lutego 2026 r., opis pola Miesiac: „W przypadku złożenia pierwotnego JPK_V7K, jak i korekty
     części deklaracyjnej należy wskazać ostatni miesiąc kwartału, tj. odpowiednio: 3, 6, 9, 12.” Zdanie dotyczy pola, nie wyboru
     wariantu. Strona MF „Pytania i odpowiedzi” o JPK_VAT z deklaracją nie ma pytania o wariant 3 ani o I kwartał 2026 r.
+- Ponowne wyszukiwanie 2026-11-28: Projekt objaśnień podatkowych MF w sprawie VAT w systemie kaucyjnym (plik z oznaczeniem „PROJEKT”, bez daty, pkt 3.3, https://www.gov.pl/attachment/da16bdd7-42b9-4708-903f-e33d8f532b83) opisują rozliczenie w „deklaracji
+  kwartalnej JPK_V7K za I kwartał następnego roku” w pozycji P_360, którą ma tylko wariant 3 schematu. Nie mówią, który
+  wariant stosuje się za I kwartał 2026 r., i są projektem sprzed wzoru z grudnia 2025 r.; to argument pośredni, tak jak § 2a pkt 2.
 
 ## P19. Na który dzień ocenia się rozliczanie VAT miesięcznie przy pierwszym przesłaniu ksiąg w formie JPK (częściowo rozstrzygnięte 2026-11-27, bez eksperta)
 
@@ -552,6 +585,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   poz. 1265) mówiło o „okresach rozliczeniowych rozpoczynających się” po danym dniu; ustawa Dz.U. 2023 poz. 1059 zastąpiła je
   „rokiem podatkowym rozpoczynającym się”. Strona KAS mówi o podatnikach „obowiązanych przesyłać pliki JPK_V7M”,
   a strona MF o JPK_PD o podatnikach „zobowiązani do składania JPK_VAT za okresy miesięczne”, obie bez wskazania dnia.
+- Ponowne wyszukiwanie 2026-11-28: Strona MF „Pytania i odpowiedzi JPK_PD” (pytania do nr 155) i wiadomość KAS z 16
+  października 2025 r. nie podają dnia oceny.
 
 ## P20. Ulga na robotyzację i ulga na ekspansję od 2027 r.: odpisy od aktywów sprzed 2027 r. i kolejność wobec art. 26i
 
@@ -583,6 +618,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     od aktywów nabytych przed 2027 r. ani o kolejności wobec art. 26i.
   - Eureka: brak objaśnień podatkowych i interpretacji ogólnej o uldze na robotyzację i uldze na ekspansję. W odpowiedzi
     dla mediów z 10 maja 2023 r. (Eureka, ID 543390) MF zapowiedziało objaśnienia o uldze na ekspansję; w Eurece ich nie ma.
+- Ponowne wyszukiwanie 2026-11-28: Strony MF „Ulga na robotyzację PIT” i „Ulga na ekspansję PIT” (aktualizacja
+  23.11.2026) nie mówią o 2027 r., odpisach ani art. 26i.
 
 ## P30. Limit odliczenia składki zdrowotnej przy podatku liniowym na 2027 r.
 
@@ -594,6 +631,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Na 26 listopada 2026 r. żadna strona urzędu (podatki.gov.pl, biznes.gov.pl) nie podaje jeszcze kwoty na 2027 r.,
   więc wartość nie ma drugiego dowodu.
 - Pytanie: czy limit z art. 30c ust. 2 pkt 2 ustawy o PIT na rok podatkowy 2027 wynosi 15 100 zł?
+- Ponowne wyszukiwanie 2026-11-28: Strona MF „Odliczenie składek na ubezpieczenie zdrowotne PIT” (aktualizacja
+  23.11.2026) podaje limity tylko do 2026 r.
 
 ## P32. Korekta przychodu w ewidencji przychodów przy błędzie rachunkowym lub oczywistej omyłce
 
@@ -616,6 +655,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     (https://eureka.mf.gov.pl/informacje/podglad/718200), wiąże tylko wnioskodawcę: „korekta „wstecz” może być dokonana jedynie
     wtedy, gdy przyczyną korekty jest błąd rachunkowy lub inna oczywista omyłka”. Dotyczy podatku CIT (art. 12 ust. 3j ustawy
     o CIT) i korekty niewynikającej z błędu, nie ewidencji przychodów ani sposobu zapisu.
+- Ponowne wyszukiwanie 2026-11-28: Wyrok NSA z 26 marca 2026 r., II FSK 1311/25: art. 14 ust. 1m stosuje się także na
+  ryczałcie (art. 6 ust. 1); sprawa nie dotyczyła błędu rachunkowego ani oczywistej omyłki, więc nie mówi, gdzie ująć
+  taką korektę.
 
 ## P33. Data uzyskania przychodu, gdy faktura jest wystawiona przed wykonaniem usługi
 
@@ -637,6 +679,11 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     (https://eureka.mf.gov.pl/informacje/podglad/318624), wiąże tylko wnioskodawcę: „wystawienie faktury przed datą wydania
     towaru, zbycia prawa lub wykonania usługi (…) – datą powstania przychodu będzie w tym przypadku dzień wystawienia faktury”.
     Stan prawny z 2012 r., faktura była zapłacona z góry, sprawa dotyczy PIT, nie ryczałtu.
+- Ponowne wyszukiwanie 2026-11-28: Wyroki NSA (nie są urzędowym rozstrzygnięciem): II FSK 687/16 z 21 listopada 2018 r.
+  i II FSK 322/17 z 6 lutego 2019 r. (stan prawny sprzed 2019 r., to samo brzmienie art. 14 ust. 1c) przyjmują, że przy
+  fakturze wystawionej przed wykonaniem usługi przychód powstaje w dniu wystawienia faktury; II FSK 1311/25 z 26 marca
+  2026 r. stosuje art. 14 ust. 3 pkt 1 na ryczałcie przez art. 6 ust. 1 (zaliczki). Czy niezapłacona faktura za usługę z
+  następnego okresu jest „zarachowaną należnością”, wyroki nie mówią.
 
 ## P34. Przeliczenie przychodu w walucie obcej na ryczałcie
 
@@ -660,6 +707,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     motywacyjnego): „przeliczenia tej wartości na złote należy zatem dokonać według kursu średniego NBP z ostatniego dnia
     roboczego poprzedzającego dzień uzyskania przychodu”. Organ nie podaje przepisu ustawy o ryczałcie, który odsyła
     do art. 11a ustawy o PIT.
+- Ponowne wyszukiwanie 2026-11-28: Orzeczenia w CBOSA nie stosują art. 11a ustawy o PIT na ryczałcie; art. 6 ust. 1
+  ustawy o ryczałcie odsyła do art. 14, a art. 11a jest poza nim.
 
 ## P39. Deklaracja ZUS DRA za miesiąc, w którym działalność zawieszono w trakcie miesiąca
 
@@ -689,6 +738,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     deklaracji za miesiąc rozpoczęcia zawieszenia.
   - Ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 2: „Składka jest miesięczna i niepodzielna, z zastrzeżeniem
     art. 79a oraz art. 81 ust. 2 i 2e.” Przepis nie wymienia zawieszenia.
+- Ponowne wyszukiwanie 2026-11-28: Zielona Linia (portal, źródło kontrolne): przy zawieszeniu nie składa się deklaracji,
+  „wyjątek stanowi jedynie miesiąc, w trakcie którego doszło do zawieszenia”; o składce zdrowotnej za ten miesiąc nic
+  nie ma.
 
 ## P40. Wzór ZUS DRA dla deklaracji za kwiecień 2026 r. złożonej przed 1 maja 2026 r.
 
@@ -709,6 +761,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Pytanie: który wzór stosuje się do deklaracji rozliczeniowej za kwiecień 2026 r. złożonej przed 1 maja 2026 r.:
   do 29 kwietnia wzór z rozporządzenia z 2020 r., a 30 kwietnia wzór z załącznika nr 26 (brzmienie rozporządzenia), czy
   wzór z załącznika nr 16 (stanowisko ZUS)?
+- Ponowne wyszukiwanie 2026-11-28: Strona wzoru ZUS DRA na zus.pl: „Obowiązuje od rozliczeń za kwiecień 2026 r.” (to
+  samo stanowisko ZUS co wyżej). Uzasadnienia projektu rozporządzenia nie znaleziono.
 
 ## P41. Który wzór elektroniczny zeznania PIT stosuje się, gdy MF opublikowało kilka wersji schematu za ten sam rok
 
@@ -735,6 +789,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   i czy wcześniejszy przestaje być przyjmowany po publikacji nowszego.
 - Pytanie: który wzór (wersję schematu) stosuje się przy składaniu zeznania i korekty za dany rok, gdy w CRWDE są
   dwa wzory tego samego wariantu? Czy MF publikuje gdzieś aktualną listę wzorów przyjmowanych przez e-Deklaracje?
+- Ponowne wyszukiwanie 2026-11-28: Strony podatki.gov.pl (Bramka UBD i dokumentacja IT, aktualizacja 13.10.2026;
+  Formularze PIT) i pytania e-Deklaracji nie podają listy przyjmowanych wzorów ani zasady wyboru wersji schematu.
 
 ## P42. Kwota przychodu w danych autoryzujących przy kilku zeznaniach za rok sprzed dwóch lat
 
@@ -759,6 +815,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     (https://www.podatki.gov.pl/media/xsndcdg0/instrukcja-korzystania-z-formularzy-interaktywnych-pdf-wersja-1-19_tk-1.pdf):
     w polu „Kwota przychodu” podatnik wykazuje „kwotę (sumę) przychodów wynikających z dowolnego zeznania lub rozliczenia
     rocznego za rok 2022”. Instrukcja dotyczy deklaracji składanych w 2024 r. i nie mówi o plikach JPK.
+- Ponowne wyszukiwanie 2026-11-28: Instrukcja eForms MF 1.06 z 5 marca 2024 r. wymienia pozycje zeznań i każe wpisać 0,
+  gdy nie złożono żadnego, ale nie opisuje kilku zeznań.
 
 ## P43. Przychód na ryczałcie w polach ZUS DRA XI 13 i XII 22: pomniejszony o składki czy bez pomniejszenia
 
@@ -789,6 +847,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     o kwoty opłaconych składek”. Oba zdania dotyczą wyliczenia i progów, nie tego, co wpisać w pola XI 13 i XII 22.
   - Dokumentacja programu Płatnik (wersja 8.6) opisuje pole „Suma przychodów w bieżącym roku kalendarzowym” bez wzmianki
     o pomniejszeniu. Wprost o pomniejszeniu w polu XI 13 pisze tylko portal poradnikprzedsiebiorcy.pl (źródło kontrolne).
+- Ponowne wyszukiwanie 2026-11-28: Kalkulator składki zdrowotnej ZUS (źródło kontrolne) każe wpisać „kwotę przychodów
+  osiągniętych od początku roku kalendarzowego” i w części ryczałtowej nie ma pola na składki społeczne; pól wzoru DRA
+  nie objaśnia.
 
 ## P44. Które składki pomniejszają przychód na ryczałcie: zapłacone w okresie czy należne za jego miesiące
 
@@ -807,6 +868,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Pytanie: czy przy ustalaniu przychodu od początku roku (art. 81 ust. 2f) i przychodu rocznego (art. 81 ust. 2e)
   odejmuje się składki faktycznie zapłacone w tym okresie (według dnia zapłaty), czy składki należne za miesiące
   tego okresu? Jak traktuje się składki za grudzień zapłacone w styczniu następnego roku?
+- Ponowne wyszukiwanie 2026-11-28: Tekst jednolity ustawy o świadczeniach (Dz.U. 2025 poz. 1461) tam, gdzie podaje
+  okres, liczy składki „opłacone” w danym roku lub miesiącu (art. 81 ust. 2 i 2c pkt 2, ust. 2zf); art. 81 ust. 2g
+  (ryczałt) okresu nie podaje. Wyjaśnienie ZUS z 17 lutego 2023 r. przy ryczałcie też nie podaje okresu.
 
 ## P45. Kwota do zwrotu w rocznym rozliczeniu (ZUS DRA, pole XII 27): składki należne czy wpłacone
 
@@ -829,6 +893,10 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Pytanie: gdy suma składek należnych za miesiące roku różni się od sumy składek faktycznie wpłaconych za te miesiące
   (na przykład składka za jeden miesiąc nie została zapłacona albo zapłacono więcej), od której z nich ustala się
   kwotę do zwrotu w polu 27? Czy pole 25 zawsze zawiera składki należne, także przy nadpłacie?
+- Ponowne wyszukiwanie 2026-11-28: Stanowiska MZ (nie komunikaty ZUS ani MF): pismo z 31 lipca 2023 r.
+  (DLU.050.62.2023.AŻ, https://www.senat.gov.pl/download/gfx/senat/pl/senatoswiadczenia/4651/10_063_2214_2_odp.pdf)
+  porównuje „sumę należnych składek wykazanych w dokumentach rozliczeniowych” ze składką roczną, a pismo z 20 lutego 2023 r. (DL.704.1.2023.MM, kopia na stronie prywatnej: https://akademialtca.pl/wp-content/uploads/2023/02/Ministerstwo-Zdrowia-1.pdf) mówi o składkach „rozliczonych w dokumentach rozliczeniowych”. ZUS z 22 kwietnia 2024 r. (https://www.zus.pl/-/roczne-rozliczenie-sk%C5%82adki-na-ubezpieczenie-zdrowotne-wa%C5%BCne-informacje-3) pisze, że gdy składka była „opłacona w kwocie wyższej niż ustalona”, przysługuje zwrot. Żadne nie omawia różnicy między składkami należnymi a
+  wpłaconymi.
 
 ## P46. Wybór ryczałtu albo podatku liniowego w roku po utracie prawa do tej formy
 
@@ -861,6 +929,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     limitu z art. 6 ust. 4 przelew opisany „PIT28” „może być uznany za skutecznie złożone oświadczanie o wyborze formy
     opodatkowania, o którym mowa w art. 9 ust. 1”. Nie dotyczy art. 8 ust. 2 i 3 ani nie rozstrzyga, czy wcześniejszy wybór
     przechodzi na kolejny rok.
+- Ponowne wyszukiwanie 2026-11-28: Strony MF o ryczałcie i podatku liniowym (aktualizacja 26.11.2026) oraz odpowiedzi MF
+  na interpelacje nr 5236 i 6667 nie mówią o roku po utracie prawa.
 
 ## P56. Zaliczki i ryczałt za miesiąc lub kwartał, w którego trakcie zawieszono albo wznowiono działalność
 
@@ -889,6 +959,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     w następnym roku albo dwa lata później, ryczałt za okres zawieszenia w każdym wcześniejszym roku wpłaca się do 20 stycznia
     roku następującego po tym roku, a za rok wznowienia na zasadach z ust. 1g i 1h. Przepisy dotyczą terminu wpłaty za okres
     zawieszenia, nie przychodu z części miesiąca lub kwartału, i nie dotyczą PIT.
+- Ponowne wyszukiwanie 2026-11-28: Art. 44 ust. 3h ustawy o PIT nadal nie jest wymieniony w ust. 10 ani 13 (Dz.U. 2026
+  poz. 592); interpretacji ani komunikatu MF nie znaleziono.
 
 ## P64. IP Box: odliczenie kosztów kwalifikowanych od dochodu z kwalifikowanego prawa (art. 30ca ust. 9a)
 
@@ -921,24 +993,28 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     obliczony (obliczone) zgodnie z art. 30ca ust. 4 ustawy”. Objaśnienia nie mówią, czy odliczenie z poz. 19 stosuje się
     przed wskaźnikiem z ust. 4, czy po nim; kolejność wynika tylko z układu pozycji. Na lata 2025 i 2026 MF nie podaje
     wariantu tego formularza.
+- Ponowne wyszukiwanie 2026-11-28: Uzasadnienie rządowego projektu Polskiego Ładu (druk sejmowy IX kadencji nr 1532,
+  https://api.sejm.gov.pl/sejm/term9/prints/1532/1532.pdf): koszty kwalifikowane z art. 26e odlicza się „od dochodu z
+  kwalifikowanych praw własności intelektualnej, ustalonego zgodnie z art. 30ca ust. 7”, a zmiana „umożliwi bowiem ich symultaniczne stosowanie”. Uzasadnienie nie wspomina objaśnień MF ani ich akapitu 151. Uzasadnienie nie mówi wprost, że
+  wskaźnik z ust. 4 stosuje się po odliczeniu, ani nic o art. 26i ust. 1. To uzasadnienie projektu, nie objaśnienia MF.
 
-## P65. Schemat KEDU 5.7: drugi dokument z przestrzenią nazw, wersją, nazwą pliku i datą początku obowiązywania
+## P65. Schemat KEDU 5.7: drugi dokument z nazwą pliku i datą początku obowiązywania
 
 - Wpis: `schemat.kedu` (od 2026-04-25).
-- Zgłoszone: 2026-11-27.
+- Zgłoszone: 2026-11-27. Zawężone: 2026-11-28: przestrzeń nazw i wersję 5.7.0 podają z cytatem także plik XSD (atrybuty)
+  i załącznik nr 1 do specyfikacji 2.27 („Zakres informacyjny dokumentów ubezpieczeniowych ZUS”, rozdział „Schemat XML”).
+  Otwarte zostają nazwa pliku i data.
 - Specyfikacja ZUS „EWD Elektroniczna Wymiana Dokumentów. Specyfikacja wejścia – wyjścia”, wersja 2.27, podaje przestrzeń
   nazw `http://www.zus.pl/2026/KEDU_5_7` i nową wersję schematu (kedu_5_7.xsd) „w związku ze zmianą struktury” dokumentów
   ZUS DRA i ZUS RCA. Wersję 5.7 podaje tylko pośrednio, przez te nazwy (jej atrybut `wersja_schematu` ma inną wartość),
   a daty, od której obowiązuje schemat, nie podaje.
 - Strona ZUS w BIP „Wymagania dla oprogramowania interfejsowego – dokumenty ubezpieczeniowe” podaje plik schematu dla
   specyfikacji 2.27 i datę 25 kwietnia 2026 r., bez nazwy kedu_5_7.xsd. Plik XSD spod tego adresu ma w atrybutach
-  przestrzeń nazw KEDU_5_7 i wersję 5.7.0, ale nie ma w danych cytatu i nie podaje nazwy pliku ani daty.
-- Brakuje drugiego dokumentu z cytatem dla każdej z tych danych: przestrzeń nazw i nazwę pliku podaje z cytatem tylko
-  specyfikacja 2.27, wersję 5.7 wprost tylko plik XSD, a datę tylko strona w BIP. To pytanie o dokument, a nie
-  o interpretację przepisów.
-- Pytanie: czy od 25 kwietnia 2026 r. dokumenty ubezpieczeniowe przekazuje się do ZUS w schemacie KEDU w wersji 5.7
-  (kedu_5_7.xsd, przestrzeń nazw `http://www.zus.pl/2026/KEDU_5_7`)? Czy jest komunikat ZUS, informacja dla płatników
-  albo dokumentacja programu Płatnik, która podaje wprost wersję, nazwę pliku, przestrzeń nazw i datę?
+  przestrzeń nazw KEDU_5_7 i wersję 5.7.0, ale nie podaje nazwy pliku ani daty.
+- Brakuje drugiego dokumentu z cytatem dla nazwy pliku kedu_5_7.xsd (podaje ją tylko specyfikacja 2.27) i dla daty
+  25 kwietnia 2026 r. (podaje ją tylko strona w BIP). To pytanie o dokument, a nie o interpretację przepisów.
+- Pytanie: czy jest komunikat ZUS, informacja dla płatników albo dokumentacja programu Płatnik, która podaje wprost nazwę
+  pliku kedu_5_7.xsd i datę, od której obowiązuje schemat KEDU 5.7?
 
 ## P66. Kody tytułu ubezpieczenia z rozporządzenia Dz.U. 2026 poz. 518: drugi dokument z datą początku obowiązywania wykazu
 
@@ -955,6 +1031,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   o interpretację przepisów.
 - Pytanie: czy wykaz kodów tytułu ubezpieczenia z załącznika nr 24 do rozporządzenia Dz.U. 2026 poz. 518 stosuje się
   od 30 kwietnia 2026 r.? Czy jest aktualny poradnik albo komunikat ZUS, który podaje ten wykaz i datę wprost?
+- Ponowne wyszukiwanie 2026-11-28: Komunikat ZUS z 29 kwietnia 2026 r. o nowych wzorach DRA i RCA i załącznik nr 1 do
+  specyfikacji EWD 2.27 nie podają wykazu kodów z datą.
 
 ## P67. Darowizny na kościelną działalność charytatywno-opiekuńczą przy podatku liniowym
 
@@ -969,6 +1047,13 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   wspomina odliczenie darowizn „wynikającego z odrębnych ustaw”.
 - Pytanie: czy podatnik opodatkowany podatkiem liniowym (art. 30c) może wyłączyć z podstawy opodatkowania darowizny na
   kościelną działalność charytatywno-opiekuńczą na podstawie ustaw o stosunku Państwa do kościołów?
+- Ponowne wyszukiwanie 2026-11-28: Strona MF „Darowizny z innych ustaw PIT” (aktualizacja 7.10.2026,
+  https://podatki.gov.pl/ulgi-i-odliczenia/darowizny-z-innych-ustaw-pit): ulgę odlicza się od dochodu według skali albo
+  przychodu na ryczałcie (PIT-36, PIT-37, PIT-28); podatku liniowego nie wymienia, ale też nie wyklucza wprost. Wyrok NSA
+  z 24 czerwca 2015 r., II FSK 1247/13 (https://orzeczenia.nsa.gov.pl/doc/CDA9C0A073; PIT za 2005 r., inna ustawa
+  kościelna; nie jest urzędowym rozstrzygnięciem): liniowiec mógł odliczyć darowiznę na kościelną działalność
+  charytatywno-opiekuńczą. Trop niesprawdzony: interpretacja KIS 0113-KDIPT2-3.4011.749.2022.1.IR (znana z prasy) ma
+  odmawiać odliczenia.
 
 ## Numeracja
 

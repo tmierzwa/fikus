@@ -318,7 +318,7 @@
         (kedu_5_7.xsd) wynika ze zmiany struktury dokumentów ZUS DRA i ZUS RCA. Datę początku obowiązywania
         (25 kwietnia 2026 r.) podaje strona ZUS w BIP; wzór papierowy ZUS DRA z rozporządzenia Dz.U. 2026 poz. 518
         obowiązuje od 1 maja 2026 r. (schemat.zus_dra). Plik XSD pod adresem z BIP podaje tę samą przestrzeń nazw
-        (targetNamespace) i wersję 5.7.0; w danych plik jest źródłem bez cytatu. Poprzedniej wersji (kedu_5_6.xsd, od specyfikacji 2.23) nie wprowadzono.
+        (targetNamespace) i wersję 5.7.0, tak jak schemat XML w załączniku nr 1 do specyfikacji; wersja 5.7 w wartości to wersja 5.7.0 z atrybutu version. Poprzedniej wersji (kedu_5_6.xsd, od specyfikacji 2.23) nie wprowadzono.
       sources:
         - title: ZUS, EWD Elektroniczna Wymiana Dokumentów. Specyfikacja wejścia – wyjścia, wersja 2.27 (przestrzeń nazw w przykładzie pliku)
           url: https://www.zus.pl/documents/493361/13983870/EWD+Elektroniczna+Wymiana+Dokument%C3%B3w.+Specyfikacja+wej%C5%9Bcia+-+wyj%C5%9Bcia.+Wersja+2.27+%5Bpdf+2%2C1+MB%5D.pdf/6f967072-4d65-3dd7-be04-00b05ebd506a
@@ -347,17 +347,23 @@
           confirms: [specification]
           quote: "EWD Elektroniczna Wymiana Dokumentów. Specyfikacja wejścia - wyjścia. Wersja 2.27"
           as_of: 2026-11-27
-        - title: ZUS, plik XSD schematu KEDU dla specyfikacji w wersji 2.27 (targetNamespace i wersja 5.7.0; bez cytatu)
+        - title: ZUS, plik XSD schematu KEDU dla specyfikacji w wersji 2.27 (przestrzeń nazw i wersja 5.7.0 z atrybutów pliku)
           url: https://www.zus.pl/documents/493361/13983870/Wersja+elektroniczna+schematu+KEDU+dla+specyfikacji+w+wersji+2.27+Plik+do+pobrania+w+wersji+XSD+%5B92+KB%5D+-+wa%C5%BCny+od+25.04..2026+r..xsd/197b27e0-9975-11a4-f0dc-0eca51672eb2
-          as_of: 2026-11-27
+          confirms: [namespace, version]
+          quote: "http://www.zus.pl/2026/KEDU_5_7 qualified unqualified 5.7.0"
+          as_of: 2026-11-28
+        - title: ZUS, Załącznik nr 1 do specyfikacji EWD 2.27, Zakres informacyjny dokumentów ubezpieczeniowych ZUS (schemat XML)
+          url: https://www.zus.pl/documents/493361/13983870/Za%C5%82%C4%85cznik+nr+1+-+Zakres+informacyjny+dokument%C3%B3w+ubezpieczeniowych+ZUS+%5Bpdf+1%2C6+MB%5D.pdf/b139c85e-8b3e-b46b-dfdb-cd54bfe29a75
+          confirms: [namespace, version]
+          quote: 'targetNamespace="http://www.zus.pl/2026/KEDU_5_7" elementFormDefault="qualified" attributeFormDefault="unqualified" version="5.7.0"'
+          as_of: 2026-11-28
       verification:
-        checked_at: 2026-11-27
-        agent_check: 2026-11-27
+        checked_at: 2026-11-28
+        agent_check: 2026-11-28
         open_issue: >-
-          Przestrzeń nazw i nazwę pliku podaje z cytatem tylko specyfikacja EWD 2.27, a datę początku obowiązywania
-          tylko strona ZUS w BIP. Wersję 5.7 wprost podaje tylko plik XSD (atrybut version 5.7.0); specyfikacja daje ją
-          pośrednio, przez nazwy KEDU_5_7 i kedu_5_7.xsd (jej atrybut wersja_schematu to inna wartość). Plik XSD
-          nie ma jeszcze cytatu, choć skrypt cytatów czyta atrybuty plików XSD. Potrzebny drugi dokument z cytatem; to nie jest pytanie o interpretację przepisów.
+          Nazwę pliku kedu_5_7.xsd podaje z cytatem tylko specyfikacja EWD 2.27, a datę początku obowiązywania
+          tylko strona ZUS w BIP. Przestrzeń nazw i wersję 5.7.0 podają też plik XSD i załącznik nr 1 do specyfikacji.
+          Potrzebny drugi dokument z cytatem dla nazwy pliku i daty; to nie jest pytanie o interpretację przepisów.
           Pytanie do eksperta: docs/pytania-do-eksperta.md, P65.
 
 - id: zus.kod.termin_przesylania
