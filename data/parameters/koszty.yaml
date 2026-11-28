@@ -31,7 +31,11 @@
         związanym z działalnością, kosztem jest 20% wydatków i składek na ubezpieczenie (pkt 46). Wydatki i kwoty
         z pkt 46, 46a i 47a obejmują VAT, którego nie można odliczyć (art. 23 ust. 5a); ograniczenie odliczenia VAT
         do 50% opisuje zasada.vat_odliczenie. Bez ewidencji przebiegu pojazdu z art. 86a ust. 4 ustawy o VAT samochód
-        uznaje się za wykorzystywany również do celów niezwiązanych z działalnością (art. 23 ust. 5f i 5g).
+        uznaje się za wykorzystywany również do celów niezwiązanych z działalnością (art. 23 ust. 5f), chyba że
+        przepisy o VAT nie wymagają od podatnika prowadzenia tej ewidencji; nie dotyczy to braku obowiązku
+        wynikającego z art. 86a ust. 5 pkt 2 lit. a ustawy o VAT (art. 23 ust. 5g). Limitu wartości samochodu dla odpisów
+        amortyzacyjnych nie stosuje się do samochodu oddanego w odpłatne używanie na podstawie umowy leasingu, najmu,
+        dzierżawy lub podobnej, jeżeli takie oddawanie stanowi przedmiot działalności podatnika (art. 23 ust. 5b).
         Kwoty zależne od emisji CO2 obowiązują od 1 stycznia 2026 r. (art. 41 pkt 4 ustawy Dz.U. 2021 poz. 2269); wcześniej
         dla samochodów innych niż elektryczne i wodorowe było to 150 000 zł, czego ta wersja nie obejmuje. Do pojazdów
         wprowadzonych do ewidencji środków trwałych przed tym dniem stosuje się przepisy dotychczasowe (art. 30 tej
@@ -150,7 +154,7 @@
           quote: "Wówczas odliczysz 20% wydatków na jego użytkowanie."
           confirms: [prywatny_koszt_procent]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+      verification: {checked_at: 2026-11-28}
 
 - id: amortyzacja.srodek_niskocenny.limit
   name: Wartość początkowa, do której nie musisz amortyzować składnika majątku
