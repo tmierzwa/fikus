@@ -67,6 +67,29 @@
       verification:
         checked_at: 2026-11-26
         agent_check: 2026-11-26
+    - valid_from: 2027-02-01
+      valid_to: 2028-01-31
+      value: 445.50
+      note: >-
+        9% podstawy równej minimalnemu wynagrodzeniu obowiązującemu 1 lutego 2027 r. (4950 zł), dla roku składkowego od
+        1 lutego 2027 r. do 31 stycznia 2028 r. Kwota wynika wprost z ustawy i z rozporządzenia o minimalnym wynagrodzeniu
+        na 2027 r.; kwoty nie podał jeszcze żaden dokument (komunikat ZUS dopiszemy po publikacji).
+      sources:
+        - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 79 ust. 1, art. 79a ust. 1 pkt 1, art. 81 ust. 2 i 2d
+          quote: "jest niższa od kwoty minimalnego wynagrodzenia obowiązującego w pierwszym dniu roku składkowego, podstawę wymiaru składki na ubezpieczenie zdrowotne za ten miesiąc stanowi ta kwota"
+          as_of: 2025-09-26
+        - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (stopa składki)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 79 ust. 1
+          quote: "Składka na ubezpieczenie zdrowotne wynosi 9 % podstawy wymiaru składki"
+        - title: Dz.U. 2026 poz. 1213, rozporządzenie Rady Ministrów z 14 września 2026 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2027 r.
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf
+          article: § 1
+          quote: "Od dnia 1 stycznia 2027 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4950 zł."
+          as_of: 2026-09-15
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: zdrowotna.ryczalt.skladka
   name: Miesięczna składka zdrowotna na ryczałcie wg progu przychodu
