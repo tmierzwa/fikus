@@ -110,6 +110,12 @@
           confirms: [powyzej_300000]
           quote: "przekroczyły kwotę 300 000 zł. Składka na ubezpieczenie zdrowotne wynosi 1.384,97 zł"
           as_of: 2025-01-30
+        - title: ZUS, analiza „Składki przedsiębiorców w 2026 roku”, Wydział Planowania Funduszy, luty 2026 (ryczałt, rok 2025)
+          url: https://www.zus.pl/documents/10182/13364587/Sk%C5%82adki+przedsi%C4%99biorc%C3%B3w+w+2026+roku_DFF.pdf/c8d4e1dc-c80b-91d6-7453-02309976f713
+          kind: control
+          confirms: [period, do_60000, do_300000, powyzej_300000]
+          quote: "Ryczałt od przychodów ewidencjonowanych Rok Karta podatkowa przychód według ustawowych progów 0–60 tys. zł > 60–300 tys. zł Pozostali Za osoby współpracujące > 300 tys. zł 2025 461,66 zł 769,43 zł 1 384,97 zł"
+          as_of: 2026-11-28
       verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
     - valid_from: 2026-01-01
       valid_to: 2026-12-31
@@ -224,6 +230,30 @@
           confirms: [powyzej_300000]
           quote: "15.388,52 zł (180% przeciętnego miesięcznego wynagrodzenia) [4], jeżeli przychody z działalności gospodarczej w rozumieniu ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, osiągnięte od początku roku kalendarzowego, przekroczyły kwotę 300 000 zł"
           as_of: 2025-01-30
+        - title: gov.pl (Starostwo Powiatowe w Hajnówce), Zmiany w składce zdrowotnej. Kto skorzysta na nowych przepisach? (informacja regionalnej rzeczniczki prasowej ZUS, 18 lutego 2025 r.) (rok)
+          url: https://samorzad.gov.pl/web/powiat-hajnowski/zmiany-w-skladce-zdrowotnej-kto-skorzysta-na-nowych-przepisach
+          kind: control
+          confirms: [period]
+          quote: "co odpowiada kwocie 15 388,52 zł. Składka zdrowotna wynosi 9% podstawy. Oznacza to, że w 2025 roku, w zależności od wysokości przychodu, jej wartość może wynosić: 461,66 zł, 769,43 zł lub 1384,97 zł."
+          as_of: 2026-11-28
+        - title: gov.pl (Starostwo Powiatowe w Hajnówce), Zmiany w składce zdrowotnej. Kto skorzysta na nowych przepisach? (informacja regionalnej rzeczniczki prasowej ZUS, 18 lutego 2025 r.) (próg do 60 000 zł)
+          url: https://samorzad.gov.pl/web/powiat-hajnowski/zmiany-w-skladce-zdrowotnej-kto-skorzysta-na-nowych-przepisach
+          kind: control
+          confirms: [do_60000]
+          quote: "Jeśli przychody z działalności gospodarczej od początku roku kalendarzowego nie przekroczyły 60 tys. zł, podstawa wymiaru składki zdrowotnej będzie obliczana na podstawie 60% prognozowanego wynagrodzenia, co wynosi 5129,51 zł (60% z kwoty 8549,18 zł)"
+          as_of: 2026-11-28
+        - title: gov.pl (Starostwo Powiatowe w Hajnówce), Zmiany w składce zdrowotnej. Kto skorzysta na nowych przepisach? (informacja regionalnej rzeczniczki prasowej ZUS, 18 lutego 2025 r.) (próg do 300 000 zł)
+          url: https://samorzad.gov.pl/web/powiat-hajnowski/zmiany-w-skladce-zdrowotnej-kto-skorzysta-na-nowych-przepisach
+          kind: control
+          confirms: [do_300000]
+          quote: "W przypadku uzyskania przychodów w przedziale od 60 tys. zł do 300 tys. zł, podstawa będzie obliczana na poziomie 100% prognozowanego wynagrodzenia, co oznacza, że wyniesie 8549,18 zł"
+          as_of: 2026-11-28
+        - title: gov.pl (Starostwo Powiatowe w Hajnówce), Zmiany w składce zdrowotnej. Kto skorzysta na nowych przepisach? (informacja regionalnej rzeczniczki prasowej ZUS, 18 lutego 2025 r.) (próg powyżej 300 000 zł)
+          url: https://samorzad.gov.pl/web/powiat-hajnowski/zmiany-w-skladce-zdrowotnej-kto-skorzysta-na-nowych-przepisach
+          kind: control
+          confirms: [powyzej_300000]
+          quote: "Jeśli przychody przekroczą 300 tys. zł, podstawa wymiaru składki zdrowotnej wyniesie 180% prognozowanego wynagrodzenia, co odpowiada kwocie 15 388,52 zł"
+          as_of: 2026-11-28
       verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
     - valid_from: 2026-01-01
       valid_to: 2026-12-31
@@ -281,6 +311,12 @@
           confirms: [powyzej_300000]
           quote: "180% przeciętnego miesięcznego wynagrodzenia (16 611,55 zł), jeżeli przychody z działalności gospodarczej przekroczyły 300 tys. zł"
           as_of: 2026-05-01
+        - title: ZUS, analiza „Składki przedsiębiorców w 2026 roku”, Wydział Planowania Funduszy, luty 2026 (rok 2026)
+          url: https://www.zus.pl/documents/10182/13364587/Sk%C5%82adki+przedsi%C4%99biorc%C3%B3w+w+2026+roku_DFF.pdf/c8d4e1dc-c80b-91d6-7453-02309976f713
+          kind: control
+          confirms: [period]
+          quote: "2026 5 537,18 zł 6 921,48 zł 9 228,64 zł 16 611,55 zł"
+          as_of: 2026-11-28
       verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 - id: zdrowotna.ryczalt.progi
   name: Progi przychodu dla składki zdrowotnej na ryczałcie
