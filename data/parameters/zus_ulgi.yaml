@@ -113,7 +113,7 @@
           - text: Formy opodatkowania, roczny przychód i dochód z poprzedniego roku oraz ustaloną podstawę na dany rok wykazujesz w imiennym raporcie miesięcznym albo, jeżeli płatnik opłaca składki wyłącznie za siebie i składa tylko deklarację rozliczeniową (art. 47 ust. 2), w tej deklaracji; składa się je za styczeń albo za pierwszy miesiąc rozpoczęcia lub wznowienia działalności w danym roku.
             uses: [termin.zus]
             basis: art. 18c ust. 9 i art. 47 ust. 2 ustawy o systemie ubezpieczeń społecznych
-          - text: Jeżeli rozpoczynasz albo wznawiasz działalność w styczniu, zgłaszasz się do ubezpieczeń społecznych do końca stycznia, a jeżeli zostaje mniej niż 7 dni, w ciągu 7 dni od powstania obowiązku ubezpieczenia. Zmianę tytułu ubezpieczenia związaną z ulgą zgłaszasz przez wyrejestrowanie i ponowne zgłoszenie do końca stycznia, gdy zmiana następuje w styczniu (z tym samym minimum 7 dni), a w pozostałych przypadkach w ciągu 7 dni od zmiany. Gdy nie przekażesz zgłoszenia w terminie albo przekażesz je z innym kodem tytułu ubezpieczenia, ZUS uznaje, że zrezygnowałeś z ulgi (ZUS). W opisanym przez ZUS przypadku ponownego zgłoszenia po wyrejestrowaniu, przekazanego po terminie z datą powstania obowiązku ubezpieczeń od 1 stycznia, ZUS podaje, że prawa do ulgi nie masz od stycznia do końca roku kalendarzowego, także za miesiąc, za który wcześniej zgłosiłeś się w terminie (ZUS). Z jakiego przepisu wynika ten skutek i od którego miesiąca działa w innych przypadkach, jest niewyjaśnione (otwarte pytanie do eksperta).
+          - text: Jeżeli rozpoczynasz albo wznawiasz działalność w styczniu, zgłaszasz się do ubezpieczeń społecznych do końca stycznia, a jeżeli zostaje mniej niż 7 dni, w ciągu 7 dni od powstania obowiązku ubezpieczenia. Zmianę tytułu ubezpieczenia związaną z ulgą zgłaszasz przez wyrejestrowanie i ponowne zgłoszenie do końca stycznia, gdy zmiana następuje w styczniu (z tym samym minimum 7 dni), a w pozostałych przypadkach w ciągu 7 dni od zmiany. Gdy nie przekażesz zgłoszenia w terminie albo przekażesz je z innym kodem tytułu ubezpieczenia właściwym dla osób prowadzących działalność niż kod ulgi (zaczynający się od 05 90 albo 05 92), ZUS uznaje, że zrezygnowałeś z ulgi (ZUS). W opisanym przez ZUS przypadku ponownego zgłoszenia po wyrejestrowaniu, przekazanego po terminie z datą powstania obowiązku ubezpieczeń od 1 stycznia, ZUS podaje, że prawa do ulgi nie masz od stycznia do końca roku kalendarzowego, także za miesiąc, za który wcześniej zgłosiłeś się w terminie (ZUS). Z jakiego przepisu wynika ten skutek i od którego miesiąca działa w innych przypadkach, jest niewyjaśnione (otwarte pytanie do eksperta).
             uses: []
             basis: art. 36 ust. 4b i 14a ustawy o systemie ubezpieczeń społecznych
       note: >-
@@ -297,11 +297,6 @@
         - title: ZUS, bieżące wyjaśnienie komórek merytorycznych „Zmiany w ubezpieczeniach wprowadzone przez »Konstytucję biznesu«”, 12 kwietnia 2018 r. (miesiąc rozpoczęcia 24 miesięcy)
           url: https://www.zus.pl/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezacewyjasnieniakomorekmerytorycznych/content/id/1540038
           quote: "Jeżeli pierwszy dzień biegu 24 miesięcy przypada pierwszego dnia miesiąca kalendarzowego, miesiąc ten wlicz do 24 miesięcy. Jeśli przypada w trakcie miesiąca kalendarzowego, miesiąca tego nie wliczaj."
-          as_of: 2026-11-28
-        - title: Rachunkowość, „Jak ZUS liczy miesiące przy uldze na start” (omówienie wyroku SN z 27 kwietnia 2023 r., III USKP 34/22)
-          url: https://rachunkowosc.com.pl/jak-zus-liczy-miesiace-przy-uldze-na-start
-          kind: control
-          quote: "Orzekł, że przy obliczaniu przerwy w prowadzeniu działalności gospodarczej dla celów ulgi składkowej (ulgi „na start”) nie chodzi o miesiące kalendarzowe."
           as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28

@@ -278,7 +278,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   60 miesięcy przerwy z art. 18 ust. 1 Prawa przedsiębiorców to nie miesiące kalendarzowe, bo przepis, inaczej niż art. 18a
   ustawy o systemie ubezpieczeń społecznych, nie dodaje słowa „kalendarzowych”; okres liczy się według art. 57 Kpa.
   Wyrok dotyczy okresu przerwy, ale ten sam przepis mówi o „okresie 6 miesięcy” bez słowa „kalendarzowych”.
-  To argument z analogii: żadne źródło urzędowe nie liczy 6 miesięcy ulgi inaczej niż ZUS.
+  To argument z analogii: żadne ze sprawdzonych źródeł urzędowych nie liczy 6 miesięcy ulgi inaczej niż ZUS.
 - Pytanie: czy przy wyroku III USKP 34/22 okres 6 miesięcy z art. 18 ust. 1 liczy się w miesiącach kalendarzowych,
   jak podaje ZUS (przy rozpoczęciu działalności w trakcie miesiąca od kolejnego miesiąca, a przy rozpoczęciu pierwszego
   dnia miesiąca od tego miesiąca), czy od dnia podjęcia działalności według art. 57 Kpa?
@@ -310,7 +310,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 36 ust. 4b i 14a: zgłoszenie do ubezpieczeń
   (albo wyrejestrowanie i ponowne zgłoszenie przy zmianie tytułu ubezpieczenia) do końca stycznia, a w innych
   przypadkach w ciągu 7 dni. Przepisy nie mówią, co oznacza zgłoszenie po terminie.
-- ZUS (ta sama informacja): bez zgłoszenia w terminie albo przy zgłoszeniu z innym kodem tytułu ubezpieczenia „Zakład
+- ZUS (ta sama informacja): bez zgłoszenia w terminie albo przy zgłoszeniu z innym kodem tytułu ubezpieczenia właściwym dla osób prowadzących
+  działalność niż kod ulgi (zaczynający się od 05 90 albo 05 92) „Zakład
   uzna, że zrezygnowałeś z ulgi »mały ZUS plus«”. Ostatni krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje
   przepisu. Miesiąc, od którego działa skutek, podaje tylko w przykładzie 5, w którym po zgłoszeniu w terminie
   i wyrejestrowaniu ponowne zgłoszenie przekazano po terminie z datą obowiązku od 1 stycznia: brak prawa do ulgi „od stycznia 2026 r.
