@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from .model import Parameter, Profile
+from .model import Parameter, Profile, profile_values
 from .widok import matches_query, query_score, shape
 
 _REPO_DATA = Path(__file__).resolve().parents[2] / "data"   # kopia robocza repozytorium
@@ -139,7 +139,7 @@ class Store:
                 "related": related[pid], "used_by": used_by[pid]}
 
     def search(self, *, ids: list[str] | None = None, query: str | None = None,
-               kind: str | None = None, profile: dict[str, str] | None = None) -> list[str]:
+               kind: str | None = None, profile: dict[str, str] | None = None, partial: bool = False) -> list[str]:
         """Identyfikatory parametrów spełniających wszystkie podane filtry, posortowane."""
         out = []
         for pid in sorted(self.params):
@@ -148,7 +148,7 @@ class Store:
                 continue
             if kind is not None and p.kind != kind:
                 continue
-            if profile is not None and not p.matches(profile):
+            if profile is not None and not p.matches(profile, partial):
                 continue
             if query and not matches_query(query, pid, p.name):
                 continue
@@ -163,6 +163,7 @@ class Store:
         return out
 
     def list_view(self, d: date, detail: str, **filters) -> list[dict]:
+        """Parametry spełniające filtry search, na wybranym poziomie szczegółowości."""
         pids = self.search(**filters)
         if detail == "index":
             links = self.related(d)
@@ -170,22 +171,95 @@ class Store:
         return [self.view(pid, d, detail) for pid in pids]
 
     def changes_view(self, since: date, detail: str = "summary", ids: list[str] | None = None,
-                     profile: dict[str, str] | None = None) -> list[dict]:
+                     profile: dict[str, str] | None = None, partial: bool = False) -> list[dict]:
         """Jak changes, z filtrami; skrót bez wartości."""
-        keep = set(self.search(ids=ids, profile=profile)) if (ids or profile is not None) else None
+        keep = set(self.search(ids=ids, profile=profile, partial=partial)) if (ids or profile is not None) else None
         out = [c for c in self.changes(since) if keep is None or c["id"] in keep]
         if detail != "full":
             out = [{k: v for k, v in c.items() if k != "value"} for c in out]
         return out
 
+    def deadlines_year(self, prof: dict | None, year: int, partial: bool = False) -> dict:
+        """Terminy całego roku miesiąc po miesiącu, dni wolne roku i wersje zasady przesunięcia w tym roku."""
+        months = [self.deadlines_for(prof, year, m, partial) for m in range(1, 13)]
+        return {"year": year, "month": None, "deadlines": self._group_months(m["deadlines"] for m in months),
+                "non_working_days": [h for m in months for h in m["non_working_days"]],
+                "calendar_found": all(m["calendar_found"] for m in months),
+                "shift_rule": months[0]["shift_rule"],
+                "shift_rule_changes": self._shift_changes(date(year, 1, 1), date(year, 12, 31))}
+
+    @staticmethod
+    def _group_months(per_month) -> list[dict]:
+        """Ta sama wersja reguły z kolejnych miesięcy staje się jednym wpisem z listą miesięcy."""
+        grouped: dict[tuple, dict] = {}
+        for rules in per_month:
+            for r in rules:
+                key = (r["id"], r["valid_from"])
+                if key in grouped:
+                    grouped[key]["months"] += r["months"]
+                else:
+                    grouped[key] = r | {"months": list(r["months"])}
+        return list(grouped.values())
+
+    def history(self, pid: str, start: date, end: date | None, detail: str = "summary") -> list[dict]:
+        """Wersje parametru, które obowiązują choćby jeden dzień w okresie od start do end (None: bez końca)."""
+        p = self.params[pid]
+        out = []
+        for v in p.versions:
+            if (end is not None and v.valid_from > end) or (v.valid_to is not None and v.valid_to < start):
+                continue
+            out.append(self.view(pid, v.valid_from, detail))
+        return out
+
+    def resolve_profile(self, profile_id: str | None, fields: dict[str, str | None]) -> tuple[dict | None, bool]:
+        """Profil z identyfikatora albo z pól (także części z nich). Zwraca pola i to, czy profil jest częściowy."""
+        given = {k: v for k, v in fields.items() if v is not None}
+        if profile_id is not None and given:
+            raise ValueError("podaj albo identyfikator profilu, albo pola profilu, nie jedno i drugie")
+        if profile_id is not None:
+            return self._profile(profile_id), False
+        if not given:
+            return None, False
+        allowed = profile_values()
+        for k, v in given.items():
+            if k not in allowed:
+                raise ValueError(f"nieznane pole profilu {k!r} (znane: {', '.join(allowed)})")
+            if v not in allowed[k]:
+                raise ValueError(f"pole {k} nie może mieć wartości {v!r} (dozwolone: {', '.join(allowed[k])})")
+        return given, len(given) < len(allowed)
+
+    def coverage(self) -> dict[str, dict[str, bool]]:
+        """Dla każdej wartości pola profilu: czy jakiś parametr dotyczy osobno tej wartości."""
+        used = {k: set() for k in profile_values()}
+        for p in self.params.values():
+            for k, values in p.applies_to.items():
+                used[k].update(values)
+        return {k: {v: v in used[k] for v in values} for k, values in profile_values().items()}
+
+    def scope_warning(self, profile: dict | None) -> str | None:
+        """Zdanie o wartościach pól, dla których dane nie mają osobnych parametrów."""
+        if not profile:
+            return None
+        cov = self.coverage()
+        missing = [f"{k}={v}" for k, v in profile.items() if not cov[k][v]]
+        if not missing:
+            return None
+        return (f"Dane nie mają parametrów osobno dla {', '.join(missing)}: wynik ma tylko parametry wspólne, "
+                "więc może nie obejmować wszystkiego, co dotyczy tej sytuacji.")
+
     def deadlines(self, profile_id: str, year: int, month: int) -> dict:
         """Reguły terminów przypadających w miesiącu i dni wolne tego miesiąca. Bez wyliczania dat."""
-        prof = self._profile(profile_id)
+        return self.deadlines_for(self._profile(profile_id), year, month)
+
+    def deadlines_for(self, prof: dict | None, year: int, month: int, partial: bool = False) -> dict:
+        """Jak deadlines, dla pól profilu (także części z nich) albo bez profilu (wszystkie terminy)."""
+        if not prof:                    # brak profilu albo pusty: wszystkie terminy
+            prof, partial = {}, True
         d = date(year, month, 1)        # zły rok albo miesiąc: ValueError z datetime
         last = date(year, month, calendar.monthrange(year, month)[1])
         rules = []
         for p in self.params.values():
-            if p.kind != "deadline" or not p.matches(prof):
+            if p.kind != "deadline" or not p.matches(prof, partial):
                 continue
             # wszystkie wersje, które obowiązują choćby jeden dzień w tym miesiącu
             for v in p.versions:
@@ -200,8 +274,16 @@ class Store:
                               "valid_to": str(v.valid_to) if v.valid_to else None,
                               "sources": [s.model_dump(mode="json", exclude_none=True) for s in v.sources],
                               "confidence": v.confidence()["level"]})
+        for r in rules:
+            r["months"] = [month]
         cal = self.params["kalendarz.dni_wolne"].at(d)
         holidays = [str(x) for x in (cal.value if cal else []) if str(x).startswith(f"{year}-{month:02d}")]
         return {"year": year, "month": month, "deadlines": rules,
                 "non_working_days": holidays, "calendar_found": cal is not None,
-                "shift_rule": self.get("zasada.przesuniecie_terminu", d)}
+                "shift_rule": self.get("zasada.przesuniecie_terminu", d),
+                "shift_rule_changes": self._shift_changes(d, last)}
+
+    def _shift_changes(self, start: date, end: date) -> list[dict]:
+        """Wersje zasady przesunięcia, które zaczynają się po pierwszym dniu okresu, a przed jego końcem."""
+        shift = self.params["zasada.przesuniecie_terminu"]
+        return [self.get(shift.id, v.valid_from) for v in shift.versions if start < v.valid_from <= end]
