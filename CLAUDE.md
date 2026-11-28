@@ -56,7 +56,7 @@ Fikus to serwer MCP z parametrami przepisów dla JDG. To samodzielny projekt spo
 ## Wydanie
 
 1. W PR wydania podnosisz wersję w `pyproject.toml`, w `server.json` (dwa pola `version`) i w `CITATION.cff` (razem z datą wydania), a sekcję „Niewydane” w `CHANGELOG.md` przenosisz pod nową wersję.
-2. Po scaleniu tworzysz wydanie na GitHubie z tagiem `vX.Y.Z`. Workflow `publikacja.yml` sprawdza, czy tag, wersja w `pyproject.toml` i obie wersje w `server.json` są te same i czy README ma linię `mcp-name`, a potem publikuje paczkę na PyPI (Trusted Publishing, środowisko `pypi`). `CITATION.cff` i `CHANGELOG.md` sprawdzasz sam.
+2. Po scaleniu tworzysz wydanie na GitHubie z tagiem `vX.Y.Z`. Workflow `publikacja.yml` sprawdza, czy tag, wersja w `pyproject.toml` i obie wersje w `server.json` są te same i czy README ma linię `mcp-name`, a potem publikuje paczkę na PyPI (Trusted Publishing, środowisko `pypi`) i dołącza do wydania paczkę MCPB dla Claude Desktop (`scripts/zbuduj_mcpb.py`, manifest w `mcpb/`). `CITATION.cff` i `CHANGELOG.md` sprawdzasz sam.
 3. Na końcu aktualizujesz wpis w MCP Registry: `mcp-publisher login github` i `mcp-publisher publish`. Logowanie robi opiekun.
 
 ## Decyzje
