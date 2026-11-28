@@ -146,7 +146,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     Pana wniosku, znajdzie zastosowanie – zgodnie z art. 12 ust. 3 pkt 2 (…) – stawka ryczałtu w wysokości 15%”. Nie omawia
     wprost, którą stawkę stosuje się przy przychodach z kilku punktów art. 12 ust. 1, i stoi w opozycji do opisu
     z biznes.gov.pl.
-- Ponowne wyszukiwanie 2026-11-28: Strona MF „Rozliczenie przychodów opodatkowanych ryczałtem” (aktualizacja 26.11.2026)
+- Ponowne wyszukiwanie 2026-11-28: Strona MF „Rozliczenie przychodów opodatkowanych ryczałtem” (aktualizacja 26.11.2026, https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/rozliczenie-przychodow-opodatkowanych-ryczaltem)
   mówi tylko, że ryczałt oblicza się „według stawki właściwej dla przychodów z każdego rodzaju działalności”; skutku
   braku takiej ewidencji nie opisuje. Wyroki w CBOSA (2008–2018) dotyczą dawnego brzmienia art. 12 ust. 3.
 
@@ -200,7 +200,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   - Poradnik ZUS „ZUS DRA” (maj 2026), przykład 15: roczna podstawa „nie może być niższa niż kwota wyliczona jako iloczyn
     liczby miesięcy, w których korzystała z tej formy opodatkowania i 75% minimalnego wynagrodzenia w 2025 r.”. Przykład dotyczy
     tylko roku 2025, który ma osobny przepis.
-- Ponowne wyszukiwanie 2026-11-28: Pisma MZ z 20 lutego 2023 r. (DL.704.1.2023.MM, kopia na stronie prywatnej) i z 31
+- Ponowne wyszukiwanie 2026-11-28: Pisma MZ z 20 lutego 2023 r. (DL.704.1.2023.MM, kopia na stronie prywatnej: https://akademialtca.pl/wp-content/uploads/2023/02/Ministerstwo-Zdrowia-1.pdf) i z 31
   lipca 2023 r. (DLU.050.62.2023.AŻ, odpowiedź na oświadczenie senatorskie, senat.gov.pl) liczą minimum z art. 81 ust.
   2b od liczby miesięcy podlegania ubezpieczeniu; art. 79a ust. 1 pkt 2 nie omawiają.
 
@@ -291,9 +291,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     wyników bez formularza, a archiwa są w plikach RAR), pismo Centrali ZUS DI/100000/43/164/2022 (dostępne tylko w LEX),
     artykuł „Ulga na start – krytyczna analiza instytucji z art. 18 ustawy Prawo przedsiębiorców” (Palestra 4/2020).
 - Ponowne wyszukiwanie 2026-11-28: Pełnego tekstu wyroku III USKP 34/22 nie udało się pobrać (sn.pl zwraca błąd albo
-  stronę 404; nie ma go w SAOS). Według streszczenia wyszukiwarki sąd mógł napisać, że przy 6 miesiącach ulgi i 60
-  miesiącach przerwy „należy przyjąć zasady analogiczne, jak w przypadku art. 18a”, co różniłoby się od omówienia w
-  „Rachunkowości”. Trop niesprawdzony: warto przeczytać pełny tekst.
+  stronę 404; nie ma go w SAOS). Omówienie w „Rachunkowości” warto porównać z pełnym tekstem wyroku przed odpowiedzią (trop niesprawdzony).
 
 ## P10. Mały ZUS Plus: skutek zgłoszenia po terminie i dodatkowe 12 miesięcy ulgi po 2025 r.
 
@@ -535,11 +533,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   - Broszura MF o JPK_VAT od 1 lutego 2026 r., opis pola Miesiac: „W przypadku złożenia pierwotnego JPK_V7K, jak i korekty
     części deklaracyjnej należy wskazać ostatni miesiąc kwartału, tj. odpowiednio: 3, 6, 9, 12.” Zdanie dotyczy pola, nie wyboru
     wariantu. Strona MF „Pytania i odpowiedzi” o JPK_VAT z deklaracją nie ma pytania o wariant 3 ani o I kwartał 2026 r.
-- Ponowne wyszukiwanie 2026-11-28: Objaśnienia podatkowe MF z 29 sierpnia 2025 r. w sprawie VAT w systemie kaucyjnym
-  (pkt 3.3, https://www.gov.pl/attachment/da16bdd7-42b9-4708-903f-e33d8f532b83) opisują rozliczenie w „deklaracji
+- Ponowne wyszukiwanie 2026-11-28: Projekt objaśnień podatkowych MF w sprawie VAT w systemie kaucyjnym (plik z oznaczeniem „PROJEKT”, bez daty, pkt 3.3, https://www.gov.pl/attachment/da16bdd7-42b9-4708-903f-e33d8f532b83) opisują rozliczenie w „deklaracji
   kwartalnej JPK_V7K za I kwartał następnego roku” w pozycji P_360, którą ma tylko wariant 3 schematu. Nie mówią, który
-  wariant stosuje się za I kwartał 2026 r., i są starsze od wzoru z grudnia 2025 r.; to argument pośredni, tak jak § 2a
-  pkt 2.
+  wariant stosuje się za I kwartał 2026 r., i są projektem sprzed wzoru z grudnia 2025 r.; to argument pośredni, tak jak § 2a pkt 2.
 
 ## P19. Na który dzień ocenia się rozliczanie VAT miesięcznie przy pierwszym przesłaniu ksiąg w formie JPK (częściowo rozstrzygnięte 2026-11-27, bez eksperta)
 
@@ -899,9 +895,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   kwotę do zwrotu w polu 27? Czy pole 25 zawsze zawiera składki należne, także przy nadpłacie?
 - Ponowne wyszukiwanie 2026-11-28: Stanowiska MZ (nie komunikaty ZUS ani MF): pismo z 31 lipca 2023 r.
   (DLU.050.62.2023.AŻ, https://www.senat.gov.pl/download/gfx/senat/pl/senatoswiadczenia/4651/10_063_2214_2_odp.pdf)
-  porównuje „sumę należnych składek wykazanych w dokumentach rozliczeniowych” ze składką roczną, a pismo z 20 lutego
-  2023 r. (DL.704.1.2023.MM) mówi o składkach „rozliczonych w dokumentach rozliczeniowych”. ZUS z 22 kwietnia 2024 r.
-  pisze o składce „opłaconej w kwocie wyższej niż ustalona”. Żadne nie omawia różnicy między składkami należnymi a
+  porównuje „sumę należnych składek wykazanych w dokumentach rozliczeniowych” ze składką roczną, a pismo z 20 lutego 2023 r. (DL.704.1.2023.MM, kopia na stronie prywatnej: https://akademialtca.pl/wp-content/uploads/2023/02/Ministerstwo-Zdrowia-1.pdf) mówi o składkach „rozliczonych w dokumentach rozliczeniowych”. ZUS z 22 kwietnia 2024 r. (https://www.zus.pl/-/roczne-rozliczenie-sk%C5%82adki-na-ubezpieczenie-zdrowotne-wa%C5%BCne-informacje-3) pisze, że gdy składka była „opłacona w kwocie wyższej niż ustalona”, przysługuje zwrot. Żadne nie omawia różnicy między składkami należnymi a
   wpłaconymi.
 
 ## P46. Wybór ryczałtu albo podatku liniowego w roku po utracie prawa do tej formy
@@ -1001,8 +995,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     wariantu tego formularza.
 - Ponowne wyszukiwanie 2026-11-28: Uzasadnienie rządowego projektu Polskiego Ładu (druk sejmowy IX kadencji nr 1532,
   https://api.sejm.gov.pl/sejm/term9/prints/1532/1532.pdf): koszty kwalifikowane z art. 26e odlicza się „od dochodu z
-  kwalifikowanych praw własności intelektualnej, ustalonego zgodnie z art. 30ca ust. 7”, a zmiana „umożliwi bowiem ich
-  symultaniczne stosowanie”; akapit 151 objaśnień jest w tej części nieaktualny. Uzasadnienie nie mówi wprost, że
+  kwalifikowanych praw własności intelektualnej, ustalonego zgodnie z art. 30ca ust. 7”, a zmiana „umożliwi bowiem ich symultaniczne stosowanie”. Uzasadnienie nie wspomina objaśnień MF ani ich akapitu 151. Uzasadnienie nie mówi wprost, że
   wskaźnik z ust. 4 stosuje się po odliczeniu, ani nic o art. 26i ust. 1. To uzasadnienie projektu, nie objaśnienia MF.
 
 ## P65. Schemat KEDU 5.7: drugi dokument z nazwą pliku i datą początku obowiązywania
@@ -1054,6 +1047,13 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   wspomina odliczenie darowizn „wynikającego z odrębnych ustaw”.
 - Pytanie: czy podatnik opodatkowany podatkiem liniowym (art. 30c) może wyłączyć z podstawy opodatkowania darowizny na
   kościelną działalność charytatywno-opiekuńczą na podstawie ustaw o stosunku Państwa do kościołów?
+- Ponowne wyszukiwanie 2026-11-28: Strona MF „Darowizny z innych ustaw PIT” (aktualizacja 7.10.2026,
+  https://podatki.gov.pl/ulgi-i-odliczenia/darowizny-z-innych-ustaw-pit): ulgę odlicza się od dochodu według skali albo
+  przychodu na ryczałcie (PIT-36, PIT-37, PIT-28); podatku liniowego nie wymienia, ale też nie wyklucza wprost. Wyrok NSA
+  z 24 czerwca 2015 r., II FSK 1247/13 (https://orzeczenia.nsa.gov.pl/doc/CDA9C0A073; PIT za 2005 r., inna ustawa
+  kościelna; nie jest urzędowym rozstrzygnięciem): liniowiec mógł odliczyć darowiznę na kościelną działalność
+  charytatywno-opiekuńczą. Trop niesprawdzony: interpretacja KIS 0113-KDIPT2-3.4011.749.2022.1.IR (znana z prasy) ma
+  odmawiać odliczenia.
 
 ## Numeracja
 
@@ -1203,9 +1203,3 @@ pytanie P19 jest wyżej, bo część jego pytań jest nadal otwarta.
 - Pytania: czy podatnik, który w danym miesiącu 2026 r. przekroczył 10 000 zł, może w kolejnym miesiącu znów wystawiać
   faktury poza KSeF, jeżeli w tym miesiącu nie przekroczy tej wartości? Czy po przekroczeniu traci prawo od faktury, którą
   przekroczono wartość (art. 145m ust. 2), czy, jak opisuje strona MF, próg oznacza brak obowiązku do końca 2026 r.?
-- Ponowne wyszukiwanie 2026-11-28: Strona MF „Darowizny z innych ustaw PIT” (aktualizacja 7.10.2026): ulgę odlicza się
-  od dochodu według skali albo przychodu na ryczałcie (PIT-36, PIT-37, PIT-28); podatku liniowego nie wymienia, ale też
-  nie wyklucza wprost. Wyrok NSA z 24 czerwca 2015 r., II FSK 1247/13 (PIT za 2005 r., inna ustawa kościelna): liniowiec
-  mógł odliczyć darowiznę na kościelną działalność charytatywno-opiekuńczą. Trop niesprawdzony: interpretacja KIS
-  0113-KDIPT2-3.4011.749.2022.1.IR (znana z prasy) ma odmawiać odliczenia.
-
