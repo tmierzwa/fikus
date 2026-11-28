@@ -15,7 +15,7 @@ uruchom = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(uruchom)
 
 RAW = yaml.safe_load((ROOT / "evals" / "zadania.yaml").read_text(encoding="utf-8"))
-GROUPS = {"wartosc", "terminy", "pewnosc", "schemat", "brak", "wybor"}
+GROUPS = {"wartosc", "okres", "terminy", "pewnosc", "schemat", "brak", "wybor"}
 
 
 def test_tasks_are_well_formed():

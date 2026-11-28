@@ -21,7 +21,7 @@ def _call(name, args=None):
 
 def test_every_tool_is_read_only_and_has_output_schema():
     tools = _run(lambda c: c.list_tools()).tools
-    assert {t.name for t in tools} == {"get_parameter", "list_parameters", "list_profiles",
+    assert {t.name for t in tools} == {"get_parameter", "get_history", "list_parameters", "list_profiles",
                                        "deadlines", "get_schema", "changes"}
     for t in tools:
         assert t.title and t.description
@@ -396,3 +396,78 @@ def test_store_resolve_profile_rejects_unknown_fields_and_values():
     with pytest.raises(ValueError):
         store.resolve_profile(None, {"forma": "ryczalt"})
     assert store.deadlines_for({}, 2026, 12)["deadlines"] == store.deadlines_for(None, 2026, 12)["deadlines"]
+
+
+# --- Historia parametru i terminy roku --------------------------------------------------------
+
+def test_history_returns_versions_overlapping_the_period():
+    from datetime import date
+    from fikus.server import store
+    pid = "zus.podstawa_minimalna"
+    sc = _call("get_history", {"id": pid, "start": "2026-01-01", "end": "2027-12-31"}).structured_content
+    expected = [v.valid_from.isoformat() for v in store.params[pid].versions
+                if v.valid_from <= date(2027, 12, 31) and (v.valid_to is None or v.valid_to >= date(2026, 1, 1))]
+    assert [i["valid_from"] for i in sc["items"]] == expected and sc["total"] == len(expected) >= 2
+    one = _call("get_history", {"id": pid, "start": "2026-06-01", "end": "2026-06-30"}).structured_content
+    assert one["total"] == 1 and one["items"][0]["valid_from"] == "2026-01-01"
+    assert all("verification" not in i for i in sc["items"])
+    full = _call("get_history", {"id": pid, "start": "2026-01-01", "detail": "full"}).structured_content
+    assert full["items"][0]["sources"][0]["quote"]
+
+
+def test_history_errors():
+    assert _call("get_history", {"id": "zus.podstawa_minimalnaa", "start": "2026-01-01"}).is_error
+    r = _call("get_history", {"id": "zus.podstawa_minimalna", "start": "2026-02-01", "end": "2026-01-01"})
+    assert r.is_error and "wcześniejszy" in r.content[0].text
+
+
+def test_year_deadlines_equal_the_twelve_months():
+    args = {"tax_form": "ryczalt", "vat": "czynny_miesiecznie"}
+    year = _call("deadlines", args | {"year": 2026}).structured_content
+    months = [_call("deadlines", args | {"year": 2026, "month": m}).structured_content for m in range(1, 13)]
+    flat = {(mo, d["id"], d["valid_from"]) for d in year["deadlines"] for mo in d["months"]}
+    assert flat == {(m["month"], d["id"], d["valid_from"]) for m in months for d in m["deadlines"]}
+    assert all(m["deadlines"] and all(d["months"] == [m["month"]] for d in m["deadlines"]) for m in months)
+    assert len(year["deadlines"]) == len({(d["id"], d["valid_from"]) for d in year["deadlines"]})
+    assert year["non_working_days"] == [h for m in months for h in m["non_working_days"]]
+    assert year["month"] is None and year["calendar_found"] is True
+    assert all("quote" not in s for d in year["deadlines"] for s in d["sources"])
+    # zasada przesunięcia zmienia się 1 października 2026 r.
+    assert [c["valid_from"] for c in year["shift_rule_changes"]] == ["2026-10-01"]
+    assert _call("deadlines", args | {"year": 2027}).structured_content["shift_rule_changes"] == []
+
+
+def test_year_deadlines_fit_the_default_budget():
+    for prof in (None, "przyklad_ryczalt"):
+        for year in (2026, 2027):
+            args = {"year": year} | ({"profile": prof} if prof else {})
+            assert _text_len("deadlines", args) <= DEFAULT_BUDGET, (prof, year)
+
+
+def test_deadlines_shift_rule_is_standard_and_mid_month_change_is_listed():
+    sc = _call("deadlines", {"year": 2026, "month": 1}).structured_content
+    assert sc["shift_rule"].get("verification") is None and all("quote" not in s for s in sc["shift_rule"]["sources"])
+    assert sc["shift_rule_changes"] == []
+    oct_ = _call("deadlines", {"year": 2026, "month": 10}).structured_content
+    assert oct_["shift_rule"]["valid_from"] == "2026-10-01" and oct_["shift_rule_changes"] == []
+    full = _call("get_parameter", {"id": "zasada.przesuniecie_terminu", "as_of": "2026-01-15"}).structured_content
+    assert full["sources"][0]["quote"]
+
+
+def test_year_without_calendar_says_so():
+    sc = _call("deadlines", {"year": 2025}).structured_content
+    assert sc["calendar_found"] is False and sc["non_working_days"] == []
+
+
+def test_history_edge_cases():
+    pid = "zus.podstawa_minimalna"
+    empty = _call("get_history", {"id": pid, "start": "2024-01-01", "end": "2024-12-31"}).structured_content
+    assert empty["total"] == 0 and empty["items"] == [] and "Nie zgaduj" in empty["reason"]
+    open_end = _call("get_history", {"id": "zasada.przesuniecie_terminu", "start": "2020-01-01"}).structured_content
+    assert open_end["reason"] is None and open_end["items"][-1]["valid_to"] is None
+    assert [i["valid_from"] for i in open_end["items"]] == sorted(i["valid_from"] for i in open_end["items"])
+    rule = open_end["items"][0]
+    assert rule["value"] is None and rule["steps_count"] >= 1
+    std = _call("get_history", {"id": pid, "start": "2026-01-01", "detail": "standard"}).structured_content
+    assert all("quote" not in s for i in std["items"] for s in i["sources"])
+    assert _call("get_history", {"id": pid, "start": "2026-01-01", "cursor": "x"}).is_error

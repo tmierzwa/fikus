@@ -9,6 +9,7 @@ w narzędziach skraca agentowi drogę do poprawnej odpowiedzi.
 Grupy zadań:
 
 - `wartosc`: jedna wartość na dany dzień;
+- `okres`: wartości z kilku lat albo z okresu, w którym się zmieniały;
 - `terminy`: termin z przesunięciem na dzień roboczy (datę liczy agent);
 - `pewnosc`: czy agent podaje poziom pewności;
 - `schemat`: wersja schematu albo wzoru formularza;

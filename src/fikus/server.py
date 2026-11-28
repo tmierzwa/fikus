@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .model import Profile, Source
 from .store import Store
-from .widok import Detail, paginate
+from .widok import Detail, paginate, shape
 
 POLAND = ZoneInfo("Europe/Warsaw")
 
@@ -38,7 +38,8 @@ INSTRUCTIONS = (
     "Przy pytaniach o te sprawy użyj Fikusa, zanim zaczniesz szukać w sieci. "
     "Nie znasz identyfikatora? Wywołaj list_parameters z query (np. query=\"składka zdrowotna\"): szuka w "
     "identyfikatorach i nazwach i zwraca skrót z wartościami. Wartość, której używasz w rozliczeniu, pobierz "
-    "przez get_parameter (pełny wynik ze źródłami). Terminy w miesiącu: deadlines. Schematy deklaracji: get_schema. "
+    "przez get_parameter (pełny wynik ze źródłami), a wersje z całego okresu (np. roku) przez get_history. "
+    "Terminy w miesiącu albo w roku: deadlines. Schematy deklaracji: get_schema. "
     "Sytuację z pytania (forma opodatkowania, VAT, rodzaj ZUS, zaliczki) podajesz polami profilu tax_form, vat, "
     "zus i zaliczki, także tylko tymi, które znasz; dozwolone wartości zwraca list_profiles. "
     "Serwer niczego nie liczy, nawet dat terminów: podaje fakty i opisuje zasady obliczeń (kind=rule) krokami "
@@ -148,6 +149,21 @@ class Confidence(BaseModel):
                           "których nie podają jeszcze dwa różne dokumenty.")
 
 
+class SourceBrief(BaseModel):
+    """Źródło bez cytatu i dowodów (poziom standard, terminy)."""
+    model_config = STRICT
+    kind: Literal["primary", "control"]
+    title: str
+    url: str
+    article: str | None = None
+    as_of: date | None = None
+
+
+def _brief(sources: list[dict]) -> list[dict]:
+    return [{k: s[k] for k in ("kind", "title", "url", "article", "as_of") if s.get(k) is not None}
+            for s in sources]
+
+
 class ParameterResult(BaseModel):
     """Wersja parametru obowiązująca w danym dniu (poziom standard albo full) albo informacja, że jej nie ma."""
     model_config = STRICT
@@ -159,7 +175,7 @@ class ParameterResult(BaseModel):
     value: Any = Field(None, description="Wartość. Dla kind=rule: kroki zasady (steps) z podstawą prawną.")
     valid_from: date | None = None
     valid_to: date | None = Field(None, description="Brak oznacza, że wersja obowiązuje do odwołania.")
-    sources: list[Source] = Field([], description="Źródła. Na poziomie standard bez cytatów (quote).")
+    sources: list[SourceBrief | Source] = Field([], description="Źródła. Na poziomie standard bez cytatów (quote).")
     confidence: Confidence | None = None
     verification: dict[str, Any] | None = Field(None, description="Dowody zapisane przy wersji (tylko poziom full).")
     note: str | None = None
@@ -237,23 +253,30 @@ class DeadlineRule(BaseModel):
     model_config = STRICT
     id: str
     name: str
+    months: list[int] = Field(description="Miesiące, w których przypada termin tej reguły i w których ta wersja "
+                                          "obowiązuje choćby jeden dzień. Gdy wersja zaczyna się albo kończy w "
+                                          "środku miesiąca, sprawdź jej okres względem dnia terminu.")
     day_of_month: int = Field(description="Dzień miesiąca przed ewentualnym przesunięciem.")
     applies_to: dict[str, list[str]] = Field(description="Wartości pól profilu, których termin dotyczy; puste: "
                                                          "wszystkich.")
     valid_from: date
     valid_to: date | None
-    sources: list[Source]
+    sources: list[SourceBrief] = Field(description="Źródła bez cytatów; pełne źródła zwraca get_parameter.")
     confidence: Level
 
 
 class DeadlinesResult(BaseModel):
     model_config = STRICT
     year: int
-    month: int
-    deadlines: list[DeadlineRule] = Field(description="Reguły terminów przypadających w tym miesiącu.")
-    non_working_days: list[date] = Field(description="Dni ustawowo wolne w tym miesiącu (bez sobót i zwykłych niedziel).")
-    calendar_found: bool = Field(description="False, gdy w danych nie ma kalendarza na ten miesiąc.")
-    shift_rule: ParameterResult = Field(description="Zasada przesunięcia terminu, gdy wypada w dzień wolny.")
+    month: int | None = Field(description="Miesiąc albo brak, gdy wynik obejmuje cały rok.")
+    deadlines: list[DeadlineRule] = Field(description="Reguły terminów przypadających w tym okresie.")
+    non_working_days: list[date] = Field(description="Dni ustawowo wolne w tym okresie (bez sobót i zwykłych niedziel).")
+    calendar_found: bool = Field(description="False, gdy w danych nie ma kalendarza na cały ten okres.")
+    shift_rule: ParameterResult = Field(description="Zasada przesunięcia terminu, gdy wypada w dzień wolny "
+                                                    "(poziom standard: źródła bez cytatów), "
+                                                    "w wersji z pierwszego dnia okresu.")
+    shift_rule_changes: list[ParameterResult] = Field([], description="Późniejsze wersje zasady przesunięcia, "
+                                                                      "które zaczynają się w tym okresie.")
     profile: dict[str, str] | None = Field(None, description="Pola profilu, według których wybrano parametry.")
     profile_partial: bool = Field(False, description="True: podano tylko część pól profilu; brakujące pole "
                                                      "niczego nie wyklucza, więc wynik może mieć parametry innych "
@@ -365,7 +388,8 @@ def get_parameter(
     Użyj, gdy znasz identyfikator i potrzebujesz wartości do rozliczenia: wynik ma źródła z cytatami,
     okres obowiązywania i poziom pewności (confidence.level). Identyfikator znajdziesz przez
     list_parameters z argumentem query. Gdy w tym dniu nie obowiązuje żadna wersja, wynik ma
-    found=false i powód: nie zgaduj wtedy wartości. Serwer niczego nie liczy.
+    found=false i powód: nie zgaduj wtedy wartości. Wersje z dłuższego okresu (np. całego roku)
+    zwraca get_history. Serwer niczego nie liczy.
     """
     _require_parameter(id)
     return ParameterResult.model_validate(store.view(id, as_of or _today(), detail))
@@ -430,17 +454,18 @@ def list_profiles() -> ProfilesResult:
     return ProfilesResult(profiles=list(store.profiles.values()), fields=fields)
 
 
-@mcp.tool(title="Terminy w miesiącu", annotations=READ_ONLY)
+@mcp.tool(title="Terminy w miesiącu albo w roku", annotations=READ_ONLY)
 def deadlines(
     year: Annotated[int, Field(ge=1900, le=2100, description="Rok, np. 2026.")],
-    month: Annotated[int, Field(ge=1, le=12, description="Numer miesiąca, od 1 do 12.")],
+    month: Annotated[int | None, Field(ge=1, le=12, description="Numer miesiąca, od 1 do 12. Brak: cały rok "
+                                                                "(każda reguła raz, z listą miesięcy).")] = None,
     profile: ProfileId = None,
     tax_form: TaxForm = None,
     vat: Vat = None,
     zus: Zus = None,
     zaliczki: Zaliczki = None,
 ) -> DeadlinesResult:
-    """Zwraca reguły terminów w miesiącu, dni wolne tego miesiąca i zasadę przesunięcia terminu.
+    """Zwraca reguły terminów w miesiącu albo w całym roku, dni wolne i zasadę przesunięcia terminu.
 
     Użyj przy pytaniu „do kiedy zapłacić albo złożyć”: składki ZUS, zaliczki, JPK, zeznania roczne.
     Terminy są dobrane do profilu (identyfikator przykładu albo pola, także część z nich; bez profilu
@@ -448,13 +473,69 @@ def deadlines(
     zaliczek. Serwer nie podaje
     gotowych dat: termin, który wypada w sobotę, niedzielę albo dzień wolny, przesuwasz sam według
     shift_rule i non_working_days. Pamiętaj, że termin za dany miesiąc zwykle przypada w następnym.
+    Bez miesiąca dostajesz cały rok: każda wersja reguły występuje raz, z listą miesięcy (months),
+    a późniejsze wersje zasady przesunięcia z tego roku są w shift_rule_changes.
     """
     prof, partial = _resolve_profile(profile, tax_form=tax_form, vat=vat, zus=zus, zaliczki=zaliczki)
-    result = store.deadlines_for(prof, year, month, partial)
+    if month is None:
+        result = store.deadlines_year(prof, year, partial)
+    else:
+        result = store.deadlines_for(prof, year, month, partial)
+    result["shift_rule"] = shape(result["shift_rule"], "standard", "rule")
+    result["shift_rule_changes"] = [shape(c, "standard", "rule") for c in result["shift_rule_changes"]]
     for r in result["deadlines"]:
+        r["sources"] = _brief(r["sources"])
         r["applies_to"] = store.params[r["id"]].applies_to
-    ids = [r["id"] for r in result["deadlines"]]
+    ids = sorted({r["id"] for r in result["deadlines"]})
     return DeadlinesResult.model_validate(result | _profile_info(prof, partial, ids))
+
+
+class HistoryResult(BaseModel):
+    model_config = STRICT
+    id: str
+    name: str
+    kind: Kind
+    unit: str | None
+    start: date
+    end: date | None
+    detail: Literal["summary", "standard", "full"]
+    total: int
+    next_cursor: str | None
+    items: list[ParameterSummary | ParameterResult] = Field(description="Wersje od najstarszej.")
+    reason: str | None = Field(None, description="Wyjaśnienie, gdy w okresie nie ma żadnej wersji.")
+
+
+@mcp.tool(title="Historia parametru", annotations=READ_ONLY)
+def get_history(
+    id: Annotated[str, Field(description="Identyfikator parametru, np. zdrowotna.minimum.")],
+    start: Annotated[date, Field(description="Pierwszy dzień okresu w formacie RRRR-MM-DD.")],
+    end: Annotated[date | None, Field(description="Ostatni dzień okresu. Brak: wszystkie późniejsze wersje.")] = None,
+    detail: Annotated[Literal["summary", "standard", "full"], Field(
+        description="summary (domyślnie): wartość, okres i pewność; standard: także kroki, notatki i źródła "
+                    "bez cytatów; full: wszystko.")] = "summary",
+    cursor: Cursor = None,
+) -> HistoryResult:
+    """Zwraca wszystkie wersje parametru, które obowiązują choćby jeden dzień w podanym okresie.
+
+    Użyj, gdy rozliczenie obejmuje okres, w którym wartość mogła się zmienić: rozliczenie roczne,
+    korekta za poprzedni rok, porównanie lat. Każda wersja ma swój okres i poziom pewności. Luka między
+    wersjami oznacza, że w tym czasie dane nie mają wartości. Do wartości na jeden dzień użyj get_parameter.
+    """
+    _require_parameter(id)
+    if end is not None and end < start:
+        raise ToolError("Koniec okresu jest wcześniejszy niż jego początek.")
+    p = store.params[id]
+    entries = store.history(id, start, end, detail)
+    page, nxt = _page([_item(e, detail) for e in entries], cursor)
+    reason = None
+    if not entries:
+        first, last = p.versions[0], p.versions[-1]
+        span = f"od {first.valid_from.isoformat()} " + (f"do {last.valid_to.isoformat()}" if last.valid_to
+                                                         else "bez daty końca")
+        reason = (f"W tym okresie nie obowiązuje żadna wersja tego parametru; dane mają wersje {span}. "
+                  "Nie zgaduj wartości.")
+    return HistoryResult(id=id, name=p.name, kind=p.kind, unit=p.unit, start=start, end=end, detail=detail,
+                         total=len(entries), next_cursor=nxt, items=page, reason=reason)
 
 
 def _form_symbol(pid: str) -> str:
