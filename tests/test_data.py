@@ -1,3 +1,4 @@
+import re
 from datetime import date
 
 import pytest
@@ -470,3 +471,33 @@ def test_rule_uses_have_version_at_rule_start():
                         braki.add((p.id, v.valid_from, u))
     assert braki - ZNANE_BRAKI_ODESLAN == set(), "nowe odesłania bez wersji"
     assert ZNANE_BRAKI_ODESLAN - braki == set(), "usuń z listy pozycje, które już mają wersję"
+
+
+def test_store_get_keeps_its_shape():
+    # Staffkey korzysta z Store.get jako z biblioteki (decyzja z 28 listopada 2026 r.): klucze się nie zmieniają.
+    from datetime import date as _date
+    r = Store().get("zdrowotna.minimum", _date(2026, 11, 15))
+    assert set(r) == {"id", "found", "name", "unit", "value", "valid_from", "valid_to", "sources", "confidence",
+                      "verification", "note", "not_covered", "see_also"}
+    assert set(Store().get("zdrowotna.minimum", _date(2020, 1, 1))) == {"id", "found", "reason"}
+
+
+_HIDDEN = re.compile(r"[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁠-⁤﻿]")
+_MARKUP = re.compile(r"<[A-Za-z/!]|\]\(")
+
+
+def test_free_text_has_no_hidden_characters_or_markup():
+    # Tekst z danych trafia do modelu: bez znaków niewidocznych, HTML i linków markdown, w których
+    # dałoby się ukryć polecenie (MCP: oczyszczanie wyników narzędzi).
+    for p in Store().params.values():
+        texts = [("name", p.name)]
+        for v in p.versions:
+            texts += [("note", v.note), ("not_covered", v.not_covered),
+                      ("open_issue", v.verification.open_issue)]
+            texts += [("source.title", s.title) for s in v.sources]
+            if p.kind == "rule":
+                texts += [("step", s.get("text")) for s in v.value["steps"]]
+        for field, text in texts:
+            if text:
+                assert not _HIDDEN.search(text), f"{p.id} {field}: znak niewidoczny"
+                assert not _MARKUP.search(text), f"{p.id} {field}: znacznik HTML albo link markdown"

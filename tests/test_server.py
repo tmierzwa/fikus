@@ -103,7 +103,7 @@ def test_confidence_reports_medium_level_scope_and_unconfirmed_fields():
     assert conf["level"] == "średnia" and conf["open_issue_scope"] == "edge_case"
     schema = _call("get_parameter", {"id": "schemat.pit_28", "as_of": "2026-11-26"})
     assert "system_code" in schema.structured_content["confidence"]["unconfirmed_fields"]
-    levels = {c["confidence"] for c in _call("changes", {"since": "2026-01-01"}).structured_content["result"]}
+    levels = {c["confidence"] for c in _call("changes", {"since": "2026-01-01"}).structured_content["items"]}
     assert levels <= {"wysoka", "średnia", "niska"} and "średnia" in levels
 
 
@@ -135,3 +135,168 @@ def test_get_schema_description_lists_every_schema_in_data():
 def test_form_list_in_get_schema_description(forms, expected):
     from fikus.server import _forms_sentence
     assert _forms_sentence(forms).startswith(expected)
+
+
+# --- Poziomy szczegółowości, wyszukiwanie i strony (decyzje z 28 listopada 2026 r.) ----------
+
+def _all_pages(name, args):
+    items, cursor, totals = [], None, set()
+    while True:
+        r = _call(name, args | ({"cursor": cursor} if cursor else {}))
+        assert not r.is_error, r.content[0].text
+        sc = r.structured_content
+        items += sc["items"]
+        totals.add(sc["total"])
+        cursor = sc["next_cursor"]
+        if cursor is None:
+            return items, totals
+
+
+def test_query_finds_parameters_without_knowing_ids():
+    r = _call("list_parameters", {"query": "składki zdrowotnej"}).structured_content
+    ids = {i["id"] for i in r["items"]}
+    assert {"zdrowotna.minimum", "zasada.liniowy_zdrowotna", "podatek.liniowy.limit_skladki_zdrowotnej"} <= ids
+    assert r["total"] == len(ids) and r["next_cursor"] is None
+    assert {i["id"] for i in _call("list_parameters", {"query": "SKLADKA ZDROWOTNA"})
+            .structured_content["items"]} == ids
+    empty = _call("list_parameters", {"query": "xyzzy qwerty"}).structured_content
+    assert empty["total"] == 0 and "słów" in empty["hint"]
+    assert {i["id"] for i in _call("list_parameters", {"query": "ulga dla dzieci"}).structured_content["items"]} \
+        == {"ulga.dzieci.kwoty", "ulga.dzieci.limit_dochodow"}          # bez słów pomocniczych
+    stawki = {i["id"] for i in _call("list_parameters", {"query": "stawki"}).structured_content["items"]}
+    assert "ryczalt.stawki" in stawki and "zus.podstawa_minimalna" not in stawki    # od początku słowa
+
+
+@pytest.mark.parametrize("query, first", [
+    ("roczny limit podstawy składek emerytalnych rentowych trzydziestokrotność", "zus.limit_rocznej_podstawy"),
+    ("PIT-28 termin zeznanie roczne", "termin.zeznanie_ryczalt"),
+    ("dni wolne", "kalendarz.dni_wolne"),
+    ("przesunięcie terminu", "zasada.przesuniecie_terminu"),
+    ("ryczałt stawki", "ryczalt.stawki"),
+])
+def test_longer_queries_rank_the_best_match_first(query, first):
+    # Agent dopisuje słowa, których nazwa nie ma: wystarczy, że pasuje większość z nich.
+    assert _call("list_parameters", {"query": query}).structured_content["items"][0]["id"] == first
+
+
+def test_filters_combine():
+    r = _call("list_parameters", {"query": "zdrowotna", "kind": "rule"}).structured_content
+    assert r["items"] and all(i["kind"] == "rule" for i in r["items"])
+    r = _call("list_parameters", {"ids": ["zdrowotna.minimum", "vat.limit_zwolnienia"]}).structured_content
+    assert [i["id"] for i in r["items"]] == ["vat.limit_zwolnienia", "zdrowotna.minimum"]
+    r = _call("list_parameters", {"ids": ["zdrowotna.minimm"]})
+    assert r.is_error and "zdrowotna.minimum" in r.content[0].text
+
+
+def test_summary_is_the_default_and_matches_full_result():
+    summary = _call("list_parameters", {"ids": ["zdrowotna.minimum", "zasada.liniowy_zdrowotna"],
+                                        "as_of": "2026-11-15"}).structured_content
+    assert summary["detail"] == "summary"
+    by_id = {i["id"]: i for i in summary["items"]}
+    full = _call("get_parameter", {"id": "zdrowotna.minimum", "as_of": "2026-11-15"}).structured_content
+    s = by_id["zdrowotna.minimum"]
+    assert s["value"] == full["value"] and s["valid_from"] == full["valid_from"]
+    assert s["confidence"]["level"] == full["confidence"]["level"]
+    assert "sources" not in s
+    rule = by_id["zasada.liniowy_zdrowotna"]
+    assert rule["value"] is None and rule["steps_count"] > 0 and rule["kind"] == "rule"
+    assert rule["confidence"]["has_open_issue"] is True
+
+
+def test_standard_level_has_steps_and_sources_without_quotes():
+    r = _call("get_parameter", {"id": "zasada.liniowy_zdrowotna", "as_of": "2026-11-15", "detail": "standard"})
+    sc = r.structured_content
+    assert sc["value"]["steps"] and sc["confidence"]["open_issue"]
+    assert sc["sources"] and all(s.get("quote") is None for s in sc["sources"])
+    assert sc["verification"] is None
+
+
+def test_index_level_shows_links_between_parameters():
+    r = _call("list_parameters", {"ids": ["zdrowotna.minimum", "zasada.liniowy_zdrowotna"], "detail": "index",
+                                  "as_of": "2026-11-15"}).structured_content
+    by_id = {i["id"]: i for i in r["items"]}
+    assert "zasada.liniowy_zdrowotna" in by_id["zdrowotna.minimum"]["used_by"]
+    assert "zdrowotna.minimum" in by_id["zasada.liniowy_zdrowotna"]["related"]
+    assert "value" not in by_id["zdrowotna.minimum"]
+    # used_by: tylko zasady, które używają parametru w krokach (nie odsyłacze)
+    from fikus.server import store
+    from datetime import date
+    for pid, users in store.related(date(2026, 11, 15))[1].items():
+        for rule in users:
+            steps = store.params[rule].at(date(2026, 11, 15)).value["steps"]
+            assert any(pid in s.get("uses", []) for s in steps), (pid, rule)
+
+
+@pytest.mark.parametrize("detail", ["index", "summary", "standard", "full"])
+def test_pages_cover_every_parameter_once(detail):
+    from fikus.server import store
+    items, totals = _all_pages("list_parameters", {"detail": detail, "as_of": "2026-11-15"})
+    assert [i["id"] for i in items] == sorted(store.params)
+    assert totals == {len(store.params)}
+
+
+def test_changes_summary_has_no_values_and_filters():
+    sc = _call("changes", {"since": "2024-01-01"}).structured_content
+    assert sc["detail"] == "summary" and sc["items"] and all("value" not in i for i in sc["items"])
+    one = _call("changes", {"since": "2024-01-01", "ids": ["zdrowotna.minimum"], "detail": "full"}).structured_content
+    assert {i["id"] for i in one["items"]} == {"zdrowotna.minimum"} and one["items"][0]["value"] is not None
+    prof = _call("changes", {"since": "2024-01-01", "profile": "przyklad_ryczalt"}).structured_content
+    assert "zdrowotna.ryczalt.skladka" in {i["id"] for i in prof["items"]}
+    assert "zdrowotna.liniowy.stawka" not in {i["id"] for i in prof["items"]}
+
+
+def test_empty_ids_mean_no_filter():
+    assert _call("list_parameters", {"ids": []}).structured_content["total"] > 100
+
+
+def test_bad_cursor_is_a_tool_error():
+    r = _call("list_parameters", {"cursor": "abc"})
+    assert r.is_error and "next_cursor" in r.content[0].text
+
+
+def test_unknown_parameter_suggests_close_ids_and_search():
+    r = _call("get_parameter", {"id": "zus.podstawa_minimalan"})
+    text = r.content[0].text
+    assert r.is_error and "zus.podstawa_minimalna" in text and "query" in text
+    assert text.count(",") < 10          # nie cała lista identyfikatorów
+
+
+def test_unknown_schema_lists_available_symbols():
+    r = _call("get_schema", {"form": "VAT-7"}).structured_content
+    assert r["found"] is False and "JPK_V7M" in r["reason"] and "PIT-28" in r["reason"]
+
+
+def test_instructions_say_when_to_use_the_server():
+    from fikus.server import INSTRUCTIONS
+    assert "zanim zaczniesz szukać w sieci" in INSTRUCTIONS
+    assert "query" in INSTRUCTIONS
+
+
+# Claude Code zapisuje do pliku wynik dłuższy niż 50 tys. znaków, zamiast pokazać go modelowi.
+HARD_LIMIT = 50_000
+DEFAULT_BUDGET = 40_500
+
+
+def _text_len(name, args):
+    r = _call(name, args)
+    assert not r.is_error, r.content[0].text
+    return len(r.content[0].text)
+
+
+def test_default_answers_fit_the_budget():
+    from fikus.server import store
+    calls = [("list_parameters", {}), ("list_parameters", {"detail": "index"}),
+             ("changes", {"since": "2024-01-01"})]
+    calls += [("list_parameters", {"profile": p}) for p in store.profiles]
+    calls += [("deadlines", {"profile": p, "year": 2026, "month": m}) for p in store.profiles for m in range(1, 13)]
+    for name, args in calls:
+        assert _text_len(name, args) <= DEFAULT_BUDGET, (name, args)
+
+
+def test_every_answer_stays_under_the_hard_limit():
+    from fikus.server import store
+    for pid in store.params:
+        assert _text_len("get_parameter", {"id": pid, "as_of": "2026-11-15"}) <= HARD_LIMIT, pid
+    for detail in ("standard", "full"):
+        assert _text_len("list_parameters", {"detail": detail}) <= HARD_LIMIT
+    assert _text_len("changes", {"since": "2024-01-01", "detail": "full"}) <= HARD_LIMIT
