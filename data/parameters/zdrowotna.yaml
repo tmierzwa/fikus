@@ -224,7 +224,7 @@
           confirms: [powyzej_300000]
           quote: "15.388,52 zł (180% przeciętnego miesięcznego wynagrodzenia) [4], jeżeli przychody z działalności gospodarczej w rozumieniu ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, osiągnięte od początku roku kalendarzowego, przekroczyły kwotę 300 000 zł"
           as_of: 2025-01-30
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
     - valid_from: 2026-01-01
       valid_to: 2026-12-31
       value: {do_60000: 5537.18, do_300000: 9228.64, powyzej_300000: 16611.55}
@@ -281,7 +281,7 @@
           confirms: [powyzej_300000]
           quote: "180% przeciętnego miesięcznego wynagrodzenia (16 611,55 zł), jeżeli przychody z działalności gospodarczej przekroczyły 300 tys. zł"
           as_of: 2026-05-01
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 - id: zdrowotna.ryczalt.progi
   name: Progi przychodu dla składki zdrowotnej na ryczałcie
   unit: PLN
@@ -319,7 +319,7 @@
           confirms: [do_60000, do_300000]
           quote: "przekroczyły 60 000 zł, ale nie przekroczyły 300 000 zł"
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: zdrowotna.liniowy.stawka
   name: Stopa składki zdrowotnej przy podatku liniowym
