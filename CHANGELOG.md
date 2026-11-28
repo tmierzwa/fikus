@@ -6,6 +6,12 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ## [Niewydane]
 
+### Dodane
+
+- Paczka MCPB dla Claude Desktop (`fikus-X.Y.Z.mcpb`) w każdym wydaniu na GitHubie. Instaluje się ją
+  jednym kliknięciem; Pythona i zależności instaluje Claude Desktop przez uv. Manifest jest w `mcpb/`,
+  a paczkę buduje `scripts/zbuduj_mcpb.py` z koła wydania.
+
 ## [0.5.5] - 2026-11-28
 
 ### Dodane

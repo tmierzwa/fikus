@@ -32,7 +32,9 @@ Claude Code:
 claude mcp add fikus -- uvx fikus@latest
 ```
 
-Inny klient MCP (Claude Desktop, Cursor i inne):
+Claude Desktop: pobierz plik `fikus-X.Y.Z.mcpb` z [ostatniego wydania](https://github.com/tmierzwa/fikus/releases/latest) i otwórz go dwuklikiem: Claude Desktop zaproponuje instalację. Pythona i zależności instaluje sam Claude Desktop przy pierwszym uruchomieniu. Paczka ma dane z jednej wersji, więc po nowym wydaniu trzeba zainstalować nowy plik.
+
+Inny klient MCP (Cursor i inne) albo Claude Desktop bez paczki:
 
 ```json
 {

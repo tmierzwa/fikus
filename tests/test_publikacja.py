@@ -30,3 +30,16 @@ def test_readme_has_mcp_name():
     # MCP Registry sprawdza własność paczki PyPI po tej linii w opisie paczki (README).
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"<!-- mcp-name: {server['name']} -->" in readme
+
+
+def test_mcpb_manifest():
+    # Wersję dopisuje scripts/zbuduj_mcpb.py z koła, więc w repozytorium jej nie ma.
+    manifest = json.loads((ROOT / "mcpb/manifest.json").read_text(encoding="utf-8"))
+    assert "version" not in manifest
+    assert manifest["name"] == project["name"]
+    assert manifest["server"]["type"] == "uv"
+    assert (ROOT / "mcpb" / manifest["server"]["entry_point"]).is_file()
+    assert manifest["compatibility"]["runtimes"]["python"] == project["requires-python"]
+    from fikus import server as srv
+    tools = {t.name for t in srv.mcp._tool_manager.list_tools()}
+    assert {t["name"] for t in manifest["tools"]} == tools
