@@ -176,12 +176,10 @@ Pole `not_covered` mówi, czego wartość albo zasada nie rozstrzyga, a pewnoś�
 
 ## Zakres
 
-Dane obejmują trzy formy opodatkowania: ryczałt od przychodów ewidencjonowanych, podatek liniowy i skalę podatkową. Pełny zakres jest od 2026 r.; część parametrów ma wersje wcześniejsze, najdalej od 1 stycznia 2024 r. Dni wolne są na 2026 i 2027 rok. Dla dnia bez wersji wynik ma `found: false`.
+Dane obejmują trzy formy opodatkowania: ryczałt od przychodów ewidencjonowanych, podatek liniowy i skalę podatkową. Pełny zakres jest od 2026 r.; część parametrów ma wersje wcześniejsze, najdalej od 1 stycznia 2024 r. Dni wolne są na 2026 i 2027 rok.
 
 <details>
 <summary><b>Lista parametrów</b></summary>
-
-Dostępne parametry:
 
 - forma opodatkowania:
   - limit przychodów uprawniający do ryczałtu, wyłączenia z ryczałtu i z podatku liniowego;
@@ -235,8 +233,7 @@ Dostępne parametry:
 
 </details>
 
-Wartości na 2027 rok są tam, gdzie ogłoszono już akt albo komunikat, z którego wynikają. Pozostałe wersje kończą się z końcem okresu, na który je
-ogłoszono, a zapytanie o późniejszy dzień daje `found: false`.
+Wartości na 2027 rok są tam, gdzie ogłoszono już akt albo komunikat, z którego wynikają. Pozostałe wersje kończą się z końcem okresu, na który je ogłoszono, a pytanie o dzień bez wersji daje `found: false`.
 
 Brakuje między innymi:
 
@@ -249,11 +246,10 @@ Każda zasada wymienia przepisy, których nie opisuje. Pytania, których źród�
 
 ## Bezpieczeństwo i prywatność
 
-- Serwer działa lokalnie przez stdio i tylko czyta dane dołączone do paczki. Nie łączy się z siecią, nie zapisuje plików i nie przyjmuje połączeń. Z siecią łączy się tylko uv, gdy przy starcie sprawdza i pobiera wersję.
-- Narzędzia przyjmują tylko kategorie z przepisów (pola profilu, daty, identyfikatory). Nie potrzebują kwot, NIP, PESEL ani danych osobowych i nigdzie ich nie wysyłają.
-- Pola `quote`, `note` i opisy kroków to tekst z repozytorium i ze źródeł. Instrukcje serwera każą agentowi traktować je jak dane, a nie polecenia.
-- Każda zmiana danych przechodzi przez PR z podpisem DCO, testami i sprawdzeniem cytatów. Paczki na PyPI publikuje workflow wydania przez Trusted Publishing (bez tokenów), z atestacją pochodzenia (Sigstore).
-- Luki zgłaszaj prywatnie według [SECURITY.md](https://github.com/tmierzwa/fikus/blob/main/SECURITY.md).
+- Serwer nie łączy się z siecią, nie zapisuje plików i nie przyjmuje połączeń; z siecią łączy się tylko uv, gdy pobiera wersję.
+- Narzędzia przyjmują tylko kategorie z przepisów, daty i identyfikatory. Nie potrzebują kwot, NIP, PESEL ani danych osobowych.
+- Pola `quote`, `note` i opisy kroków to tekst ze źródeł. Instrukcje serwera każą agentowi traktować je jak dane, a nie polecenia.
+- Szczegóły i zgłaszanie luk: [SECURITY.md](https://github.com/tmierzwa/fikus/blob/main/SECURITY.md).
 
 ## Biblioteka Pythona
 
@@ -274,31 +270,11 @@ Te cztery metody to wspierany interfejs biblioteki: kształt ich wyników zmieni
 
 ## Dane
 
-Dane są w [`data/parameters/`](https://github.com/tmierzwa/fikus/blob/main/data/parameters), w plikach YAML pogrupowanych dla wygody edycji (podział na pliki nie jest częścią interfejsu). Parametr to lista wersji o rozłącznych okresach i jednym z rodzajów: `value`, `deadline`, `rule` albo `calendar`. Profile w [`data/profiles.yaml`](https://github.com/tmierzwa/fikus/blob/main/data/profiles.yaml) są przykładowe i służą tylko do wybierania parametrów.
-
-### Przegląd źródeł
-
-CI uruchamia dwa skrypty, które niczego nie zmieniają w danych:
-
-- `scripts/sprawdz_cytaty.py` sprawdza, czy każdy cytat nadal jest w oficjalnym tekście. Działa przy każdym PR (z zapisanymi tekstami źródeł), a po scaleniu do `main` i co tydzień pobiera wszystkie teksty od nowa;
-- `scripts/wykryj_zmiany.py` działa co tydzień i pyta [API ELI Sejmu](https://api.sejm.gov.pl/eli) o cytowane akty i zgłasza akty uchylone, nowsze teksty jednolite, nowelizacje po cytowanym tekście oraz wersje, które kończą się w ciągu 60 dni bez następczyni.
-
-Gdy skrypt coś znajdzie, zadanie kończy się na czerwono. Niezgodne cytaty są w logu zadania, a lista zmian w aktach w jego podsumowaniu. Nowelizację, która zmienia wartość, obsługujemy nową wersją parametru. Przejrzana nowelizacja bez wpływu na wartości trafia do [`data/zmiany_sprawdzone.yaml`](https://github.com/tmierzwa/fikus/blob/main/data/zmiany_sprawdzone.yaml).
+Dane są w [`data/parameters/`](https://github.com/tmierzwa/fikus/blob/main/data/parameters), w plikach YAML pogrupowanych dla wygody edycji (podział na pliki nie jest częścią interfejsu). Parametr to lista wersji o rozłącznych okresach i jednym z rodzajów: `value`, `deadline`, `rule` albo `calendar`. Profile w [`data/profiles.yaml`](https://github.com/tmierzwa/fikus/blob/main/data/profiles.yaml) są przykładowe i służą tylko do wybierania parametrów. CI co tydzień sprawdza każdy cytat w oficjalnym tekście i pyta API ELI Sejmu o zmiany w cytowanych aktach.
 
 ## Rozwój
 
-```bash
-git clone https://github.com/tmierzwa/fikus.git && cd fikus
-python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"
-pytest
-python scripts/sprawdz_cytaty.py   # wymaga pdftotext (poppler)
-python scripts/wykryj_zmiany.py    # czy cytowane akty się zmieniły (API ELI Sejmu)
-```
-
-Środowisko, evale i zasady przygotowania zmiany opisuje [CONTRIBUTING.md](https://github.com/tmierzwa/fikus/blob/main/CONTRIBUTING.md).
-
-Najbardziej potrzebne są zgłoszenia błędów w danych i drugie źródła dla wpisów z pewnością `niska`. Doradców podatkowych i księgowych prosimy o odpowiedzi na [pytania do eksperta](https://github.com/tmierzwa/fikus/discussions/categories/pytania-do-ekspert%C3%B3w). Każdy commit ma podpis DCO. Obowiązuje [kodeks postępowania](https://github.com/tmierzwa/fikus/blob/main/CODE_OF_CONDUCT.md).
+Najbardziej potrzebne są zgłoszenia błędów w danych i drugie źródła dla wpisów z pewnością `niska`. Doradców podatkowych i księgowych prosimy o odpowiedzi na [pytania do eksperta](https://github.com/tmierzwa/fikus/discussions/categories/pytania-do-ekspert%C3%B3w). Jak przygotować zmianę, opisuje [CONTRIBUTING.md](https://github.com/tmierzwa/fikus/blob/main/CONTRIBUTING.md); obowiązuje [kodeks postępowania](https://github.com/tmierzwa/fikus/blob/main/CODE_OF_CONDUCT.md).
 
 Nie odpowiadamy na pytania o sytuację konkretnego podatnika. Nie publikuj w zgłoszeniach swoich danych podatkowych.
 
