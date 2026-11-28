@@ -26,7 +26,8 @@
             basis: art. 81 ust. 2k, 2ka i 2l ustawy o świadczeniach opieki zdrowotnej; art. 46 ust. 4 pkt 6aa ustawy o systemie ubezpieczeń społecznych; komunikat ZUS „Roczne rozliczenie składki zdrowotnej za 2025 r.”
       note: >-
         Kroki opisują stan z tekstu jednolitego ustawy o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474, stan
-        prawny na 4 października 2026 r.). Art. 47 ust. 2a i 2b uchylił z dniem 1 stycznia 2022 r. art. 8 pkt 4 lit. b
+        prawny na 4 października 2026 r.), a w części o składce zdrowotnej (kroki 4 i 5) z tekstu jednolitego ustawy
+        o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461). Art. 47 ust. 2a i 2b uchylił z dniem 1 stycznia 2022 r. art. 8 pkt 4 lit. b
         ustawy z 29 października 2021 r. (Dz.U. 2021 poz. 2105, wejście w życie według art. 89). Data początku obowiązywania to dzień wejścia w życie ustawy z 9 maja 2024 r.
         (Dz.U. 2024 poz. 863), która dodała art. 47 ust. 2fa (deklaracja i raporty za miesiąc wakacji składkowych).
         Wcześniejszych wersji nie wprowadzono. Portal biznes.gov.pl („Jak składać deklaracje i raporty ZUS”) podaje
@@ -38,7 +39,8 @@
       not_covered: >-
         Deklaracji korygujących (art. 47 ust. 3–3b), deklaracji ZUS DRA cz. II i zawartości poszczególnych bloków deklaracji
         (wzór deklaracji określa rozporządzenie wydane na podstawie art. 49 ust. 2 pkt 4; część bloków opisują zasady kolumn finansowania składek i składki zdrowotnej w deklaracji ZUS DRA) ani przekazywania
-        dokumentów w formie elektronicznej (art. 47a).
+        dokumentów w formie elektronicznej (art. 47a) ani dobrowolnych ubezpieczeń emerytalnych i rentowych w okresie
+        zawieszenia działalności (art. 36a ust. 1).
       see_also: [zasada.dra_finansowanie_skladek, zasada.dra_bloki_zdrowotne]
       sources:
         - title: Dz.U. 2026 poz. 1474, tekst jednolity ustawy o systemie ubezpieczeń społecznych (deklaracja za dany miesiąc)

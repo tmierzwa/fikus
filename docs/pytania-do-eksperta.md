@@ -263,7 +263,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P9. Ulga na start: jak liczyć 6 miesięcy ulgi i następne 24 miesiące podstawy preferencyjnej
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/95
-- Wpis: `zasada.ulga_na_start` (od 2026-01-01), kroki 3, 5 i 6. Wartość `zus.ulga_na_start.okres` (6 miesięcy) od 2026-11-27
+- Wpis: `zasada.ulga_na_start` (od 2026-01-01), kroki 3 i 6. Wartość `zus.ulga_na_start.okres` (6 miesięcy) od 2026-11-27
   nie ma tego pytania: podaje tylko liczbę miesięcy i odsyła do zasady (rozdzielenie wartości i sposobu stosowania).
 - Zgłoszone: 2026-11-26. Zawężone: 2026-11-28 (kroki 3, 5 i 6 podają teraz sposób liczenia ZUS, z oznaczeniem „(ZUS)”;
   pytanie o miesiąc objęcia ubezpieczeniami przy 24 miesiącach rozstrzyga wyjaśnienie ZUS z 2018 r.).
@@ -279,8 +279,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   ustawy o systemie ubezpieczeń społecznych, nie dodaje słowa „kalendarzowych”; okres liczy się według art. 57 Kpa.
   Wyrok dotyczy okresu przerwy, ale ten sam przepis mówi o „okresie 6 miesięcy” bez słowa „kalendarzowych”.
   To argument z analogii: żadne źródło urzędowe nie liczy 6 miesięcy ulgi inaczej niż ZUS.
-- Pytanie: czy przy wyroku III USKP 34/22 okres 6 miesięcy z art. 18 ust. 1 liczy się w miesiącach kalendarzowych
-  od miesiąca następującego po podjęciu działalności, jak podaje ZUS, czy od dnia podjęcia działalności według art. 57 Kpa?
+- Pytanie: czy przy wyroku III USKP 34/22 okres 6 miesięcy z art. 18 ust. 1 liczy się w miesiącach kalendarzowych,
+  jak podaje ZUS (przy rozpoczęciu działalności w trakcie miesiąca od kolejnego miesiąca, a przy rozpoczęciu pierwszego
+  dnia miesiąca od tego miesiąca), czy od dnia podjęcia działalności według art. 57 Kpa?
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 18aa ust. 1 i 3: okres 24 miesięcy kalendarzowych
   podstawy preferencyjnej liczy się „od dnia objęcia ubezpieczeniami”. ZUS w bieżącym wyjaśnieniu komórek merytorycznych
   „Zmiany w ubezpieczeniach wprowadzone przez »Konstytucję biznesu«” (12 kwietnia 2018 r.,
@@ -309,9 +310,10 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 36 ust. 4b i 14a: zgłoszenie do ubezpieczeń
   (albo wyrejestrowanie i ponowne zgłoszenie przy zmianie tytułu ubezpieczenia) do końca stycznia, a w innych
   przypadkach w ciągu 7 dni. Przepisy nie mówią, co oznacza zgłoszenie po terminie.
-- ZUS (ta sama informacja): bez zgłoszenia w terminie „Zakład uzna, że zrezygnowałeś z ulgi »mały ZUS plus«”. Ostatni
-  krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje przepisu. Miesiąc, od którego działa skutek, podaje
-  w przykładzie 5 tylko dla zgłoszenia po terminie z datą obowiązku od 1 stycznia: brak prawa do ulgi „od stycznia 2026 r.
+- ZUS (ta sama informacja): bez zgłoszenia w terminie albo przy zgłoszeniu z innym kodem tytułu ubezpieczenia „Zakład
+  uzna, że zrezygnowałeś z ulgi »mały ZUS plus«”. Ostatni krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje
+  przepisu. Miesiąc, od którego działa skutek, podaje tylko w przykładzie 5, w którym po zgłoszeniu w terminie
+  i wyrejestrowaniu ponowne zgłoszenie przekazano po terminie z datą obowiązku od 1 stycznia: brak prawa do ulgi „od stycznia 2026 r.
   do końca roku kalendarzowego” (także w lutym, za który wcześniej zgłoszono się w terminie); ostatni krok też to podaje. biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00284): bez dokumentów w terminie z ulgi nie można
   skorzystać przez cały rok.
 - Pytanie 1: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus,
@@ -1046,7 +1048,8 @@ Pytania wycofane (bez rozstrzygnięcia, bo nie były pytaniami do eksperta) maj�
   „ABC płatnika składek – jednoosobowa działalność gospodarcza” (kwiecień 2026 r.): składkę zdrowotną „musisz zawsze
   opłacić w pełnej wysokości za cały miesiąc”, także gdy działalność trwała przez część miesiąca. Krok zasady
   `zasada.dra_obowiazek` podaje to z oznaczeniem „(ZUS)”, bez otwartego pytania. Pola deklaracji opisują zasady bloków
-  DRA (`zasada.dra_bloki_zdrowotne`).
+  DRA (`zasada.dra_bloki_zdrowotne`). Dobrowolnych ubezpieczeń emerytalnych i rentowych w okresie zawieszenia
+  (art. 36a ust. 1) ta zasada nie opisuje.
 
 ### P30. Limit odliczenia składki zdrowotnej przy podatku liniowym na 2027 r. (wycofane 2026-11-28, bez eksperta)
 
