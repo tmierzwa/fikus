@@ -221,7 +221,7 @@ class Store:
 
     def deadlines_for(self, prof: dict | None, year: int, month: int, partial: bool = False) -> dict:
         """Jak deadlines, dla pól profilu (także części z nich) albo bez profilu (wszystkie terminy)."""
-        if prof is None:
+        if not prof:                    # brak profilu albo pusty: wszystkie terminy
             prof, partial = {}, True
         d = date(year, month, 1)        # zły rok albo miesiąc: ValueError z datetime
         last = date(year, month, calendar.monthrange(year, month)[1])

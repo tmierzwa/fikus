@@ -350,7 +350,8 @@ def test_deadlines_without_profile_list_every_deadline_of_the_month():
     sc = _call("deadlines", {"year": 2026, "month": 12}).structured_content
     ids = {d["id"] for d in sc["deadlines"]}
     assert {"termin.zus", "termin.jpk_v7m", "termin.zaliczka_ryczalt", "termin.zaliczka_liniowy"} <= ids
-    assert sc["profile"] is None and sc["profile_partial"] is True
+    assert sc["profile"] is None and sc["profile_partial"] is False and sc["unresolved_fields"] == []
+    assert all("applies_to" in d for d in sc["deadlines"])
 
 
 def test_list_profiles_gives_fields_and_coverage():
@@ -359,3 +360,39 @@ def test_list_profiles_gives_fields_and_coverage():
     fields = {f["name"]: {v["value"]: v["covered"] for v in f["values"]} for f in sc["fields"]}
     assert set(fields) == {"tax_form", "vat", "zus", "zaliczki"}
     assert fields["vat"]["zwolniony"] is False and fields["tax_form"]["ryczalt"] is True
+
+
+def test_partial_deadlines_name_the_field_that_splits_them():
+    # styczeń: termin zaliczki za grudzień i za IV kwartał przypadają w tym samym miesiącu
+    args = {"year": 2027, "month": 1, "tax_form": "ryczalt", "vat": "czynny_kwartalnie"}
+    sc = _call("deadlines", args).structured_content
+    ids = {d["id"] for d in sc["deadlines"]}
+    assert {"termin.zaliczka_ryczalt", "termin.ryczalt_kwartal"} <= ids
+    assert "zaliczki" in sc["unresolved_fields"] and "vat" not in sc["unresolved_fields"]
+    sc = _call("deadlines", args | {"zaliczki": "kwartalne"}).structured_content
+    assert "termin.zaliczka_ryczalt" not in {d["id"] for d in sc["deadlines"]}
+    assert "zaliczki" not in sc["unresolved_fields"]
+
+
+def test_list_parameters_without_profile_has_no_profile_info():
+    sc = _call("list_parameters", {"query": "limit VAT"}).structured_content
+    assert sc["profile"] is None and sc["profile_partial"] is False and sc["unresolved_fields"] == []
+
+
+def test_changes_take_profile_fields():
+    all_ids = {i["id"] for i in _all_pages("changes", {"since": "2024-01-01"})[0]}
+    ids = {i["id"] for i in _all_pages("changes", {"since": "2024-01-01", "tax_form": "liniowy"})[0]}
+    assert ids < all_ids and "zdrowotna.ryczalt.skladka" not in ids
+    r = _call("changes", {"since": "2024-01-01", "profile": "przyklad_ryczalt", "zus": "pelny"})
+    assert r.is_error and "nie jedno i drugie" in r.content[0].text
+    r = _call("deadlines", {"year": 2026, "month": 12, "profile": "przyklad_ryczalt", "zus": "pelny"})
+    assert r.is_error and "nie jedno i drugie" in r.content[0].text
+
+
+def test_store_resolve_profile_rejects_unknown_fields_and_values():
+    from fikus.server import store
+    with pytest.raises(ValueError):
+        store.resolve_profile(None, {"tax_form": "ryczałt"})
+    with pytest.raises(ValueError):
+        store.resolve_profile(None, {"forma": "ryczalt"})
+    assert store.deadlines_for({}, 2026, 12)["deadlines"] == store.deadlines_for(None, 2026, 12)["deadlines"]
