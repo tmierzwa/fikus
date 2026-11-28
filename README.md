@@ -49,7 +49,7 @@ Inny klient MCP (Cursor i inne) albo Claude Desktop bez paczki:
 
 Dane są częścią paczki, więc nowe wartości przychodzą z nowymi wersjami. `fikus@latest` sprawdza przy każdym starcie, czy na PyPI jest nowsza wersja. Bez `@latest` uv może uruchamiać wersję z pamięci podręcznej. Bez uv: `pip install fikus` i polecenie `fikus`.
 
-Serwer działa lokalnie przez stdio, tylko czyta dołączone dane i nie łączy się z siecią. Jest też w [MCP Registry](https://registry.modelcontextprotocol.io) jako `io.github.tmierzwa/fikus`.
+Serwer działa lokalnie przez stdio, tylko czyta dołączone dane i nie łączy się z siecią. Z siecią łączy się tylko uv, gdy przy starcie sprawdza i pobiera nową wersję. Żeby aktualizować świadomie, przypnij wersję (`uvx fikus@X.Y.Z`) i zmieniaj ją po przeczytaniu [CHANGELOG.md](CHANGELOG.md). Serwer jest też w [MCP Registry](https://registry.modelcontextprotocol.io) jako `io.github.tmierzwa/fikus`.
 
 ## Narzędzia
 
@@ -57,16 +57,16 @@ Serwer działa lokalnie przez stdio, tylko czyta dołączone dane i nie łączy 
 | --- | --- |
 | `get_parameter(id, as_of)` | wartość albo zasadę obowiązującą danego dnia, ze źródłami i pewnością |
 | `list_profiles()` | profile przykładowe: forma opodatkowania, VAT, rodzaj ZUS, zaliczki miesięczne albo kwartalne |
-| `list_parameters(profile, as_of)` | wszystkie parametry, które dotyczą profilu |
-| `deadlines(profile, year, month)` | reguły terminów, dni wolne i zasadę przesunięcia; datę liczy klient |
-| `get_schema(form, as_of)` | wersję schematu XSD deklaracji (JPK_V7M, JPK_V7K, JPK_PKPIR, JPK_EWP, PIT-36, PIT-36L, PIT-28) z adresem pliku XSD (`xsd_url`), schemat KEDU dokumentów ubezpieczeniowych ZUS (KEDU) albo wzór formularza (ZUS_DRA) |
-| `changes(since)` | wersje sprawdzone od podanej daty |
+| `list_parameters(profile, as_of)` | wszystkie parametry, które dotyczą profilu: te bez ograniczeń i te, których forma opodatkowania, rozliczenie VAT, rodzaj ZUS i sposób wpłacania zaliczek pasują do profilu |
+| `deadlines(profile, year, month)` | reguły terminów przypadających w miesiącu, dni wolne i zasadę przesunięcia; datę liczy klient. Terminy są dobrane do profilu tak jak w `list_parameters`: termin JPK według rozliczenia VAT, a termin zaliczki według sposobu wpłacania zaliczek (miesięczne albo kwartalne) |
+| `get_schema(form, as_of)` | wersję schematu XSD deklaracji z adresem pliku (`xsd_url`) albo wzór formularza; symbole są pod tabelą |
+| `changes(since)` | wersje parametrów sprawdzone od podanej daty; liczy się data sprawdzenia, a nie data wejścia przepisu w życie |
 
 - Daty mają format `RRRR-MM-DD`. Bez `as_of` obowiązuje dzisiejsza data w Polsce.
 - Wyniki są w `structuredContent` zgodnie z `outputSchema` narzędzia. Wszystkie narzędzia mają `readOnlyHint`.
-- Błędny argument (nieznany identyfikator, zła data) daje błąd narzędzia z listą poprawnych wartości. Brak wersji na dany dzień nie jest błędem: wynik ma `found: false` i powód w `reason`. Tak samo `get_schema` odpowiada na symbol formularza, którego nie ma w danych.
+- Błędny argument daje błąd narzędzia. Przy nieznanym parametrze albo profilu komunikat wymienia poprawne identyfikatory, a przy złej dacie albo miesiącu spoza zakresu od 1 do 12 mówi, co poprawić. Brak wersji na dany dzień nie jest błędem: wynik ma `found: false` i powód w `reason`. Tak samo `get_schema` odpowiada na symbol formularza, którego nie ma w danych.
 - Pola `quote`, `note` i opisy kroków to dane z repozytorium. Klient nie powinien ich traktować jak poleceń dla modelu.
-- `get_schema` przyjmuje symbol z łącznikiem albo podkreśleniem, wielkimi albo małymi literami (PIT-36L, pit_36l). Dla JPK_V7M i JPK_V7K dniem jest pierwszy dzień okresu rozliczeniowego, dla zeznań PIT pierwszy dzień roku podatkowego, a dla ZUS_DRA dzień złożenia dokumentu. Dla JPK_PKPIR, JPK_EWP i KEDU to, od kiedy stosuje się wersję, opisuje notatka wersji.
+- `get_schema` zna schematy JPK_V7M, JPK_V7K, JPK_PKPIR, JPK_EWP, PIT-36, PIT-36L i PIT-28, schemat KEDU dokumentów ubezpieczeniowych ZUS i wzór formularza ZUS_DRA (bez schematu XSD). Przyjmuje symbol z łącznikiem albo podkreśleniem, wielkimi albo małymi literami (PIT-36L, pit_36l). Dla JPK_V7M i JPK_V7K dniem jest pierwszy dzień okresu rozliczeniowego, dla zeznań PIT pierwszy dzień roku podatkowego, a dla ZUS_DRA dzień złożenia dokumentu. Dla JPK_PKPIR, JPK_EWP i KEDU to, od kiedy stosuje się wersję, opisuje notatka wersji.
 - `xsd_url` w `get_schema` to adres, pod którym urząd udostępnia plik XSD. Dla JPK_V7M, JPK_V7K i zeznań PIT to adres schematu w Centralnym Repozytorium Wzorów Dokumentów Elektronicznych, a dla JPK_PKPIR i JPK_EWP adres pliku na gov.pl. Nie jest to przestrzeń nazw schematu i może się zmienić bez nowej wersji struktury.
 
 Odpowiedź `get_parameter("zdrowotna.minimum")` w skrócie:
@@ -184,7 +184,7 @@ Każda zasada wymienia przepisy, których nie opisuje. Pytania, których źród�
 
 ## Dane
 
-Dane są w [`data/parameters/`](data/parameters), jeden plik YAML na obszar przepisów. Parametr to lista wersji o rozłącznych okresach i jednym z rodzajów: `value`, `deadline`, `rule` albo `calendar`. Profile w [`data/profiles.yaml`](data/profiles.yaml) są przykładowe i służą tylko do wybierania parametrów. Z danych można korzystać bez serwera.
+Dane są w [`data/parameters/`](data/parameters), w plikach YAML pogrupowanych dla wygody edycji (podział na pliki nie jest częścią interfejsu). Parametr to lista wersji o rozłącznych okresach i jednym z rodzajów: `value`, `deadline`, `rule` albo `calendar`. Profile w [`data/profiles.yaml`](data/profiles.yaml) są przykładowe i służą tylko do wybierania parametrów. Z danych można korzystać bez serwera.
 
 ## Przegląd źródeł
 
