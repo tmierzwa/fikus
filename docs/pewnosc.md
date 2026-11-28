@@ -13,6 +13,16 @@ potrzebuje tylko poziomów i dowodów z [README](../README.md#pewność-danych).
 
 Otwarte pytanie bez podanego zakresu liczy się jak pytanie o samą wartość.
 
+## Dowody
+
+| Dowód | Kiedy jest |
+| --- | --- |
+| `cytat` | wersja ma źródło pierwotne z dosłownym cytatem, sprawdzanym skryptem w oficjalnym tekście |
+| `drugie_zrodlo` | niezależne (`independent: true`) albo kontrolne (`kind: control`) źródło z własnym cytatem, które samo podaje tę samą wartość i jest innym dokumentem (adresem) niż źródło pierwotne z cytatem; źródła, które dają wartość dopiero razem, nie są niezależne |
+| `agent` | data raportu subagenta `weryfikator-zrodel` bez niezgodności (`agent_check`) |
+| `deklaracje` | zgodność z deklaracją przyjętą przez urząd, zgłoszona przez kontrybutora bez danych podatnika (`filed_documents`) |
+| `ekspert` | odpowiedź eksperta przekazana przez opiekuna, z datą i podstawą (`expert`) |
+
 ## Potwierdzanie po kawałku
 
 - Zasadę obliczeń i wartość złożoną z kilku pól (na przykład schemat JPK) można potwierdzać po kawałku. Źródło wymienia w `confirms` kroki (`step_1`, `step_2`, …) albo pola (klucze wartości i `period` dla okresu), które samo podaje, i musi mieć cytat. Dowód `drugie_zrodlo` jest spełniony, gdy każdy krok albo pole podają co najmniej dwa różne dokumenty z cytatem, w tym źródło pierwotne; jeden dokument liczy się raz. Kroki i pola bez drugiego dokumentu są w `confidence.unconfirmed_fields`, a otwarte pytanie nadal obniża pewność.
