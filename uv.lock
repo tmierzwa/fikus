@@ -225,7 +225,7 @@ wheels = [
 
 [[package]]
 name = "fikus"
-version = "0.5.0"
+version = "0.5.5"
 source = { editable = "." }
 dependencies = [
     { name = "mcp" },
