@@ -269,7 +269,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   https://www.zus.pl/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezacewyjasnieniakomorekmerytorycznych/content/id/1540038):
   gdy pierwszy dzień biegu 24 miesięcy przypada w trakcie miesiąca, „miesiąca tego nie wliczaj”; po pełnej uldze
   24 miesiące liczy się od dnia następnego po upływie 6 miesięcy. Kroki 5 i 6 podają to z oznaczeniem „(ZUS)”. Przy
-  kontynuowaniu działalności po uldze początek 24 miesięcy zależy więc od odpowiedzi na pytanie 1.
+  kontynuowaniu działalności po uldze początek 24 miesięcy zależy więc od odpowiedzi na pytanie niżej.
 - Materiały dla eksperta (nie rozstrzygają pytań):
   - Uzasadnienie projektu Prawa przedsiębiorców (druk sejmowy VIII kadencji nr 2051, https://api.sejm.gov.pl/sejm/term8/prints/2051/2051-uzas.docx):
     okres 6 miesięcy „powinien być liczony od momentu podjęcia” działalności. O pełnych miesiącach uzasadnienie nie mówi.
@@ -278,7 +278,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     wyników bez formularza, a archiwa są w plikach RAR), pismo Centrali ZUS DI/100000/43/164/2022 (dostępne tylko w LEX),
     artykuł „Ulga na start – krytyczna analiza instytucji z art. 18 ustawy Prawo przedsiębiorców” (Palestra 4/2020).
 
-## P10. Mały ZUS Plus: skutek zgłoszenia po terminie i liczenie okresów od 2026 r.
+## P10. Mały ZUS Plus: skutek zgłoszenia po terminie i dodatkowe 12 miesięcy ulgi po 2025 r.
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/96
 - Wpis: `zasada.maly_zus_plus` (od 2026-01-01), kroki 4 i 11.

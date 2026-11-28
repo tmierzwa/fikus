@@ -110,6 +110,7 @@
           as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
+        agent_check: 2026-11-28
 
 - id: zasada.samotny_rodzic_opodatkowanie
   name: Opodatkowanie dochodów osoby samotnie wychowującej dzieci (warunki i sposób ustalenia podatku)
@@ -203,6 +204,7 @@
           as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
+        agent_check: 2026-11-28
         open_issue: >-
           Przepis wymaga wniosku wyrażonego w rocznym zeznaniu, ale nie mówi, czy korektą zeznania można z niego
           zrezygnować. Strona MF podaje, że zeznanie po terminie nie odbiera prawa do tego sposobu opodatkowania i że
@@ -299,6 +301,7 @@
           as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
+        agent_check: 2026-11-28
         open_issue: >-
           Przepis wyłącza łączne opodatkowanie przy stosowaniu podatku liniowego albo ryczałtu „w zakresie” przychodów,
           kosztów i odliczeń z roku podatkowego. Strony MF opisują tylko rok bez przychodów, kosztów i odliczeń przy

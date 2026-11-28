@@ -179,6 +179,7 @@
           as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
+        agent_check: 2026-11-28
         open_issue: >-
           Art. 36 ust. 4b i 14a ustawy o systemie ubezpieczeń społecznych określają terminy zgłoszenia, ale nie mówią wprost,
           co oznacza zgłoszenie po terminie. ZUS („Mały ZUS plus” – nowe zasady od 2026 r.) uznaje wtedy rezygnację z ulgi,
@@ -295,6 +296,7 @@
           as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
+        agent_check: 2026-11-28
         open_issue: >-
           Art. 18 ust. 1 Prawa przedsiębiorców mówi o „okresie 6 miesięcy od dnia podjęcia działalności gospodarczej”. ZUS
           podaje, że przy rozpoczęciu działalności w trakcie miesiąca okres ulgi liczy się od kolejnego miesiąca kalendarzowego.
