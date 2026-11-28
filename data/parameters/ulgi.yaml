@@ -1024,7 +1024,7 @@
           article: art. 27f ust. 2 pkt 3
           quote: "92,67 zł odpowiednio na pierwsze i drugie dziecko, b) 166,67 zł na trzecie dziecko, c) 225 zł na czwarte i każde kolejne dziecko"
           as_of: 2024-02-05
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: ulga.dzieci.limit_dochodow
   name: Roczne limity dochodów dla ulgi na jedno małoletnie dziecko
@@ -1068,7 +1068,7 @@
           article: art. 27f ust. 2 pkt 1 lit. a i b
           quote: "nie przekroczyły w roku podatkowym kwoty 112 000 zł, b) niepozostającego w związku małżeńskim, w tym również przez część roku podatkowego, nie przekroczyły w roku podatkowym kwoty 56 000 zł, za wyjątkiem podatnika samotnie wychowującego małoletnie dziecko wymienionego w art. 6 ust. 4c i 4g, do którego ma zastosowanie kwota dochodu określona w lit. a"
           as_of: 2024-02-05
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: ulga.termomodernizacja.limit
   name: Limit odliczenia wydatków na przedsięwzięcia termomodernizacyjne
@@ -1236,7 +1236,7 @@
           article: art. 26 ust. 7a pkt 3a
           quote: "pieluchomajtki, pieluchy anatomiczne, chłonne majtki, podkłady, wkłady anatomiczne, w kwocie nieprzekraczającej w roku podatkowym 2280 zł"
           as_of: 2024-02-05
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: ikze.limit_wplat
   name: Roczny limit wpłat na indywidualne konto zabezpieczenia emerytalnego (górna granica odliczenia)
@@ -1283,7 +1283,7 @@
           quote: "Maksymalny limit wpłat na IKZE w roku 2026 wynosi: 11 304 zł lub 16 956 zł (dla osób, które prowadzą pozarolniczą działalność"
           confirms: [prowadzacy_dzialalnosc, pozostali, period]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
     - valid_from: 2027-01-01
       valid_to: 2027-12-31
       value:
@@ -1319,4 +1319,4 @@
           quote: "Limity IKE, IKZE i OIPE na 2027 rok: IKE: 30 099 zł OIPE: 30 099 zł IKZE: 12 039,60 zł IKZE – działalność gospodarcza: 18 059,40 zł"
           confirms: [prowadzacy_dzialalnosc, pozostali, period]
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}

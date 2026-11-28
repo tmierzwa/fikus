@@ -278,7 +278,7 @@
           article: art. 26e ust. 7 pkt 3
           quote: "w przypadku pozostałych podatników – 100% kosztów, o których mowa w ust. 2 pkt 2–5, ust. 2a i 3, oraz 200% kosztów, o których mowa w ust. 2 pkt 1 i 1a"
           as_of: 2024-02-05
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: zasada.ulga_br
   name: Ulga badawczo-rozwojowa (odliczenie kosztów kwalifikowanych)
