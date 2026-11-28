@@ -457,7 +457,8 @@
         ogłasza ją obwieszczeniem w Monitorze Polskim do końca roku poprzedzającego rok podatkowy (art. 30c ust. 2c).
         Wartość pochodzi wprost z obwieszczenia na 2027 r. Nowelizacje ustawy o podatku dochodowym od osób fizycznych
         ogłoszone po tekście jednolitym Dz.U. 2026 poz. 592 (do 26 listopada 2026 r.) nie zmieniają art. 30c ust. 2 pkt 2,
-        ust. 2b i 2c ani art. 23 ust. 1 pkt 58.
+        ust. 2b i 2c ani art. 23 ust. 1 pkt 58. Kwoty na 2027 r. nie podaje jeszcze żaden inny dokument (strona MF
+        z 23 listopada 2026 r. podaje limity tylko do 2026 r.).
       sources:
         - title: M.P. 2026 poz. 1163, obwieszczenie Ministra Finansów i Gospodarki z 16 listopada 2026 r.
           url: https://api.sejm.gov.pl/eli/acts/MP/2026/1163/text.pdf
@@ -467,12 +468,7 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 30c ust. 2c
           quote: "Minister właściwy do spraw finansów publicznych ogłasza, do końca roku poprzedzającego rok podatkowy, w drodze obwieszczenia"
-      verification:
-        checked_at: 2026-11-26
-        agent_check: 2026-11-26
-        open_issue: >-
-          Brak drugiego dowodu: na 26 listopada 2026 r. żadna strona urzędu (podatki.gov.pl, biznes.gov.pl) nie podaje
-          jeszcze limitu na 2027 r. Pytanie do eksperta: docs/pytania-do-eksperta.md, P30.
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: podatek.skala
   name: Skala podatkowa (próg, stawki i kwota zmniejszająca podatek)

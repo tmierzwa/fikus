@@ -4,6 +4,10 @@ Pytania, na które źródła nie dają jednoznacznej odpowiedzi. Do czasu odpowi
 i pewność niską albo średnią, gdy wpis ma pełny komplet dowodów, a pytanie dotyczy tylko przypadku
 brzegowego.
 
+Pytanie zadajemy, gdy źródła się różnią albo przepis wymaga interpretacji. Sam brak drugiego dokumentu nie jest
+pytaniem: wpis ma wtedy niską pewność, a odpowiedź serwera podaje dowody, które wpis ma. Pytanie, które dotyczyło
+tylko braku drugiego dokumentu, wycofujemy, a jego dyskusję zamykamy jako nieaktualną.
+
 Każde otwarte pytanie oprócz P0 ma dyskusję w kategorii
 [Pytania do ekspertów](https://github.com/tmierzwa/fikus/discussions/categories/pytania-do-ekspert%C3%B3w)
 o tym samym tytule. Link jest w linii „Dyskusja” pod pytaniem. Doradców podatkowych, księgowych i innych
@@ -621,19 +625,6 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Ponowne wyszukiwanie 2026-11-28: Strony MF „Ulga na robotyzację PIT” i „Ulga na ekspansję PIT” (aktualizacja
   23.11.2026) nie mówią o 2027 r., odpisach ani art. 26i.
 
-## P30. Limit odliczenia składki zdrowotnej przy podatku liniowym na 2027 r.
-
-- Dyskusja: https://github.com/tmierzwa/fikus/discussions/106
-- Wpis: `podatek.liniowy.limit_skladki_zdrowotnej` (2027-01-01 – 2027-12-31, 15 100 zł).
-- Zgłoszone: 2026-11-26.
-- Obwieszczenie Ministra Finansów i Gospodarki z 16 listopada 2026 r. (M.P. 2026 poz. 1163), wydane na podstawie
-  art. 30c ust. 2c ustawy o PIT: łączna kwota „w roku 2027 nie może przekroczyć 15 100 zł”.
-- Na 26 listopada 2026 r. żadna strona urzędu (podatki.gov.pl, biznes.gov.pl) nie podaje jeszcze kwoty na 2027 r.,
-  więc wartość nie ma drugiego dowodu.
-- Pytanie: czy limit z art. 30c ust. 2 pkt 2 ustawy o PIT na rok podatkowy 2027 wynosi 15 100 zł?
-- Ponowne wyszukiwanie 2026-11-28: Strona MF „Odliczenie składek na ubezpieczenie zdrowotne PIT” (aktualizacja
-  23.11.2026) podaje limity tylko do 2026 r.
-
 ## P32. Korekta przychodu w ewidencji przychodów przy błędzie rachunkowym lub oczywistej omyłce
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/107
@@ -998,24 +989,6 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   kwalifikowanych praw własności intelektualnej, ustalonego zgodnie z art. 30ca ust. 7”, a zmiana „umożliwi bowiem ich symultaniczne stosowanie”. Uzasadnienie nie wspomina objaśnień MF ani ich akapitu 151. Uzasadnienie nie mówi wprost, że
   wskaźnik z ust. 4 stosuje się po odliczeniu, ani nic o art. 26i ust. 1. To uzasadnienie projektu, nie objaśnienia MF.
 
-## P65. Schemat KEDU 5.7: drugi dokument z nazwą pliku i datą początku obowiązywania
-
-- Wpis: `schemat.kedu` (od 2026-04-25).
-- Zgłoszone: 2026-11-27. Zawężone: 2026-11-28: przestrzeń nazw i wersję 5.7.0 podają z cytatem także plik XSD (atrybuty)
-  i załącznik nr 1 do specyfikacji 2.27 („Zakres informacyjny dokumentów ubezpieczeniowych ZUS”, rozdział „Schemat XML”).
-  Otwarte zostają nazwa pliku i data.
-- Specyfikacja ZUS „EWD Elektroniczna Wymiana Dokumentów. Specyfikacja wejścia – wyjścia”, wersja 2.27, podaje przestrzeń
-  nazw `http://www.zus.pl/2026/KEDU_5_7` i nową wersję schematu (kedu_5_7.xsd) „w związku ze zmianą struktury” dokumentów
-  ZUS DRA i ZUS RCA. Wersję 5.7 podaje tylko pośrednio, przez te nazwy (jej atrybut `wersja_schematu` ma inną wartość),
-  a daty, od której obowiązuje schemat, nie podaje.
-- Strona ZUS w BIP „Wymagania dla oprogramowania interfejsowego – dokumenty ubezpieczeniowe” podaje plik schematu dla
-  specyfikacji 2.27 i datę 25 kwietnia 2026 r., bez nazwy kedu_5_7.xsd. Plik XSD spod tego adresu ma w atrybutach
-  przestrzeń nazw KEDU_5_7 i wersję 5.7.0, ale nie podaje nazwy pliku ani daty.
-- Brakuje drugiego dokumentu z cytatem dla nazwy pliku kedu_5_7.xsd (podaje ją tylko specyfikacja 2.27) i dla daty
-  25 kwietnia 2026 r. (podaje ją tylko strona w BIP). To pytanie o dokument, a nie o interpretację przepisów.
-- Pytanie: czy jest komunikat ZUS, informacja dla płatników albo dokumentacja programu Płatnik, która podaje wprost nazwę
-  pliku kedu_5_7.xsd i datę, od której obowiązuje schemat KEDU 5.7?
-
 ## P66. Kody tytułu ubezpieczenia z rozporządzenia Dz.U. 2026 poz. 518: drugi dokument z datą początku obowiązywania wykazu
 
 - Wpis: `zus.kod.tytul_ubezpieczenia` (od 2026-04-30).
@@ -1064,6 +1037,42 @@ Numerów pytań nie używamy ponownie, także po rozstrzygnięciu pytania. Numer
 
 Pytania rozstrzygnięte zostają tu z opisem źródeł, które je rozstrzygnęły. Częściowo rozstrzygnięte
 pytanie P19 jest wyżej, bo część jego pytań jest nadal otwarta.
+Pytania wycofane (bez rozstrzygnięcia, bo nie były pytaniami do eksperta) mają dopisek „wycofane”.
+
+### P30. Limit odliczenia składki zdrowotnej przy podatku liniowym na 2027 r. (wycofane 2026-11-28, bez eksperta)
+
+- Dyskusja: https://github.com/tmierzwa/fikus/discussions/106
+- Wpis: `podatek.liniowy.limit_skladki_zdrowotnej` (2027-01-01 – 2027-12-31, 15 100 zł).
+- Zgłoszone: 2026-11-26.
+- Obwieszczenie Ministra Finansów i Gospodarki z 16 listopada 2026 r. (M.P. 2026 poz. 1163), wydane na podstawie
+  art. 30c ust. 2c ustawy o PIT: łączna kwota „w roku 2027 nie może przekroczyć 15 100 zł”.
+- Na 26 listopada 2026 r. żadna strona urzędu (podatki.gov.pl, biznes.gov.pl) nie podaje jeszcze kwoty na 2027 r.,
+  więc wartość nie ma drugiego dowodu.
+- Pytanie: czy limit z art. 30c ust. 2 pkt 2 ustawy o PIT na rok podatkowy 2027 wynosi 15 100 zł?
+- Ponowne wyszukiwanie 2026-11-28: Strona MF „Odliczenie składek na ubezpieczenie zdrowotne PIT” (aktualizacja
+  23.11.2026) podaje limity tylko do 2026 r.
+- Wycofane 2026-11-28 decyzją opiekuna: pytanie dotyczyło tylko braku drugiego dokumentu, a sam ten brak nie
+  wymaga pytania. Wpis nie ma już otwartego pytania i ma niską pewność, dopóki nie dostanie drugiego dowodu.
+
+### P65. Schemat KEDU 5.7: drugi dokument z nazwą pliku i datą początku obowiązywania (wycofane 2026-11-28, bez eksperta)
+
+- Wpis: `schemat.kedu` (od 2026-04-25).
+- Zgłoszone: 2026-11-27. Zawężone: 2026-11-28: przestrzeń nazw i wersję 5.7.0 podają z cytatem także plik XSD (atrybuty)
+  i załącznik nr 1 do specyfikacji 2.27 („Zakres informacyjny dokumentów ubezpieczeniowych ZUS”, rozdział „Schemat XML”).
+  Otwarte zostają nazwa pliku i data.
+- Specyfikacja ZUS „EWD Elektroniczna Wymiana Dokumentów. Specyfikacja wejścia – wyjścia”, wersja 2.27, podaje przestrzeń
+  nazw `http://www.zus.pl/2026/KEDU_5_7` i nową wersję schematu (kedu_5_7.xsd) „w związku ze zmianą struktury” dokumentów
+  ZUS DRA i ZUS RCA. Wersję 5.7 podaje tylko pośrednio, przez te nazwy (jej atrybut `wersja_schematu` ma inną wartość),
+  a daty, od której obowiązuje schemat, nie podaje.
+- Strona ZUS w BIP „Wymagania dla oprogramowania interfejsowego – dokumenty ubezpieczeniowe” podaje plik schematu dla
+  specyfikacji 2.27 i datę 25 kwietnia 2026 r., bez nazwy kedu_5_7.xsd. Plik XSD spod tego adresu ma w atrybutach
+  przestrzeń nazw KEDU_5_7 i wersję 5.7.0, ale nie podaje nazwy pliku ani daty.
+- Brakuje drugiego dokumentu z cytatem dla nazwy pliku kedu_5_7.xsd (podaje ją tylko specyfikacja 2.27) i dla daty
+  25 kwietnia 2026 r. (podaje ją tylko strona w BIP). To pytanie o dokument, a nie o interpretację przepisów.
+- Pytanie: czy jest komunikat ZUS, informacja dla płatników albo dokumentacja programu Płatnik, która podaje wprost nazwę
+  pliku kedu_5_7.xsd i datę, od której obowiązuje schemat KEDU 5.7?
+- Wycofane 2026-11-28 decyzją opiekuna: pytanie dotyczyło tylko braku drugiego dokumentu, a sam ten brak nie
+  wymaga pytania. Wpis nie ma już otwartego pytania i ma niską pewność, dopóki nie dostanie drugiego dowodu.
 
 ### P2. Minimalna składka zdrowotna na skali i liniowym w roku składkowym 2025/2026 (rozstrzygnięte 2026-11-26, bez eksperta)
 
