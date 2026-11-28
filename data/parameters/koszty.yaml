@@ -36,6 +36,8 @@
         wynikającego z art. 86a ust. 5 pkt 2 lit. a ustawy o VAT (art. 23 ust. 5g). Limitu wartości samochodu dla odpisów
         amortyzacyjnych nie stosuje się do samochodu oddanego w odpłatne używanie na podstawie umowy leasingu, najmu,
         dzierżawy lub podobnej, jeżeli takie oddawanie stanowi przedmiot działalności podatnika (art. 23 ust. 5b).
+        Gdy okaże się, że podatnik niezgodnie ze stanem faktycznym nie stosował ograniczenia z pkt 46a, stosuje się je
+        od dnia rozpoczęcia używania danego samochodu (art. 23 ust. 5h).
         Kwoty zależne od emisji CO2 obowiązują od 1 stycznia 2026 r. (art. 41 pkt 4 ustawy Dz.U. 2021 poz. 2269); wcześniej
         dla samochodów innych niż elektryczne i wodorowe było to 150 000 zł, czego ta wersja nie obejmuje. Do pojazdów
         wprowadzonych do ewidencji środków trwałych przed tym dniem stosuje się przepisy dotychczasowe (art. 30 tej
@@ -44,7 +46,7 @@
         zawarto wcześniej. Udziały procentowe obowiązują od 1 stycznia 2019 r. (Dz.U. 2018 poz. 2159); tu ujęte od
         początku tej wersji. Tekst jednolity Dz.U. 2026 poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r.; nowelizacje
         ogłoszone później (Dz.U. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371, 1541, 1542 i 1556)
-        nie zmieniają art. 23 ust. 1 pkt 4, 46, 46a, 47 i 47a ani ust. 5a–5g.
+        nie zmieniają art. 23 ust. 1 pkt 4, 46, 46a, 47 i 47a ani ust. 5a–5h.
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (pojazd elektryczny lub wodorowy)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
