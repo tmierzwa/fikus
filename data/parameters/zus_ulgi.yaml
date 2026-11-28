@@ -89,10 +89,10 @@
           - text: Ulga nie przysługuje, jeżeli w poprzednim roku działalność trwała krócej niż 60 dni kalendarzowych, jeżeli w poprzednim roku miałeś kartę podatkową razem ze zwolnieniem z VAT z art. 113 ust. 1 i 9 ustawy o VAT, jeżeli w poprzednim roku prowadziłeś także inną pozarolniczą działalność z art. 8 ust. 6 pkt 2–5 (na przykład jako twórca, wspólnik spółki jawnej), jeżeli wykonujesz działalność na rzecz byłego pracodawcy w zakresie czynności wykonywanych dla niego na etacie w bieżącym lub poprzednim roku, ani wtedy, gdy spełniasz warunki podstawy preferencyjnej z art. 18a.
             uses: [zus.podstawa_preferencyjna]
             basis: art. 18c ust. 11 ustawy o systemie ubezpieczeń społecznych
-          - text: Z ulgi korzystasz najwyżej przez określoną liczbę miesięcy w każdym okresie prowadzenia działalności. Pierwszy okres zaczyna się od pierwszego miesiąca, w którym podstawę ustalono według tej ulgi, a kolejne od pierwszego miesiąca działalności po upływie poprzedniego. Każdy miesiąc, w którym choć jeden dzień korzystałeś z ulgi albo prowadziłeś działalność, liczy się jako pełny. Od stycznia 2026 r. możesz skorzystać z 36 miesięcy ulgi na nowych zasadach niezależnie od tego, czy korzystałeś z niej przed 2026 r. (ZUS).
+          - text: Z ulgi korzystasz najwyżej przez określoną liczbę miesięcy w każdym okresie prowadzenia działalności. Pierwszy okres zaczyna się od pierwszego miesiąca, w którym podstawę ustalono według tej ulgi, a kolejne od pierwszego miesiąca działalności po upływie poprzedniego. Każdy miesiąc, w którym choć jeden dzień korzystałeś z ulgi albo prowadziłeś działalność, liczy się jako pełny. Od stycznia 2026 r. możesz skorzystać z 36 miesięcy ulgi na nowych zasadach niezależnie od tego, czy korzystałeś z niej przed 2026 r., a pierwszy okres 60 miesięcy zaczyna się od miesiąca, w którym po grudniu 2025 r. rozpoczynasz działalność z tą ulgą (ZUS).
             uses: [zus.maly_zus_plus.okres_korzystania]
             basis: art. 18c ust. 11a–11c ustawy o systemie ubezpieczeń społecznych
-          - text: Prawo do dodatkowych 12 miesięcy ulgi dla osób, które korzystały z niej w 2023 r., ocenia się według art. 18c w brzmieniu sprzed 1 stycznia 2026 r. Niewykorzystane dodatkowe miesiące możesz wykorzystać po 2025 r., najwcześniej po upływie 36 miesięcy korzystania z ulgi; przy ustalaniu ich liczby uwzględniasz miesiące wykorzystane przed 2026 r. (ZUS).
+          - text: Prawo do dodatkowych 12 miesięcy ulgi dla osób, które korzystały z niej w 2023 r., ocenia się według art. 18c w brzmieniu sprzed 1 stycznia 2026 r. Niewykorzystane dodatkowe miesiące możesz wykorzystać po 2025 r.; przy ustalaniu ich liczby uwzględniasz także miesiące wykorzystane przed 2026 r. (ZUS). Kiedy można je wykorzystać (ZUS podaje termin po upływie 36 miesięcy korzystania z ulgi tylko dla jednego opisanego przypadku) i czy muszą przypaść w okresie 60 miesięcy z kroku 3, jest niewyjaśnione (otwarte pytanie do eksperta).
             uses: []
             basis: art. 112a ustawy o systemie ubezpieczeń społecznych; art. 38 ustawy z 21 maja 2025 r. (Dz.U. 2025 poz. 769)
           - text: Ustal przeciętny miesięczny dochód z działalności z poprzedniego roku. Roczny dochód w rozumieniu przepisów o PIT, powiększony o składki na ubezpieczenia społeczne (własne i osób współpracujących) zaliczone do kosztów, dzielisz przez liczbę dni prowadzenia działalności w poprzednim roku i mnożysz przez 30. Wynik zaokrąglasz do pełnych groszy.
@@ -113,7 +113,7 @@
           - text: Formy opodatkowania, roczny przychód i dochód z poprzedniego roku oraz ustaloną podstawę na dany rok wykazujesz w imiennym raporcie miesięcznym albo, jeżeli płatnik opłaca składki wyłącznie za siebie i składa tylko deklarację rozliczeniową (art. 47 ust. 2), w tej deklaracji; składa się je za styczeń albo za pierwszy miesiąc rozpoczęcia lub wznowienia działalności w danym roku.
             uses: [termin.zus]
             basis: art. 18c ust. 9 i art. 47 ust. 2 ustawy o systemie ubezpieczeń społecznych
-          - text: Jeżeli rozpoczynasz albo wznawiasz działalność w styczniu, zgłaszasz się do ubezpieczeń społecznych do końca stycznia, a jeżeli zostaje mniej niż 7 dni, w ciągu 7 dni od powstania obowiązku ubezpieczenia. Zmianę tytułu ubezpieczenia związaną z ulgą zgłaszasz przez wyrejestrowanie i ponowne zgłoszenie do końca stycznia, gdy zmiana następuje w styczniu (z tym samym minimum 7 dni), a w pozostałych przypadkach w ciągu 7 dni od zmiany. Gdy nie przekażesz zgłoszenia w terminie, ZUS uznaje, że zrezygnowałeś z ulgi, i od stycznia do końca roku kalendarzowego nie masz do niej prawa (ZUS). Z jakiego przepisu wynika ten skutek, jest niewyjaśnione (otwarte pytanie do eksperta).
+          - text: Jeżeli rozpoczynasz albo wznawiasz działalność w styczniu, zgłaszasz się do ubezpieczeń społecznych do końca stycznia, a jeżeli zostaje mniej niż 7 dni, w ciągu 7 dni od powstania obowiązku ubezpieczenia. Zmianę tytułu ubezpieczenia związaną z ulgą zgłaszasz przez wyrejestrowanie i ponowne zgłoszenie do końca stycznia, gdy zmiana następuje w styczniu (z tym samym minimum 7 dni), a w pozostałych przypadkach w ciągu 7 dni od zmiany. Gdy nie przekażesz zgłoszenia w terminie, ZUS uznaje, że zrezygnowałeś z ulgi (ZUS). Z jakiego przepisu wynika ten skutek i od którego miesiąca działa, jest niewyjaśnione (otwarte pytanie do eksperta).
             uses: []
             basis: art. 36 ust. 4b i 14a ustawy o systemie ubezpieczeń społecznych
       note: >-
@@ -167,7 +167,11 @@
           as_of: 2026-11-28
         - title: ZUS, „Mały ZUS plus” – nowe zasady od 2026 r., 22 grudnia 2025 r. (dodatkowe 12 miesięcy)
           url: https://www.zus.pl/pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.
-          quote: "będzie mógł wykorzystać najwcześniej w 2029 r., tj. po upływie 36 miesięcy korzystania z ulgi"
+          quote: "możesz wykorzystać te miesiące po 2025 r. Przy czym, przy ustalaniu liczby dodatkowych miesięcy ulgi powinieneś uwzględnić również miesiące wykorzystane przed 2026 r."
+          as_of: 2026-11-28
+        - title: ZUS, „Mały ZUS plus” – nowe zasady od 2026 r., 22 grudnia 2025 r. (pierwszy okres 60 miesięcy)
+          url: https://www.zus.pl/pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.
+          quote: "Pierwszy okres 60-miesięcznego prowadzenia działalności gospodarczej zacznie się od tego miesiąca, w którym po grudniu 2025 r. rozpoczniesz działalność gospodarczą z tą ulgą"
           as_of: 2026-11-28
         - title: ZUS, „Mały ZUS plus” – nowe zasady od 2026 r., 22 grudnia 2025 r. (zgłoszenie po terminie)
           url: https://www.zus.pl/pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.
@@ -177,8 +181,10 @@
         checked_at: 2026-11-28
         open_issue: >-
           Art. 36 ust. 4b i 14a ustawy o systemie ubezpieczeń społecznych określają terminy zgłoszenia, ale nie mówią wprost,
-          co oznacza zgłoszenie po terminie. ZUS („Mały ZUS plus” – nowe zasady od 2026 r.) uznaje wtedy rezygnację z ulgi
-          do końca roku, ale nie wskazuje przepisu, z którego to wynika. Pytanie do eksperta: docs/pytania-do-eksperta.md, P10.
+          co oznacza zgłoszenie po terminie. ZUS („Mały ZUS plus” – nowe zasady od 2026 r.) uznaje wtedy rezygnację z ulgi,
+          ale nie wskazuje przepisu ani miesiąca, od którego to działa. Art. 112a i art. 38 ustawy z 21 maja 2025 r. nie mówią,
+          kiedy po 2025 r. można wykorzystać dodatkowe 12 miesięcy i jak mają się one do okresów z art. 18c ust. 11a–11c;
+          ZUS podaje termin tylko dla jednego opisanego przypadku. Pytanie do eksperta: docs/pytania-do-eksperta.md, P10.
 
 - id: zus.ulga_na_start.okres
   name: Okres bez obowiązkowych ubezpieczeń społecznych w ramach ulgi na start
@@ -237,10 +243,10 @@
           - text: Ulga nie obejmuje ubezpieczenia zdrowotnego. W okresie ulgi podlegasz obowiązkowo ubezpieczeniu zdrowotnemu, chyba że zawiesiłeś wykonywanie działalności gospodarczej na podstawie Prawa przedsiębiorców.
             uses: []
             basis: art. 66 ust. 1 pkt 1a ustawy o świadczeniach opieki zdrowotnej
-          - text: Z ulgi możesz zrezygnować, zgłaszając się do ubezpieczeń społecznych. Objęcie ubezpieczeniami następuje od dnia wskazanego we wniosku, nie wcześniej niż od dnia jego zgłoszenia. Podstawę preferencyjną możesz wtedy stosować przez 24 miesiące kalendarzowe liczone od dnia objęcia ubezpieczeniami. Jak liczyć te 24 miesiące, gdy objęcie następuje w trakcie miesiąca, jest niewyjaśnione (otwarte pytanie do eksperta).
+          - text: Z ulgi możesz zrezygnować, zgłaszając się do ubezpieczeń społecznych. Objęcie ubezpieczeniami następuje od dnia wskazanego we wniosku, nie wcześniej niż od dnia jego zgłoszenia. Podstawę preferencyjną możesz wtedy stosować przez 24 miesiące kalendarzowe liczone od dnia objęcia ubezpieczeniami. Gdy pierwszy dzień tego okresu przypada w trakcie miesiąca, tego miesiąca nie wliczasz do 24 miesięcy (ZUS).
             uses: [zus.podstawa_preferencyjna]
             basis: art. 18 ust. 2 ustawy – Prawo przedsiębiorców; art. 18aa ust. 1 i 2 ustawy o systemie ubezpieczeń społecznych
-          - text: Jeżeli kontynuujesz działalność po upływie okresu ulgi, możesz stosować podstawę preferencyjną przez 24 miesiące kalendarzowe liczone od dnia objęcia ubezpieczeniami. Jak liczyć ten okres, jest niewyjaśnione tak jak w poprzednim kroku (otwarte pytanie do eksperta).
+          - text: Jeżeli kontynuujesz działalność po upływie okresu ulgi, możesz stosować podstawę preferencyjną przez 24 miesiące kalendarzowe liczone od dnia objęcia ubezpieczeniami. ZUS liczy je od dnia następnego po upływie okresu ulgi, a miesiąca, w którym ten dzień przypada w trakcie miesiąca, nie wlicza, tak jak w poprzednim kroku (ZUS). Początek tego okresu zależy więc od sposobu liczenia okresu ulgi z kroku 3, który jest niewyjaśniony (otwarte pytanie do eksperta).
             uses: [zus.podstawa_preferencyjna]
             basis: art. 18aa ust. 3 ustawy o systemie ubezpieczeń społecznych
       note: >-
@@ -249,7 +255,7 @@
         28 października 2026 r.; późniejsza nowelizacja (Dz.U. 2026 poz. 1542, art. 19) zmienia w nim tylko art. 47. Brzmienie art. 18aa
         potwierdza tekst jednolity ustawy o systemie ubezpieczeń społecznych (stan prawny na 4 października 2026 r.), a art. 66
         tekst jednolity ustawy o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461). Wyrok SN z 27 kwietnia 2023 r.,
-        III USKP 34/22, dotyczy okresu 60 miesięcy przerwy z art. 18 ust. 1. Korekta z 28 listopada 2026 r.: zmieniony krok 3.
+        III USKP 34/22, dotyczy okresu 60 miesięcy przerwy z art. 18 ust. 1. Korekta z 28 listopada 2026 r.: zmienione kroki 3, 5 i 6.
       sources:
         - title: Dz.U. 2026 poz. 1484, tekst jednolity ustawy – Prawo przedsiębiorców (warunki i okres)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1484/text.pdf
@@ -279,12 +285,19 @@
           url: https://www.zus.pl/-/ulga-na-start-preferencyjna-podstawa-dzialalnosc-nieewidencjonowana-jakie-sa-warunki-uprawnienia-i-skutk-1
           quote: "Jeśli natomiast rozpoczniesz działalność w trakcie miesiąca, to okres ulgi liczysz od kolejnego miesiąca kalendarzowego."
           as_of: 2026-11-28
+        - title: ZUS, Ulga na start, preferencyjna podstawa, działalność nieewidencjonowana (24 miesiące po upływie ulgi)
+          url: https://www.zus.pl/-/ulga-na-start-preferencyjna-podstawa-dzialalnosc-nieewidencjonowana-jakie-sa-warunki-uprawnienia-i-skutk-1
+          quote: "24 miesiące kalendarzowe liczysz od dnia następnego po upływie 6 miesięcy kalendarzowych korzystania z ulgi"
+          as_of: 2026-11-28
+        - title: ZUS, bieżące wyjaśnienie komórek merytorycznych „Zmiany w ubezpieczeniach wprowadzone przez »Konstytucję biznesu«”, 12 kwietnia 2018 r. (miesiąc rozpoczęcia 24 miesięcy)
+          url: https://www.zus.pl/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezacewyjasnieniakomorekmerytorycznych/content/id/1540038
+          quote: "Jeżeli pierwszy dzień biegu 24 miesięcy przypada pierwszego dnia miesiąca kalendarzowego, miesiąc ten wlicz do 24 miesięcy. Jeśli przypada w trakcie miesiąca kalendarzowego, miesiąca tego nie wliczaj."
+          as_of: 2026-11-28
       verification:
         checked_at: 2026-11-28
         open_issue: >-
           Art. 18 ust. 1 Prawa przedsiębiorców mówi o „okresie 6 miesięcy od dnia podjęcia działalności gospodarczej”. ZUS
           podaje, że przy rozpoczęciu działalności w trakcie miesiąca okres ulgi liczy się od kolejnego miesiąca kalendarzowego.
           Sąd Najwyższy (III USKP 34/22) okres 60 miesięcy z tego samego przepisu liczy nie jako miesiące kalendarzowe, więc
-          źródła się różnią. Art. 18aa ust. 1 i 3 ustawy o systemie ubezpieczeń społecznych liczy 24 miesiące podstawy
-          preferencyjnej „od dnia objęcia ubezpieczeniami”; jak liczyć je, gdy objęcie przypada w trakcie miesiąca, przepis
-          wprost nie mówi. Pytanie do eksperta: docs/pytania-do-eksperta.md, P9.
+          źródła się różnią. Od sposobu liczenia okresu ulgi zależy też początek 24 miesięcy podstawy preferencyjnej po jej
+          upływie (art. 18aa ust. 3 ustawy o systemie ubezpieczeń społecznych). Pytanie do eksperta: docs/pytania-do-eksperta.md, P9.

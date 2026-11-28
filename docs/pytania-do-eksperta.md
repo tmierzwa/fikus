@@ -248,7 +248,8 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/95
 - Wpis: `zasada.ulga_na_start` (od 2026-01-01), kroki 3, 5 i 6. Wartość `zus.ulga_na_start.okres` (6 miesięcy) od 2026-11-27
   nie ma tego pytania: podaje tylko liczbę miesięcy i odsyła do zasady (rozdzielenie wartości i sposobu stosowania).
-- Zgłoszone: 2026-11-26. Zawężone: 2026-11-28 (krok 3 podaje teraz sposób liczenia ZUS, z oznaczeniem „(ZUS)”).
+- Zgłoszone: 2026-11-26. Zawężone: 2026-11-28 (kroki 3, 5 i 6 podają teraz sposób liczenia ZUS, z oznaczeniem „(ZUS)”;
+  pytanie o miesiąc objęcia ubezpieczeniami przy 24 miesiącach rozstrzyga wyjaśnienie ZUS z 2018 r.).
 - Prawo przedsiębiorców (Dz.U. 2026 poz. 1484), art. 18 ust. 1: przedsiębiorca „nie podlega obowiązkowym
   ubezpieczeniom społecznym przez okres 6 miesięcy od dnia podjęcia działalności gospodarczej”.
 - ZUS (wyjaśnienie „Ulga na start, preferencyjna podstawa, działalność nieewidencjonowana”,
@@ -260,18 +261,15 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   60 miesięcy przerwy z art. 18 ust. 1 Prawa przedsiębiorców to nie miesiące kalendarzowe, bo przepis, inaczej niż art. 18a
   ustawy o systemie ubezpieczeń społecznych, nie dodaje słowa „kalendarzowych”; okres liczy się według art. 57 Kpa.
   Wyrok dotyczy okresu przerwy, ale ten sam przepis mówi o „okresie 6 miesięcy” bez słowa „kalendarzowych”.
-- Pytanie 1: czy przy wyroku III USKP 34/22 okres 6 miesięcy z art. 18 ust. 1 liczy się w miesiącach kalendarzowych
+- Pytanie: czy przy wyroku III USKP 34/22 okres 6 miesięcy z art. 18 ust. 1 liczy się w miesiącach kalendarzowych
   od miesiąca następującego po podjęciu działalności, jak podaje ZUS, czy od dnia podjęcia działalności według art. 57 Kpa?
-- Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 18aa ust. 1 i 3: po rezygnacji z ulgi albo
-  po jej upływie okres 24 miesięcy kalendarzowych podstawy preferencyjnej liczy się „od dnia objęcia ubezpieczeniami”.
-  Przepis nie mówi, jak liczyć miesiąc, w którym objęcie ubezpieczeniami następuje w trakcie miesiąca.
-- biznes.gov.pl (portal/00285): po rezygnacji z ulgi w połowie miesiąca okres obniżonych składek zaczyna się „dopiero od
-  kolejnego miesiąca”. ZUS w bieżącym wyjaśnieniu komórek merytorycznych „Zmiany w ubezpieczeniach wprowadzone przez
-  »Konstytucję biznesu«” (12 kwietnia 2018 r.,
-  https://www.zus.pl/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezacewyjasnieniakomorekmerytorycznych/content/id/1540038)
-  liczy tak samo: „Jeśli przypada w trakcie miesiąca kalendarzowego, miesiąca tego nie wliczaj.”
-- Pytanie 2: jak liczyć 24 miesiące z art. 18aa ust. 1 i 3, gdy przedsiębiorca zrezygnował z ulgi na start w trakcie
-  miesiąca i od tego dnia jest objęty ubezpieczeniami? Czy miesiąc objęcia ubezpieczeniami wlicza się do 24 miesięcy?
+- Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 18aa ust. 1 i 3: okres 24 miesięcy kalendarzowych
+  podstawy preferencyjnej liczy się „od dnia objęcia ubezpieczeniami”. ZUS w bieżącym wyjaśnieniu komórek merytorycznych
+  „Zmiany w ubezpieczeniach wprowadzone przez »Konstytucję biznesu«” (12 kwietnia 2018 r.,
+  https://www.zus.pl/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezacewyjasnieniakomorekmerytorycznych/content/id/1540038):
+  gdy pierwszy dzień biegu 24 miesięcy przypada w trakcie miesiąca, „miesiąca tego nie wliczaj”; po pełnej uldze
+  24 miesiące liczy się od dnia następnego po upływie 6 miesięcy. Kroki 5 i 6 podają to z oznaczeniem „(ZUS)”. Przy
+  kontynuowaniu działalności po uldze początek 24 miesięcy zależy więc od odpowiedzi na pytanie 1.
 - Materiały dla eksperta (nie rozstrzygają pytań):
   - Uzasadnienie projektu Prawa przedsiębiorców (druk sejmowy VIII kadencji nr 2051, https://api.sejm.gov.pl/sejm/term8/prints/2051/2051-uzas.docx):
     okres 6 miesięcy „powinien być liczony od momentu podjęcia” działalności. O pełnych miesiącach uzasadnienie nie mówi.
@@ -283,19 +281,26 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P10. Mały ZUS Plus: skutek zgłoszenia po terminie i liczenie okresów od 2026 r.
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/96
-- Wpis: `zasada.maly_zus_plus` (od 2026-01-01), ostatni krok.
-- Zgłoszone: 2026-11-26. Zawężone: 2026-11-28: liczenie okresów od 2026 r. (miesiące sprzed 2026 r. i dodatkowe
-  12 miesięcy z art. 112a) podaje ZUS w informacji „„Mały ZUS plus” – nowe zasady od 2026 r.” z 22 grudnia 2025 r.
-  (https://www.zus.pl/pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.); kroki 3 i 4 podają to z oznaczeniem „(ZUS)”.
+- Wpis: `zasada.maly_zus_plus` (od 2026-01-01), kroki 4 i 11.
+- Zgłoszone: 2026-11-26. Zawężone: 2026-11-28: liczenie okresów 36 i 60 miesięcy od 2026 r. (także przy korzystaniu
+  z ulgi przed 2026 r.) i liczbę dodatkowych 12 miesięcy z art. 112a podaje ZUS w informacji „„Mały ZUS plus” – nowe
+  zasady od 2026 r.” z 22 grudnia 2025 r. (https://www.zus.pl/pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.);
+  kroki 3 i 4 podają to z oznaczeniem „(ZUS)”.
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 36 ust. 4b i 14a: zgłoszenie do ubezpieczeń
   (albo wyrejestrowanie i ponowne zgłoszenie przy zmianie tytułu ubezpieczenia) do końca stycznia, a w innych
   przypadkach w ciągu 7 dni. Przepisy nie mówią, co oznacza zgłoszenie po terminie.
-- ZUS (ta sama informacja): bez zgłoszenia w terminie „Zakład uzna, że zrezygnowałeś z ulgi »mały ZUS plus«” i do końca
-  roku kalendarzowego nie ma do niej prawa. Ostatni krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje
-  przepisu. biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00284): bez dokumentów w terminie z ulgi nie można
+- ZUS (ta sama informacja): bez zgłoszenia w terminie „Zakład uzna, że zrezygnowałeś z ulgi »mały ZUS plus«”. Ostatni
+  krok zasady podaje to z oznaczeniem „(ZUS)”. ZUS nie wskazuje przepisu ani miesiąca, od którego działa rezygnacja;
+  okres do końca roku wynika tylko z przykładu ZUS dla obowiązku powstałego 1 stycznia. biznes.gov.pl (https://www.biznes.gov.pl/pl/portal/00284): bez dokumentów w terminie z ulgi nie można
   skorzystać przez cały rok.
-- Pytanie: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus
-  do końca roku kalendarzowego?
+- Pytanie 1: z jakiego przepisu wynika, że zgłoszenie po terminie z art. 36 ust. 4b lub 14a wyłącza prawo do Małego ZUS Plus,
+  i od którego miesiąca do końca roku kalendarzowego?
+- Art. 112a ustawy o systemie ubezpieczeń społecznych i art. 38 ustawy z 21 maja 2025 r. (Dz.U. 2025 poz. 769) zachowują
+  prawo do dodatkowych 12 miesięcy według dotychczasowego art. 18c. ZUS pisze ogólnie, że niewykorzystane miesiące
+  „możesz wykorzystać te miesiące po 2025 r.”, a termin „najwcześniej w 2029 r., tj. po upływie 36 miesięcy korzystania
+  z ulgi” podaje tylko w przykładzie.
+- Pytanie 2: kiedy po 2025 r. można wykorzystać niewykorzystane dodatkowe miesiące: od razu czy dopiero po wykorzystaniu
+  36 miesięcy z art. 18c ust. 11a, i czy muszą przypaść w tym samym okresie 60 miesięcy?
 - Materiał dla eksperta: wyrok SN z 24 kwietnia 2024 r., III USKP 47/23 (znany z tezy w INFORLEX; pełnego tekstu nie udało
   się pobrać): złożenie po terminie deklaracji rozliczeniowej uprawniającej do ulgi uniemożliwia skorzystanie z niej.
   Sprawa dotyczyła deklaracji za luty 2020 r., czyli przepisów sprzed 2026 r. i terminu deklaracji, a nie zgłoszenia
@@ -443,7 +448,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     preferencyjnego opodatkowania”. Wydana według art. 6 ust. 8 w brzmieniu z 2010 r. i dotyczy przymusowej utraty prawa,
     nie dobrowolnej zmiany formy; różni się od opisu z biznes.gov.pl.
 
-## P16. Wniosek o łączne opodatkowanie w zeznaniu złożonym po terminie albo w korekcie; okres samotnego wychowywania dzieci
+## P16. Korekta zeznania rezygnująca z rozliczenia osoby samotnie wychowującej dzieci
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/102
 - Wpis: `zasada.samotny_rodzic_opodatkowanie` (od 2025-01-01), krok o wniosku (krok 5).
