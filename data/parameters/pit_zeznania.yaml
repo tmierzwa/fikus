@@ -461,6 +461,7 @@
           as_of: 2026-11-26
       verification:
         checked_at: 2026-11-28
+        agent_check: 2026-11-28
         open_issue: >-
           P42: którą kwotę przychodu podaje się w danych autoryzujących, gdy za rok podatkowy o dwa lata wcześniejszy
           podatnik złożył kilka z wymienionych zeznań (na przykład PIT-36L i PIT-38), także przy podpisywaniu plików
@@ -631,6 +632,7 @@
           quote: "dokument złożony z użyciem danych autoryzujących może złożyć wyłącznie podatnik, będący osobą fizyczną"
           as_of: 2026-11-26
       verification:
+        agent_check: 2026-11-28
         checked_at: 2026-11-28
         open_issue: >-
           P42: którą kwotę przychodu podaje się w danych autoryzujących, gdy za rok podatkowy o dwa lata wcześniejszy

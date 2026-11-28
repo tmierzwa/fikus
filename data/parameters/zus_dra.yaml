@@ -357,7 +357,7 @@
           confirms: [namespace, version]
           quote: 'targetNamespace="http://www.zus.pl/2026/KEDU_5_7" elementFormDefault="qualified" attributeFormDefault="unqualified" version="5.7.0"'
           as_of: 2026-11-28
-      verification: {checked_at: 2026-11-28}
+      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
 
 - id: zus.kod.termin_przesylania
   name: Kod terminu przesyłania deklaracji i raportów (ZUS DRA, blok I, pole 01)
