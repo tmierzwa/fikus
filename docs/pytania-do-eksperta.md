@@ -1037,7 +1037,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 
 ## P80. Zwrot VAT z deklaracji za I kwartał 2026 r. (40 czy 60 dni) i okres z art. 87 ust. 6c pkt 2
 
-- Dyskusja: jeszcze nie ma (założenie czeka na zgodę opiekuna).
+- Dyskusja: https://github.com/tmierzwa/fikus/discussions/176
 - Wpisy: `zasada.vat_zwrot_terminy` (od 2026-02-01, kroki 3 i 6; przypadek brzegowy).
 - Zgłoszone: 2026-11-29.
 - Ustawa z 16 czerwca 2023 r. (Dz.U. 2023 poz. 1598, ze zm.), art. 12, podany w pkt 2 obwieszczenia Dz.U. 2026 poz. 1263:
