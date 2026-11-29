@@ -11,6 +11,7 @@
   <a href="https://github.com/tmierzwa/fikus/actions/workflows/testy.yml"><img src="https://github.com/tmierzwa/fikus/actions/workflows/testy.yml/badge.svg" alt="testy"></a>
   <a href="https://github.com/tmierzwa/fikus/blob/main/LICENSE"><img src="https://img.shields.io/badge/kod-Apache%202.0-blue" alt="Kod: Apache 2.0"></a>
   <a href="https://github.com/tmierzwa/fikus/blob/main/data/LICENSE"><img src="https://img.shields.io/badge/dane-CC%20BY%204.0-green" alt="Dane: CC BY 4.0"></a>
+  <a href="https://glama.ai/mcp/servers/tmierzwa/fikus"><img src="https://glama.ai/mcp/servers/tmierzwa/fikus/badges/score.svg" alt="Fikus w Glama"></a>
 </p>
 
 Fikus daje agentowi AI i aplikacji księgowej stawki, progi, terminy, dni wolne i zasady obliczeń potrzebne do rozliczenia jednoosobowej działalności gospodarczej: składki ZUS i zdrowotną, ryczałt, podatek liniowy i skalę, VAT, JPK i zeznania roczne.
