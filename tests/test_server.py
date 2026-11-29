@@ -68,6 +68,10 @@ def test_get_schema_follows_settlement_period():
     r = _call("get_schema", {"form": "JPK_V7M", "as_of": "2026-02-01"})
     assert r.structured_content["value"]["system_code"] == "JPK_V7M (3)"
     r = _call("get_schema", {"form": "VAT-7", "as_of": "2026-02-01"})
+    assert not r.is_error and r.structured_content["value"]["system_code"] == "VAT-7 (23)"
+    r = _call("get_schema", {"form": "VAT-7K", "as_of": "2026-01-01"})
+    assert r.structured_content["value"]["system_code"] == "VAT-7K (16)"
+    r = _call("get_schema", {"form": "VAT-UE", "as_of": "2026-02-01"})
     assert not r.is_error and r.structured_content["found"] is False
 
 
@@ -262,8 +266,8 @@ def test_unknown_parameter_suggests_close_ids_and_search():
 
 
 def test_unknown_schema_lists_available_symbols():
-    r = _call("get_schema", {"form": "VAT-7"}).structured_content
-    assert r["found"] is False and "JPK_V7M" in r["reason"] and "PIT-28" in r["reason"]
+    r = _call("get_schema", {"form": "VAT-UE"}).structured_content
+    assert r["found"] is False and "JPK_V7M" in r["reason"] and "PIT-28" in r["reason"] and "VAT-7K" in r["reason"]
 
 
 def test_instructions_say_when_to_use_the_server():

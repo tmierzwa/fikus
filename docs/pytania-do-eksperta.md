@@ -521,7 +521,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P17. Wariant JPK_V7K dla deklaracji za I kwartał 2026 r.
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/103
-- Wpisy: `schemat.jpk_v7k` (od 2026-02-01, wariant 3, i do 2026-01-31, wariant 2: od odpowiedzi zależy data końca).
+- Wpisy: `schemat.jpk_v7k` (od 2026-02-01, wariant 3, i do 2026-01-31, wariant 2: od odpowiedzi zależy data końca) i `schemat.vat_7k` (nagłówek deklaracji VAT-7K: wariant 17 od 2026-02-01 i wariant 16 do 2026-01-31, z tym samym pytaniem); `zasada.jpk_v7_deklaracja` (od 2026-02-01, krok 1: czy deklarację za I kwartał 2026 r. składa się według tej zasady; przypadek brzegowy).
 - Zgłoszone: 2026-11-26.
 - MF (podatki.gov.pl, gov.pl/web/kas/struktury-jpk, broszura z 1 lutego 2026 r.): wariant 2 stosuje się „za okresy
   rozliczeniowe od stycznia 2022 roku do stycznia 2026 roku”, a wariant 3 „za okresy rozliczeniowe od lutego 2026 roku”.
@@ -1259,3 +1259,23 @@ Pytania wycofane (bez rozstrzygnięcia, bo nie były pytaniami do eksperta) maj�
 - Pytania: czy podatnik, który w danym miesiącu 2026 r. przekroczył 10 000 zł, może w kolejnym miesiącu znów wystawiać
   faktury poza KSeF, jeżeli w tym miesiącu nie przekroczy tej wartości? Czy po przekroczeniu traci prawo od faktury, którą
   przekroczono wartość (art. 145m ust. 2), czy, jak opisuje strona MF, próg oznacza brak obowiązku do końca 2026 r.?
+
+## P80. Zwrot VAT z deklaracji za I kwartał 2026 r. (40 czy 60 dni) i okres z art. 87 ust. 6c pkt 2
+
+- Dyskusja: jeszcze nie ma (założenie czeka na zgodę opiekuna).
+- Wpisy: `zasada.vat_zwrot_terminy` (od 2026-02-01, kroki 3 i 6; przypadek brzegowy).
+- Zgłoszone: 2026-11-29.
+- Ustawa z 16 czerwca 2023 r. (Dz.U. 2023 poz. 1598, ze zm.), art. 12, podany w pkt 2 obwieszczenia Dz.U. 2026 poz. 1263:
+  „Przepis art. 87 ustawy zmienianej w art. 1, w brzmieniu nadanym niniejszą ustawą, stosuje się do okresów
+  rozliczeniowych przypadających począwszy od dnia wejścia w życie niniejszej ustawy”; ustawa weszła w życie
+  1 lutego 2026 r. (art. 23). Strona podatki.gov.pl: termin 40 dni „ma on zastosowanie do okresów rozliczeniowych
+  przypadających od dnia 1 lutego 2026 r.”.
+- I kwartał 2026 r. zaczął się 1 stycznia 2026 r., a deklarację za niego składa się w pliku JPK_V7K za marzec 2026 r.
+  Źródła nie mówią, czy kwartał jest okresem „przypadającym począwszy od” 1 lutego 2026 r. To samo dotyczy
+  wariantu pliku za ten kwartał (P17).
+- Art. 87 ust. 6c: podatnikowi, u którego stwierdzono naruszenie art. 19a Prawa przedsiębiorców, nie przysługuje
+  zwrot w terminie 25 dni „za okres rozliczeniowy: 1) w którym naruszenie tego obowiązku zostało stwierdzone oraz
+  za 6 kolejnych okresów rozliczeniowych następujących po tym okresie rozliczeniowym; 2) za który podatnik wykazał
+  zwrot różnicy podatku”. Źródła nie wyjaśniają, który okres obejmuje pkt 2.
+- Pytanie: (1) czy do zwrotu wykazanego w deklaracji za I kwartał 2026 r. stosuje się termin 40 dni, czy
+  dotychczasowy termin 60 dni (i pole P_57 wariantu 2)? (2) Który okres obejmuje art. 87 ust. 6c pkt 2?
