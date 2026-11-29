@@ -543,9 +543,9 @@ def get_history(
 
 
 def _form_symbol(pid: str) -> str:
-    """schemat.pit_36l → PIT-36L, schemat.jpk_v7m → JPK_V7M."""
+    """schemat.pit_36l → PIT-36L, schemat.vat_7k → VAT-7K, schemat.jpk_v7m → JPK_V7M."""
     sym = pid.removeprefix("schemat.").upper()
-    return sym.replace("_", "-", 1) if sym.startswith("PIT_") else sym
+    return sym.replace("_", "-", 1) if sym.startswith(("PIT_", "VAT_")) else sym
 
 
 def _forms_sentence(forms: list[str]) -> str:

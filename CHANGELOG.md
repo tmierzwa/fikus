@@ -6,6 +6,11 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ## [Niewydane]
 
+### Poprawione
+
+- `get_schema` i lista symboli w jego opisie podają nagłówki deklaracji VAT-7 i VAT-7K z łącznikiem (VAT-7,
+  VAT-7K), tak jak PIT-36L.
+
 ## [0.6.1] - 2026-11-28
 
 ### Poprawione

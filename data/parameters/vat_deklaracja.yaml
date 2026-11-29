@@ -1,0 +1,1194 @@
+# Część deklaracyjna JPK_V7M i JPK_V7K: nagłówek VAT-7 i VAT-7K, wypełnianie pozycji z ewidencji,
+# terminy zwrotu VAT i okres rozliczeniowy (miesiąc albo kwartał).
+# Schemat całego pliku opisują schemat.jpk_v7m i schemat.jpk_v7k (jpk.yaml); schemat.vat_7 i schemat.vat_7k
+# opisują tylko nagłówek części deklaracyjnej, która jest w tym samym pliku XSD.
+
+- id: schemat.vat_7
+  name: Nagłówek deklaracji VAT-7 w pliku JPK_V7M (część deklaracyjna)
+  kind: value
+  applies_to: {vat: [czynny_miesiecznie]}
+  versions:
+    - valid_from: 2022-01-01
+      valid_to: 2026-01-31
+      value:
+        form: VAT-7
+        variant: 22
+        system_code: VAT-7 (22)
+        schema_version: 1-0E
+        xsd_url: http://crd.gov.pl/wzor/2021/12/27/11148/schemat.xsd
+      note: >-
+        Deklaracja VAT-7 jest częścią pliku JPK_V7M w wariancie 2 i ma ten sam plik XSD (wzór 2021/12/27/11148
+        w Centralnym Repozytorium Wzorów Dokumentów Elektronicznych). Okres obowiązywania dotyczy okresów
+        rozliczeniowych od stycznia 2022 r. do stycznia 2026 r., tak jak w schemat.jpk_v7m. Kod formularza,
+        kod systemowy, wariant i wersję schematu podają element KodFormularzaDekl i WariantFormularzaDekl
+        w pliku XSD oraz broszura MF z maja 2023 r.; adres schematu i początek okresu podaje wyróżnik wzoru.
+      sources:
+        - title: CRWDE (ePUAP), plik XSD wzoru 2021/12/27/11148 (nagłówek części deklaracyjnej)
+          url: https://crd.gov.pl/wzor/2021/12/27/11148/schemat.xsd
+          confirms: [form, variant, system_code, schema_version, xsd_url]
+          quote: "KodFormularzaDekl tns:TKodFormularzaVAT7 kodSystemowy xsd:string required VAT-7 (22) kodPodatku xsd:string required VAT rodzajZobowiazania xsd:token required Z wersjaSchemy xsd:string required 1-0E WariantFormularzaDekl xsd:byte 22"
+          article: art. 99 ust. 13a ustawy o VAT
+          as_of: 2026-11-29
+        - title: CRWDE (ePUAP), wyróżnik wzoru 2021/12/27/11148, twórca wzoru Ministerstwo Finansów
+          url: https://crd.gov.pl/wzor/2021/12/27/11148/wyroznik.xml
+          confirms: [period]
+          quote: "2022-01-01 JPK_V7M(2) DEKLARACJA MIESIĘCZNA I EWIDENCJA DLA PODATKU OD TOWARÓW I USŁUG"
+          article: art. 99 ust. 13a ustawy o VAT
+          as_of: 2026-11-29
+        - title: CRWDE (ePUAP), wyróżnik wzoru 2021/12/27/11148 (adres schematu)
+          url: https://crd.gov.pl/wzor/2021/12/27/11148/wyroznik.xml
+          confirms: [xsd_url]
+          quote: "http://crd.gov.pl/wzor/2021/12/27/11148/schemat.xsd"
+          as_of: 2026-11-29
+        - title: gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (kod systemowy VAT-7)
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [form, system_code, schema_version]
+          quote: "Pole przechowuje cztery atrybuty elementu KodFormularzaDekl: - kodSystemowy: VAT-7 (22), - kodPodatku: VAT, - rodzajZobowiazania: Z, - wersjaSchemy: 1-0E"
+          as_of: 2026-11-29
+        - title: gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (wariant VAT-7)
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [variant]
+          quote: "WariantFormularzaDekl Pozycja przyjmuje wartość (22)"
+          as_of: 2026-11-29
+        - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (okresy wersji 2)
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [period]
+          quote: "Wzór w wersji (2) należy stosować za okresy rozliczeniowe od stycznia 2022 roku do stycznia 2026 roku."
+          as_of: 2026-11-29
+      verification: {checked_at: 2026-11-29, agent_check: 2026-11-29}
+    - valid_from: 2026-02-01
+      value:
+        form: VAT-7
+        variant: 23
+        system_code: VAT-7 (23)
+        schema_version: 1-0E
+        xsd_url: http://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+      note: >-
+        Deklaracja VAT-7 jest częścią pliku JPK_V7M w wariancie 3 i ma ten sam plik XSD (wzór 2025/12/19/14090
+        w Centralnym Repozytorium Wzorów Dokumentów Elektronicznych). Okres obowiązywania dotyczy okresów
+        rozliczeniowych od lutego 2026 r., tak jak w schemat.jpk_v7m. Kod formularza, kod systemowy, wariant
+        i wersję schematu podają element KodFormularzaDekl i WariantFormularzaDekl w pliku XSD oraz broszura MF
+        ze stycznia 2026 r.; adres schematu i początek okresu podaje wyróżnik wzoru.
+      sources:
+        - title: CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14090 (nagłówek części deklaracyjnej)
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+          confirms: [form, variant, system_code, schema_version, xsd_url]
+          quote: "KodFormularzaDekl tns:TKodFormularzaVAT7 kodSystemowy xsd:string required VAT-7 (23) kodPodatku xsd:string required VAT rodzajZobowiazania xsd:token required Z wersjaSchemy xsd:string required 1-0E WariantFormularzaDekl xsd:byte 23"
+          article: art. 99 ust. 13a ustawy o VAT
+          as_of: 2026-11-29
+        - title: CRWDE (ePUAP), wyróżnik wzoru 2025/12/19/14090, twórca wzoru Ministerstwo Finansów
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/wyroznik.xml
+          confirms: [period]
+          quote: "2026-02-01 JPK_V7M(3) DEKLARACJA MIESIĘCZNA I EWIDENCJA O PODATKU OD TOWARÓW I USŁUG"
+          article: art. 99 ust. 13a ustawy o VAT
+          as_of: 2026-11-29
+        - title: CRWDE (ePUAP), wyróżnik wzoru 2025/12/19/14090 (adres schematu)
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/wyroznik.xml
+          confirms: [xsd_url]
+          quote: "http://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd"
+          as_of: 2026-11-29
+        - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (kod systemowy VAT-7)
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [form, system_code, schema_version]
+          quote: "Pole przechowuje cztery atrybuty elementu KodFormularzaDekl: - kodSystemowy: VAT-7 (23), - kodPodatku: VAT, - rodzajZobowiazania: Z, - wersjaSchemy: 1-0E"
+          as_of: 2026-11-29
+        - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (wariant VAT-7)
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [variant]
+          quote: "WariantFormularzaDekl Pozycja przyjmuje wartość (23)"
+          as_of: 2026-11-29
+        - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (okresy wersji 3)
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [period]
+          quote: "Wzór w wersji (3) należy stosować za okresy rozliczeniowe od lutego 2026 roku."
+          as_of: 2026-11-29
+      verification: {checked_at: 2026-11-29, agent_check: 2026-11-29}
+
+- id: schemat.vat_7k
+  name: Nagłówek deklaracji VAT-7K w pliku JPK_V7K (część deklaracyjna)
+  kind: value
+  applies_to: {vat: [czynny_kwartalnie]}
+  versions:
+    - valid_from: 2022-01-01
+      valid_to: 2026-01-31
+      value:
+        form: VAT-7K
+        variant: 16
+        system_code: VAT-7K (16)
+        schema_version: 1-0E
+        xsd_url: http://crd.gov.pl/wzor/2021/12/27/11149/schemat.xsd
+      note: >-
+        Deklaracja VAT-7K jest częścią pliku JPK_V7K w wariancie 2 i ma ten sam plik XSD (wzór 2021/12/27/11149
+        w Centralnym Repozytorium Wzorów Dokumentów Elektronicznych). Okres obowiązywania dotyczy okresów
+        rozliczeniowych od stycznia 2022 r. do stycznia 2026 r., tak jak w schemat.jpk_v7k. Część deklaracyjną
+        składa się w pliku za trzeci miesiąc kwartału, za cały kwartał; to, w którym wariancie składa się
+        deklarację za I kwartał 2026 r., jest otwartym pytaniem P17, tak jak w schemat.jpk_v7k. Kod formularza, kod systemowy, wariant i wersję schematu podają element KodFormularzaDekl i WariantFormularzaDekl w pliku XSD; kod formularza, kod systemowy i wersję schematu podaje też broszura MF z maja 2023 r., a jej opis wariantu nie wskazuje w cytowanym tekście pola ani formularza; adres schematu i początek okresu podaje wyróżnik wzoru.
+      sources:
+        - title: CRWDE (ePUAP), plik XSD wzoru 2021/12/27/11149 (nagłówek części deklaracyjnej)
+          url: https://crd.gov.pl/wzor/2021/12/27/11149/schemat.xsd
+          confirms: [form, variant, system_code, schema_version, xsd_url]
+          quote: "KodFormularzaDekl tns:TKodFormularzaVATK kodSystemowy xsd:string required VAT-7K (16) kodPodatku xsd:string required VAT rodzajZobowiazania xsd:token required Z wersjaSchemy xsd:string required 1-0E WariantFormularzaDekl xsd:byte 16"
+          article: art. 99 ust. 13a ustawy o VAT
+          as_of: 2026-11-29
+        - title: CRWDE (ePUAP), wyróżnik wzoru 2021/12/27/11149, twórca wzoru Ministerstwo Finansów
+          url: https://crd.gov.pl/wzor/2021/12/27/11149/wyroznik.xml
+          confirms: [period]
+          quote: "2022-01-01 JPK_V7K(2) DEKLARACJA KWARTALNA I EWIDENCJA DLA PODATKU OD TOWARÓW I USŁUG"
+          article: art. 99 ust. 13a ustawy o VAT
+          as_of: 2026-11-29
+        - title: CRWDE (ePUAP), wyróżnik wzoru 2021/12/27/11149 (adres schematu)
+          url: https://crd.gov.pl/wzor/2021/12/27/11149/wyroznik.xml
+          confirms: [xsd_url]
+          quote: "http://crd.gov.pl/wzor/2021/12/27/11149/schemat.xsd"
+          as_of: 2026-11-29
+        - title: gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (kod systemowy VAT-7K)
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [form, system_code, schema_version]
+          quote: "Pole przechowuje cztery atrybuty elementu KodFormularzaDekl: - kodSystemowy: VAT-7K (16), - kodPodatku: VAT, - rodzajZobowiazania: Z, - wersjaSchemy: 1-0E"
+          as_of: 2026-11-29
+        - title: gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (wariant VAT-7K)
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          quote: "Pozycja przyjmuje wartość (16)"
+          as_of: 2026-11-29
+        - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (okresy wersji 2)
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [period]
+          quote: "Wzór w wersji (2) należy stosować za okresy rozliczeniowe od stycznia 2022 roku do stycznia 2026 roku."
+          as_of: 2026-11-29
+      verification:
+        checked_at: 2026-11-29
+        agent_check: 2026-11-29
+        open_issue: >-
+          P17: jeśli plik JPK_V7K za marzec 2026 r. z deklaracją za I kwartał 2026 r. składa się w wariancie 2,
+          deklaracja VAT-7K za ten kwartał ma wariant 16, a data końca obowiązywania tej wersji (2026-01-31) jest
+          za wczesna. Zob. docs/pytania-do-eksperta.md.
+    - valid_from: 2026-02-01
+      value:
+        form: VAT-7K
+        variant: 17
+        system_code: VAT-7K (17)
+        schema_version: 1-0E
+        xsd_url: http://crd.gov.pl/wzor/2025/12/19/14089/schemat.xsd
+      note: >-
+        Deklaracja VAT-7K jest częścią pliku JPK_V7K w wariancie 3 i ma ten sam plik XSD (wzór 2025/12/19/14089
+        w Centralnym Repozytorium Wzorów Dokumentów Elektronicznych). Okres obowiązywania dotyczy okresów
+        rozliczeniowych od lutego 2026 r., tak jak w schemat.jpk_v7k. Część deklaracyjną składa się w pliku za
+        trzeci miesiąc kwartału, za cały kwartał; to, w którym wariancie składa się deklarację za I kwartał
+        2026 r., jest otwartym pytaniem P17. Kod formularza, kod systemowy, wariant i wersję schematu podają element KodFormularzaDekl i WariantFormularzaDekl w pliku XSD; kod formularza, kod systemowy i wersję schematu podaje też broszura MF ze stycznia 2026 r., a jej opis wariantu nie wskazuje w cytowanym tekście pola ani formularza; adres
+        schematu i początek okresu podaje wyróżnik wzoru.
+      sources:
+        - title: CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14089 (nagłówek części deklaracyjnej)
+          url: https://crd.gov.pl/wzor/2025/12/19/14089/schemat.xsd
+          confirms: [form, variant, system_code, schema_version, xsd_url]
+          quote: "KodFormularzaDekl tns:TKodFormularzaVATK kodSystemowy xsd:string required VAT-7K (17) kodPodatku xsd:string required VAT rodzajZobowiazania xsd:token required Z wersjaSchemy xsd:string required 1-0E WariantFormularzaDekl xsd:byte 17"
+          article: art. 99 ust. 13a ustawy o VAT
+          as_of: 2026-11-29
+        - title: CRWDE (ePUAP), wyróżnik wzoru 2025/12/19/14089, twórca wzoru Ministerstwo Finansów
+          url: https://crd.gov.pl/wzor/2025/12/19/14089/wyroznik.xml
+          confirms: [period]
+          quote: "2026-02-01 JPK_V7K(3) DEKLARACJA KWARTALNA I EWIDENCJA O PODATKU OD TOWARÓW I USŁUG"
+          article: art. 99 ust. 13a ustawy o VAT
+          as_of: 2026-11-29
+        - title: CRWDE (ePUAP), wyróżnik wzoru 2025/12/19/14089 (adres schematu)
+          url: https://crd.gov.pl/wzor/2025/12/19/14089/wyroznik.xml
+          confirms: [xsd_url]
+          quote: "http://crd.gov.pl/wzor/2025/12/19/14089/schemat.xsd"
+          as_of: 2026-11-29
+        - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (kod systemowy VAT-7K)
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [form, system_code, schema_version]
+          quote: "Pole przechowuje cztery atrybuty elementu KodFormularzaDekl: - kodSystemowy: VAT-7K (17), - kodPodatku: VAT, - rodzajZobowiazania: Z, - wersjaSchemy: 1-0E"
+          as_of: 2026-11-29
+        - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (wariant VAT-7K)
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          quote: "Pozycja przyjmuje wartość (17)"
+          as_of: 2026-11-29
+        - title: podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (okresy wersji 3)
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [period]
+          quote: "Wzór w wersji (3) należy stosować za okresy rozliczeniowe od lutego 2026 roku."
+          as_of: 2026-11-29
+      verification:
+        checked_at: 2026-11-29
+        agent_check: 2026-11-29
+        open_issue: >-
+          P17: w którym wariancie (16 czy 17) składa się deklarację VAT-7K za I kwartał 2026 r. w pliku JPK_V7K za
+          marzec 2026 r., skoro wariant 2 pliku obowiązuje za okresy do stycznia 2026 r.? Zob. docs/pytania-do-eksperta.md.
+
+- id: zasada.jpk_v7_deklaracja
+  name: Część deklaracyjna JPK_V7M i JPK_V7K, pozycje z ewidencji, faktury FP i zaokrąglenie
+  kind: rule
+  applies_to: {vat: [czynny_miesiecznie, czynny_kwartalnie]}
+  versions:
+    - valid_from: 2026-02-01
+      value:
+        steps:
+          - text: "Część deklaracyjną pliku JPK_V7M wypełniasz za każdy miesiąc, razem z ewidencją. W JPK_V7K za pierwszy i drugi miesiąc kwartału przesyłasz tylko ewidencję, a w pliku za trzeci miesiąc wypełniasz też część deklaracyjną; dotyczy ona danych za cały kwartał, a ewidencja w tym pliku obejmuje tylko trzeci miesiąc kwartału. Czy deklarację za I kwartał 2026 r., który obejmuje styczeń 2026 r., składa się według tej zasady (wariant 3 pliku), jest niewyjaśnione (otwarte pytanie do eksperta, P17)."
+            uses: [schemat.vat_7, schemat.vat_7k]
+            basis: "art. 99 ust. 1–3 i art. 109 ust. 3b i 3c ustawy o VAT"
+          - text: "W polach P_10–P_30 i P_32–P_36 części deklaracyjnej wykazujesz zbiorczą wysokość kwot z pól ewidencji o tym samym numerze (K_10–K_30 i K_32–K_36) za okres, którego dotyczy deklaracja."
+            uses: []
+            basis: "§ 4 i § 10 rozporządzenia Dz.U. 2019 poz. 1988; broszura MF o JPK_VAT z deklaracją (opis pól P_10–P_36)"
+          - text: "W polach P_40–P_47 wykazujesz zbiorczą wysokość kwot z pól ewidencji K_40–K_47 o tym samym numerze za okres, którego dotyczy deklaracja."
+            uses: []
+            basis: "§ 5 i § 11 rozporządzenia Dz.U. 2019 poz. 1988; broszura MF o JPK_VAT z deklaracją (opis pól P_40–P_47)"
+          - text: "W deklaracji nie uwzględniasz podstawy opodatkowania ani podatku należnego z faktur, o których mowa w art. 109 ust. 3d (faktury z art. 106h ust. 1), oznaczonych w ewidencji FP. Takie faktury ujmujesz w ewidencji w okresie, w którym je wystawiłeś, i nie zwiększają one wartości sprzedaży ani podatku należnego za ten okres."
+            uses: []
+            basis: "art. 109 ust. 3d ustawy o VAT; § 10 ust. 5 rozporządzenia Dz.U. 2019 poz. 1988"
+          - text: "Od 1 lutego do 31 grudnia 2026 r. oznaczenie FP w ewidencji obejmuje fakturę z art. 106h ust. 1 oraz fakturę elektroniczną i fakturę w postaci papierowej wystawione przy użyciu kas rejestrujących."
+            uses: []
+            basis: "§ 11c rozporządzenia Dz.U. 2019 poz. 1988 dodany przez rozporządzenie Dz.U. 2024 poz. 13 w brzmieniu z Dz.U. 2025 poz. 1800"
+          - text: "Kwoty z poszczególnych pozycji deklaracji zaokrąglasz do pełnych złotych; końcówki poniżej 50 groszy pomijasz, a końcówki 50 groszy i więcej podwyższasz do pełnego złotego."
+            uses: []
+            basis: "załącznik do rozporządzenia Dz.U. 2019 poz. 1988, część I pkt 1.1; art. 63 § 1 Ordynacji podatkowej"
+          - text: "Kwoty w części ewidencyjnej podajesz z dokładnością do 2 miejsc po przecinku."
+            uses: []
+            basis: "broszura MF o JPK_VAT z deklaracją, objaśnienia ogólne pkt 6"
+      note: >-
+        Zasada opisuje okresy rozliczeniowe od lutego 2026 r., od kiedy stosuje się wariant 3 plików JPK_V7M i JPK_V7K
+        (schemat.jpk_v7m, schemat.jpk_v7k). Rozporządzenie w sprawie szczegółowego zakresu danych w deklaracjach i
+        ewidencji VAT (Dz.U. 2019 poz. 1988) nie ma tekstu jednolitego w ELI; zmiany załącznika z rozporządzeń Dz.U.
+        2021 poz. 2382, Dz.U. 2022 poz. 2810, Dz.U. 2024 poz. 13 i Dz.U. 2025 poz. 1800 nie dotyczą części I pkt 1.1.
+        To, że pola P są zbiorczą wysokością kwot z pól K o tym samym numerze, podają opisy pól w broszurach MF ze
+        stycznia 2026 r. i z maja 2023 r. („wykazana w K_…”); rozporządzenie opisuje dane deklaracji i ewidencji
+        osobno. Broszura z 2023 r. opisuje wariant 2 plików, a opisy pól z kroków 2 i 3 są w niej takie same jak w
+        broszurze z 2026 r. Broszura z 2026 r. nie odsyła do pól ewidencji przy P_31 i P_360. Krok 5 obowiązuje tylko
+        do 31 grudnia 2026 r.; poza tym okresem oznaczenie FP ma zakres z § 10 ust. 5 pkt 1 lit. c rozporządzenia
+        (faktura z art. 106h ust. 1).
+      not_covered: >-
+        Związku pól P_31 i P_360 z polami ewidencji, sum P_37, P_38 i P_48, nadwyżki z poprzedniej deklaracji (P_39),
+        ulgi na kasy rejestrujące (P_49 i P_50), kwot do wpłaty i nadwyżek (P_51–P_53, P_62), zaliczenia zwrotu na
+        poczet zobowiązań (P_59–P_61), oznaczeń P_63–P_69, korekt deklaracji i ewidencji ani okresów rozliczeniowych
+        przed lutym 2026 r. Terminy zwrotu (P_54–P_58) opisuje zasada.vat_zwrot_terminy.
+      see_also: [zasada.vat_zwrot_terminy]
+      sources:
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (JPK_V7M: deklaracja co miesiąc)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_1]
+          quote: "JPK_V7M – dla podatników, którzy są zobowiązani do składania części ewidencyjnej oraz deklaracyjnej miesięcznie. Podatnicy obowiązani są do wypełniania wszystkich elementów JPK_V7M w pliku XML, tj. Naglowek, Podmiot1, Deklaracja oraz Ewidencja."
+          article: "art. 99 ust. 1–3, art. 109 ust. 3b i 3c ustawy o VAT"
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (JPK_V7K: deklaracja za kwartał w pliku za trzeci miesiąc)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_1]
+          quote: "Podatnicy w JPK_V7K za dwa pierwsze miesiące kwartału powinni wypełnić następujące elementy w pliku XML, tj.: Naglowek, Podmiot1, Ewidencja. Natomiast za trzeci miesiąc kwartału powinni wypełnić wszystkie elementy JPK_V7K w pliku XML, tj.: Naglowek, Podmiot1, Deklaracja, Ewidencja z tym, że Deklaracja dotyczy danych za cały kwartał, natomiast Ewidencja obejmuje dane tylko za ostatni miesiąc kwartału."
+          as_of: 2026-11-29
+        - title: "Broszura MF 2026 (P_10)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_10 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, zwolnionych od podatku – wykazana w K_10"
+        - title: "Broszura MF 2026 (P_11)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_11 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług poza terytorium kraju – wykazana w K_11"
+        - title: "Broszura MF 2026 (P_12)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_12 Zbiorcza wysokość podstawy opodatkowania z tytułu świadczenia usług, o których mowa w art. 100 ust. 1 pkt 4 ustawy – wykazana w K_12"
+        - title: "Broszura MF 2026 (P_13)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_13 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 0% – wykazana w K_13"
+        - title: "Broszura MF 2026 (P_14)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_14 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów, o której mowa w art. 129 ustawy – wykazana w K_14"
+        - title: "Broszura MF 2026 (P_15)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_15 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 5%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_15"
+        - title: "Broszura MF 2026 (P_16)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_16 Zbiorcza wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 5%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_16"
+        - title: "Broszura MF 2026 (P_17)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_17 54 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 7% albo 8%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_17"
+        - title: "Broszura MF 2026 (P_18)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_18 Zbiorcza wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 7% albo 8%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_18"
+        - title: "Broszura MF 2026 (P_19)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_19 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_19"
+        - title: "Broszura MF 2026 (P_20)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_20 Zbiorcza wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_20"
+        - title: "Broszura MF 2026 (P_21)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_21 Zbiorcza wysokość podstawy opodatkowania z tytułu wewnątrzwspólnotowej dostawy towarów – wykazana w K_21"
+        - title: "Broszura MF 2026 (P_22)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_22 Zbiorcza wysokość podstawy opodatkowania z tytułu eksportu towarów – wykazana w K_22"
+        - title: "Broszura MF 2026 (P_23)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_23 Zbiorcza wysokość podstawy opodatkowania z tytułu wewnątrzwspólnotowego nabycia towarów – wykazana w K_23"
+        - title: "Broszura MF 2026 (P_24)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_24 Zbiorcza wysokość podatku należnego z tytułu wewnątrzwspólnotowego nabycia towarów – wykazana w K_24"
+        - title: "Broszura MF 2026 (P_25)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_25 Zbiorcza wysokość podstawy opodatkowania z tytułu importu towarów rozliczanego zgodnie z art. 33a ustawy – wykazana w K_25"
+        - title: "Broszura MF 2026 (P_26)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_26 Zbiorcza wysokość podatku należnego z tytułu importu towarów rozliczanego zgodnie z art. 33a ustawy – wykazana w K_26"
+        - title: "Broszura MF 2026 (P_27)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_27 Zbiorcza wysokość podstawy opodatkowania z tytułu importu usług, z wyłączeniem usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy – wykazana w K_27"
+        - title: "Broszura MF 2026 (P_28)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_28 Zbiorcza wysokość podatku należnego z tytułu importu usług, z wyłączeniem usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy – wykazana w K_28"
+        - title: "Broszura MF 2026 (P_29)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_29 Zbiorcza wysokość podstawy opodatkowania z tytułu importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy – wykazana w K_29"
+        - title: "Broszura MF 2026 (P_30)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_30 Zbiorcza wysokość podatku należnego z tytułu importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy – wykazana w K_30"
+        - title: "Broszura MF 2026 (P_32)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_32 Zbiorcza wysokość podatku należnego z tytułu dostawy towarów, dla których podatnikiem jest nabywca zgodnie z art. 17 ust. 1 pkt 5 ustawy - – wykazana w K_32"
+        - title: "Broszura MF 2026 (P_33)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_33 Zbiorcza wysokość podatku należnego od towarów objętych spisem z natury, o którym mowa w art. 14 ust. 5 ustawy – wykazana w K_33"
+        - title: "Broszura MF 2026 (P_34)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_34 Zbiorcza wysokość zwrotu odliczonej lub zwróconej kwoty wydanej na zakup kas rejestrujących, o którym mowa w art. 111 ust. 6 ustawy – wykazana w K_34"
+        - title: "Broszura MF 2026 (P_35)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_35 Zbiorcza wysokość podatku należnego od wewnątrzwspólnotowego nabycia środków transportu, wykazana w wysokości podatku należnego z tytułu określonego w P_24, podlegająca wpłacie w terminie, o którym mowa w art. 103 ust. 3, w związku z ust. 4 ustawy – wykazana w K_35"
+        - title: "Broszura MF 2026 (P_36)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_36 Zbiorcza wysokość podatku należnego od wewnątrzwspólnotowego nabycia towarów, o których mowa w art. 103 ust. 5aa ustawy, 57 podlegająca wpłacie w terminach, o których mowa w art. 103 ust. 5a i 5ac ustawy – wykazana w K_36"
+        - title: "Broszura MF 2026 (P_40)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_3]
+          quote: "P_40 Zbiorcza wartość netto z tytułu nabycia towarów i usług zaliczanych u podatnika do środków trwałych – wykazana w K_40"
+        - title: "Broszura MF 2026 (P_41)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_3]
+          quote: "P_41 Zbiorcza wysokość podatku naliczonego z tytułu nabycia towarów i usług zaliczanych u podatnika do środków trwałych – wykazana w K_41"
+        - title: "Broszura MF 2026 (P_42)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_3]
+          quote: "P_42 Zbiorcza wartość netto z tytułu nabycia pozostałych towarów i usług – wykazana w K_42"
+        - title: "Broszura MF 2026 (P_43)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_3]
+          quote: "P_43 Zbiorcza wysokość podatku naliczonego z tytułu nabycia pozostałych towarów i usług – wykazana w K_43"
+        - title: "Broszura MF 2026 (P_44)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_3]
+          quote: "P_44 Zbiorcza wysokość podatku naliczonego z tytułu korekty podatku naliczonego od nabycia towarów i usług zaliczanych u podatnika do środków trwałych – wykazana w K_44"
+        - title: "Broszura MF 2026 (P_45)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_3]
+          quote: "P_45 Zbiorcza wysokość podatku naliczonego z tytułu korekty podatku naliczonego od nabycia pozostałych towarów i usług – wykazana w K_45"
+        - title: "Broszura MF 2026 (P_46)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_3]
+          quote: "P_46 Zbiorcza wysokość podatku naliczonego z tytułu korekty podatku naliczonego, o której mowa w art. 89b ust. 1 ustawy – wykazana w K_46"
+        - title: "Broszura MF 2026 (P_47)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_3]
+          quote: "P_47 Zbiorcza wysokość podatku naliczonego z tytułu korekty podatku naliczonego, o której mowa w art. 89b ust. 4 ustawy – wykazana w K_47"
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (JPK_V7M: deklaracja co miesiąc)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_1]
+          quote: "JPK_V7M – dla podatników, którzy są zobowiązani do składania części ewidencyjnej oraz deklaracyjnej miesięcznie. Podatnicy obowiązani są do wypełniania wszystkich elementów JPK_V7M w pliku XML, tj. Naglowek, Podmiot1, Deklaracja oraz Ewidencja."
+          as_of: 2026-11-29
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (JPK_V7K: deklaracja za kwartał w pliku za trzeci miesiąc)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_1]
+          quote: "Podatnicy w JPK_V7K za dwa pierwsze miesiące kwartału powinni wypełnić następujące elementy w pliku XML, tj.: Naglowek, Podmiot1, Ewidencja. Natomiast za trzeci miesiąc kwartału powinni wypełnić wszystkie elementy JPK_V7K w pliku XML, tj.: Naglowek, Podmiot1, Deklaracja, Ewidencja z tym, że Deklaracja dotyczy danych za cały kwartał, natomiast Ewidencja obejmuje dane tylko za ostatni miesiąc kwartału."
+          as_of: 2026-11-29
+        - title: "Broszura KAS 2023 (P_10)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_10 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, zwolnionych od podatku – wykazana w K_10"
+        - title: "Broszura KAS 2023 (P_11)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_11 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług poza terytorium kraju – wykazana w K_11"
+        - title: "Broszura KAS 2023 (P_12)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_12 Zbiorcza wysokość podstawy opodatkowania z tytułu świadczenia usług, o których mowa w art. 100 ust. 1 pkt 4 ustawy – wykazana w K_12"
+        - title: "Broszura KAS 2023 (P_13)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_13 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 0% – wykazana w K_13"
+        - title: "Broszura KAS 2023 (P_14)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_14 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów, o której mowa w art. 129 ustawy – wykazana w K_14"
+        - title: "Broszura KAS 2023 (P_15)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_15 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 5%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_15"
+        - title: "Broszura KAS 2023 (P_16)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_16 50 Zbiorcza wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 5%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_16"
+        - title: "Broszura KAS 2023 (P_17)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_17 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 7% albo 8%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_17"
+        - title: "Broszura KAS 2023 (P_18)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_18 Zbiorcza wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 7% albo 8%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_18"
+        - title: "Broszura KAS 2023 (P_19)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_19 Zbiorcza wysokość podstawy opodatkowania z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_19"
+        - title: "Broszura KAS 2023 (P_20)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_20 Zbiorcza wysokość podatku należnego z tytułu dostawy towarów oraz świadczenia usług na terytorium kraju, opodatkowanych stawką 22% albo 23%, oraz korekty dokonanej zgodnie z art. 89a ust. 1 i 4 ustawy – wykazana w K_20"
+        - title: "Broszura KAS 2023 (P_21)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_21 Zbiorcza wysokość podstawy opodatkowania z tytułu wewnątrzwspólnotowej dostawy towarów – wykazana w K_21"
+        - title: "Broszura KAS 2023 (P_22)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_22 Zbiorcza wysokość podstawy opodatkowania z tytułu eksportu towarów – wykazana w K_22"
+        - title: "Broszura KAS 2023 (P_23)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_23 Zbiorcza wysokość podstawy opodatkowania z tytułu wewnątrzwspólnotowego nabycia towarów – wykazana w K_23"
+        - title: "Broszura KAS 2023 (P_24)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_24 Zbiorcza wysokość podatku należnego z tytułu wewnątrzwspólnotowego nabycia towarów – wykazana w K_24"
+        - title: "Broszura KAS 2023 (P_25)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_25 Zbiorcza wysokość podstawy opodatkowania z tytułu importu towarów rozliczanego zgodnie z art. 33a ustawy – wykazana w K_25"
+        - title: "Broszura KAS 2023 (P_26)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_26 Zbiorcza wysokość podatku należnego z tytułu importu towarów rozliczanego zgodnie z art. 33a ustawy – wykazana w K_26"
+        - title: "Broszura KAS 2023 (P_27)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_27 Zbiorcza wysokość podstawy opodatkowania z tytułu importu usług, z wyłączeniem usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy – wykazana w K_27"
+        - title: "Broszura KAS 2023 (P_28)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_28 Zbiorcza wysokość podatku należnego z tytułu importu usług, z wyłączeniem usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy – wykazana w K_28"
+        - title: "Broszura KAS 2023 (P_29)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_29 Zbiorcza wysokość podstawy opodatkowania z tytułu importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy – wykazana w K_29"
+        - title: "Broszura KAS 2023 (P_30)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_30 Zbiorcza wysokość podatku należnego z tytułu importu usług nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b ustawy – wykazana w K_30"
+        - title: "Broszura KAS 2023 (P_32)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_32 Zbiorcza wysokość podatku należnego z tytułu dostawy towarów, dla których podatnikiem jest nabywca zgodnie z art. 17 ust. 1 pkt 5 ustawy - – wykazana w K_32"
+        - title: "Broszura KAS 2023 (P_33)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_33 Zbiorcza wysokość podatku należnego od towarów objętych spisem z natury, o którym mowa w art. 14 ust. 5 ustawy – wykazana w K_33"
+        - title: "Broszura KAS 2023 (P_34)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_34 Zbiorcza wysokość zwrotu odliczonej lub zwróconej kwoty wydanej na zakup kas rejestrujących, o którym mowa w art. 111 ust. 6 ustawy – wykazana w K_34"
+        - title: "Broszura KAS 2023 (P_35)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_35 Zbiorcza wysokość podatku należnego od wewnątrzwspólnotowego nabycia środków transportu, wykazana w wysokości podatku należnego z tytułu określonego w P_24, podlegająca wpłacie w terminie, o którym mowa w art. 103 ust. 3, w związku z ust. 4 ustawy – wykazana w K_35"
+        - title: "Broszura KAS 2023 (P_36)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "P_36 Zbiorcza wysokość podatku należnego od wewnątrzwspólnotowego nabycia towarów, o których mowa w art. 103 ust. 5aa ustawy, podlegająca wpłacie w terminach, o których mowa w art. 103 ust. 5a i 5ac ustawy – wykazana w K_36"
+        - title: "Broszura KAS 2023 (P_40)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_3]
+          quote: "P_40 Zbiorcza wartość netto z tytułu nabycia towarów i usług zaliczanych u podatnika do środków trwałych – wykazana w K_40"
+        - title: "Broszura KAS 2023 (P_41)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_3]
+          quote: "P_41 56 Zbiorcza wysokość podatku naliczonego z tytułu nabycia towarów i usług zaliczanych u podatnika do środków trwałych – wykazana w K_41"
+        - title: "Broszura KAS 2023 (P_42)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_3]
+          quote: "P_42 Zbiorcza wartość netto z tytułu nabycia pozostałych towarów i usług – wykazana w K_42"
+        - title: "Broszura KAS 2023 (P_43)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_3]
+          quote: "P_43 Zbiorcza wysokość podatku naliczonego z tytułu nabycia pozostałych towarów i usług – wykazana w K_43"
+        - title: "Broszura KAS 2023 (P_44)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_3]
+          quote: "P_44 Zbiorcza wysokość podatku naliczonego z tytułu korekty podatku naliczonego od nabycia towarów i usług zaliczanych u podatnika do środków trwałych – wykazana w K_44"
+        - title: "Broszura KAS 2023 (P_45)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_3]
+          quote: "P_45 Zbiorcza wysokość podatku naliczonego z tytułu korekty podatku naliczonego od nabycia pozostałych towarów i usług – wykazana w K_45"
+        - title: "Broszura KAS 2023 (P_46)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_3]
+          quote: "P_46 Zbiorcza wysokość podatku naliczonego z tytułu korekty podatku naliczonego, o której mowa w art. 89b ust. 1 ustawy – wykazana w K_46"
+        - title: "Broszura KAS 2023 (P_47)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_3]
+          quote: "P_47 Zbiorcza wysokość podatku naliczonego z tytułu korekty podatku naliczonego, o której mowa w art. 89b ust. 4 ustawy – wykazana w K_47"
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (faktury FP w ewidencji)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_4]
+          quote: "Zgodnie z art. 109 ust. 3d ustawy faktury, o których mowa w art. 106h ust. 1, ujmuje się w ewidencji, w okresie rozliczeniowym, w którym zostały wystawione. Faktury te nie zwiększają wartości sprzedaży oraz podatku należnego za okres, w którym zostały ujęte w tej ewidencji"
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (faktury FP w deklaracji)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_4]
+          quote: "W deklaracji nie uwzględnia się wysokości podstawy opodatkowania i podatku należnego z tytułu dostawy towarów oraz świadczenia usług udokumentowanych fakturami, wystawionymi na podstawie art. 106h ust. 1 ustawy, o których mowa w art. 109 ust. 3d ustawy (oznaczonych FP)."
+          as_of: 2026-11-29
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (faktury FP w ewidencji)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_4]
+          quote: "Zgodnie z art. 109 ust. 3d ustawy faktury dotyczące sprzedaży zaewidencjonowanej przy zastosowaniu kasy rejestrującej są ujmowane w okresie, w którym zostały wystawione i nie zwiększają wartości sprzedaży i podatku należnego za ten okres"
+          as_of: 2026-11-29
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (faktury FP w deklaracji)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_4]
+          quote: "W deklaracji nie uwzględnia się wysokości podstawy opodatkowania i podatku należnego z tytułu dostawy towarów oraz świadczenia usług udokumentowanych fakturami, o których mowa w art. 109 ust. 3d ustawy (oznaczonych FP)."
+          as_of: 2026-11-29
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (faktury do paragonów w ewidencji)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          quote: "Faktury, o których mowa w art. 106h ust. 1, ujmuje się w ewidencji, o której mowa w ust. 3, w okresie rozliczeniowym, w którym zostały wystawione. Faktury te nie zwiększają wartości sprzedaży oraz podatku należnego za okres, w którym zostały ujęte w tej ewidencji."
+          article: "art. 109 ust. 3d"
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (zakres oznaczenia FP w 2026 r.)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_5]
+          quote: "W okresie od dnia 1 lutego 2026 r. do dnia 31 grudnia 2026 r. zawarte w ewidencji oznaczenie \"FP\" obejmuje fakturę, o której mowa w art. 106h ust. 1 ustawy oraz fakturę elektroniczną i fakturę w postaci papierowej wystawione przy użyciu kas rejestrujących."
+          as_of: 2026-11-29
+        - title: "Dz.U. 2025 poz. 1800, rozporządzenie MFiG zmieniające rozporządzenie zmieniające (zakres oznaczenia FP w 2026 r.)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1800/text.pdf
+          confirms: [step_5]
+          quote: "W okresie od dnia 1 lutego 2026 r. do dnia 31 grudnia 2026 r. zawarte w ewidencji oznaczenie „FP” obejmuje fakturę, o której mowa w art. 106h ust. 1 ustawy, oraz fakturę elektroniczną i fakturę w postaci papierowej wystawione przy użyciu kas rejestrujących."
+          article: "§ 1 pkt 1 lit. e (§ 11c)"
+        - title: "Dz.U. 2019 poz. 1988, rozporządzenie MFiIR w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (zaokrąglenie)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2019/1988/text.pdf
+          confirms: [step_6]
+          quote: "Kwoty z poszczególnych pozycji deklaracji zaokrągla się do pełnych złotych w ten sposób, że końcówki kwot wynoszące mniej niż 50 groszy pomija się, a końcówki kwot wynoszące 50 i więcej groszy podwyższa się do pełnych złotych, zgodnie z art. 63 § 1 ustawy z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa."
+          article: "załącznik, część I pkt 1.1"
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (zaokrąglenie w deklaracji)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_6]
+          quote: "7. Kwoty w części dotyczącej deklaracji zaokrągla się do pełnych złotych w ten sposób, że końcówki kwot wynoszące mniej niż 50 groszy pomija się, a końcówki kwot wynoszące 50 i więcej groszy podwyższa się do pełnych złotych"
+          as_of: 2026-11-29
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (zaokrąglenie w deklaracji, początek zdania)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_6]
+          quote: "7. Kwoty w części dotyczącej deklaracji zaokrągla się do pełnych złotych w ten sposób, że końcówki kwot wynoszące mniej niż 50 groszy pomija się, a końcówki kwot wynoszące"
+          as_of: 2026-11-29
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (zaokrąglenie w deklaracji, koniec zdania)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_6]
+          quote: "50 i więcej groszy podwyższa się do pełnych złotych, zgodnie z art. 63 § 1"
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (kwoty w ewidencji)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_7]
+          quote: "6. Kwoty, w części dotyczącej ewidencji, podawane są z dokładnością do 2 miejsc po przecinku – o ile występują (np. 12345.56)."
+          as_of: 2026-11-29
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (kwoty w ewidencji)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_7]
+          quote: "6. Kwoty, w części dotyczącej ewidencji, podawane są z dokładnością do 2 miejsc po przecinku – o ile występują (np. 12345.56)."
+          as_of: 2026-11-29
+      verification:
+        checked_at: 2026-11-29
+        agent_check: 2026-11-29
+        open_issue: "P17: czy deklarację za I kwartał 2026 r. (JPK_V7K za marzec 2026 r.) składa się w wariancie 3 pliku, którego dotyczy ta zasada, czy w wariancie 2 (krok 1). Zob. docs/pytania-do-eksperta.md."
+        open_issue_scope: edge_case
+
+- id: zasada.vat_zwrot_terminy
+  name: Zwrot nadwyżki VAT, pola terminu zwrotu w deklaracji i ich warunki
+  kind: rule
+  applies_to: {vat: [czynny_miesiecznie, czynny_kwartalnie]}
+  versions:
+    - valid_from: 2026-02-01
+      value:
+        steps:
+          - text: "Gdy podatek naliczony jest w okresie rozliczeniowym wyższy od należnego, różnicę możesz przenieść na następne okresy rozliczeniowe albo wnioskować o jej zwrot na rachunek bankowy."
+            uses: []
+            basis: "art. 87 ust. 1 ustawy o VAT"
+          - text: "Kwotę do zwrotu wykazujesz w części deklaracyjnej w P_54, a termin zwrotu zaznaczasz, wpisując 1 w jednym z pól: P_540 (zwrot na rachunek rozliczeniowy w terminie 15 dni), P_55 (zwrot na rachunek VAT w terminie 25 dni), P_56 (zwrot na rachunek rozliczeniowy w terminie 25 dni z art. 87 ust. 6), P_560 (zwrot na rachunek rozliczeniowy w terminie 40 dni) albo P_58 (zwrot na rachunek rozliczeniowy w terminie 180 dni)."
+            uses: [zasada.jpk_v7_deklaracja]
+            basis: "załącznik do rozporządzenia Dz.U. 2019 poz. 1988, część I pkt 6.1 (art. 87 ust. 2, 5a, 6, 6a i 6d ustawy o VAT)"
+          - text: "Termin 40 dni (P_560) jest terminem podstawowym i biegnie od dnia złożenia rozliczenia. Stosuje się go do okresów rozliczeniowych od 1 lutego 2026 r. Czy stosuje się go do zwrotu z deklaracji za I kwartał 2026 r., który zaczął się przed tym dniem, jest niewyjaśnione (otwarte pytanie do eksperta, P80)."
+            uses: []
+            basis: "art. 87 ust. 2 ustawy o VAT; art. 12 i art. 23 ustawy z 16 czerwca 2023 r. o zmianie ustawy o podatku od towarów i usług (Dz.U. 2023 poz. 1598, ze zm.)"
+          - text: "Zwrot w terminie 25 dni na rachunek rozliczeniowy (P_56), licząc od dnia złożenia rozliczenia, przysługuje, gdy łącznie spełniasz warunki z art. 87 ust. 6. Należą do nich, że podatek naliczony wykazany w deklaracji wynika z faktur zapłaconych w całości z Twojego rachunku bankowego wskazanego w zgłoszeniu identyfikacyjnym (z wyjątkami z kroku 5), że najpóźniej w dniu złożenia deklaracji składasz w urzędzie skarbowym potwierdzenia zapłaty tych faktur i że przez 12 miesięcy bezpośrednio przed okresem, za który wnioskujesz o zwrot, byłeś zarejestrowany jako podatnik VAT czynny i za każdy okres składałeś deklaracje."
+            uses: []
+            basis: "art. 87 ust. 6 pkt 1 lit. a, pkt 3 i 4 ustawy o VAT"
+          - text: "Podatek naliczony wykazany w deklaracji (bez nadwyżki z poprzednich okresów) może przy zwrocie w terminie 25 dni wynikać także z innych faktur, jeżeli łączna kwota należności z nich nie przekracza 15 000 zł, z zapłaconych dokumentów celnych, deklaracji importowych i decyzji z art. 33 ust. 2–3 i art. 34 oraz z importu rozliczanego zgodnie z art. 33a, wewnątrzwspólnotowego nabycia towarów i transakcji, w których podatnikiem jest nabywca, jeżeli w deklaracji wykazałeś podatek należny od tych transakcji. Nadwyżka z poprzednich okresów wykazana w deklaracji nie może przekraczać 3000 zł."
+            uses: []
+            basis: "art. 87 ust. 6 pkt 1 lit. b–d i pkt 2 ustawy o VAT"
+          - text: "Jeżeli stwierdzono, że wbrew obowiązkowi z art. 19a Prawa przedsiębiorców nie zapewniałeś możliwości zapłaty instrumentem płatniczym w każdym miejscu wykonywania działalności, zwrot w terminie 25 dni z art. 87 ust. 6 nie przysługuje Ci za okres, w którym stwierdzono naruszenie, i za 6 kolejnych okresów po nim, a także za okres, za który wykazałeś zwrot różnicy podatku. Który okres obejmuje ta ostatnia część przepisu, jest niewyjaśnione (otwarte pytanie do eksperta, P80)."
+            uses: []
+            basis: "art. 87 ust. 6c ustawy o VAT"
+          - text: "Zwrot na rachunek VAT (P_55) urząd skarbowy dokonuje na Twój wniosek zawarty w deklaracji, w terminie 25 dni, licząc od dnia złożenia rozliczenia."
+            uses: []
+            basis: "art. 87 ust. 6a ustawy o VAT; załącznik do rozporządzenia Dz.U. 2019 poz. 1988, część I pkt 6.2"
+          - text: "Przy zwrocie na rachunek VAT nie musisz spełniać warunków z art. 87 ust. 6."
+            uses: []
+            basis: "art. 87 ust. 6 i 6a ustawy o VAT"
+          - text: "Zwrot w terminie 15 dni (P_540) biegnie od dnia, w którym upłynął termin złożenia deklaracji (także przy korekcie złożonej przed tym terminem), a przy korekcie złożonej po terminie – od dnia jej złożenia. Dotyczy podatników, u których sprzedaż ewidencjonowana przy użyciu kas rejestrujących połączonych z Centralnym Repozytorium Kas stanowi co najmniej 80% całej sprzedaży, a co najmniej 80% tej sprzedaży jest opłacana instrumentami płatniczymi."
+            uses: []
+            basis: "art. 87 ust. 6d i 6e pkt 1 ustawy o VAT"
+          - text: "Do zwrotu w terminie 15 dni musisz też spełnić pozostałe warunki z art. 87 ust. 6e: sprzedaż z kas rejestrujących nie niższą niż 40 tys. zł w każdym okresie z 6 miesięcy przed okresem zwrotu, zwrot nie większy niż dwukrotność podatku ze sprzedaży z kas w okresie, nadwyżkę z poprzednich okresów nie większą niż 3000 zł, złożenie deklaracji przed upływem terminu jej złożenia (gdy 15 dni liczy się od upływu tego terminu), rejestrację jako podatnik VAT czynny i składanie deklaracji przez 12 miesięcy, rachunek z wykazu z art. 96b ust. 1 przez 3 miesiące i ewidencjonowanie sprzedaży wyłącznie na kasach połączonych z Centralnym Repozytorium Kas przez 6 miesięcy. Udział sprzedaży z kas i płatności instrumentami płatniczymi (krok 9) ocenia się za 3 okresy rozliczeniowe przed okresem zwrotu, a przy rozliczeniu kwartalnym za jeden okres."
+            uses: []
+            basis: "art. 87 ust. 6e ustawy o VAT"
+          - text: "Zwrot w terminie 180 dni (P_58), licząc od dnia złożenia rozliczenia, przysługuje, gdy w okresie rozliczeniowym nie wykonałeś czynności opodatkowanych na terytorium kraju ani czynności z art. 86 ust. 8 pkt 1. Na pisemny wniosek złożony wraz z zabezpieczeniem majątkowym urząd skarbowy zwraca kwotę w terminie 60 dni."
+            uses: []
+            basis: "art. 87 ust. 5a ustawy o VAT"
+          - text: "Zamiast zwrotu w terminie 180 dni możesz przenieść kwotę podatku naliczonego do rozliczenia na następny okres, jeżeli w okresie rozliczeniowym nie wykonywałeś czynności opodatkowanych na terytorium kraju ani czynności poza tym terytorium."
+            uses: []
+            basis: "art. 86 ust. 19 i art. 87 ust. 5a ustawy o VAT"
+      note: >-
+        Zasada opisuje okresy rozliczeniowe od lutego 2026 r. Art. 87 w brzmieniu z ustawy z 16 czerwca 2023 r. (Dz.U.
+        2023 poz. 1598, ze zm.), w tym termin podstawowy 40 dni zamiast 60 dni, stosuje się do okresów rozliczeniowych
+        od wejścia tej ustawy w życie (art. 12), czyli od 1 lutego 2026 r. (art. 23); oba przepisy podaje pkt 2
+        obwieszczenia Dz.U. 2026 poz. 1263, a datę podaje też strona podatki.gov.pl. Tekst jednolity Dz.U. 2025 poz.
+        775 podawał w art. 87 ust. 2 termin 60 dni, z odnośnikiem do przyszłego brzmienia z 40 dniami. Deklaracja w
+        wariancie 3 nie ma pola P_57. Załącznik do rozporządzenia Dz.U. 2019 poz. 1988 ma pkt 6.1 w brzmieniu z
+        rozporządzenia Dz.U. 2021 poz. 2382; tiret czwarte (zwrot z art. 87 ust. 5b) uchyla rozporządzenie Dz.U. 2024
+        poz. 13 (w brzmieniu z Dz.U. 2025 poz. 1800), które wchodzi w życie 1 lutego 2026 r. na podstawie
+        rozporządzenia Dz.U. 2024 poz. 947. Opis pól P_54–P_58 podają broszura MF ze stycznia 2026 r. i plik XSD wzoru
+        JPK_V7M(3). Strona podatki.gov.pl opisuje limit 15 000 zł z kroku 5 jako limit podatku naliczonego, a ustawa
+        jako limit łącznej kwoty należności; krok 5 podaje brzmienie ustawy.
+      not_covered: >-
+        Przedłużenia terminu zwrotu przez naczelnika urzędu skarbowego, zwrotu w pierwotnym terminie po złożeniu
+        zabezpieczenia (art. 87 ust. 2–2c, 6h), zwrotu dla podatników, którzy wykonują czynności poza terytorium kraju
+        i nie mają sprzedaży opodatkowanej (art. 87 ust. 5), zaliczenia zwrotu na poczet przyszłych zobowiązań
+        (P_59–P_61), oprocentowania niezwróconej różnicy (art. 87 ust. 7), zwrotu na rachunek banku kredytującego ani
+        okresów rozliczeniowych przed lutym 2026 r.
+      sources:
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (przeniesienie albo zwrot różnicy)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_1]
+          quote: "W przypadku gdy kwota podatku naliczonego, o której mowa w art. 86 ust. 2, jest w okresie rozliczeniowym wyższa od kwoty podatku należnego, podatnik ma prawo do obniżenia o tę różnicę kwoty podatku należnego za następne okresy lub do zwrotu różnicy na rachunek bankowy."
+          article: "art. 87 ust. 1"
+        - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (przeniesienie nadwyżki)"
+          url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
+          confirms: [step_1]
+          quote: "Możesz jednak nie wybierać zwrotu podatku. Taką nadwyżkę podatku naliczonego nad należnym możesz potrącać od podatku należnego w kolejnym lub kolejnych okresach rozliczeniowych, tj. przenieść do rozliczenia na następny okres rozliczeniowy."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (zwrot na rachunek)"
+          url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
+          confirms: [step_1]
+          quote: "Zwrot podatku, to kwota którą urząd: zwróci na Twój rachunek bankowy"
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (pole P_54)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_54 Wysokość nadwyżki podatku naliczonego nad należnym do zwrotu na rachunek wskazany przez podatnika (pole opcjonalne)."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (pole P_540)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "Podaje się „1” w przypadku, wyboru zwrotu na rachunek rozliczeniowy podatnika w terminie 15 dni (art. 87 ust. 6d ustawy)."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (pole P_55)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "Podaje się „1” w przypadku wyboru zwrotu na rachunek VAT podatnika w terminie 25 dni od dnia złożenia rozliczenia."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (pole P_56)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_56 Zwrot na rachunek rozliczeniowy podatnika w terminie 25 dni (art. 87 ust. 6 ustawy) (pole opcjonalne)."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (pole P_560)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "Podaje się „1” w przypadku wyboru zwrot na rachunek rozliczeniowy podatnika w terminie 40 dni od dnia złożenia rozliczenia."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (pole P_58)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "Podaje się „1” w przypadku wyboru zwrotu w terminie 180 dni od dnia złożenia rozliczenia."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (pole P_58, nagłówek)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_58 Zwrot na rachunek rozliczeniowy podatnika w terminie 180 dni (pole opcjonalne)."
+          as_of: 2026-11-29
+        - title: "CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14090 JPK_V7M(3) (pole P_54)"
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+          confirms: [step_2]
+          quote: "Wysokość nadwyżki podatku naliczonego nad należnym do zwrotu na rachunek wskazany przez podatnika"
+          as_of: 2026-11-29
+        - title: "CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14090 JPK_V7M(3) (pole P_540)"
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+          confirms: [step_2]
+          quote: "Zwrot na rachunek rozliczeniowy podatnika w terminie 15 dni: 1 - tak"
+          as_of: 2026-11-29
+        - title: "CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14090 JPK_V7M(3) (pole P_55)"
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+          confirms: [step_2]
+          quote: "Zwrot na rachunek VAT podatnika w terminie 25 dni: 1 - tak"
+          as_of: 2026-11-29
+        - title: "CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14090 JPK_V7M(3) (pole P_56)"
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+          confirms: [step_2]
+          quote: "Zwrot na rachunek rozliczeniowy podatnika w terminie 25 dni (art. 87 ust. 6 ustawy): 1 - tak"
+          as_of: 2026-11-29
+        - title: "CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14090 JPK_V7M(3) (pole P_560)"
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+          confirms: [step_2]
+          quote: "Zwrot na rachunek rozliczeniowy podatnika w terminie 40 dni: 1 - tak"
+          as_of: 2026-11-29
+        - title: "CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14090 JPK_V7M(3) (pole P_58)"
+          url: https://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
+          confirms: [step_2]
+          quote: "Zwrot na rachunek rozliczeniowy podatnika w terminie 180 dni: 1 - tak"
+          as_of: 2026-11-29
+        - title: "Dz.U. 2021 poz. 2382, rozporządzenie MF zmieniające rozporządzenie w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (sposoby zwrotu)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2021/2382/text.pdf
+          quote: "Podatnik wykazuje wysokość nadwyżki podatku naliczonego nad należnym do zwrotu na wskazany przez siebie rachunek wraz z oznaczeniem sposobu dokonania tego zwrotu poprzez wybranie konkretnego pola wyboru"
+          article: "§ 1 pkt 4 lit. b (załącznik, część I pkt 6.1)"
+        - title: "Dz.U. 2024 poz. 13, rozporządzenie MF zmieniające rozporządzenie w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (uchylenie zwrotu z art. 87 ust. 5b)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/13/text.pdf
+          quote: "w części I w pkt 6.1 uchyla się tiret czwarte"
+          article: "§ 1 pkt 6 lit. a"
+        - title: "Dz.U. 2024 poz. 947, rozporządzenie MF zmieniające rozporządzenie zmieniające (wejście w życie 1 lutego 2026 r.)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/947/text.pdf
+          quote: "w § 6 wyrazy „z dniem 1 lipca 2024 r.” zastępuje się wyrazami „z dniem 1 lutego 2026 r.”"
+          article: "§ 1 pkt 3"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 40 dni)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_3]
+          quote: "Zwrot różnicy podatku, z zastrzeżeniem ust. 6, 6a i 6d, następuje w terminie 40 dni od dnia złożenia rozliczenia przez podatnika"
+          article: "art. 87 ust. 2"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (obwieszczenie, art. 12 ustawy Dz.U. 2023 poz. 1598)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_3]
+          quote: "Art. 12. Przepis art. 87 ustawy zmienianej w art. 1, w brzmieniu nadanym niniejszą ustawą, stosuje się do okresów rozliczeniowych przypadających począwszy od dnia wejścia w życie niniejszej ustawy."
+          article: "pkt 2 obwieszczenia (art. 12 ustawy z 16 czerwca 2023 r.)"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (obwieszczenie, art. 23 ustawy Dz.U. 2023 poz. 1598)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_3]
+          quote: "Art. 23. Ustawa wchodzi w życie z dniem 1 lutego 2026 r., z wyjątkiem:"
+          article: "pkt 2 obwieszczenia (art. 23 ustawy z 16 czerwca 2023 r.)"
+        - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (termin 40 dni)"
+          url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
+          confirms: [step_3]
+          quote: "Podstawowym terminem zwrotu nadwyżki podatku naliczonego nad należnym jest 40 dni od dnia złożenia rozliczenia JPK_VAT z deklaracją. Ma on zastosowanie do okresów rozliczeniowych przypadających od dnia 1 lutego 2026 r."
+          as_of: 2026-11-29
+        - title: "Dz.U. 2025 poz. 775, tekst jednolity ustawy o podatku od towarów i usług (termin 60 dni przed zmianą)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/775/text.pdf
+          quote: "następuje w terminie 60 dni od dnia złożenia rozliczenia"
+          article: "art. 87 ust. 2"
+          as_of: 2025-05-21
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 25 dni)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_4, step_5]
+          quote: "Urząd skarbowy jest obowiązany dokonać zwrotu różnicy podatku, o której mowa w ust. 2, w terminie 25 dni, licząc od dnia złożenia rozliczenia, w przypadku gdy łącznie spełnione są następujące warunki"
+          article: "art. 87 ust. 6"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 25 dni, faktury zapłacone z rachunku)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_4]
+          quote: "faktur dokumentujących kwoty należności, które zostały w całości zapłacone za pośrednictwem rachunku bankowego podatnika w banku mającym siedzibę na terytorium kraju albo rachunku podatnika w spółdzielczej kasie oszczędnościowo-kredytowej, której jest członkiem, wskazanego w zgłoszeniu identyfikacyjnym"
+          article: "art. 87 ust. 6 pkt 1 lit. a"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 25 dni, potwierdzenie zapłaty)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_4]
+          quote: "podatnik złoży w urzędzie skarbowym, niepóźniej niż w dniu złożenia deklaracji, potwierdzenie zapłaty należności, o których mowa w pkt 1 lit. a"
+          article: "art. 87 ust. 6 pkt 3"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 25 dni, 12 miesięcy)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_4]
+          quote: "podatnik przez kolejne 12 miesięcy poprzedzających bezpośrednio okres, w rozliczeniu za który występuje z wnioskiem o zwrot w terminie 25 dni: a) był zarejestrowany jako podatnik VAT czynny, b) składał za każdy okres rozliczeniowy deklaracje, o których mowa w art. 99 ust. 1–3"
+          article: "art. 87 ust. 6 pkt 4"
+        - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (termin 25 dni)"
+          url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
+          quote: "jesteś zarejestrowanym czynnym podatnikiem VAT co najmniej przez ostatnie 12 miesięcy i składasz JPK_VAT z deklaracją przez ten okres, podatek naliczony, który odliczyłeś wynika z faktur, które zapłaciłeś za pośrednictwem rachunku bankowego zgłoszonego do urzędu skarbowego, w urzędzie skarbowym złożysz potwierdzenia zapłaty tych faktur najpóźniej w dniu złożenia JPK_VAT z deklaracją"
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (termin 25 dni od złożenia rozliczenia)"
+          url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
+          quote: "Zwrot nastąpi w terminie 25 dni, licząc od dnia złożenia rozliczenia JPK_VAT z deklaracją."
+          as_of: 2026-11-29
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 25 dni, inne faktury do 15 000 zł)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "faktur, innych niż wymienione w lit. a, dokumentujących należności, jeżeli łączna kwota tych należności nie przekracza 15 000 zł"
+          article: "art. 87 ust. 6 pkt 1 lit. b"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 25 dni, dokumenty celne)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "dokumentów celnych, deklaracji importowej oraz decyzji, o których mowa w art. 33 ust. 2–3 oraz art. 34, i zostały przez podatnika zapłacone"
+          article: "art. 87 ust. 6 pkt 1 lit. c"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 25 dni, import i odwrotne obciążenie)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "importu towarów rozliczanego zgodnie z art. 33a, wewnątrzwspólnotowego nabycia towarów, świadczenia usług, dla którego podatnikiem jest ich usługobiorca, lub dostawy towarów, dla której podatnikiem jest ich nabywca, jeżeli w deklaracji podatkowej została wykazana kwota podatku należnego od tych transakcji"
+          article: "art. 87 ust. 6 pkt 1 lit. d"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 25 dni, nadwyżka do 3000 zł)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "kwota podatku naliczonego lub różnicy podatku, o której mowa w ust. 1, nierozliczona w poprzednich okresach rozliczeniowych i wykazana w deklaracji nie przekracza 3000 zł"
+          article: "art. 87 ust. 6 pkt 2"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (wyłączenie terminu 25 dni)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_6]
+          quote: "nie zapewniał możliwości dokonywania zapłaty przy użyciu instrumentu płatniczego"
+          article: "art. 87 ust. 6c"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (wyłączenie terminu 25 dni, okresy)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_6]
+          quote: "nie przysługuje zwrot różnicy podatku, o której mowa w ust. 2, w terminie, o którym mowa w ust. 6, za okres rozliczeniowy: 1) w którym naruszenie tego obowiązku zostało stwierdzone oraz za 6 kolejnych okresów rozliczeniowych następujących po tym okresie rozliczeniowym; 2) za który podatnik wykazał zwrot różnicy podatku."
+          article: "art. 87 ust. 6c pkt 1 i 2"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (rachunek VAT)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_7]
+          quote: "Na wniosek podatnika, zawarty w złożonej deklaracji podatkowej, urząd skarbowy jest obowiązany dokonać zwrotu różnicy podatku, o której mowa w ust. 2, na rachunek VAT podatnika w terminie 25 dni, licząc od dnia złożenia rozliczenia."
+          article: "art. 87 ust. 6a"
+        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 13.03.2026 (wniosek w deklaracji)"
+          url: https://www.biznes.gov.pl/pl/portal/00249
+          kind: control
+          confirms: [step_7]
+          quote: "Wniosek o zwrot VAT składa się poprzez wypełnienie odpowiednich pól w części deklaracyjnej pliku JPK_V7M lub JPK_V7K."
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 13.03.2026 (rachunek VAT, 25 dni)"
+          url: https://www.biznes.gov.pl/pl/portal/00249
+          kind: control
+          confirms: [step_7]
+          quote: "25 dni - termin skrócony, który ma zastosowanie, gdy podatnik spełnia warunki opisane w art. 87 ust. 6 ustawy o VAT (między innymi jest zarejestrowanym czynnym podatnikiem VAT przez ostatnie 12 miesięcy i złoży potwierdzenia zapłaty faktur przelewami), albo zgodnie z art. 87 ust. 6a ustawy o VAT wniósł o zwrot nadwyżki VAT na rachunek VAT"
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 13.03.2026 (25 dni od złożenia)"
+          url: https://www.biznes.gov.pl/pl/portal/00249
+          kind: control
+          confirms: [step_7]
+          quote: "Terminy liczy się od dnia złożenia rozliczenia VAT (pliku JPK), w którym wykazano kwotę nadwyżki podatku VAT naliczonego nad należnym do zwrotu."
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 13.03.2026 (rachunek VAT bez warunków z art. 87 ust. 6)"
+          url: https://www.biznes.gov.pl/pl/portal/00249
+          kind: control
+          confirms: [step_8]
+          quote: "Jeśli wystąpisz o zwrot na rachunek VAT, a nie na zwykły rachunek bankowy, nie musisz spełniać dodatkowych warunków określonych w art. 87 ust. 6 ustawy o VAT."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (rachunek VAT)"
+          url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
+          confirms: [step_8]
+          quote: "Zwrot nadwyżki podatku naliczonego nad należnym na rachunek VAT otrzymasz w terminie 25 dni od dnia złożenia rozliczenia JPK_VAT z deklaracją. Aby otrzymać ten szybki zwrot na rachunek VAT nie musisz spełniać dodatkowych warunków."
+          as_of: 2026-11-29
+        - title: "Dz.U. 2019 poz. 1988, rozporządzenie MFiIR w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (wniosek o zwrot na rachunek VAT)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2019/1988/text.pdf
+          quote: "Wybór przez podatnika zwrotu na rachunek VAT jest równoznaczny ze złożeniem wniosku, jeżeli przepisy ustawy wymagają złożenia takiego wniosku."
+          article: "załącznik, część I pkt 6.2"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_9]
+          quote: "Urząd skarbowy jest obowiązany dokonać zwrotu różnicy podatku, o której mowa w ust. 2, w terminie 15 dni, licząc od dnia: 1) w którym upłynął termin do złożenia deklaracji, o której mowa w art. 99 ust. 1–3, w przypadku złożenia: a) deklaracji, w której podatnik wykazał zwrot różnicy podatku, b) korekty deklaracji, w której podatnik wykazał zwrot różnicy podatku, jeżeli jej złożenie nastąpiło przed upływem terminu do złożenia deklaracji; 2) złożenia korekty deklaracji, w której podatnik wykazał zwrot różnicy podatku, jeżeli jej złożenie nastąpiło po upływie terminu do złożenia deklaracji."
+          article: "art. 87 ust. 6d"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, udział sprzedaży z kas)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_9, step_10]
+          quote: "w całkowitej wartości sprzedaży wraz z podatkiem dokonanej przez podatnika w danym okresie rozliczeniowym, był nieniższy niż 80 %"
+          article: "art. 87 ust. 6e pkt 1 lit. a"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, płatności instrumentami płatniczymi)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_9, step_10]
+          quote: "w stosunku do łącznej wartości sprzedaży wraz z podatkiem zaewidencjonowanej przy zastosowaniu tych kas w danym okresie rozliczeniowym, był nieniższy niż 80 %"
+          article: "art. 87 ust. 6e pkt 1 lit. b"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, liczba okresów)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_10]
+          quote: "za trzy kolejne okresy rozliczeniowe, a w przypadku podatnika, o którym mowa w art. 99 ust. 2 i 3, za jeden okres rozliczeniowy, poprzedzające bezpośrednio okres, w rozliczeniu za który podatnik występuje z wnioskiem o zwrot"
+          article: "art. 87 ust. 6e pkt 1"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, 40 tys. zł)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_10]
+          quote: "za każdy okres rozliczeniowy była nieniższa niż 40 tys. zł"
+          article: "art. 87 ust. 6e pkt 2"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, dwukrotność podatku)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_10]
+          quote: "nie przekracza dwukrotnej wysokości podatku wynikającego u tego podatnika ze sprzedaży zaewidencjonowanej w okresie rozliczeniowym"
+          article: "art. 87 ust. 6e pkt 3 lit. a"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, nadwyżka do 3000 zł)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_10]
+          quote: "b) kwota podatku naliczonego lub różnicy podatku, o której mowa w ust. 1, nierozliczona w poprzednich okresach rozliczeniowych i wykazana w deklaracji nie przekracza 3000 zł"
+          article: "art. 87 ust. 6e pkt 3 lit. b"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, złożenie w terminie)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_10]
+          quote: "w przypadku, o którym mowa w ust. 6d pkt 1 lit. a, podatnik złożył deklarację przed upływem terminu do jej złożenia"
+          article: "art. 87 ust. 6e pkt 3 lit. c"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, 12 miesięcy)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_10]
+          quote: "12 miesięcy poprzedzających bezpośrednio okres, w rozliczeniu za który występuje z wnioskiem o zwrot: – był zarejestrowany jako podatnik VAT czynny, – składał za każdy okres rozliczeniowy deklaracje, o których mowa w art. 99 ust. 1–3"
+          article: "art. 87 ust. 6e pkt 4 lit. a"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, rachunek z wykazu)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_10]
+          quote: "posiadał rachunek rozliczeniowy lub imienny rachunek w spółdzielczej kasie oszczędnościowo-kredytowej, zawarty w wykazie, o którym mowa w art. 96b ust. 1"
+          article: "art. 87 ust. 6e pkt 4 lit. b"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 15 dni, kasy połączone z repozytorium)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_9, step_10]
+          quote: "dził ewidencję sprzedaży przy zastosowaniu wyłącznie kas rejestrujących, które umożliwiają połączenie i przesyłanie danych między kasą rejestrującą a Centralnym Repozytorium Kas"
+          article: "art. 87 ust. 6e pkt 4 lit. c"
+        - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (termin 15 dni)"
+          url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
+          quote: "Zwrot ten dotyczy wyłącznie podatników VAT u których: sprzedaż co najmniej w 80% jest rejestrowana na kasie online, w tym wirtualnej, nie mniej niż 80% tych transakcji jest realizowana w formie bezgotówkowej. W tym przypadku zwrot nadwyżki podatku naliczonego nad należnym następuje w ciągu 15 dni: od dnia w którym upłynął termin do złożenia rozliczenia JPK_VAT z deklaracją albo od dnia złożenia korekty JPK_VAT z deklaracją (gdy korekta jest złożona po terminie do złożenia deklaracji)"
+          as_of: 2026-11-29
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 180 dni)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_11, step_12]
+          quote: "W przypadku gdy podatnik nie wykonał w okresie rozliczeniowym czynności opodatkowanych na terytorium kraju oraz czynności wymienionych w art. 86 ust. 8 pkt 1, podatnikowi przysługuje zwrot kwoty podatku naliczonego, podlegającego odliczeniu od podatku należnego w związku z prowadzoną działalnością gospodarczą na terytorium kraju lub poza tym terytorium, w terminie 180 dni od dnia złożenia rozliczenia, z zastrzeżeniem art. 86 ust. 19. Na sporządzony na piśmie wniosek podatnika urząd skarbowy dokonuje zwrotu, o którym mowa w zdaniu pierwszym, w terminie 60 dni, jeżeli podatnik złoży w urzędzie skarbowym zabezpieczenie majątkowe."
+          article: "art. 87 ust. 5a"
+        - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (termin 180 dni)"
+          url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
+          quote: "Zwrot podatku VAT otrzymasz w terminie do 180 dni, jeżeli w danym okresie rozliczeniowym wykazujesz wyłącznie zakupy, bez żadnej sprzedaży opodatkowanej w Polsce oraz nie wykonywałeś czynności wymienionych w art. 86 ust. 8 pkt 1 ustawy o VAT . Jeżeli jednak złożysz w urzędzie skarbowym pisemny wniosek wraz z odpowiednim zabezpieczeniem majątkowym, to otrzymasz zwrot w terminie 60 dni."
+          as_of: 2026-11-29
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (przeniesienie przy braku czynności)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_12]
+          quote: "Jeżeli w okresie rozliczeniowym podatnik nie wykonywał czynności opodatkowanych na terytorium kraju oraz nie wykonywał czynności poza terytorium kraju kwotę podatku naliczonego może przenieść do rozliczenia na następny okres rozliczeniowy."
+          article: "art. 86 ust. 19"
+      verification:
+        checked_at: 2026-11-29
+        open_issue: "P80: czy do zwrotu z deklaracji za I kwartał 2026 r. stosuje się termin 40 dni (art. 87 w nowym brzmieniu stosuje się do okresów „przypadających począwszy od” 1 lutego 2026 r., a kwartał zaczął się 1 stycznia) i za który okres nie przysługuje zwrot w terminie 25 dni według art. 87 ust. 6c pkt 2 (kroki 3 i 6). Zob. docs/pytania-do-eksperta.md."
+        open_issue_scope: edge_case
+
+- id: zasada.vat_okres_kwartalny
+  name: Okres rozliczeniowy VAT, miesiąc albo kwartał (mały podatnik, zawiadomienie, wyłączenia)
+  kind: rule
+  applies_to: {vat: [czynny_miesiecznie, czynny_kwartalnie]}
+  versions:
+    - valid_from: 2024-01-01
+      value:
+        steps:
+          - text: "Deklaracje VAT składasz co do zasady za okresy miesięczne, do 25. dnia miesiąca następującego po każdym kolejnym miesiącu."
+            uses: [termin.jpk_v7m]
+            basis: "art. 99 ust. 1 ustawy o VAT"
+          - text: "Małym podatnikiem jesteś, gdy wartość Twojej sprzedaży wraz z podatkiem nie przekroczyła w poprzednim roku podatkowym równowartości 2 000 000 euro (a przy działalności maklerskiej, zarządzaniu funduszami, działalności agenta, zleceniobiorcy lub innej osoby świadczącej podobne usługi, z wyjątkiem komisu, gdy prowizja lub inne wynagrodzenie wraz z podatkiem nie przekroczyły równowartości 45 000 euro). Kwotę w euro przeliczasz po średnim kursie euro ogłaszanym przez NBP na pierwszy dzień roboczy października poprzedniego roku podatkowego, w zaokrągleniu do 1000 zł."
+            uses: []
+            basis: "art. 2 pkt 25 ustawy o VAT"
+          - text: "Jeżeli jako mały podatnik wybrałeś metodę kasową, składasz deklaracje za okresy kwartalne, do 25. dnia miesiąca następującego po każdym kolejnym kwartale."
+            uses: [termin.jpk_v7k_kwartal]
+            basis: "art. 99 ust. 2 ustawy o VAT"
+          - text: "Jeżeli jesteś małym podatnikiem, który nie wybrał metody kasowej, możesz składać deklaracje za okresy kwartalne po uprzednim pisemnym zawiadomieniu naczelnika urzędu skarbowego, najpóźniej do 25. dnia drugiego miesiąca kwartału, za który po raz pierwszy złożysz deklarację kwartalną."
+            uses: []
+            basis: "art. 99 ust. 3 pkt 1 ustawy o VAT"
+          - text: "Kroków 3 i 4 nie stosujesz, gdy: jesteś zarejestrowany jako podatnik VAT czynny – przez 12 miesięcy, począwszy od miesiąca rejestracji; w danym kwartale lub w 4 poprzedzających go kwartałach dokonałeś dostawy towarów z załącznika nr 15 do ustawy, chyba że ich łączna wartość bez podatku nie przekroczyła 50 000 zł w żadnym miesiącu tych okresów (za taką dostawę nie uznaje się dostawy paliw z poz. 92 tego załącznika na stacjach paliw lub gazu płynnego do standardowych zbiorników pojazdów ani dostawy gazu przewodowego własną siecią); w danym kwartale dokonałeś importu towarów rozliczanego zgodnie z art. 33a ust. 1; w danym kwartale stwierdzono, że wbrew obowiązkowi z art. 19a Prawa przedsiębiorców nie zapewniałeś możliwości zapłaty instrumentem płatniczym w każdym miejscu wykonywania działalności."
+            uses: []
+            basis: "art. 99 ust. 3a i 3b ustawy o VAT"
+          - text: "Gdy rozliczasz się kwartalnie i w trakcie kwartału przekroczysz limit małego podatnika, zrezygnujesz z metody kasowej albo zajdzie jeden z przypadków z kroku 5 (dostawy z załącznika nr 15 ponad 50 000 zł, import z art. 33a ust. 1, stwierdzenie naruszenia art. 19a Prawa przedsiębiorców), składasz deklaracje miesięczne: od rozliczenia za pierwszy miesiąc tego kwartału, jeżeli zdarzenie nastąpiło w pierwszym lub drugim miesiącu kwartału (gdy w drugim, deklarację za pierwszy miesiąc składasz do 25. dnia miesiąca następującego po drugim miesiącu kwartału), albo od rozliczenia za pierwszy miesiąc następnego kwartału, jeżeli nastąpiło w trzecim miesiącu kwartału."
+            uses: []
+            basis: "art. 99 ust. 3c–3e, 5 i 6 pkt 1 ustawy o VAT"
+          - text: "Jeżeli wybrałeś deklaracje kwartalne na podstawie zawiadomienia (krok 4), możesz wrócić do deklaracji miesięcznych nie wcześniej niż po upływie 4 kwartałów, za które składałeś deklaracje kwartalne, po uprzednim pisemnym zawiadomieniu naczelnika urzędu skarbowego w terminie do dnia złożenia deklaracji za pierwszy miesiąc, nie później niż z upływem terminu jej złożenia. Po imporcie z art. 33a ust. 1 deklaracje kwartalne możesz składać nie wcześniej niż po upływie 12 miesięcy od ostatniego miesiąca kwartału, w którym go dokonałeś, a po stwierdzeniu naruszenia art. 19a Prawa przedsiębiorców – po upływie 6 miesięcy od ostatniego miesiąca kwartału, w którym je stwierdzono."
+            uses: []
+            basis: "art. 99 ust. 4, 4a i 4b ustawy o VAT"
+      note: >-
+        Data początku obowiązywania (2024-01-01) to data odcięcia danych. Teksty jednolite Dz.U. 2024 poz. 361, Dz.U.
+        2025 poz. 775 i Dz.U. 2026 poz. 1263 mają tę samą treść art. 2 pkt 25 i art. 99 ust. 1–6 (poza pisownią, na
+        przykład „nie wcześniej” i „niewcześniej”, oraz odnośnikami do Dziennika Ustaw). Kwoty limitu małego podatnika
+        w złotych na dany rok zasada nie podaje. Strona biznes.gov.pl „Jak prawidłowo rozliczyć VAT” (aktualizacja
+        02.11.2026) potwierdza kroki 1, 3 i 5; krok 2 podaje bez wyjątku komisu i bez pełnej listy podatników z limitem 45 000 euro; krok 4 opisuje bez warunku, że chodzi o małego podatnika, który nie wybrał metody kasowej, krok 6 opisuje tylko dla stwierdzenia naruszenia art. 19a Prawa przedsiębiorców, a kroku 7 nie opisuje.
+      not_covered: >-
+        Kwoty limitu małego podatnika w złotych na dany rok, warunków wyboru metody kasowej i rezygnacji z niej (art.
+        21), deklaracji kwartalnych podatników opodatkowanych ryczałtem od dochodów spółek (art. 99 ust. 3 pkt 2 i
+        ust. 6 pkt 2), zwolnienia z obowiązku składania deklaracji (art. 99 ust. 7–7b) ani przesyłania ewidencji za
+        każdy miesiąc przy rozliczeniu kwartalnym (termin.jpk_v7k_ewidencja).
+      see_also: [termin.jpk_v7k_ewidencja]
+      sources:
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (deklaracje miesięczne)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_1]
+          quote: "są obowiązani składać w urzędzie skarbowym deklaracje podatkowe za okresy miesięczne w terminie do 25. dnia miesiąca następującego po każdym kolejnym miesiącu"
+          article: "art. 99 ust. 1"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (mały podatnik, 2 000 000 euro)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_2]
+          quote: "u którego wartość sprzedaży (wraz z kwotą podatku) nie przekroczyła w poprzednim roku podatkowym wyrażonej w złotych kwoty odpowiadającej równowartości 2 000 000 euro"
+          article: "art. 2 pkt 25 lit. a"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (mały podatnik, 45 000 euro)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_2]
+          quote: "prowadzącego przedsiębiorstwo maklerskie, zarządzającego funduszami inwestycyjnymi, zarządzającego alternatywnymi funduszami inwestycyjnymi, będącego agentem, zleceniobiorcą lub inną osobą świadczącą usługi o podobnym charakterze, z wyjątkiem komisu – jeżeli kwota prowizji lub innych postaci wynagrodzenia za wykonane usługi (wraz z kwotą podatku) nie przekroczyła w poprzednim roku podatkowym wyrażonej w złotych kwoty odpowiadającej równowartości 45 000 euro"
+          article: "art. 2 pkt 25 lit. b"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (mały podatnik, przeliczenie)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_2]
+          quote: "przy czym przeliczenia kwot wyrażonych w euro dokonuje się według średniego kursu euro ogłaszanego przez Narodowy Bank Polski na pierwszy dzień roboczy października poprzedniego roku podatkowego, w zaokrągleniu do 1000 zł"
+          article: "art. 2 pkt 25"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (metoda kasowa)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_3]
+          quote: "Mali podatnicy, którzy wybrali metodę kasową, składają w urzędzie skarbowym deklaracje podatkowe za okresy kwartalne w terminie do 25. dnia miesiąca następującego po każdym kolejnym kwartale."
+          article: "art. 99 ust. 2"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (zawiadomienie)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_4]
+          quote: "Deklaracje podatkowe, o których mowa w ust. 2, mogą, po uprzednim zawiadomieniu na piśmie naczelnika urzędu skarbowego, najpóźniej do 25. dnia drugiego miesiąca kwartału, za który będzie po raz pierwszy złożona kwartalna deklaracja podatkowa, składać również: 1) mali podatnicy, którzy nie wybrali metody kasowej"
+          article: "art. 99 ust. 3 pkt 1"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (wyłączenia, 12 miesięcy)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "Przepisów ust. 2 i 3 nie stosuje się do podatników: 1) zarejestrowanych przez naczelnika urzędu skarbowego jako podatnicy VAT czynni – przez okres 12 miesięcy począwszy od miesiąca, w którym dokonana została rejestracja"
+          article: "art. 99 ust. 3a pkt 1"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (wyłączenia, załącznik nr 15)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "którzy w danym kwartale lub w poprzedzających go 4 kwartałach dokonali dostawy towarów, o których mowa w załączniku nr 15 do ustawy, chyba że łączna wartość tych dostaw bez kwoty podatku nie przekroczyła, w żadnym miesiącu z tych okresów, kwoty 50 000 zł"
+          article: "art. 99 ust. 3a pkt 2"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (wyłączenia, import)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "którzy w danym kwartale dokonali importu towarów na zasadach określonych w art. 33a ust. 1"
+          article: "art. 99 ust. 3a pkt 3"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (wyłączenia, instrument płatniczy)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "w przypadku których w danym kwartale stwierdzono, że wbrew obowiązkowi, o którym mowa w art. 19a ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców, nie zapewniali możliwości dokonywania zapłaty przy użyciu instrumentu płatniczego"
+          article: "art. 99 ust. 3a pkt 4"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (paliwa i gaz)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_5]
+          quote: "Za dostawę towarów, o których mowa w załączniku nr 15 do ustawy, nie uznaje się dostawy towarów, o których mowa w poz. 92 tego załącznika, jeżeli: 1) dostawa ta jest dokonywana na stacjach paliw lub stacjach gazu płynnego do standardowych zbiorników pojazdów; 2) dostawy tej dokonuje podatnik dostarczający gaz przewodowy za pośrednictwem własnych sieci przesyłowych lub dystrybucyjnych."
+          article: "art. 99 ust. 3b"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (przekroczenie limitu)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_6]
+          quote: "Mali podatnicy, u których wartość sprzedaży przekroczyła kwotę określoną w art. 2 pkt 25, składają deklaracje podatkowe za okresy miesięczne począwszy od rozliczenia za pierwszy miesiąc kwartału: 1) w którym przekroczono tę kwotę – jeżeli przekroczenie kwoty nastąpiło w pierwszym lub drugim miesiącu kwartału, a w przypadku gdy przekroczenie tej kwoty nastąpiło w drugim miesiącu kwartału, deklaracja za pierwszy miesiąc kwartału jest składana w terminie do 25. dnia miesiąca następującego po drugim miesiącu kwartału; 2) następującego po kwartale, w którym przekroczono tę kwotę – jeżeli przekroczenie kwoty nastąpiło w trzecim miesiącu kwartału."
+          article: "art. 99 ust. 5"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (rezygnacja z metody kasowej)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_6]
+          quote: "Przepis ust. 5 stosuje się odpowiednio do podatników: 1) którzy zrezygnowali z prawa do rozliczania się metodą kasową"
+          article: "art. 99 ust. 6 pkt 1"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (przekroczenie progu z załącznika nr 15)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_6]
+          quote: "W przypadku gdy łączna wartość dostaw towarów, o których mowa w załączniku nr 15 do ustawy, bez kwoty podatku przekroczyła kwotę, o której mowa w ust. 3a, podatnicy, o których mowa w ust. 2 i 3, są obowiązani do składania deklaracji podatkowych za okresy miesięczne"
+          article: "art. 99 ust. 3c"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (import w kwartale)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_6]
+          quote: "W przypadku importu towarów dokonanego na zasadach określonych w art. 33a ust. 1 podatnicy, o których mowa w ust. 2 i 3, są obowiązani do składania deklaracji podatkowych za okresy miesięczne począwszy od rozliczenia za pierwszy miesiąc kwartału"
+          article: "art. 99 ust. 3d"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (stwierdzenie naruszenia art. 19a)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_6]
+          quote: "w przypadku których stwierdzono, że wbrew obowiązkowi, o którym mowa w art. 19a ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców, nie zapewniali możliwości dokonywania zapłaty przy użyciu instrumentu płatniczego w rozumieniu ustawy z dnia 19 sierpnia 2011 r. o usługach płatniczych w każdym miejscu, w którym działalność gospodarcza jest faktycznie wykonywana, w szczególności w lokalu, poza lokalem przedsiębiorstwa lub w pojeździe wykorzystywanym do świadczenia usług transportu pasażerskiego, są obowiązani do składania deklaracji podatkowych za okresy miesięczne"
+          article: "art. 99 ust. 3e"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (powrót do deklaracji miesięcznych)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_7]
+          quote: "Podatnicy, o których mowa w ust. 3, mogą ponownie składać deklaracje podatkowe za okresy miesięczne, niewcześniej jednak niż po upływie 4 kwartałów, za które składali deklaracje kwartalne, po uprzednim zawiadomieniu na piśmie naczelnika urzędu skarbowego w terminie do dnia złożenia deklaracji podatkowej za pierwszy miesięczny okres rozliczeniowy, jednak niepóźniej niż z dniem upływu terminu złożenia tej deklaracji."
+          article: "art. 99 ust. 4"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (kwartał po imporcie)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_7]
+          quote: "niewcześniej jednak niż po upływie 12 miesięcy następujących po ostatnim miesiącu kwartału, w którym dokonali tego importu"
+          article: "art. 99 ust. 4a"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (kwartał po naruszeniu art. 19a)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          confirms: [step_7]
+          quote: "niewcześniej jednak niż po upływie 6 miesięcy następujących po ostatnim miesiącu kwartału, w którym zostało stwierdzone naruszenie tego obowiązku"
+          article: "art. 99 ust. 4b"
+        - title: "Dz.U. 2024 poz. 361, tekst jednolity ustawy o podatku od towarów i usług (ta sama treść art. 99 ust. 3)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/361/text.pdf
+          quote: "najpóźniej do 25. dnia drugiego miesiąca kwartału, za który będzie po raz pierwszy złożona kwartalna deklaracja podatkowa"
+          article: "art. 99 ust. 3"
+          as_of: 2024-02-09
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (rozliczenie miesięczne)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          confirms: [step_1]
+          quote: "Podatek VAT – co do zasady – rozliczasz w okresach miesięcznych."
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (terminy deklaracji)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          confirms: [step_1, step_3]
+          quote: "przy rozliczeniu miesięcznym – do 25. dnia następnego miesiąca , na przykład za maj do 25 czerwca, a za czerwiec do 25 lipca przy rozliczeniu kwartalnym – do 25. dnia miesiąca następującego po każdym kolejnym kwartale"
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (mały podatnik)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          quote: "Rozliczenie kwartalne mogą wybrać mali podatnicy VAT , których wartość sprzedaży wraz z VAT nie przekroczyła w poprzednim roku równowartości 2 mln euro"
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (limit 45 000 euro)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          quote: "Dla niektórych podatników, między innymi agentów i podmiotów prowadzących przedsiębiorstwo maklerskie, limit małego podatnika wynosi równowartość 45 000 euro prowizji lub innych postaci wynagrodzenia za usługi, wraz z VAT."
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (przeliczenie)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          quote: "Limity w euro przeliczasz na złote według średniego kursu Narodowego Banku Polskiego z pierwszego dnia roboczego października poprzedniego roku podatkowego, w zaokrągleniu do 1000 zł."
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (metoda kasowa)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          confirms: [step_3]
+          quote: "Jeśli wybierzesz metodę kasową , rozliczasz VAT kwartalnie, o ile nie dotyczy cię jedno z poniższych wyłączeń."
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (zawiadomienie)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          quote: "Podatnicy, którzy chcą rozliczać się kwartalnie, powinni złożyć pisemne zawiadomienie do naczelnika właściwego urzędu skarbowego – najpóźniej do 25. dnia drugiego miesiąca kwartału, za który będzie po raz pierwszy składane rozliczenie."
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (wyłączenia, 12 miesięcy)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          confirms: [step_5]
+          quote: "nie zakończyli pierwszych 12 miesięcy od miesiąca rejestracji jako podatnicy VAT czynni"
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (wyłączenia, załącznik nr 15)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          confirms: [step_5]
+          quote: "w danym kwartale lub w poprzedzających go czterech kwartałach dokonali dostawy towarów wymienionych w załączniku nr 15 do ustawy o VAT"
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (próg 50 tys. zł i paliwa)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          confirms: [step_5]
+          quote: "których łączna wartość przekroczyła w jakimkolwiek miesiącu kwotę 50 tys. zł bez podatku VAT; wyłączenie nie obejmuje paliw tankowanych na stacjach do standardowych zbiorników pojazdów ani gazu przewodowego dostarczanego własną siecią"
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (import)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          confirms: [step_5]
+          quote: "w danym kwartale dokonali importu towarów na zasadach określonych w art. 33a ust. 1 ustawy o VAT"
+          as_of: 2026-11-29
+        - title: "biznes.gov.pl (MRiT), Jak prawidłowo rozliczyć VAT, aktualizacja 02.11.2026 (płatności instrumentem płatniczym)"
+          url: https://www.biznes.gov.pl/pl/portal/00232
+          kind: control
+          confirms: [step_5]
+          quote: "nie zapewniali możliwości zapłaty przy użyciu instrumentu płatniczego w każdym miejscu faktycznego wykonywania działalności, mimo takiego obowiązku. Dotyczy to przypadków, w których urząd stwierdził naruszenie w danym kwartale."
+          as_of: 2026-11-29
+      verification:
+        checked_at: 2026-11-29
+        agent_check: 2026-11-29
