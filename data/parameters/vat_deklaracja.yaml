@@ -55,7 +55,7 @@
           confirms: [period]
           quote: "Wzór w wersji (2) należy stosować za okresy rozliczeniowe od stycznia 2022 roku do stycznia 2026 roku."
           as_of: 2026-11-29
-      verification: {checked_at: 2026-11-29}
+      verification: {checked_at: 2026-11-29, agent_check: 2026-11-29}
     - valid_from: 2026-02-01
       value:
         form: VAT-7
@@ -102,7 +102,7 @@
           confirms: [period]
           quote: "Wzór w wersji (3) należy stosować za okresy rozliczeniowe od lutego 2026 roku."
           as_of: 2026-11-29
-      verification: {checked_at: 2026-11-29}
+      verification: {checked_at: 2026-11-29, agent_check: 2026-11-29}
 
 - id: schemat.vat_7k
   name: Nagłówek deklaracji VAT-7K w pliku JPK_V7K (część deklaracyjna)
@@ -157,6 +157,7 @@
           as_of: 2026-11-29
       verification:
         checked_at: 2026-11-29
+        agent_check: 2026-11-29
         open_issue: >-
           P17: jeśli plik JPK_V7K za marzec 2026 r. z deklaracją za I kwartał 2026 r. składa się w wariancie 2,
           deklaracja VAT-7K za ten kwartał ma wariant 16, a data końca obowiązywania tej wersji (2026-01-31) jest
@@ -209,6 +210,7 @@
           as_of: 2026-11-29
       verification:
         checked_at: 2026-11-29
+        agent_check: 2026-11-29
         open_issue: >-
           P17: w którym wariancie (16 czy 17) składa się deklarację VAT-7K za I kwartał 2026 r. w pliku JPK_V7K za
           marzec 2026 r., skoro wariant 2 pliku obowiązuje za okresy do stycznia 2026 r.? Zob. docs/pytania-do-eksperta.md.
@@ -619,6 +621,7 @@
           as_of: 2026-11-29
       verification:
         checked_at: 2026-11-29
+        agent_check: 2026-11-29
         open_issue: "P17: czy deklarację za I kwartał 2026 r. (JPK_V7K za marzec 2026 r.) składa się w wariancie 3 pliku, którego dotyczy ta zasada, czy w wariancie 2 (krok 1). Zob. docs/pytania-do-eksperta.md."
         open_issue_scope: edge_case
 
@@ -729,6 +732,11 @@
           url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
           confirms: [step_2]
           quote: "Podaje się „1” w przypadku wyboru zwrotu w terminie 180 dni od dnia złożenia rozliczenia."
+          as_of: 2026-11-29
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (pole P_58, nagłówek)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "P_58 Zwrot na rachunek rozliczeniowy podatnika w terminie 180 dni (pole opcjonalne)."
           as_of: 2026-11-29
         - title: "CRWDE (ePUAP), plik XSD wzoru 2025/12/19/14090 JPK_V7M(3) (pole P_54)"
           url: https://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd
@@ -950,7 +958,6 @@
           article: "art. 87 ust. 6e pkt 4 lit. c"
         - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (termin 15 dni)"
           url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
-          confirms: [step_9]
           quote: "Zwrot ten dotyczy wyłącznie podatników VAT u których: sprzedaż co najmniej w 80% jest rejestrowana na kasie online, w tym wirtualnej, nie mniej niż 80% tych transakcji jest realizowana w formie bezgotówkowej. W tym przypadku zwrot nadwyżki podatku naliczonego nad należnym następuje w ciągu 15 dni: od dnia w którym upłynął termin do złożenia rozliczenia JPK_VAT z deklaracją albo od dnia złożenia korekty JPK_VAT z deklaracją (gdy korekta jest złożona po terminie do złożenia deklaracji)"
           as_of: 2026-11-29
         - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 180 dni)"
@@ -1184,3 +1191,4 @@
           as_of: 2026-11-29
       verification:
         checked_at: 2026-11-29
+        agent_check: 2026-11-29
