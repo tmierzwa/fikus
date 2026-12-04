@@ -293,24 +293,21 @@
           article: art. 4 ust. 1
           confirms: [period]
           quote: "(przychodów) uzyskanych od dnia 1 stycznia 2027 r."
-        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 1)
-          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+        - title: Sejm, druk nr 3137 (uzasadnienie projektu, 17% przy wskazanych umowach z podmiotem powiązanym)
+          url: https://api.sejm.gov.pl/sejm/term10/prints/3137/3137.pdf
           kind: control
           confirms: [pkt_1]
-          quote: "17% - od przychodów: osiąganych w zakresie wolnych zawodów, z tytułu m.in. umowy najmu lub dzierżawy własności intelektualnej i podobnych produktów, z wyłączeniem prac chronionych prawem autorskim, zawartej z podmiotem powiązanym"
-          as_of: 2026-12-04
-        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 4)
-          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          quote: "z tytułu umowy najmu, dzierżawy lub umowy o podobnym charakterze własności intelektualnej i podobnych produktów z wyłączeniem prac chronionych prawem autorskim, zawartej z podmiotem powiązanym, według stawki 17 %."
+        - title: Sejm, druk nr 3137 (uzasadnienie projektu, stawki i próg)
+          url: https://api.sejm.gov.pl/sejm/term10/prints/3137/3137.pdf
           kind: control
           confirms: [pkt_4]
-          quote: "8,5% do 100 000 zł przychodu, od nadwyżki ponad tę kwotę 12,5% przychodu albo 15% przychodu w przypadku przychodów uzyskanych od podmiotu powiązanego"
-          as_of: 2026-12-04
-        - title: podatki.gov.pl (MF), Stawki i limity (początek nowego okresu)
-          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          quote: "Po zmianach stawka 8,5 % będzie miała zastosowanie do przychodów z najmu do kwoty 100 000 zł niezależnie od tego, czy przychody te będą uzyskiwane od podmiotu powiązanego czy też nie. Natomiast nadwyżka przychodów powyżej 100 000 zł będzie opodatkowana stawką 12,5 % albo stawką 15 % – w przypadku przychodów uzyskanych od podmiotu powiązanego."
+        - title: Sejm, druk nr 3137 (uzasadnienie projektu, początek nowego okresu)
+          url: https://api.sejm.gov.pl/sejm/term10/prints/3137/3137.pdf
           kind: control
           confirms: [period]
-          quote: "Stawki ryczałtu od przychodów ewidencjonowanych od 2027 roku wynoszą"
-          as_of: 2026-12-04
+          quote: "W art. 4 ust. 1 wskazano, że przepisy ustawy o PIT i ustawy o ryczałcie, w brzmieniu nadanym projektem ustawy, mają zastosowanie do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
       verification: {checked_at: 2026-12-04, agent_check: 2026-12-04}
 
 - id: ryczalt.zakres_uslug
