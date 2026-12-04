@@ -19,8 +19,13 @@
       note: >-
         Trzy pierwsze kwoty to wartość samochodu osobowego, powyżej której odpisy amortyzacyjne nie są kosztem
         (art. 23 ust. 1 pkt 4 ustawy o PIT): dla pojazdu elektrycznego albo napędzanego wodorem w rozumieniu art. 2 pkt 12
-        i 15 ustawy o elektromobilności, dla samochodu, którego silnik spalinowy emituje według centralnej ewidencji
-        pojazdów mniej niż 50 g CO2 na kilometr, oraz dla samochodu z emisją równą lub wyższą niż 50 g na kilometr.
+        i 15 ustawy o elektromobilności, dla samochodu osobowego wyposażonego w silnik spalinowy z emisją CO2 poniżej 50 g/km wykazaną co najmniej
+        jednym z dowodów z art. 23 ust. 1 pkt 4 lit. b: danymi z centralnej ewidencji pojazdów, świadectwem zgodności,
+        świadectwem unijnego albo krajowego indywidualnego dopuszczenia pojazdu lub dokumentem wydanym albo uznanym
+        przez Dyrektora Transportowego Dozoru Technicznego zgodnie z ustawą o systemach homologacji pojazdów oraz ich
+        wyposażenia. Według uzasadnienia projektu przepisy nie ustanawiają pierwszeństwa między dowodami.
+        Limit 100 000 zł obejmuje pozostałe samochody osobowe (lit. c), także jeśli żaden z tych dowodów
+        nie wykazuje emisji poniżej 50 g/km, a samochód nie jest objęty lit. a.
         Te same kwoty stosuje się do opłat z umowy leasingu, najmu, dzierżawy lub podobnej, z wyjątkiem opłat z tytułu
         składek na ubezpieczenie samochodu (art. 23 ust. 1 pkt 47a, w związku z pkt 4 lit. b i c oraz ust. 5e); przy leasingu ograniczenie dotyczy tylko części opłaty, która stanowi
         spłatę wartości samochodu (art. 23 ust. 5c), a przy umowie najmu, dzierżawy lub podobnej zawartej na okres krótszy
@@ -48,7 +53,12 @@
         zawarto wcześniej. Udziały procentowe obowiązują od 1 stycznia 2019 r. (Dz.U. 2018 poz. 2159); tu ujęte od
         początku tej wersji. Tekst jednolity Dz.U. 2026 poz. 592 uwzględnia stan prawny na 1 kwietnia 2026 r.; nowelizacje
         ogłoszone później (Dz.U. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371, 1541, 1542 i 1556)
-        nie zmieniają art. 23 ust. 1 pkt 4, 46, 46a, 47 i 47a ani ust. 3b i 5a–5h. Wydatków ponoszonych na rzecz
+        nie zmieniają art. 23 ust. 1 pkt 4, 46, 46a, 47 i 47a ani ust. 3b i 5a–5h. Zmiana lit. b i c ogłoszona
+        30 listopada 2026 r. weszła w życie w dniu ogłoszenia i dotyczy dochodów (przychodów) od 1 stycznia 2026 r.
+        (Dz.U. 2026 poz. 1585, art. 1 pkt 10, art. 4 ust. 1 pkt 2 i art. 6). Kwot limitów nie zmieniła. Pole
+        spalinowy_co2_od_50 obejmuje w tej wersji całą kategorię z lit. c, także brak dowodu emisji poniżej 50 g/km.
+        Data wersji wskazuje okres stosowania do dochodów, a nie wcześniejszy stan przed ogłoszeniem. Korekta
+        z 4 grudnia 2026 r.: zmieniona podstawa prawna i opis limitów zależnych od emisji. Wydatków ponoszonych na rzecz
         pracowników z tytułu używania przez nich samochodów na potrzeby działalności (art. 23 ust. 1 pkt 36) ta wersja
         nie opisuje.
       sources:
@@ -57,16 +67,25 @@
           article: art. 23 ust. 1 pkt 4 lit. a
           quote: "225 000 zł – w przypadku samochodu osobowego będącego pojazdem elektrycznym w rozumieniu art. 2 pkt 12"
           confirms: [elektryczny_lub_wodorowy]
-        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o PIT (emisja poniżej 50 g/km)
-          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
-          article: art. 23 ust. 1 pkt 4 lit. b
-          quote: "150 000 zł – jeśli emisja CO2 silnika spalinowego samochodu osobowego, określona na podstawie danych zawartych w centralnej ewidencji pojazdów, o której mowa w art. 80a ustawy z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, wynosi mniej niż 50 g na kilometr"
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (emisja poniżej 50 g/km)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 1 pkt 10 (art. 23 ust. 1 pkt 4 lit. b ustawy o PIT)
+          quote: "150 000 zł – jeżeli emisja CO2 samochodu osobowego wyposażonego w silnik spalinowy wynosi mniej niż 50 g na kilometr zgodnie z co najmniej jednym z następujących dowodów"
           confirms: [spalinowy_co2_ponizej_50]
-        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o PIT (emisja od 50 g/km)
-          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
-          article: art. 23 ust. 1 pkt 4 lit. c
-          quote: "100 000 zł – jeśli emisja CO2 silnika spalinowego samochodu osobowego, określona na podstawie danych zawartych w centralnej ewidencji pojazdów, o której mowa w art. 80a ustawy z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, jest równa lub wyższa niż 50 g na kilometr"
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (pozostałe samochody)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 1 pkt 10 (art. 23 ust. 1 pkt 4 lit. c ustawy o PIT)
+          quote: "100 000 zł – w przypadku samochodu osobowego innego niż określony w lit. a i b"
           confirms: [spalinowy_co2_od_50]
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (dopuszczalne dowody emisji)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 1 pkt 10 (art. 23 ust. 1 pkt 4 lit. b ustawy o PIT)
+          quote: "dokumentem wydanym albo uznanym przez Dyrektora Transportowego Dozoru Technicznego"
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (data stosowania)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 4 ust. 1 pkt 2 i art. 6
+          quote: "dochodów (przychodów) uzyskanych od dnia 1 stycznia 2026 r."
+          confirms: [period]
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o PIT (ubezpieczenie)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 23 ust. 1 pkt 47
@@ -90,12 +109,10 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2021/2269/text.pdf
           article: art. 3 pkt 1 lit. a
           quote: "150 000 zł – jeśli emisja CO2 silnika spalinowego samochodu osobowego, określona na podstawie danych zawartych w centralnej ewidencji pojazdów, o której mowa w art. 80a ustawy z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, wynosi mniej niż 50 g na kilometr"
-          confirms: [spalinowy_co2_ponizej_50]
         - title: Dz.U. 2021 poz. 2269 (art. 3, emisja od 50 g/km)
           url: https://api.sejm.gov.pl/eli/acts/DU/2021/2269/text.pdf
           article: art. 3 pkt 1 lit. a
           quote: "100 000 zł – jeśli emisja CO2 silnika spalinowego samochodu osobowego, określona na podstawie danych zawartych w centralnej ewidencji pojazdów, o której mowa w art. 80a ustawy z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym, jest równa lub wyższa niż 50 g na kilometr"
-          confirms: [spalinowy_co2_od_50]
         - title: Dz.U. 2021 poz. 2269 (art. 3, pojazd elektryczny lub wodorowy)
           url: https://api.sejm.gov.pl/eli/acts/DU/2021/2269/text.pdf
           article: art. 3 pkt 1 lit. a
@@ -129,13 +146,11 @@
           url: https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDLNHSY/i12100-o1.pdf
           kind: control
           quote: "Limit 150 000 zł znajdzie zastosowanie do odpisów amortyzacyjnych, jeżeli emisja CO2 silnika spalinowego samochodu osobowego będzie wynosiła mniej niż 50g na kilometr."
-          confirms: [spalinowy_co2_ponizej_50]
           as_of: 2026-11-26
         - title: Ministerstwo Finansów, odpowiedź na interpelację nr 12100 (emisja od 50 g/km)
           url: https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDLNHSY/i12100-o1.pdf
           kind: control
           quote: "Jeżeli emisja CO2 silnika spalinowego samochodu osobowego będzie równa lub wyższa niż 50g na kilometr, limit odpisów amortyzacyjnych będzie wynosił 100 000 zł."
-          confirms: [spalinowy_co2_od_50]
           as_of: 2026-11-26
         - title: Ministerstwo Finansów, odpowiedź na interpelację nr 12100 (pojazd elektryczny lub wodorowy)
           url: https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDLNHSY/i12100-o1.pdf
@@ -154,15 +169,25 @@
           kind: control
           quote: "zastosowanie nowe limity, w tym niższy limit w wysokości 100 000 zł, nawet jeżeli takie umowy zostały zawarte przed tym dniem"
           as_of: 2026-11-26
-        - title: biznes.gov.pl, Podstawowe informacje o księgowości i ewidencjach w przedsiębiorstwie, aktualizacja 14.03.2026 (samochód prywatny)
-          url: https://www.biznes.gov.pl/pl/portal/00260
+        - title: MF, objaśnienia podatkowe w sprawie samochodów osobowych (samochód prywatny)
+          url: https://www.gov.pl/attachment/21c72224-9ad0-45ac-bafe-1c40562ea626
           kind: control
-          quote: "Wówczas odliczysz 20% wydatków na jego użytkowanie."
+          quote: "Podatnik, który dla potrzeb działalności gospodarczej wykorzystuje prywatny samochód osobowy stanowiący jego własność, do kosztów uzyskania przychodów może zaliczyć 20% poniesionych wydatków"
           confirms: [prywatny_koszt_procent]
-          as_of: 2026-11-26
+          as_of: 2026-12-04
+        - title: Sejm, druk nr 3137 (uzasadnienie projektu, limit przy emisji poniżej 50 g/km)
+          url: https://api.sejm.gov.pl/sejm/term10/prints/3137/3137.pdf
+          kind: control
+          quote: "wyższy limit, czyli 150 000 zł, będzie miał zastosowanie w przypadku samochodów osobowych, jeżeli przynajmniej z jednego z dowodów będzie wynikało, że poziom ten wynosi mniej niż 50 g na kilometr"
+          confirms: [spalinowy_co2_ponizej_50]
+        - title: Sejm, druk nr 3137 (uzasadnienie projektu, data stosowania)
+          url: https://api.sejm.gov.pl/sejm/term10/prints/3137/3137.pdf
+          kind: control
+          quote: "będą miały zastosowanie do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2026 r."
+          confirms: [period]
       verification:
-        checked_at: 2026-11-28
-        agent_check: 2026-11-28
+        checked_at: 2026-12-04
+        agent_check: 2026-12-04
         open_issue: >-
           Art. 23 ust. 1 pkt 47 ustawy o PIT ogranicza „składki na ubezpieczenie samochodu osobowego” bez rozróżnienia
           rodzajów ubezpieczenia. KIS w interpretacji indywidualnej stosuje to ograniczenie tylko do składek, których
