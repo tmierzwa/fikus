@@ -53,11 +53,22 @@ def test_release_fails_closed_before_distribution():
     assert checks.get('continue-on-error', 'false') == 'false' and 'if' not in checks
 
 
-@pytest.mark.parametrize(('plan', 'ok'), [('{"version":"0.6.2"}', True),
-                                          ('{"version":"0.6.3"}', False),
-                                          ('{"version":"v0.6.2"}', False),
-                                          ('{"version":"0.6.2","skip":true}', False)])
-def test_exact_release_plan_parser(tmp_path, plan, ok):
+@pytest.mark.parametrize(('plan', 'previous', 'ok'), [
+    ('{"version":"0.6.2","request":1}', None, True),
+    ('{"version":"0.6.2","request":1}', '{"version":"0.6.1","request":3}', True),
+    ('{"version":"0.6.2","request":1}', '{"version":"0.6.2"}', True),
+    ('{"version":"0.6.2","request":2}', '{"version":"0.6.2","request":1}', True),
+    ('{"version":"0.6.2","request":1}', '{"version":"0.6.2","request":1}', False),
+    ('{"version":"0.6.2","request":3}', '{"version":"0.6.2","request":1}', False),
+    ('{"version":"0.6.2","request":2}', None, False),
+    ('{"version":"0.6.2","request":true}', None, False),
+    ('{"version":"0.6.2","request":0}', None, False),
+    ('{"version":"0.6.2"}', None, False),
+    ('{"version":"0.6.3","request":1}', None, False),
+    ('{"version":"v0.6.2","request":1}', None, False),
+    ('{"version":"0.6.2","request":1,"skip":true}', None, False),
+])
+def test_exact_release_plan_parser(tmp_path, plan, previous, ok):
     plan_step = next(step for step in _workflow()['jobs']['build']['steps'] if step.get('id') == 'plan')
     python = plan_step['run'].split("<<'PYPLAN'\n", 1)[1].split('\nPYPLAN', 1)[0]
     (tmp_path / '.github').mkdir()
@@ -66,8 +77,11 @@ def test_exact_release_plan_parser(tmp_path, plan, ok):
     (tmp_path / 'CHANGELOG.md').write_text('## [0.6.2] - 2026-12-04\n\n- Fix.\n\n## [0.6.1] - 2026-11-28\nOlder.\n')
     (tmp_path / 'CITATION.cff').write_text('version: 0.6.2\n')
     output = tmp_path / 'github-output'
+    env = {'GITHUB_OUTPUT': str(output)}
+    if previous is not None:
+        env['PREVIOUS_PLAN'] = previous
     result = subprocess.run([sys.executable, '-c', python], cwd=tmp_path,
-                            env={'GITHUB_OUTPUT': str(output)}, capture_output=True, text=True)
+                            env=env, capture_output=True, text=True)
     assert (result.returncode == 0) == ok, result.stderr
     if ok:
         assert output.read_text() == 'version=0.6.2\ntag=v0.6.2\n'
