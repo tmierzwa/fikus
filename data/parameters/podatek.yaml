@@ -391,20 +391,20 @@
         Lista nie wyczerpuje usług objętych art. 12 ust. 1: pkt 5 lit. a obejmuje przychody z działalności usługowej
         z zastrzeżeniem pkt 1–4 oraz 6–8.
         Początek klucza (na przykład pkt_2b) to punkt art. 12 ust. 1, a stawkę dla tego punktu podaje parametr
-        ryczalt.stawki pod tym samym kluczem (pkt 2 to 15%, pkt 2a to 14%, pkt 2b to 12%, pkt 4 to 8,5% przychodów
-        do 100 000 zł i 12,5% nadwyżki). Nazwy usług i wyłączenia („z wyłączeniem…”) są przepisane dosłownie;
+        ryczalt.stawki pod tym samym kluczem, według zasad obowiązujących w dniu przychodu. Nazwy usług i wyłączenia („z wyłączeniem…”) są przepisane dosłownie;
         w nazwach z lit. e i lit. a pkt 2b powtórzono wstęp litery („licencyjnych związanych z”, „związanych
         z wydawaniem”). Oznaczenie „ex” przy symbolu oznacza według art. 4 ust. 4 ustawy, że zakres usług jest węższy
         niż w tym grupowaniu; ustawa nie opisuje tego zakresu inaczej niż nazwą usługi i podanym wyłączeniem.
         Symbole odnoszą się do PKWiU 2015: art. 4 ust. 1 pkt 1 ustawy odsyła do rozporządzenia z 4 września 2015 r.,
         a rozporządzenie Rady Ministrów z 17 grudnia 2025 r. (Dz.U. 2025 poz. 1829), które od 1 stycznia 2026 r.
         wprowadza PKWiU 2025, każe stosować PKWiU 2015 do celów ryczałtu od przychodów ewidencjonowanych do
-        31 grudnia 2028 r. (to samo podaje strona GUS). Dlatego wersja kończy się 31 grudnia 2028 r.; po tej dacie serwer nie podaje zakresu,
+        31 grudnia 2028 r. Dlatego wersja kończy się 31 grudnia 2028 r.; po tej dacie serwer nie podaje zakresu,
         dopóki przepisy nie określą, której klasyfikacji używać. Teksty jednolite Dz.U. 2024 poz. 776 (przepisy
         ogłoszone przed 11 kwietnia 2024 r.) i Dz.U. 2025 poz. 843 (przed 12 czerwca 2025 r.) mają to samo brzmienie
-        tych liter; nowelizacje ogłoszone po tekście jednolitym poz. 843 (Dz.U. 2026 poz. 779, 1098 i 1541) nie
-        zmieniają art. 4 ani art. 12. Data początku obowiązywania (2024-01-01) to data odcięcia danych, a nie dzień wejścia przepisów w życie.
-        Koniec wersji (31 grudnia 2028 r.) podają rozporządzenie Dz.U. 2025 poz. 1829 i strona GUS.
+        tych liter. Nowelizacje Dz.U. 2026 poz. 779, 1098, 1541 i 1585 nie zmieniają przytoczonych liter;
+        poz. 1585 m.in. zmienia od 2027 r. stawki w art. 12, które podaje odrębny parametr ryczalt.stawki.
+        Data początku obowiązywania (2024-01-01) to data odcięcia danych, a nie dzień wejścia przepisów w życie.
+        Koniec wersji (31 grudnia 2028 r.) podaje § 2 pkt 2 rozporządzenia Dz.U. 2025 poz. 1829.
       sources:
         - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 2 lit. a)
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
@@ -475,14 +475,6 @@
             do dnia 31 grudnia 2028 r. – stosuje się Polską Klasyfikację Wyrobów i Usług (PKWiU) wprowadzoną
             rozporządzeniem Rady Ministrów z dnia 4 września 2015 r. w sprawie Polskiej Klasyfikacji Wyrobów i Usług
             (PKWiU) (Dz. U. poz. 1676
-          confirms: [klasyfikacja, period]
-        - title: GUS, Urząd Statystyczny w Łodzi, Ośrodek Klasyfikacji i Nomenklatur, Zadania (stosowanie PKWiU 2015 do celów podatkowych)
-          url: https://lodz.new.stat.gov.pl/o-nas-lodz/informacje-ogolne/osrodki/osrodek-klasyfikacji-i-nomenklatur-urzedu-statystycznego-w-lodzi/zadania
-          kind: control
-          quote: >-
-            zryczałtowanym podatkiem dochodowym w formie ryczałtu od przychodów ewidencjonowanych oraz karty podatkowej –
-            do dnia 31 grudnia 2028 r. – stosuje się Polską Klasyfikację Wyrobów i Usług (PKWiU 2015)
-          as_of: 2026-11-26
           confirms: [klasyfikacja, period]
         - title: Dz.U. 2024 poz. 776, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (to samo brzmienie)
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
