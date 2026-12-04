@@ -127,12 +127,15 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P6. Stawka ryczałtu bez ewidencji pozwalającej ustalić przychody z każdego rodzaju działalności
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/92
-- Wpis: `zasada.ryczalt_podstawa` (od 2024-01-01), krok o stawce bez takiej ewidencji.
+- Wpis: `zasada.ryczalt_podstawa` (wersje od 2024-01-01 i od 2027-01-01), krok o stawce bez takiej ewidencji.
 - Zgłoszone: 2026-11-26.
 - Ustawa o zryczałtowanym podatku dochodowym (Dz.U. 2025 poz. 843), art. 12 ust. 3 zdanie drugie: gdy
   ewidencja nie pozwala ustalić przychodów z każdego rodzaju działalności, „ryczałt od przychodów
   ewidencjonowanych wynosi 8,5 % przychodów, z tym że w przypadku osiągania również przychodów”
   z ust. 1 pkt 1, 2, 2a, 2b, 3 albo 4 wynosi odpowiednio 17, 15, 14, 12, 10 albo 12,5%.
+- Od 1 stycznia 2027 r. stawka w art. 12 ust. 3 pkt 4 wynosi 15% zamiast 12,5%
+  ([Dz.U. 2026 poz. 1585](https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf), art. 3 pkt 3 lit. b i art. 4 ust. 1).
+  Nowelizacja nie rozstrzyga wprost poniższych pytań o zastosowanie stawek przy mieszanych przychodach.
 - Pytania: czy stawkę podwyższoną stosuje się do wszystkich przychodów, czy tylko do przychodów z danego
   punktu? Którą stawkę stosuje się, gdy podatnik ma przychody z kilku z tych punktów?
 - Przeszukane źródła urzędowe (2026-11-26), bez rozstrzygnięcia: wyszukiwarka MF Eureka (eureka.mf.gov.pl) nie ma

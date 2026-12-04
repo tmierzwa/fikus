@@ -499,3 +499,33 @@ def test_empty_cursor_means_first_page_and_odd_digits_are_rejected():
     assert _call("list_parameters", {"detail": "index", "cursor": ""}).structured_content == first
     r = _call("list_parameters", {"detail": "index", "cursor": "²"})
     assert r.is_error and "kursor" in r.content[0].text
+
+
+def test_ryczalt_2027_rates_change_at_revenue_date_boundary():
+    for as_of, start, end, related_rate in (
+        ("2026-12-31", "2024-01-01", "2026-12-31", None),
+        ("2027-01-01", "2027-01-01", None, 15),
+    ):
+        result = _call("get_parameter", {"id": "ryczalt.stawki", "as_of": as_of})
+        assert not result.is_error
+        data = result.structured_content
+        assert data["valid_from"] == start and data.get("valid_to") == end
+        assert data["value"]["pkt_1"] == 17
+        rates = data["value"]["pkt_4"]
+        assert rates["do_100000"] == 8.5 and rates["powyzej_100000"] == 12.5
+        assert rates.get("powyzej_100000_od_podmiotu_powiazanego") == related_rate
+        if related_rate is not None:
+            assert "podmiotem powiązanym" in data["note"] and "wolne zawody" in data["note"]
+
+
+def test_ryczalt_2027_unseparated_revenue_rate_keeps_p6_open():
+    old = _call("get_parameter", {"id": "zasada.ryczalt_podstawa", "as_of": "2026-12-31"})
+    new = _call("get_parameter", {"id": "zasada.ryczalt_podstawa", "as_of": "2027-01-01"})
+    assert not old.is_error and not new.is_error
+    assert old.structured_content["valid_to"] == "2026-12-31"
+    data = new.structured_content
+    assert data["valid_from"] == "2027-01-01"
+    assert "dla pkt 4 stawkę 15%" in data["value"]["steps"][-1]["text"]
+    assert "niewyjaśnione" in data["value"]["steps"][-1]["text"]
+    assert data["confidence"]["open_issue_scope"] == "edge_case"
+    assert "P6" in data["verification"]["open_issue"]
