@@ -50,11 +50,11 @@
           quote: "PIT-36 (32) za 2025 r. i za 2026 r."
           article: art. 45b ust. 1 pkt 5 ustawy o PIT
           as_of: 2026-11-26
-        - title: podatki.gov.pl (MF), Formularze PIT (aktualny formularz)
+        - title: podatki.gov.pl (MF), Formularze PIT (wariant formularza papierowego za 2025 r.)
           url: https://podatki.gov.pl/podatki-firmowe/pit/formularze-pit
           confirms: [form, variant]
-          quote: "Aktualny formularz PIT-36 (32)"
-          as_of: 2026-11-26
+          quote: "Wersja papierowa PIT-36 (32) za 2025 r."
+          as_of: 2026-12-04
         - title: CRWDE (ePUAP), plik XSD wzoru 2026/09/11/14368 (kod systemowy „PIT-36 (32)” i wersja schematu „2-0E” są w atrybutach, więc nie da się ich zacytować)
           url: https://crd.gov.pl/wzor/2026/09/11/14368/schemat.xsd
           as_of: 2026-11-26
@@ -158,11 +158,11 @@
           quote: "PIT-36L (21) za 2025 r. i za 2026 r."
           article: art. 45b ust. 1 pkt 5 ustawy o PIT
           as_of: 2026-11-26
-        - title: podatki.gov.pl (MF), Formularze PIT (aktualny formularz)
+        - title: podatki.gov.pl (MF), Formularze PIT (wariant formularza papierowego za 2025 r.)
           url: https://podatki.gov.pl/podatki-firmowe/pit/formularze-pit
           confirms: [form, variant]
-          quote: "Aktualny formularz PIT-36L (21)"
-          as_of: 2026-11-26
+          quote: "Wersja papierowa PIT-36L (21) za 2025 r."
+          as_of: 2026-12-04
         - title: CRWDE (ePUAP), plik XSD wzoru 2025/09/25/13874 (kod systemowy, wersja schematu i wariant z atrybutów pliku)
           url: https://crd.gov.pl/wzor/2025/09/25/13874/schemat.xsd
           confirms: [variant, system_code, schema_version, xsd_url]
