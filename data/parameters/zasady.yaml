@@ -533,6 +533,7 @@
   applies_to: {tax_form: [ryczalt]}
   versions:
     - valid_from: 2024-01-01
+      valid_to: 2026-12-31
       value:
         steps:
           - text: Weź przychód z ewidencji przychodów za okres.
@@ -554,7 +555,7 @@
             uses: [ryczalt.stawki]
             basis: art. 12 ust. 3 zdanie drugie ustawy o zryczałtowanym podatku dochodowym
       note: >-
-        Krok o proporcji z ust. 3 w obecnym brzmieniu dotyczy przychodów od 1 stycznia 2024 r., stąd data początku obowiązywania. Korekty: zmieniona podstawa kroku o składce zdrowotnej, zmieniony okres, dodane kroki o proporcji z ust. 3 i o stawce bez ewidencji, która pozwala ustalić przychody z każdego rodzaju działalności (art. 12 ust. 3 zdanie drugie).
+        Art. 11 ust. 3 w brzmieniu nadanym w 2024 r. stosuje się do przychodów uzyskanych po 31 grudnia 2023 r. (Dz.U. 2024 poz. 1593, art. 6 ust. 2). Wersja kończy się przed rozpoczęciem stosowania nowego brzmienia art. 12 ust. 3 pkt 4. Korekty: zmieniona podstawa kroku o składce zdrowotnej, zmieniony okres, dodane kroki o proporcji z ust. 3 i o stawce bez ewidencji, która pozwala ustalić przychody z każdego rodzaju działalności (art. 12 ust. 3 zdanie drugie).
       sources:
         - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
@@ -572,11 +573,108 @@
           url: https://podatki.gov.pl/ulgi-i-odliczenia/odliczenie-skladek-na-ubezpieczenie-zdrowotne-pit
           quote: "możesz od nich odliczyć 50% zapłaconych składek zdrowotnych . Ważne! Jeżeli osiągasz przychody opodatkowane różnymi stawkami, składki zdrowotne odliczasz proporcjonalnie"
           as_of: 2026-11-26
+        - title: Dz.U. 2024 poz. 1593, ustawa zmieniająca (data stosowania art. 11 ust. 3)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/1593/text.pdf
+          article: art. 6 ust. 2
+          quote: "stosuje się do dochodów (przychodów) uzyskanych po dniu 31 grudnia 2023 r."
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (koniec dotychczasowego brzmienia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 4 ust. 1
+          quote: "(przychodów) uzyskanych od dnia 1 stycznia 2027 r."
       verification:
         checked_at: 2026-11-26
         agent_check: 2026-11-26
         open_issue_scope: edge_case
         open_issue: "Art. 12 ust. 3 zdanie drugie ustawy o zryczałtowanym podatku dochodowym nie mówi wprost, czy stawka podwyższona (np. 17% przy przychodach także z pkt 1) dotyczy tylko przychodów z tego punktu, czy wszystkich przychodów, ani którą stawkę stosuje się przy przychodach z kilku punktów. Pytanie do eksperta: docs/pytania-do-eksperta.md, P6."
+    - valid_from: 2027-01-01
+      value:
+        steps:
+          - text: Weź przychód z ewidencji przychodów za okres.
+            uses: []
+            basis: art. 6 ustawy o zryczałtowanym podatku dochodowym
+          - text: >-
+              Odejmij składki emerytalne, rentowe, chorobowe i wypadkowe zapłacone bezpośrednio w roku podatkowym za podatnika
+              lub osoby współpracujące albo potrącone w tym roku przez płatnika ze środków podatnika. Przy przychodach
+              z art. 12 ust. 6 ustawy o PIT składki potrącone przez płatnika uwzględnij tylko w części przypadającej
+              na przychód opodatkowany, obliczonej w sposób podany w art. 33 ust. 4 tej ustawy. Nie odliczaj składek,
+              których podstawą był dochód lub przychód zwolniony z podatku albo dochód objęty zaniechaniem poboru podatku.
+              Nie odliczaj ponownie składek już odliczonych od dochodu ani zaliczonych do kosztów uzyskania przychodów.
+              Składek na Fundusz Pracy i Fundusz Solidarnościowy nie odejmuj w tym kroku.
+            uses: [zus.stawka.emerytalna, zus.stawka.rentowa, zus.stawka.chorobowa, zus.stawka.wypadkowa_do_9]
+            basis: art. 11 ust. 1 ustawy o zryczałtowanym podatku dochodowym w brzmieniu nadanym przez Dz.U. 2026 poz. 1541, art. 3 pkt 1, w zw. z art. 26 ust. 1 pkt 2 ustawy o podatku dochodowym od osób fizycznych
+          - text: Odejmij 50% udokumentowanych składek zdrowotnych zapłaconych w roku podatkowym z tytułu pozarolniczej działalności gospodarczej opodatkowanej ryczałtem oraz za osoby współpracujące, jeżeli składki nie zostały podatnikowi zwrócone w jakiejkolwiek formie.
+            uses: []
+            basis: art. 11 ust. 1a i 1b ustawy o zryczałtowanym podatku dochodowym
+          - text: Przy przychodach z art. 6 ust. 1, 1a lub 1d, w tym opodatkowanych różnymi stawkami, dziel odliczenia według udziału poszczególnych przychodów w ogólnej kwocie przychodów w danym roku podatkowym.
+            uses: []
+            basis: art. 11 ust. 3 ustawy o zryczałtowanym podatku dochodowym
+          - text: Jeżeli ewidencja pozwala ustalić przychody z poszczególnych rodzajów działalności, zastosuj do każdego rodzaju właściwą stawkę z art. 12 ust. 1. Dla przychodów z pkt 4 zastosuj 8,5% do 100 000 zł i właściwą stawkę od nadwyżki, zgodnie ze wskazanymi w przepisie warunkami.
+            uses: [ryczalt.stawki]
+            basis: art. 12 ust. 1 i ust. 3 zdanie pierwsze ustawy o zryczałtowanym podatku dochodowym
+          - text: Jeżeli podatnik ma obowiązek prowadzenia ewidencji i uzyskuje przychody opodatkowane różnymi stawkami, ale ewidencja nie pozwala ich ustalić dla każdego rodzaju działalności, ryczałt wynosi 8,5% przychodów, z tym że przy osiąganiu również przychodów z pkt 1, 2, 2a, 2b, 3 albo 4 art. 12 ust. 1 wynosi stawkę wskazaną dla tego punktu w art. 12 ust. 3 zdanie drugie (dla pkt 1–3 taką samą jak w ust. 1, dla pkt 4 stawkę 15%). Do jakich przychodów stosuje się tę stawkę i którą wybrać przy przychodach z kilku takich punktów, jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: []
+            basis: art. 12 ust. 3 i art. 15 ustawy o zryczałtowanym podatku dochodowym
+      note: >-
+        Stawka 15% z art. 12 ust. 3 pkt 4 przy braku ewidencji rozdzielającej przychody to odrębna
+        reguła od stawek od nadwyżki ponad 100 000 zł w art. 12 ust. 1 pkt 4. Nową stawkę
+        z art. 12 ust. 3 pkt 4 oraz datę jej stosowania podaje ustawa zmieniająca, nie tekst jednolity z 2025 r.
+      not_covered: >-
+        Zagraniczne składki społeczne (art. 26 ust. 1 pkt 2a ustawy o PIT) i odliczenia od przychodu inne niż
+        składki społeczne i zdrowotne (art. 11 ust. 1 i 2 ustawy o zryczałtowanym podatku dochodowym).
+      sources:
+        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o PIT (składki opłacone bezpośrednio lub potrącone)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          article: art. 26 ust. 1 pkt 2 lit. a i b
+          quote: "zapłaconych w roku podatkowym bezpośrednio na własne ubezpieczenia emerytalne, rentowe, chorobowe oraz wypadkowe podatnika oraz osób z nim współpracujących"
+        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o PIT (składki potrącone przez płatnika)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          article: art. 26 ust. 1 pkt 2 lit. b
+          quote: "potrąconych w roku podatkowym przez płatnika ze środków podatnika"
+        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o PIT (wyłączenie odliczenia składek)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          article: art. 26 ust. 1 pkt 2 tiret
+          quote: "odliczenie nie dotyczy składek, których podstawę wymiaru stanowi dochód (przychód) zwolniony od podatku"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (zakaz podwójnego odliczenia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 11 ust. 1
+          quote: "jeżeli nie zostały odliczone od dochodu lub nie zostały zaliczone do kosztów uzyskania przychodów"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "mogą być pomniejszone o 50 % składek na ubezpieczenie zdrowotne zapłaconych w roku podatkowym"
+          article: art. 11 ust. 1a
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (udokumentowanie składki)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 11 ust. 1b
+          quote: "Wysokość wydatków, o których mowa w ust. 1a, ustala się na podstawie dokumentów stwierdzających ich poniesienie."
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (proporcja odliczeń)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 11 ust. 3
+          quote: "w takim stosunku, w jakim w roku podatkowym pozostają poszczególne przychody"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (stawki przy różnych rodzajach przychodów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "pod warunkiem, że ewidencja przychodów jest prowadzona w sposób umożliwiający określenie przychodów z każdego rodzaju działalności"
+          article: art. 12 ust. 3 zdanie pierwsze
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (stawka bez takiej ewidencji)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "ryczałt od przychodów ewidencjonowanych wynosi 8,5 % przychodów, z tym że w przypadku osiągania również przychodów"
+          article: art. 12 ust. 3 zdanie drugie
+        - title: Dz.U. 2026 poz. 1541, ustawa zmieniająca (odliczenia od przychodu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1541/text.pdf
+          article: art. 3 pkt 1 i art. 4 ust. 1
+          quote: "art. 26 ust. 1 pkt 2, 2a, 2b, 2c, 5, 6 i 9"
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (stawka bez ewidencji pozwalającej rozdzielić przychody)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 3 pkt 3 lit. b
+          quote: "ust. 1 pkt 4, ryczałt wynosi 15 %."
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (przepis przejściowy)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 4 ust. 1
+          quote: "(przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+      verification:
+        checked_at: 2026-12-04
+        agent_check: 2026-12-04
+        open_issue_scope: edge_case
+        open_issue: "Art. 12 ust. 3 zdanie drugie nie rozstrzyga wprost, jak rozdzielić przychody pomiędzy stawki ani którą stawkę stosować, gdy w nierozdzielonej ewidencji są przychody z kilku wymienionych punktów. Nowelizacja zmienia stawkę w pkt 4, nie odpowiada na pytania o zakres jej stosowania. Pytanie do eksperta: docs/pytania-do-eksperta.md, P6."
 
 - id: zasada.zus_fundusz_pracy
   name: Obowiązek opłacania składek na Fundusz Pracy i Fundusz Solidarnościowy za siebie
