@@ -154,6 +154,7 @@
         Wystawiania faktur w trybie offline24 i w czasie awarii albo niedostępności KSeF (art. 106nda–106nh ustawy
         o podatku od towarów i usług), faktur z załącznikiem (art. 106gba), podawania numeru KSeF przy płatnościach
         (art. 108g) i faktur VAT RR (art. 116).
+      see_also: [zasada.ksef_identyfikator_platnosci]
       sources:
         - title: Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (obowiązek)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
@@ -200,6 +201,138 @@
           quote: "W KSeF nie są wystawiane także faktury dokumentujące czynności dokonane przez podatnika korzystającego ze zwolnienia, o którym mowa w art. 113a ust.1 ustawy (procedura SME)."
           as_of: 2026-11-26
       verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+
+- id: zasada.ksef_identyfikator_platnosci
+  name: Numer KSeF i identyfikator zbiorczy przy płatności za faktury, także w MPP
+  kind: rule
+  versions:
+    - valid_from: 2027-01-01
+      value:
+        steps:
+          - text: >-
+              Sprawdź datę dokonania płatności, nie datę wystawienia faktury. Nowe zasady z art. 108g i nowe brzmienie
+              art. 108a stosuje się do płatności od 1 stycznia 2027 r., także gdy faktura ustrukturyzowana pochodzi z 2026 r.
+            uses: []
+            basis: art. 17 ustawy z dnia 16 czerwca 2023 r. o zmianie ustawy o podatku od towarów i usług oraz niektórych innych ustaw
+          - text: >-
+              Przy płatności za fakturę ustrukturyzowaną, offline24 lub wystawioną w czasie niedostępności KSeF między
+              podatnikami VAT czynnymi podaj numer KSeF albo identyfikator zbiorczy w tytule przelewu lub innego
+              instrumentu płatniczego, który pozwala wpisać tytuł transferu. Status odbiorcy płatności ustal w wykazie
+              z art. 96b ust. 1 według dnia płatności. Zwykły numer faktury nadany przez wystawcę nie zastępuje numeru KSeF.
+            uses: []
+            basis: art. 108g ust. 1 i 3 ustawy o podatku od towarów i usług
+          - text: >-
+              Obowiązek z art. 108g obejmuje również innego podatnika VAT czynnego, który płaci za fakturę wystawioną
+              na rzecz nabywcy. Przy poleceniu zapłaty obowiązek dotyczy wystawcy faktury.
+            uses: []
+            basis: art. 108g ust. 1 zdanie drugie i ust. 2 ustawy o podatku od towarów i usług
+          - text: >-
+              Art. 108g nie wymaga numeru KSeF ani identyfikatora zbiorczego dla faktur wystawionych w trybie awaryjnym
+              z art. 106nf ust. 1, także gdy później nadano numer KSeF. Obowiązku z art. 108g nie ma również, gdy nabywca
+              płaci za fakturę offline24 lub wystawioną w czasie niedostępności KSeF, której nie wprowadzono do systemu
+              w związku z komunikatem o awarii z art. 106ne ust. 1 lub 3.
+            uses: []
+            basis: art. 108g ust. 1 i 4 w zw. z art. 106nda ust. 1, art. 106nf ust. 1 i art. 106nh ust. 1 ustawy o podatku od towarów i usług
+          - text: >-
+              Przy mechanizmie podzielonej płatności (MPP) w polu komunikatu przelewu przeznaczonym na oznaczenie
+              pojedynczej faktury podaj numer KSeF faktury ustrukturyzowanej albo zwykły numer innej faktury.
+            uses: []
+            basis: art. 108a ust. 3 pkt 3 ustawy o podatku od towarów i usług
+          - text: >-
+              W zbiorczym MPP dla wybranych faktur ustrukturyzowanych od jednego dostawcy lub usługodawcy z okresu
+              od jednego dnia do jednego miesiąca wpisz w tym polu identyfikator zbiorczy KSeF. Dla zbiorczego MPP
+              obejmującego faktury wystawione poza KSeF wpisz okres, za który dokonujesz płatności; przy tym wariancie
+              komunikat obejmuje wszystkie faktury danego dostawcy lub usługodawcy z tego okresu, nie tylko wybrane.
+            uses: []
+            basis: art. 108a ust. 3a–3c ustawy o podatku od towarów i usług
+          - text: >-
+              Przy wpłacie zaliczki bez faktury z zastosowaniem MPP wpisz słowo „zaliczka” w polu komunikatu przelewu
+              przeznaczonym na oznaczenie faktury. Dotyczy to zapłat przed dostawą towaru lub wykonaniem usługi
+              objętych art. 19a ust. 8.
+            uses: []
+            basis: art. 108a ust. 1c w zw. z art. 19a ust. 8 ustawy o podatku od towarów i usług
+      note: >-
+        Według MF jeden identyfikator zbiorczy obejmuje co najmniej dwie faktury ustrukturyzowane tego samego
+        sprzedawcy. W tytule zwykłej płatności za kilka faktur MF dopuszcza także kilka numerów KSeF lub kilka
+        identyfikatorów zbiorczych, przy uwzględnieniu ograniczeń technicznych pola tytułu.
+      not_covered: >-
+        Powstania obowiązku MPP (art. 108a ust. 1a–1e), kwot i pozostałych danych w komunikacie przelewu MPP
+        (art. 108a ust. 3 i ust. 3b pkt 2), szczególnych oznaczeń przy opłatach celnych i zwrotach (art. 108a ust. 3d i 4)
+        ani zasad wystawiania faktur w KSeF (art. 106ga).
+      see_also: [zasada.ksef_obowiazek]
+      sources:
+        - title: Dz.U. 2026 poz. 1263, obwieszczenie przytaczające przepis przejściowy o dacie płatności
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 17 ustawy Dz.U. 2023 poz. 1598
+          confirms: [step_1]
+          quote: "art. 108a ustawy zmienianej w art. 1, w brzmieniu nadanym niniejszą ustawą, 2) art. 108g ustawy zmienianej w art. 1 – stosuje się do płatności dokonanych od dnia 1 stycznia 2027 r."
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (numery wskazywane przy płatnościach)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108g ust. 1
+          quote: "umożliwiającego podanie tytułu transferu środków pieniężnych, jest obowiązany do podania numeru identyfikującego te faktury w Krajowym Systemie e-Faktur lub identyfikatora zbiorczego nadanego przez Krajowy System e-Faktur"
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (status odbiorcy płatności)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108g ust. 3
+          quote: "na podstawie wykazu, o którym mowa w art. 96b ust. 1, na dzień dokonywania płatności za faktury"
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (podmiot trzeci i polecenie zapłaty)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108g ust. 1 zdanie drugie i ust. 2
+          quote: "Obowiązek ten dotyczy również podatnika innego niż nabywca towaru lub usługi, dokonującego płatności za faktury wystawione na rzecz tego nabywcy."
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (polecenie zapłaty)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108g ust. 2
+          quote: "obowiązek, o którym mowa w ust. 1, dotyczy wystawcy faktury"
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (niewprowadzenie faktury do KSeF wskutek ogłoszonej awarii)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108g ust. 4
+          quote: "niewprowadzone do Krajowego Systemu e-Faktur w związku z komunikatami, o których mowa w art. 106ne ust. 1 i 3"
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (numer pojedynczej faktury w MPP)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108a ust. 3 pkt 3
+          confirms: [step_5]
+          quote: "numer faktury, w związku z którą dokonywana jest płatność, a w przypadku faktury ustrukturyzowanej – numer identyfikujący tę fakturę w Krajowym Systemie e-Faktur"
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (zakres komunikatu zbiorczego MPP)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108a ust. 3b pkt 1 i 1a
+          quote: "obejmuje dowolne faktury wystawione dla podatnika przez jednego dostawcę lub usługodawcę w okresie niekrótszym niż jeden dzień i niedłuższym niż jeden miesiąc"
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (identyfikator zamiast okresu w zbiorczym MPP)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108a ust. 3c
+          quote: "identyfikator zbiorczy nadawany przez Krajowy System e-Faktur – w przypadku płatności obejmującej faktury ustrukturyzowane"
+        - title: Komunikat MF, Pytania i odpowiedzi KSeF 2.0 (data płatności i faktura z grudnia 2026 r.)
+          url: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20/?query=offline
+          quote: "Tak, art. 108g ustawy o VAT dotyczy płatności realizowanych od 1 stycznia 2027 r. Nie ma przy tym znaczenia fakt, że e-Faktura była wystawiona w grudniu 2026 r."
+          as_of: 2026-12-04
+        - title: Komunikat MF, Pytania i odpowiedzi KSeF 2.0 (faktura wystawiona w trybie awaryjnym)
+          url: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20/?query=offline
+          quote: "nie występuje obowiązek podawania numeru KSeF, niezależnie czy płatność następuje przed nadaniem numeru KSeF czy po nadaniu numeru KSeF"
+          as_of: 2026-12-04
+        - title: Komunikat MF, Numer KSeF i identyfikator zbiorczy (MPP)
+          url: https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/numer-ksef-i-zbiorczy-identyfikator/
+          quote: "podatnik zamiast wpisywania okresu, za który dokonywana jest płatność, podaje identyfikator zbiorczy generowany przez KSeF"
+          as_of: 2026-12-04
+        - title: Komunikat MF, Numer KSeF i identyfikator zbiorczy (co najmniej dwie faktury jednego sprzedawcy)
+          url: https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/numer-ksef-i-zbiorczy-identyfikator/
+          quote: "Identyfikator zbiorczy jest numerem, który obejmuje, co najmniej dwie faktury ustrukturyzowane wystawiane przez danego sprzedawcę."
+          as_of: 2026-12-04
+        - title: Komunikat MF, Numer KSeF i identyfikator zbiorczy (kilka numerów w tytule płatności)
+          url: https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/numer-ksef-i-zbiorczy-identyfikator/
+          quote: "kilka numerów KSeF lub kilka zbiorczych identyfikatorów (przy uwzględnieniu ograniczeń technicznych pola zawierającego tytuł płatności)"
+          as_of: 2026-12-04
+        - title: Komunikat MF, Pytania i odpowiedzi KSeF 2.0 (status podatnika innego niż nabywca)
+          url: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20/?query=offline
+          quote: "Tak, w tym przypadku również obowiązuje warunek dotyczący statusu podatnika VAT czynnego."
+          as_of: 2026-12-04
+        - title: Komunikat MF, Pytania i odpowiedzi KSeF 2.0 (data stosowania art. 108g i zmian w MPP)
+          url: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20/?query=offline
+          confirms: [step_1]
+          quote: "przepis dodawanego art. 108g ustawy o VAT będzie stosowany do płatności dokonanych od dnia 1 stycznia 2027 r. W tym samym terminie zacznie obowiązywać znowelizowany art. 108a ust. 3 pkt 3 ustawy o VAT"
+          as_of: 2026-12-04
+        - title: Dz.U. 2026 poz. 1263, ustawa o VAT (oznaczenie zaliczki w MPP)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          article: art. 108a ust. 1c
+          quote: "podatnik w miejsce informacji, o której mowa w ust. 3 pkt 3, wpisuje wyraz „zaliczka”"
+      verification: {checked_at: 2026-12-04, agent_check: 2026-12-04}
 
 - id: vat.kasa_fiskalna.limit_zwolnienia
   name: Limit sprzedaży na rzecz osób fizycznych nieprowadzących działalności gospodarczej i rolników ryczałtowych zwalniający z ewidencji przy użyciu kasy rejestrującej
