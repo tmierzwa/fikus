@@ -7,6 +7,7 @@
   applies_to: {tax_form: [ryczalt]}
   versions:
     - valid_from: 2024-01-01
+      valid_to: 2026-12-31
       value:
         pkt_1: 17
         pkt_2: 15
@@ -24,7 +25,7 @@
         przychodów do 100 000 zł, a 12,5% nadwyżki ponad tę kwotę. Gdy ewidencja nie pozwala ustalić przychodów
         z każdego rodzaju działalności, stawkę wyznacza art. 12 ust. 3. Art. 12 ust. 1 ma to samo brzmienie
         w tekstach jednolitych Dz.U. 2024 poz. 776 (przepisy ogłoszone przed 11 kwietnia 2024 r.) i Dz.U. 2025
-        poz. 843 (przed 12 czerwca 2025 r.); późniejsze nowelizacje ustawy nie zmieniają art. 12 ust. 1.
+        poz. 843 (przed 12 czerwca 2025 r.); do końca tego okresu nowelizacje nie zmieniają tych stawek.
         Data początku obowiązywania (2024-01-01) to data odcięcia danych, a nie dzień wejścia stawek w życie.
       sources:
         - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 1)
@@ -143,11 +144,171 @@
           confirms: [pkt_8]
           quote: "10) 2% w przypadku przychodów ze sprzedaży produktów roślinnych i zwierzęcych"
           as_of: 2026-11-28
-        - title: podatki.gov.pl (MF), Stawki i limity, aktualizacja 15.12.2025 (stawki bez 2%)
-          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
-          quote: "12% - od przychodów ze świadczenia niektórych usług informatycznych"
-          as_of: 2026-11-26
+        - title: podatki.gov.pl (MF), Stawki ryczałtu za lata poprzednie (koniec okresu)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity/stawki-ryczaltu-od-przychodow-ewidencjonowanych-za-lata-poprzednie-firmowy
+          kind: control
+          confirms: [period]
+          quote: "Stawki ryczałtu od przychodów ewidencjonowanych w latach 2022-2026 wynosiły"
+          as_of: 2026-12-04
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (przepis przejściowy)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 4 ust. 1
+          confirms: [period]
+          quote: "(przychodów) uzyskanych od dnia 1 stycznia 2027 r."
       verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+    - valid_from: 2027-01-01
+      value:
+        pkt_1: 17
+        pkt_2: 15
+        pkt_2a: 14
+        pkt_2b: 12
+        pkt_3: 10
+        pkt_4: {do_100000: 8.5, powyzej_100000: 12.5, powyzej_100000_od_podmiotu_powiazanego: 15}
+        pkt_5: 8.5
+        pkt_6: 5.5
+        pkt_7: 3
+        pkt_8: 2
+      note: >-
+        Klucze to punkty art. 12 ust. 1 ustawy o zryczałtowanym podatku dochodowym. Stawka 17% w pkt 1
+        obejmuje wolne zawody (lit. a) oraz przychody wskazane w lit. b z umów z podmiotem powiązanym:
+        najem, dzierżawę i umowy o podobnym charakterze w zakresie własności intelektualnej i podobnych
+        produktów, z wyłączeniem prac chronionych prawem autorskim. Dotyczy to zarówno przychodów
+        z art. 6 ust. 1a, jak i z art. 12 ust. 1 pkt 4 lit. f tiret ósme. Dla przychodów zakwalifikowanych
+        do pkt 4 stawka do 100 000 zł wynosi 8,5%, a od nadwyżki 12,5%, lub 15% od nadwyżki
+        w przypadku przychodów uzyskanych od podmiotu powiązanego. Podmiot powiązany określa art. 4 ust. 1
+        pkt 19. Nowe brzmienie i datę stosowania podaje ustawa zmieniająca, nie tekst jednolity z 2025 r.
+      not_covered: Stawka przy ewidencji, która nie pozwala ustalić przychodów z każdego rodzaju działalności (art. 12 ust. 3).
+      see_also: [zasada.ryczalt_podstawa]
+      sources:
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 2)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 12 ust. 1 pkt 2
+          confirms: [pkt_2]
+          quote: "2) 15 % przychodów ze świadczenia usług"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 2a)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 12 ust. 1 pkt 2a
+          confirms: [pkt_2a]
+          quote: "2a) 14 % przychodów ze świadczenia usług"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 2b)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 12 ust. 1 pkt 2b
+          confirms: [pkt_2b]
+          quote: "2b) 12 % przychodów ze świadczenia usług"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 3)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 12 ust. 1 pkt 3
+          confirms: [pkt_3]
+          quote: "3) 10 % przychodów ze świadczenia usług w zakresie kupna i sprzedaży nieruchomości"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 5)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 12 ust. 1 pkt 5
+          confirms: [pkt_5]
+          quote: "5) 8,5 %: a) przychodów z działalności usługowej"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 6)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 12 ust. 1 pkt 6
+          confirms: [pkt_6]
+          quote: "6) 5,5 %: a) przychodów z działalności wytwórczej"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 7)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 12 ust. 1 pkt 7
+          confirms: [pkt_7]
+          quote: "3,0 % przychodów: a) z działalności gastronomicznej"
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 8)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          article: art. 12 ust. 1 pkt 8
+          confirms: [pkt_8]
+          quote: "8) 2 % przychodów, o których mowa w art. 6 ust. 1d"
+        - title: Dz.U. 2024 poz. 776, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
+          article: art. 12 ust. 1 pkt 2b
+          confirms: [pkt_2b]
+          quote: "2b) 12 % przychodów ze świadczenia usług"
+          as_of: 2024-04-10
+        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 2)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          kind: control
+          confirms: [pkt_2]
+          quote: "15% - od przychodów ze świadczenia niektórych usług niematerialnych"
+          as_of: 2026-12-04
+        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 2a)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          kind: control
+          confirms: [pkt_2a]
+          quote: "14% - od przychodów ze świadczenia usług: w zakresie opieki zdrowotnej"
+          as_of: 2026-12-04
+        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 2b)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          kind: control
+          confirms: [pkt_2b]
+          quote: "12% - od przychodów ze świadczenia niektórych usług informatycznych"
+          as_of: 2026-12-04
+        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 3)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          kind: control
+          confirms: [pkt_3]
+          quote: "10% - od przychodów ze świadczenia usług w zakresie kupna i sprzedaży nieruchomości"
+          as_of: 2026-12-04
+        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 5)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          kind: control
+          confirms: [pkt_5]
+          quote: "8,5% - od przychodów m.in.: z działalności usługowej, dla której nie została przewidziana inna stawka"
+          as_of: 2026-12-04
+        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 6)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          kind: control
+          confirms: [pkt_6]
+          quote: "5,5% - od przychodów m.in.: z działalności wytwórczej"
+          as_of: 2026-12-04
+        - title: podatki.gov.pl (MF), Stawki i limity (ryczałt od 2027 r., pkt 7)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+          kind: control
+          confirms: [pkt_7]
+          quote: "3% - od przychodów m.in.: z działalności usługowej w zakresie handlu"
+          as_of: 2026-12-04
+        - title: Dz.U. 2024 poz. 776, wcześniejszy tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 8)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
+          article: art. 12 ust. 1 pkt 8
+          confirms: [pkt_8]
+          quote: "2 % przychodów, o których mowa w art. 6 ust. 1d"
+          as_of: 2024-04-10
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (pkt 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 3 pkt 3 lit. a tiret pierwsze
+          confirms: [pkt_1]
+          quote: "1) 17 % przychodów: a) osiąganych w zakresie wolnych zawodów, b) z tytułu umowy najmu"
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (pkt 4)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 3 pkt 3 lit. a tiret drugie
+          confirms: [pkt_4]
+          quote: "8,5 % przychodów do kwoty 100 000 zł oraz 12,5 % przychodów od nadwyżki ponad kwotę 100 000 zł albo 15 % przychodów od nadwyżki ponad kwotę 100 000 zł w przypadku przychodów uzyskanych przez podatnika od podmiotu powiązanego"
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (definicja podmiotu powiązanego)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 3 pkt 1
+          quote: "podmiot powiązany w rozumieniu art. 23m ust. 1 pkt 4 ustawy o podatku dochodowym z podatnikiem"
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca (przepis przejściowy)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          article: art. 4 ust. 1
+          confirms: [period]
+          quote: "(przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+        - title: Sejm, druk nr 3137 (uzasadnienie projektu, 17% przy wskazanych umowach z podmiotem powiązanym)
+          url: https://api.sejm.gov.pl/sejm/term10/prints/3137/3137.pdf
+          kind: control
+          confirms: [pkt_1]
+          quote: "z tytułu umowy najmu, dzierżawy lub umowy o podobnym charakterze własności intelektualnej i podobnych produktów z wyłączeniem prac chronionych prawem autorskim, zawartej z podmiotem powiązanym, według stawki 17 %."
+        - title: Sejm, druk nr 3137 (uzasadnienie projektu, stawki i próg)
+          url: https://api.sejm.gov.pl/sejm/term10/prints/3137/3137.pdf
+          kind: control
+          confirms: [pkt_4]
+          quote: "Po zmianach stawka 8,5 % będzie miała zastosowanie do przychodów z najmu do kwoty 100 000 zł niezależnie od tego, czy przychody te będą uzyskiwane od podmiotu powiązanego czy też nie. Natomiast nadwyżka przychodów powyżej 100 000 zł będzie opodatkowana stawką 12,5 % albo stawką 15 % – w przypadku przychodów uzyskanych od podmiotu powiązanego."
+        - title: Sejm, druk nr 3137 (uzasadnienie projektu, początek nowego okresu)
+          url: https://api.sejm.gov.pl/sejm/term10/prints/3137/3137.pdf
+          kind: control
+          confirms: [period]
+          quote: "W art. 4 ust. 1 wskazano, że przepisy ustawy o PIT i ustawy o ryczałcie, w brzmieniu nadanym projektem ustawy, mają zastosowanie do dochodów (przychodów) uzyskanych od dnia 1 stycznia 2027 r."
+      verification: {checked_at: 2026-12-04, agent_check: 2026-12-04}
 
 - id: ryczalt.zakres_uslug
   name: Brzmienie art. 12 ust. 1 ustawy o zryczałtowanym podatku dochodowym dla usług informatycznych i inżynierskich (symbole PKWiU)
