@@ -21,11 +21,16 @@ def _workflow():
 
 def test_release_only_from_reviewed_main_plan():
     w = _workflow()
-    assert w['on'] == {'push': {'branches': ['main'], 'paths': ['.github/release-plan.json']}}
+    assert w['on'] == {'push': {'branches': ['main'], 'paths': ['.github/release-plan.json']},
+                       'workflow_dispatch': ''}
     assert w['permissions'] == {'contents': 'read'}
     build = w['jobs']['build']
     guard = build['if']
     assert 'github.ref_protected' in guard and "'tmierzwa/fikus'" in guard and 'refs/heads/main' in guard
+    assert 'workflow_dispatch' in guard and 'refs/tags/v' in guard
+    plan_step = next(step for step in build['steps'] if step.get('id') == 'plan')
+    assert 'rev-list --first-parent origin/main' in plan_step['run']
+    assert 'GITHUB_SHA^1' in plan_step['run']
     checkout = next(step for step in build['steps'] if step.get('uses', '').startswith('actions/checkout@'))
     assert checkout['with']['ref'] == '${{ github.sha }}'
     assert checkout['with']['persist-credentials'] == 'false'
@@ -35,14 +40,19 @@ def test_release_fails_closed_before_distribution():
     jobs = _workflow()['jobs']
     build = jobs['build']
     assert {name for name, job in jobs.items() if job['permissions'].get('contents') == 'write'} == {
-        'github-draft', 'github-release',
+        'tag-dispatch', 'github-draft', 'github-release',
     }
+    dispatcher = jobs['tag-dispatch']
+    assert dispatcher['needs'] == 'build' and dispatcher['if'] == "github.event_name == 'push'"
+    assert dispatcher['permissions'] == {'contents': 'write', 'actions': 'write'}
+    assert all(jobs[name]['if'] == "github.event_name == 'workflow_dispatch'" for name in
+               ('github-draft', 'pypi', 'github-release'))
     assert jobs['github-draft']['needs'] == 'build'
     assert set(jobs['pypi']['needs']) == {'build', 'github-draft'}
     assert set(jobs['github-release']['needs']) == {'build', 'pypi'}
     assert jobs['pypi']['environment']['name'] == 'pypi'
     assert jobs['pypi']['permissions'] == {'id-token': 'write'}
-    assert all(not step.get('uses', '').startswith('actions/checkout@') for name in ('github-draft', 'github-release')
+    assert all(not step.get('uses', '').startswith('actions/checkout@') for name in ('tag-dispatch', 'github-draft', 'github-release')
                for step in jobs[name]['steps'])
     assert not any(step.get('uses', '').startswith('actions/cache') for step in build['steps'])
     checks = next(step for step in build['steps'] if 'scripts/sprawdz_cytaty.py' in step.get('run', ''))

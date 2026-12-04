@@ -6,17 +6,21 @@ on:
   push:
     branches: [main]
     paths: [.github/release-plan.json]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: fikus-publication
+  group: fikus-publication-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: github.repository == 'tmierzwa/fikus' && github.ref == 'refs/heads/main' && github.ref_protected
+    if: >-
+      github.repository == 'tmierzwa/fikus' &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/main' && github.ref_protected) ||
+       (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v')))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -40,7 +44,14 @@ jobs:
         run: |
           [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor "$BEFORE" "$GITHUB_SHA"
+          first_parent=$(git rev-parse "$GITHUB_SHA^1")
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+            git rev-list --first-parent origin/main | grep -Fx "$GITHUB_SHA" >/dev/null
+            BEFORE="$first_parent"
+          else
+            test "$BEFORE" = "$first_parent"
+          fi
           test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- .github/release-plan.json)" = .github/release-plan.json
           if git cat-file -e "$BEFORE:.github/release-plan.json" 2>/dev/null; then
             PREVIOUS_PLAN=$(git show "$BEFORE:.github/release-plan.json")
@@ -84,6 +95,10 @@ jobs:
         shell: bash
         run: |
           tags=$(git ls-remote --tags origin "refs/tags/$TAG" "refs/tags/$TAG^{}")
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            test "$GITHUB_REF" = "refs/tags/$TAG"
+            test -n "$tags"
+          fi
           if [ -n "$tags" ]; then
             target=$(printf '%s\n' "$tags" | tail -n 1 | cut -f 1)
             test "$target" = "$GITHUB_SHA"
@@ -161,7 +176,39 @@ jobs:
           if-no-files-found: error
 
 
+  tag-dispatch:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Utwórz dokładny tag i zleć wydanie na tagu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$TAG" = "v$VERSION"
+          tags() { git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$TAG" "refs/tags/$TAG^{}"; }
+          refs=$(tags)
+          if [ -z "$refs" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          refs=$(tags)
+          target=$(printf '%s\n' "$refs" | tail -n 1 | cut -f 1)
+          test "$target" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publikacja.yml/dispatches" -f ref="$TAG"
+
+
   github-draft:
+    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -196,15 +243,7 @@ jobs:
           }
           releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100")
           release=$(jq -sc --arg tag "$TAG" 'map(.[]) | map(select(.tag_name == $tag)) | if length <= 1 then .[0] else error("wiele wydań") end' <<< "$releases")
-          refs=$(tags)
-          if [ -n "$refs" ]; then
-            check_tag
-          elif [ "$release" != null ]; then
-            jq -e --arg sha "$GITHUB_SHA" '.draft == true and .prerelease == false and .target_commitish == $sha' <<< "$release" >/dev/null
-          fi
-          if [ -z "$refs" ]; then
-            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
-          fi
+          test "$GITHUB_REF" = "refs/tags/$TAG"
           check_tag
           if [ "$release" = null ]; then
             gh release create "$TAG" "$path" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --target "$GITHUB_SHA" --title "$TAG" --notes-file artifacts/release-notes.md
@@ -222,6 +261,7 @@ jobs:
           check_tag
 
   pypi:
+    if: github.event_name == 'workflow_dispatch'
     needs: [build, github-draft]
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -290,6 +330,7 @@ jobs:
         run: python3 "$RUNNER_TEMP/verify-pypi.py" verify
 
   github-release:
+    if: github.event_name == 'workflow_dispatch'
     needs: [build, pypi]
     runs-on: ubuntu-latest
     timeout-minutes: 10
