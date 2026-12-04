@@ -232,10 +232,10 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 22k ust. 12
           quote: "według średniego kursu euro ogłaszanego przez Narodowy Bank Polski na pierwszy dzień roboczy października roku poprzedzającego rok podatkowy, w którym wystąpiło zdarzenie, o którym mowa w tym przepisie, w zaokrągleniu do 1000 zł"
-        - title: podatki.gov.pl (MF), Stawki i limity (PIT), aktualizacja 15.12.2025
-          url: https://www.podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity
+        - title: podatki.gov.pl (MF), Limity z działalności gospodarczej za lata poprzednie (2026)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity/limity-z-dzialalnosci-gospodarczej-za-lata-poprzednie
           kind: control
-          quote: "Górny limit odpisów jednorazowej amortyzacji w 2026 r. dla podatników rozpoczynających działalność oraz małych podatników (przeliczony na złote w zaokrągleniu do 1000 zł) 50 000 euro"
+          quote: "Górny limit odpisów jednorazowej amortyzacji w 2026 r. dla podatników rozpoczynających działalność oraz małych podatników (przeliczenie na złote w zaokrągleniu do 1000 zł) 50 000 euro"
           as_of: 2026-11-26
         - title: Ministerstwo Finansów, odpowiedź na interpelację nr 7671 z 6 lutego 2025 r.
           url: https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDDNJUE/i07671-o1.pdf
