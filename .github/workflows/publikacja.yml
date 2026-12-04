@@ -1,47 +1,127 @@
 name: publikacja
 
-# Paczka trafia na PyPI tylko po opublikowaniu wydania na GitHubie (tag vX.Y.Z).
-# Logowanie przez Trusted Publishing (OIDC), bez tokenów w sekretach. Trusted publisher
-# konfiguruje opiekun w panelu PyPI: repozytorium tmierzwa/fikus, workflow publikacja.yml,
-# środowisko pypi.
-
+# Wydanie uruchamia jawna zmiana planu zaakceptowana na chronionej gałęzi main.
+# Nazwa pliku workflow i środowisko pypi są częścią konfiguracji Trusted Publishing.
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: [.github/release-plan.json]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: fikus-publication-${{ github.event_name }}
+  cancel-in-progress: false
+
 jobs:
   build:
-    # Wydanie wstępne (prerelease) nie trafia na PyPI.
-    if: ${{ !github.event.release.prerelease }}
+    if: >-
+      github.repository == 'tmierzwa/fikus' &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/main' && github.ref_protected) ||
+       (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v')))
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: read
-      id-token: write       # podpis atestacji pochodzenia (Sigstore)
-      attestations: write   # zapis atestacji w GitHubie
+      id-token: write
+      attestations: write
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
           fetch-depth: 0
-      - name: Tag wskazuje commit z gałęzi main
+      - name: Zweryfikuj jawny plan, wersję i dokładny commit
+        id: plan
+        env:
+          BEFORE: ${{ github.event.before }}
+        shell: bash
         run: |
-          git fetch --no-tags origin main
-          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::tag nie wskazuje commitu z main"; exit 1; }
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          first_parent=$(git rev-parse "$GITHUB_SHA^1")
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+            git rev-list --first-parent origin/main | grep -Fx "$GITHUB_SHA" >/dev/null
+            BEFORE="$first_parent"
+          else
+            test "$BEFORE" = "$first_parent"
+          fi
+          test "$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- .github/release-plan.json)" = .github/release-plan.json
+          if git cat-file -e "$BEFORE:.github/release-plan.json" 2>/dev/null; then
+            PREVIOUS_PLAN=$(git show "$BEFORE:.github/release-plan.json")
+            export PREVIOUS_PLAN
+          fi
+          python3 - <<'PYPLAN'
+          import json, os, re, tomllib
+          from pathlib import Path
+
+          plan = json.loads(Path('.github/release-plan.json').read_text())
+          assert isinstance(plan, dict) and set(plan) == {'version', 'request'}, 'plan musi zawierać klucze version i request'
+          version = plan['version']
+          request = plan['request']
+          assert type(request) is int and request > 0, 'request musi być dodatnią liczbą całkowitą'
+          previous = json.loads(os.environ['PREVIOUS_PLAN']) if 'PREVIOUS_PLAN' in os.environ else {}
+          assert isinstance(previous, dict), 'poprzedni plan nie jest obiektem'
+          if previous.get('version') == version:
+              prior_request = previous.get('request', 0)  # pierwszy format planu miał tylko version
+              assert type(prior_request) is int and prior_request >= 0, 'nieprawidłowy request w poprzednim planie'
+              assert request == prior_request + 1, 'dla tej samej wersji zwiększ request o jeden'
+          else:
+              assert request == 1, 'nowa wersja musi mieć request równy 1'
+          assert isinstance(version, str) and re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)', version), 'oczekiwano wersji X.Y.Z'
+          project = tomllib.loads(Path('pyproject.toml').read_text())['project']
+          assert project['name'] == 'fikus' and project['version'] == version, 'plan i pyproject.toml różnią się'
+          citation = Path('CITATION.cff').read_text()
+          assert f'version: {version}' in citation.splitlines(), 'niezgodna wersja w CITATION.cff'
+          changelog = Path('CHANGELOG.md').read_text()
+          pattern = rf'^## \[{re.escape(version)}\] - [0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}\s*$'
+          match = re.search(pattern, changelog, flags=re.MULTILINE)
+          assert match, 'brak wydania w CHANGELOG.md'
+          notes = re.split(r'^## \[', changelog[match.end():], maxsplit=1, flags=re.MULTILINE)[0].strip()
+          assert notes, 'pusty opis wydania w CHANGELOG.md'
+          Path('release-notes.md').write_text(notes + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f'version={version}\ntag=v{version}\n')
+          PYPLAN
+      - name: Istniejący tag nie może wskazywać innego commitu
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+        shell: bash
+        run: |
+          tags=$(git ls-remote --tags origin "refs/tags/$TAG" "refs/tags/$TAG^{}")
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            test "$GITHUB_REF" = "refs/tags/$TAG"
+            test -n "$tags"
+          fi
+          if [ -n "$tags" ]; then
+            target=$(printf '%s\n' "$tags" | tail -n 1 | cut -f 1)
+            test "$target" = "$GITHUB_SHA"
+          fi
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.13"
-      - name: Testy przed publikacją
+      - name: Świeże źródła urzędowe i testy przed wydaniem
+        shell: bash
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
           pip install -e ".[dev]"
+          export FIKUS_CACHE="$(mktemp -d "$RUNNER_TEMP/fikus-release-sources.XXXXXXXX")"
+          python scripts/sprawdz_cytaty.py
           pytest -q
+      - name: Stała data artefaktów z wydawanego commitu
+        run: echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
       - run: pip install "build==1.6.1"
       - run: python -m build
       - name: Wersja z tagu, pyproject.toml i server.json jest ta sama, README ma mcp-name
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ steps.plan.outputs.tag }}
         run: |
           python - <<'EOF'
           import email, json, os, pathlib, sys, tomllib, zipfile
@@ -74,6 +154,18 @@ jobs:
           assert store.params and store.profiles, "paczka nie ma parametrów albo profili"
           print(f"{len(store.params)} parametrów, {len(store.profiles)} profili z {s.DATA}")
           EOF
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          version: "0.13.10"
+      - name: Paczka MCPB z tego samego koła
+        run: python3 scripts/zbuduj_mcpb.py dist/*.whl mcpb-dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: github-release
+          path: |
+            mcpb-dist/*.mcpb
+            release-notes.md
+          if-no-files-found: error
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
         with:
           subject-path: dist/*
@@ -83,41 +175,199 @@ jobs:
           path: dist/
           if-no-files-found: error
 
-  pypi:
+
+  tag-dispatch:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Utwórz dokładny tag i zleć wydanie na tagu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$TAG" = "v$VERSION"
+          tags() { git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$TAG" "refs/tags/$TAG^{}"; }
+          refs=$(tags)
+          if [ -z "$refs" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
+          fi
+          refs=$(tags)
+          target=$(printf '%s\n' "$refs" | tail -n 1 | cut -f 1)
+          test "$target" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publikacja.yml/dispatches" -f ref="$TAG"
+
+
+  github-draft:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: github-release
+          path: artifacts/
+      - name: Zweryfikuj istniejący szkic i przygotuj kompletne wydanie GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$TAG" = "v$VERSION"
+          asset="fikus-$VERSION.mcpb"
+          path="artifacts/mcpb-dist/$asset"
+          test -s "$path"
+          test -s artifacts/release-notes.md
+          tags() { git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$TAG" "refs/tags/$TAG^{}"; }
+          check_tag() {
+            local refs target
+            refs=$(tags)
+            target=$(printf '%s\n' "$refs" | tail -n 1 | cut -f 1)
+            test "$target" = "$GITHUB_SHA" || { echo 'Tag wskazuje inny commit lub nie istnieje'; exit 1; }
+          }
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100")
+          release=$(jq -sc --arg tag "$TAG" 'map(.[]) | map(select(.tag_name == $tag)) | if length <= 1 then .[0] else error("wiele wydań") end' <<< "$releases")
+          test "$GITHUB_REF" = "refs/tags/$TAG"
+          check_tag
+          if [ "$release" = null ]; then
+            gh release create "$TAG" "$path" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --target "$GITHUB_SHA" --title "$TAG" --notes-file artifacts/release-notes.md
+          else
+            jq -e '.prerelease == false' <<< "$release" >/dev/null
+            count=$(jq -r '.assets | length' <<< "$release")
+            if [ "$count" = 0 ] && [ "$(jq -r .draft <<< "$release")" = true ]; then
+              gh release upload "$TAG" "$path" --repo "$GITHUB_REPOSITORY"
+            fi
+          fi
+          release=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets)
+          jq -e --arg asset "$asset" '(.assets | length) == 1 and .assets[0].name == $asset' <<< "$release" >/dev/null
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$RUNNER_TEMP/release-check"
+          cmp "$path" "$RUNNER_TEMP/release-check/$asset"
+          check_tag
+
+  pypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [build, github-draft]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: pypi
       url: https://pypi.org/project/fikus/
     permissions:
-      id-token: write       # Trusted Publishing; atestacje PEP 740 dodaje akcja
+      id-token: write  # Trusted Publishing; atestacje PEP 740 dodaje akcja
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
           name: dist
           path: dist/
-      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+      - name: Przygotuj weryfikację plików PyPI
+        run: |
+          cat > "$RUNNER_TEMP/verify-pypi.py" <<'PYPI'
+          import hashlib, json, os, shutil, sys, time
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import urlopen
 
-  # Paczka MCPB dla Claude Desktop z tego samego koła, dołączana do wydania na GitHubie.
-  mcpb:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write       # gh release upload
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+          version = os.environ['VERSION']
+          expected = {f'fikus-{version}-py3-none-any.whl', f'fikus-{version}.tar.gz'}
+          local = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path('dist').iterdir()}
+          assert local.keys() == expected, f'nieoczekiwany zestaw artefaktów: {local.keys()}'
+
+          def compare():
+              try:
+                  with urlopen(f'https://pypi.org/pypi/fikus/{version}/json', timeout=20) as response:
+                      release = json.load(response)
+              except HTTPError as exc:
+                  if exc.code != 404:
+                      raise
+                  return set()
+              remote = {f['filename']: f['digests']['sha256'] for f in release['urls']}
+              assert all(name in local and local[name] == digest for name, digest in remote.items()), 'na PyPI istnieją inne pliki pod tą wersją; przerwano'
+              return set(remote)
+
+          if sys.argv[1] == 'plan':
+              missing = expected - compare()
+              Path('pypi-upload').mkdir(exist_ok=True)
+              for name in sorted(missing):
+                  shutil.copy2(Path('dist') / name, Path('pypi-upload') / name)
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                  f.write(f'upload={str(bool(missing)).lower()}\n')
+          else:
+              for _ in range(12):
+                  if compare() == expected:
+                      break
+                  time.sleep(5)
+              else:
+                  raise SystemExit('PyPI nie potwierdził obu plików o oczekiwanych skrótach')
+          PYPI
+      - name: Porównaj istniejące pliki PyPI po SHA-256
+        id: files
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: python3 "$RUNNER_TEMP/verify-pypi.py" plan
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        if: steps.files.outputs.upload == 'true'
         with:
-          persist-credentials: false
+          packages-dir: pypi-upload/
+      - name: Potwierdź oba opublikowane pliki po SHA-256
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: python3 "$RUNNER_TEMP/verify-pypi.py" verify
+
+  github-release:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [build, pypi]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
-          name: dist
-          path: dist/
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
-        with:
-          version: "0.13.10"     # ta sama wersja uv przy każdym budowaniu uv.lock w paczce
-      - run: python3 scripts/zbuduj_mcpb.py dist/*.whl mcpb-dist
-      - name: Paczka do wydania
+          name: github-release
+          path: artifacts/
+      - name: Potwierdź i opublikuj wcześniej przygotowany szkic
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" mcpb-dist/*.mcpb --repo "$GITHUB_REPOSITORY" --clobber
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$TAG" = "v$VERSION"
+          asset="fikus-$VERSION.mcpb"
+          path="artifacts/mcpb-dist/$asset"
+          test -s "$path"
+          check_tag() {
+            local refs target
+            refs=$(git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$TAG" "refs/tags/$TAG^{}")
+            target=$(printf '%s\n' "$refs" | tail -n 1 | cut -f 1)
+            test "$target" = "$GITHUB_SHA" || { echo 'Tag wskazuje inny commit lub nie istnieje'; exit 1; }
+          }
+          release=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,assets)
+          jq -e --arg asset "$asset" '.isPrerelease == false and (.assets | length) == 1 and .assets[0].name == $asset' <<< "$release" >/dev/null
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$RUNNER_TEMP/release-check"
+          cmp "$path" "$RUNNER_TEMP/release-check/$asset"
+          check_tag
+          if [ "$(jq -r .isDraft <<< "$release")" = true ]; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+          fi
+          check_tag
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,url | jq -er 'if .isDraft then error("wydanie pozostało szkicem") else .url end'
