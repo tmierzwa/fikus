@@ -488,7 +488,8 @@ def test_get_schema_accepts_common_spellings(form):
 
 @pytest.mark.parametrize("query, first", [("kiedy zapłacić ZUS", "termin.zus"),
                                           ("kwota wolna od podatku", "podatek.skala"),
-                                          ("PIT36L", "schemat.pit_36l")])
+                                          ("PIT36L", "schemat.pit_36l"),
+                                          ("oznaczenie GTU_12", "zasada.jpk_v7_gtu")])
 def test_search_ranks_the_expected_parameter_first(query, first):
     sc = _call("list_parameters", {"query": query, "detail": "index"}).structured_content
     assert sc["items"][0]["id"] == first

@@ -500,3 +500,10 @@ def test_free_text_has_no_hidden_characters_or_markup():
             if text:
                 assert not _HIDDEN.search(text), f"{p.id} {field}: znak niewidoczny"
                 assert not _MARKUP.search(text), f"{p.id} {field}: znacznik HTML albo link markdown"
+
+
+def test_gtu_rule_confirms_every_step():
+    # Staffkey proponuje oznaczenia GTU z tej zasady: każdy krok ma dwa dokumenty, w tym źródło pierwotne.
+    v = store.params["zasada.jpk_v7_gtu"].versions[-1]
+    assert v._unconfirmed_fields() == []
+    assert store.get("zasada.jpk_v7_gtu", date(2026, 1, 31))["found"] is False

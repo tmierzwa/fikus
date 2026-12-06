@@ -1,0 +1,378 @@
+# Oznaczenia GTU_01–GTU_13 w ewidencji JPK_V7M i JPK_V7K (§ 10 ust. 3 i 3a rozporządzenia Dz.U. 2019 poz. 1988).
+# Do którego grupowania PKWiU albo kodu CN należy dany towar lub usługa, ustala podatnik.
+
+- id: zasada.jpk_v7_gtu
+  name: Oznaczenia GTU_01–GTU_13 w wierszach sprzedaży ewidencji JPK_V7M i JPK_V7K
+  kind: rule
+  applies_to: {vat: [czynny_miesiecznie, czynny_kwartalnie]}
+  versions:
+    - valid_from: 2026-02-01
+      value:
+        steps:
+          - text: "Oznaczenia GTU_01–GTU_13 wpisujesz tylko w części ewidencji dotyczącej podatku należnego, czyli w wierszach sprzedaży. Wiersz zakupu (podatek naliczony) nie ma oznaczeń GTU. Nie stosujesz ich też do nabyć, które dają zapis po stronie podatku należnego: wewnątrzwspólnotowego nabycia towarów, importu towarów, importu usług i nabyć objętych odwrotnym obciążeniem."
+            uses: [schemat.jpk_v7m, schemat.jpk_v7k]
+            basis: "§ 10 ust. 1 i 3 rozporządzenia Dz.U. 2019 poz. 1988; broszura MF o JPK_VAT z deklaracją (opis pól GTU_01–GTU_13)"
+          - text: "Oznaczenie wpisujesz w wierszu dokumentu sprzedaży tylko wtedy, gdy dokument obejmuje dostawę towaru albo świadczenie usługi, które wymienia dany kod (kroki 4–7). Wpisujesz wtedy „1” w polu tego kodu dla całego dokumentu, bez wyodrębniania wartości i kwot podatku. Gdy takiego towaru ani usługi na dokumencie nie ma, pole zostaje puste, więc wiersz sprzedaży, który nie obejmuje żadnego z tych towarów ani usług, nie ma żadnego oznaczenia GTU. Jeden wiersz może mieć kilka oznaczeń GTU naraz."
+            uses: []
+            basis: "§ 10 ust. 3 rozporządzenia Dz.U. 2019 poz. 1988; broszura MF o JPK_VAT z deklaracją (opis pól GTU_01–GTU_13)"
+          - text: "Oznaczeń GTU nie stosujesz do sprzedaży wykazanej w ewidencji na podstawie zbiorczego dowodu sprzedaży z kas rejestrujących (RO) ani dowodu wewnętrznego (WEW)."
+            uses: []
+            basis: "§ 10 ust. 3a rozporządzenia Dz.U. 2019 poz. 1988 w brzmieniu nadanym rozporządzeniem Dz.U. 2024 poz. 13 w brzmieniu z Dz.U. 2025 poz. 1800"
+          - text: "Kody GTU_01–GTU_07, GTU_09 i GTU_10 oznaczają dostawę towarów, a GTU_11 i GTU_13 świadczenie usług. GTU_01: napojów alkoholowych o zawartości alkoholu powyżej 1,2%, piwa oraz napojów alkoholowych będących mieszaniną piwa i napojów bezalkoholowych, w których zawartość alkoholu przekracza 0,5% (CN od 2203 do 2208). GTU_02: towarów, o których mowa w art. 103 ust. 5aa ustawy o VAT. GTU_03: olejów opałowych nieujętych w GTU_02, olejów smarowych i pozostałych olejów (CN od 2710 19 71 do 2710 19 83 i CN od 2710 19 87 do 2710 19 99, z wyłączeniem smarów plastycznych zaliczonych do kodu CN 2710 19 99), olejów smarowych (CN 2710 20 90) oraz preparatów smarowych (CN 3403, z wyłączeniem smarów plastycznych objętych tą pozycją). GTU_04: wyrobów tytoniowych, suszu tytoniowego, płynu do papierosów elektronicznych i wyrobów nowatorskich w rozumieniu przepisów o podatku akcyzowym. GTU_05: odpadów, wyłącznie określonych w poz. 79–91 załącznika nr 15 do ustawy o VAT. GTU_06: urządzeń elektronicznych oraz części i materiałów do nich, wyłącznie określonych w poz. 7, 8, 59–63, 65, 66, 69 i 94–96 załącznika nr 15, a także folii typu stretch określonej w poz. 9 tego załącznika. GTU_07: pojazdów oraz części (CN od 8701 do 8708). GTU_09: produktów leczniczych, środków spożywczych specjalnego przeznaczenia żywieniowego oraz wyrobów medycznych, wyłącznie objętych obowiązkiem zgłoszenia, o którym mowa w art. 37av ust. 1 Prawa farmaceutycznego. GTU_10: budynków, budowli i gruntów oraz ich części i udziałów w prawie własności, w tym również zbycia praw, o których mowa w art. 7 ust. 1 ustawy o VAT. GTU_11: usług w zakresie przenoszenia uprawnień do emisji gazów cieplarnianych. GTU_13: usług transportowych i gospodarki magazynowej (PKWiU 49.4, 52.1). Zakres GTU_08 opisuje krok 5, a zakres GTU_12 kroki 6 i 7."
+            uses: []
+            basis: "§ 10 ust. 3 pkt 1 lit. a–g, i i j oraz pkt 2 lit. a i c rozporządzenia Dz.U. 2019 poz. 1988 w brzmieniu nadanym rozporządzeniem Dz.U. 2021 poz. 1179"
+          - text: "GTU_08 dotyczy metali szlachetnych oraz nieszlachetnych, wyłącznie określonych w poz. 1 i 1a załącznika nr 12 do ustawy o VAT oraz w poz. 12–25, 33–40, 45, 46, 56 i 78 załącznika nr 15 do ustawy o VAT."
+            uses: []
+            basis: "§ 10 ust. 3 pkt 1 lit. h rozporządzenia Dz.U. 2019 poz. 1988 w brzmieniu nadanym rozporządzeniem Dz.U. 2022 poz. 2810"
+          - text: "GTU_12 oznacza świadczenie usług o charakterze niematerialnym, wyłącznie: doradczych, w tym doradztwa prawnego i podatkowego oraz doradztwa związanego z zarządzaniem (PKWiU 62.02.1, 62.02.2, 66.19.91, 69.20.3, 70.22.11, 70.22.12, 70.22.13, 70.22.14, 70.22.15, 70.22.16, 70.22.3, 71.11.24, 71.11.42, 71.12.11, 71.12.31, 74.90.13, 74.90.15, 74.90.19), w zakresie rachunkowości i audytu finansowego (PKWiU 69.20.1, 69.20.2), prawnych (PKWiU 69.1), zarządczych (PKWiU 62.03, 63.11.12, 66.11.19, 66.30, 68.32, 69.20.4, 70.22.17, 70.22.2, 90.02.19.1), firm centralnych (PKWiU 70.1), marketingowych lub reklamowych (PKWiU 73.1), badania rynku i opinii publicznej (PKWiU 73.2), w zakresie badań naukowych i prac rozwojowych (PKWiU 72) oraz w zakresie pozaszkolnych form edukacji (PKWiU 85.5). Lista jest zamknięta: usługa spoza wymienionych grupowań PKWiU nie dostaje GTU_12, także wtedy, gdy ma charakter niematerialny."
+            uses: []
+            basis: "§ 10 ust. 3 pkt 2 lit. b rozporządzenia Dz.U. 2019 poz. 1988 w brzmieniu nadanym rozporządzeniem Dz.U. 2021 poz. 1179"
+          - text: "Z działu 62 PKWiU lista GTU_12 obejmuje tylko symbole 62.02.1 i 62.02.2 (wśród usług doradczych) oraz 62.03 (wśród usług zarządczych), a z grupowania 63.11 tylko symbol 63.11.12 (wśród usług zarządczych). Pozostałych symboli z działu 62, w tym 62.01, 62.02.3 i 62.09, na liście nie ma, więc wiersz, którego jedyną usługą jest usługa sklasyfikowana pod takim symbolem, nie dostaje GTU_12."
+            uses: []
+            basis: "§ 10 ust. 3 pkt 2 lit. b rozporządzenia Dz.U. 2019 poz. 1988 w brzmieniu nadanym rozporządzeniem Dz.U. 2021 poz. 1179"
+      note: >-
+        Zasada opisuje okresy rozliczeniowe od lutego 2026 r., od kiedy § 10 ust. 3a rozporządzenia w sprawie
+        szczegółowego zakresu danych w deklaracjach i ewidencji VAT (Dz.U. 2019 poz. 1988) wyłącza oznaczenia GTU
+        przy dowodach z ust. 5 pkt 2 lit. b i c (RO i WEW): to brzmienie nadało rozporządzenie Dz.U. 2024 poz. 13
+        w brzmieniu z Dz.U. 2025 poz. 1800, które wchodzi w życie 1 lutego 2026 r. (§ 6 w brzmieniu z Dz.U. 2024 poz. 947)
+        i do wcześniejszych okresów każe stosować przepisy dotychczasowe (§ 5).
+        Rozporządzenie nie ma tekstu jednolitego w ELI. Obecne brzmienie § 10 ust. 3 pkt 1 lit. a–j i pkt 2 lit. a–c
+        nadało rozporządzenie Dz.U. 2021 poz. 1179 (od 1 lipca 2021 r.), które dodało też ust. 3a, a pkt 1 lit. h (GTU_08) zmieniło
+        rozporządzenie Dz.U. 2022 poz. 2810 (od 1 stycznia 2023 r.): obejmuje on poz. 1 i 1a załącznika nr 12 do
+        ustawy o VAT. Broszura KAS z maja 2023 r. podaje to samo, a broszura MF z 2026 r. podaje w opisie pola GTU_08 tylko poz. 1. Pozostałe zmiany rozporządzenia
+        (Dz.U. 2020 poz. 576, 1127 i 2326, Dz.U. 2021 poz. 2382, Dz.U. 2023 poz. 794, Dz.U. 2024 poz. 947 i Dz.U. 2025
+        poz. 245) nie zmieniają § 10 ust. 3 ani 3a. § 10 ust. 3 podaje symbole PKWiU bez wskazania wersji klasyfikacji.
+        Do celów opodatkowania podatkiem od towarów i usług do 31 grudnia 2027 r. stosuje się PKWiU 2015
+        (rozporządzenie Rady Ministrów z 4 września 2015 r., Dz.U. poz. 1676), zgodnie z § 2 pkt 1 rozporządzenia
+        Rady Ministrów z 17 grudnia 2025 r. (Dz.U. 2025 poz. 1829). W PKWiU 2015 symbol 62.01 to
+        „Usługi związane z oprogramowaniem”, w tym 62.01.11 „Usługi związane z projektowaniem, programowaniem
+        i rozwojem oprogramowania”; 62.02.1 i 62.02.2 to usługi związane z doradztwem w zakresie sprzętu
+        komputerowego i w zakresie oprogramowania komputerowego, 62.02.3 to usługi pomocy technicznej w zakresie
+        technologii informatycznych i sprzętu komputerowego, 62.03 to usługi związane z zarządzaniem siecią
+        i systemami informatycznymi, a 62.09 to pozostałe usługi w zakresie technologii informatycznych i komputerowych. Na fakturze nie trzeba podawać oznaczeń GTU; to dane ewidencji (wyjaśnienia MF).
+        Po stwierdzeniu, że przesłana ewidencja zawiera błędy, przesyłasz jej korektę w terminie 14 dni (art. 109
+        ust. 3e ustawy o VAT). Gdy naczelnik urzędu skarbowego stwierdzi w przesłanej ewidencji błędy, które
+        uniemożliwiają przeprowadzenie weryfikacji prawidłowości transakcji, wzywa do ich skorygowania, wskazując je;
+        jeśli w terminie 14 dni od doręczenia wezwania nie prześlesz skorygowanej ewidencji ani nie złożysz wyjaśnień,
+        zrobisz to po terminie albo w wyjaśnieniach nie wykażesz, że błędów nie ma, może nałożyć, w drodze decyzji,
+        karę pieniężną 500 zł za każdy taki błąd (art. 109 ust. 3f–3h). Kary nie stosuje się do osoby fizycznej
+        prowadzącej działalność, która za ten sam czyn odpowiada za wykroczenie skarbowe albo przestępstwo skarbowe
+        (art. 109 ust. 3i).
+      not_covered: >-
+        Zaliczenia konkretnego towaru albo usługi do grupowania PKWiU albo kodu CN (na przykład czy dana usługa
+        informatyczna to programowanie, doradztwo, pomoc techniczna czy zarządzanie systemami), oznaczania usługi
+        złożonej z kilku świadczeń i świadczeń pomocniczych, oznaczeń GTU przy fakturach korygujących, korektach
+        z art. 89a, fakturach zaliczkowych, refakturowaniu i sprzedaży nieudokumentowanej fakturami, sposobu korekty
+        błędnego oznaczenia w ewidencji, oceny, czy dany błąd w oznaczeniu GTU uniemożliwia weryfikację
+        prawidłowości transakcji, odpowiedzialności karnej skarbowej, pozostałych oznaczeń ewidencji (procedur
+        i rodzajów dowodów), wersji PKWiU, według której czyta się symbole z § 10 ust. 3 (w tym stosowania PKWiU 2025) ani okresów rozliczeniowych przed lutym 2026 r.
+      sources:
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (GTU tylko w ewidencji podatku należnego)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_1]
+          quote: "Schemat 6. Struktura ewidencji w zakresie podatku należnego dla JPK_V7M i JPK_V7K (od pola GTU_01 do pola GTU_13)."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (GTU: RO, WEW i nabycia z podatkiem należnym)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_1, step_3]
+          quote: "Oznaczeń GTU nie stosuje się dla transakcji udokumentowanych zbiorczymi dowodami RO i WEW oraz do transakcji nabycia towarów i usług skutkujących powstaniem podatku należnego (WNT, import towarów, import usług, opodatkowanych na zasadzie odwrotnego obciążenia)."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (wypełnianie pól GTU)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "Pola wypełnia się dla całej faktury poprzez zaznaczenie „1” we właściwych polach odpowiadających symbolom od GTU_01 do GTU_13, w przypadku wystąpienia dostawy towaru lub świadczenia usługi na ewidencjonowanym dokumencie, bez wyodrębniania poszczególnych wartości, kwot podatku, itp."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (puste pole GTU)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "Pole pozostanie puste, w przypadku gdy dany towar lub usługa nie wystąpiły na dokumencie."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (kilka oznaczeń GTU na jednym dokumencie)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_2]
+          quote: "Jeżeli przedmiotem transakcji udokumentowanej fakturą są towary, np. z grup GTU_01, GTU_02 i GTU_04, to podatnik wpisuje „1” odpowiednio w polu „GTU_01”, „GTU_02” i GTU_04”."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (opis pól GTU_01–GTU_07)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_4]
+          quote: >-
+            GTU_01 Dostawa napojów alkoholowych o zawartości alkoholu powyżej 1,2%, piwa oraz napojów alkoholowych
+            będących mieszaniną piwa i napojów bezalkoholowych, w których zawartość alkoholu przekracza 0,5% (CN od
+            2203 do 2208). GTU_02 Dostawa towarów, o których mowa w art. 103 ust. 5aa ustawy. GTU_03 Dostawa olejów
+            opałowych nieujętych w lit. b, olejów smarowych i pozostałych olejów (CN od 2710 19 71 do 2710 19 83 i CN
+            od 2710 19 87 do 2710 19 99, z wyłączeniem smarów plastycznych zaliczonych do kodu CN 2710 19 99), olejów
+            smarowych (CN 2710 20 90) oraz preparatów smarowych (CN 3403, z wyłączeniem smarów plastycznych objętych
+            tą pozycją). GTU_04 Dostawa wyrobów tytoniowych, suszu tytoniowego, płynu do papierosów elektronicznych
+            i wyrobów nowatorskich, w rozumieniu przepisów o podatku akcyzowym. GTU_05 Dostawa odpadów – wyłącznie
+            określonych w poz. 79–91 załącznika nr 15 do ustawy. GTU_06 Dostawa urządzeń elektronicznych oraz części
+            i materiałów do nich, wyłącznie określonych w poz. 7, 8, 59–63, 65, 66, 69 i 94–96 załącznika nr 15 do
+            ustawy, a także folii typu stretch określonej w poz. 9 tego załącznika. GTU_07 Dostawa pojazdów oraz części
+            (CN od 8701 do 8708).
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (opis pola GTU_08, z poz. 1 załącznika nr 12)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          quote: "Dostawa metali szlachetnych oraz nieszlachetnych – wyłącznie określonych w poz. 1 załącznika nr 12 do ustawy oraz w poz. 12–25, 33–40, 45, 46, 56 i 78 załącznika nr 15 do ustawy."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (opis pola GTU_09)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_4]
+          quote: "Dostawa produktów leczniczych, środków spożywczych specjalnego przeznaczenia żywieniowego oraz wyrobów medycznych – wyłącznie objętych obowiązkiem zgłoszenia, o którym mowa w art. 37av ust. 1 ustawy z dnia 6 września 2001 r. – Prawo farmaceutyczne (Dz. U. z 2021 r. poz. 974 i 981)."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (opis pól GTU_10 i GTU_11)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_4]
+          quote: >-
+            GTU_10 Dostawa budynków, budowli i gruntów oraz ich części i udziałów w prawie własności, w tym również
+            zbycia praw, o których mowa w art. 7 ust. 1 ustawy. GTU_11 Świadczenie usług w zakresie przenoszenia
+            uprawnień do emisji gazów cieplarnianych
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), Broszura – JPK_VAT z deklaracją od 1 lutego 2026 r. (opis pól GTU_12 i GTU_13)"
+          url: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+          confirms: [step_4, step_6, step_7]
+          quote: >-
+            GTU_12 Świadczenie usług o charakterze niematerialnym – wyłącznie: doradczych, w tym doradztwa prawnego
+            i podatkowego oraz doradztwa związanego z zarządzaniem (PKWiU 62.02.1, 62.02.2, 66.19.91, 69.20.3, 70.22.11,
+            70.22.12, 70.22.13, 70.22.14, 70.22.15, 70.22.16, 70.22.3, 71.11.24, 71.11.42, 71.12.11, 71.12.31,74.90.13,
+            74.90.15, 74.90.19), w zakresie rachunkowości i audytu finansowego (PKWiU 69.20.1,69.20.2), prawnych (PKWiU
+            69.1), zarządczych (PKWiU 62.03, 63.11.12, 66.11.19, 66.30, 68.32,69.20.4, 70.22.17, 70.22.2, 90.02.19.1),
+            firm centralnych (PKWiU 70.1), marketingowych lub reklamowych (PKWiU 73.1), badania rynku i opinii publicznej
+            (PKWiU 73.2), w zakresie badań naukowych i prac rozwojowych (PKWiU 72) oraz w zakresie pozaszkolnych form
+            edukacji (PKWiU 85.5). GTU_13 Świadczenie usług transportowych i gospodarki magazynowej (PKWiU 49.4, 52.1).
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (GTU tylko w ewidencji podatku należnego)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_1]
+          quote: "Schemat 6. Struktura ewidencji w zakresie podatku należnego dla JPK_V7M i JPK_V7K (od pola GTU_01 do pola GTU_13)."
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (GTU: RO, WEW i nabycia z podatkiem należnym)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_1, step_3]
+          quote: "Oznaczeń GTU nie stosuje się dla transakcji udokumentowanych zbiorczymi dowodami RO i WEW oraz do transakcji nabycia towarów i usług skutkujących powstaniem podatku należnego (WNT, import towarów, import usług, opodatkowanych na zasadzie odwrotnego obciążenia)."
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (wypełnianie pól GTU)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "Pola wypełnia się dla całej faktury poprzez zaznaczenie „1” we właściwych polach odpowiadających symbolom od GTU_01 do GTU_13, w przypadku wystąpienia dostawy towaru lub świadczenia usługi na ewidencjonowanym dokumencie, bez wyodrębniania poszczególnych wartości, kwot podatku, itp. Pole pozostanie puste, w przypadku gdy dany towar lub usługa nie wystąpiły na dokumencie."
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (kilka oznaczeń GTU na jednym dokumencie)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_2]
+          quote: "Jeżeli przedmiotem transakcji udokumentowanej fakturą są towary, np. z grup GTU_01, GTU_02 i GTU_04, to podatnik wpisuje „1” odpowiednio w polu „GTU_01”, „GTU_02” i GTU_04”."
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (opis pól GTU_01–GTU_05)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_4]
+          quote: >-
+            GTU_01 Dostawa napojów alkoholowych o zawartości alkoholu powyżej 1,2%, piwa oraz napojów alkoholowych
+            będących mieszaniną piwa i napojów bezalkoholowych, w których zawartość alkoholu przekracza 0,5% (CN od
+            2203 do 2208). GTU_02 Dostawa towarów, o których mowa w art. 103 ust. 5aa ustawy. GTU_03 Dostawa olejów
+            opałowych nieujętych w lit. b, olejów smarowych i pozostałych olejów (CN od 2710 19 71 do 2710 19 83 i CN
+            od 2710 19 87 do 2710 19 99, z wyłączeniem smarów plastycznych zaliczonych do kodu CN 2710 19 99), olejów
+            smarowych (CN 2710 20 90) oraz preparatów smarowych (CN 3403, z wyłączeniem smarów plastycznych objętych
+            tą pozycją). GTU_04 Dostawa wyrobów tytoniowych, suszu tytoniowego, płynu do papierosów elektronicznych
+            i wyrobów nowatorskich, w rozumieniu przepisów o podatku akcyzowym. GTU_05 Dostawa odpadów – wyłącznie
+            określonych w poz. 79–91 załącznika nr 15 do ustawy.
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (opis pól GTU_06 i GTU_07)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_4]
+          quote: >-
+            GTU_06 Dostawa urządzeń elektronicznych oraz części i materiałów do nich, wyłącznie określonych w poz. 7, 8,
+            59–63, 65, 66, 69 i 94–96 załącznika nr 15 do ustawy, a także folii typu stretch określonej w poz. 9 tego
+            załącznika. GTU_07 Dostawa pojazdów oraz części (CN od 8701 do 8708).
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (opis pola GTU_09)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_4]
+          quote: "Dostawa produktów leczniczych, środków spożywczych specjalnego przeznaczenia żywieniowego oraz wyrobów medycznych – wyłącznie objętych obowiązkiem zgłoszenia, o którym mowa w art. 37av ust. 1 ustawy z dnia 6 września 2001 r. – Prawo farmaceutyczne (Dz. U. z 2021 r. poz. 974 i 981)."
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (opis pól GTU_10 i GTU_11)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_4]
+          quote: >-
+            GTU_10 Dostawa budynków, budowli i gruntów oraz ich części i udziałów w prawie własności, w tym również
+            zbycia praw, o których mowa w art. 7 ust. 1 ustawy. GTU_11 Świadczenie usług w zakresie przenoszenia
+            uprawnień do emisji gazów cieplarnianych
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (opis pola GTU_13)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_4]
+          quote: "GTU_13 Świadczenie usług transportowych i gospodarki magazynowej (PKWiU 49.4, 52.1)."
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (opis pola GTU_08)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_5]
+          quote: "GTU_08 Dostawa metali szlachetnych oraz nieszlachetnych – wyłącznie określonych w poz. 1 i 1a załącznika nr 12 do ustawy oraz w poz. 12–25, 33–40, 45, 46, 56 i 78 załącznika nr 15 do ustawy."
+          as_of: 2026-12-06
+        - title: "gov.pl (KAS), Broszura – JPK_VAT z deklaracją [JPK_V7M(2), JPK_V7K(2)], maj 2023 r. (opis pola GTU_12)"
+          url: https://www.gov.pl/attachment/d503c474-e8e5-4b95-ac7a-60db69fd6374
+          confirms: [step_6, step_7]
+          quote: >-
+            GTU_12 Świadczenie usług o charakterze niematerialnym – wyłącznie: doradczych, w tym doradztwa prawnego
+            i podatkowego oraz doradztwa związanego z zarządzaniem (PKWiU 62.02.1, 62.02.2, 66.19.91, 69.20.3, 70.22.11,
+            70.22.12, 70.22.13, 70.22.14, 70.22.15, 70.22.16, 70.22.3, 71.11.24, 71.11.42, 71.12.11, 71.12.31,74.90.13,
+            74.90.15, 74.90.19), w zakresie rachunkowości i audytu finansowego (PKWiU 69.20.1,69.20.2), prawnych (PKWiU
+            69.1), zarządczych (PKWiU 62.03, 63.11.12, 66.11.19, 66.30, 68.32,69.20.4, 70.22.17, 70.22.2, 90.02.19.1),
+            firm centralnych (PKWiU 70.1), marketingowych lub reklamowych (PKWiU 73.1), badania rynku i opinii publicznej
+            (PKWiU 73.2), w zakresie badań naukowych i prac rozwojowych (PKWiU 72) oraz w zakresie pozaszkolnych form
+            edukacji (PKWiU 85.5).
+          as_of: 2026-12-06
+        - title: "Dz.U. 2021 poz. 1179, rozporządzenie MFFiPR zmieniające rozporządzenie w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (GTU_01–GTU_10)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2021/1179/text.pdf
+          quote: >-
+            a) napojów alkoholowych o zawartości alkoholu powyżej 1,2%, piwa oraz napojów alkoholowych będących
+            mieszaniną piwa i napojów bezalkoholowych, w których zawartość alkoholu przekracza 0,5% (CN od 2203 do 2208)
+            – oznaczenie „GTU_01”, b) towarów, o których mowa w art. 103 ust. 5aa ustawy – oznaczenie „GTU_02”, c) olejów
+            opałowych nieujętych w lit. b, olejów smarowych i pozostałych olejów (CN od 2710 19 71 do 2710 19 83 i CN od
+            2710 19 87 do 2710 19 99, z wyłączeniem smarów plastycznych zaliczonych do kodu CN 2710 19 99), olejów
+            smarowych (CN 2710 20 90) oraz preparatów smarowych (CN 3403, z wyłączeniem smarów plastycznych objętych tą
+            pozycją) – oznaczenie „GTU_03”, d) wyrobów tytoniowych, suszu tytoniowego, płynu do papierosów
+            elektronicznych i wyrobów nowatorskich, w rozumieniu przepisów o podatku akcyzowym – oznaczenie „GTU_04”,
+            e) odpadów – wyłącznie określonych w poz. 79–91 załącznika nr 15 do ustawy – oznaczenie „GTU_05”,
+            f) urządzeń elektronicznych oraz części i materiałów do nich, wyłącznie określonych w poz. 7, 8, 59–63,
+            65, 66, 69 i 94–96 załącznika nr 15 do ustawy, a także folii typu stretch określonej w poz. 9 tego załącznika
+            – oznaczenie „GTU_06”, g) pojazdów oraz części (CN od 8701 do 8708) – oznaczenie „GTU_07”,
+          article: "§ 1 pkt 2 lit. c tiret pierwsze (§ 10 ust. 3 pkt 1 lit. a–g)"
+        - title: "Dz.U. 2021 poz. 1179 (GTU_09 i GTU_10)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2021/1179/text.pdf
+          quote: >-
+            i) produktów leczniczych, środków spożywczych specjalnego przeznaczenia żywieniowego oraz wyrobów
+            medycznych – wyłącznie objętych obowiązkiem zgłoszenia, o którym mowa w art. 37av ust. 1 ustawy z dnia
+            6 września 2001 r. – Prawo farmaceutyczne (Dz. U. z 2021 r. poz. 974 i 981) – oznaczenie „GTU_09”,
+            j) budynków, budowli i gruntów oraz ich części i udziałów w prawie własności, w tym również zbycia praw,
+            o których mowa w art. 7 ust. 1 ustawy – oznaczenie „GTU_10”;
+          article: "§ 1 pkt 2 lit. c tiret pierwsze (§ 10 ust. 3 pkt 1 lit. i i j)"
+        - title: "Dz.U. 2021 poz. 1179 (GTU_11–GTU_13)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2021/1179/text.pdf
+          confirms: [step_6, step_7]
+          quote: >-
+            a) w zakresie przenoszenia uprawnień do emisji gazów cieplarnianych, o których mowa w ustawie z dnia
+            12 czerwca 2015 r. o systemie handlu uprawnieniami do emisji gazów cieplarnianych (Dz. U. z 2021 r.
+            poz. 332 i 1047) – oznaczenie „GTU_11”, b) o charakterze niematerialnym – wyłącznie: doradczych, w tym
+            doradztwa prawnego i podatkowego oraz doradztwa związanego z zarządzaniem (PKWiU 62.02.1, 62.02.2, 66.19.91,
+            69.20.3, 70.22.11, 70.22.12, 70.22.13, 70.22.14, 70.22.15, 70.22.16, 70.22.3, 71.11.24, 71.11.42, 71.12.11,
+            71.12.31, 74.90.13, 74.90.15, 74.90.19), w zakresie rachunkowości i audytu finansowego (PKWiU 69.20.1,
+            69.20.2), prawnych (PKWiU 69.1), zarządczych (PKWiU 62.03, 63.11.12, 66.11.19, 66.30, 68.32, 69.20.4,
+            70.22.17, 70.22.2, 90.02.19.1), firm centralnych (PKWiU 70.1), marketingowych lub reklamowych (PKWiU 73.1),
+            badania rynku i opinii publicznej (PKWiU 73.2), w zakresie badań naukowych i prac rozwojowych (PKWiU 72)
+            oraz w zakresie pozaszkolnych form edukacji (PKWiU 85.5) – oznaczenie „GTU_12”, c) transportowych
+            i gospodarki magazynowej (PKWiU 49.4, 52.1) – oznaczenie „GTU_13”.
+          article: "§ 1 pkt 2 lit. c tiret drugie (§ 10 ust. 3 pkt 2 lit. a–c)"
+        - title: "Dz.U. 2022 poz. 2810, rozporządzenie MF zmieniające rozporządzenie w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (GTU_08)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2022/2810/text.pdf
+          confirms: [step_5]
+          quote: "h) metali szlachetnych oraz nieszlachetnych – wyłącznie określonych w poz. 1 i 1a załącznika nr 12 do ustawy oraz w poz. 12–25, 33–40, 45, 46, 56 i 78 załącznika nr 15 do ustawy – oznaczenie „GTU_08”"
+          article: "§ 1 pkt 1 lit. b (§ 10 ust. 3 pkt 1 lit. h)"
+        - title: "Dz.U. 2019 poz. 1988, rozporządzenie MFIiR w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (dane dla podatku należnego i oznaczenia)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2019/1988/text.pdf
+          quote: "§ 10. 1. Ewidencja zawiera następujące dane pozwalające na prawidłowe rozliczenie podatku należnego:"
+          article: "§ 10 ust. 1 (wprowadzenie do wyliczenia); oznaczenia z ust. 3 są w tym samym paragrafie"
+        - title: "Dz.U. 2021 poz. 1179 (§ 10 ust. 3a, wyłączenie oznaczeń GTU)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2021/1179/text.pdf
+          quote: "3a. Oznaczeń, o których mowa w ust. 3, nie stosuje się do czynności wykazanych w ewidencji na podstawie dowodów sprzedaży wymienionych w ust. 5 pkt 1 i 2."
+          article: "§ 1 pkt 2 lit. d (§ 10 ust. 3a)"
+        - title: "Dz.U. 2025 poz. 1800, rozporządzenie MFiG zmieniające rozporządzenie zmieniające (§ 10 ust. 3a i ust. 5 od 1 lutego 2026 r.)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1800/text.pdf
+          quote: "ba) w ust. 3a wyrazy „ust. 5 pkt 1 i 2” zastępuje się wyrazami „ust. 5 pkt 2 lit. b i c”,"
+          article: "§ 1 pkt 1 lit. c tiret drugie (lit. ba w § 1 pkt 3 rozporządzenia Dz.U. 2024 poz. 13)"
+        - title: "Dz.U. 2025 poz. 1800 (oznaczenia RO i WEW w § 10 ust. 5 pkt 2)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1800/text.pdf
+          quote: "innych dowodów sprzedaży: a) „DI” – dowód inny niż faktura, b) „RO” – zbiorczy dowód sprzedaży z kas rejestrujących, c) „WEW” – dowód wewnętrzny."
+          article: "§ 1 pkt 1 lit. c tiret trzecie (§ 10 ust. 5 pkt 2)"
+        - title: "Dz.U. 2024 poz. 13, rozporządzenie MF zmieniające rozporządzenie w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (przepisy dotychczasowe dla wcześniejszych okresów)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/13/text.pdf
+          quote: "§ 5. Do rozliczeń za okresy rozliczeniowe przypadające przed dniem wejścia w życie niniejszego rozporządzenia stosuje się przepisy dotychczasowe."
+          article: "§ 5"
+        - title: "Dz.U. 2024 poz. 13 (wejście w życie i wyjątek)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/13/text.pdf
+          quote: "§ 6. Rozporządzenie wchodzi w życie z dniem 1 lipca 2024 r., z wyjątkiem § 1 pkt 3 lit. b tiret drugie w zakresie § 10 ust. 2 pkt 1 lit. e i § 4, które wchodzą w życie z dniem 1 lutego 2024 r."
+          article: "§ 6 (pierwotne brzmienie; datę 1 lipca 2024 r. zmieniło Dz.U. 2024 poz. 947)"
+        - title: "Dz.U. 2024 poz. 947, rozporządzenie MF zmieniające rozporządzenie zmieniające (wejście w życie 1 lutego 2026 r.)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/947/text.pdf
+          quote: "w § 6 wyrazy „z dniem 1 lipca 2024 r.” zastępuje się wyrazami „z dniem 1 lutego 2026 r.”"
+          article: "§ 1 pkt 3"
+        - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (kara za niepoprawione błędy w ewidencji)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          quote: >-
+            3h. Jeżeli podatnik, wbrew obowiązkowi określonemu w ust. 3g: 1) nie prześle ewidencji skorygowanej
+            w zakresie błędów wskazanych w wezwaniu lub nie złoży wyjaśnień, albo zrobi to po terminie, 2) w złożonych
+            wyjaśnieniach nie wykaże, że ewidencja nie zawiera błędów, o których mowa w wezwaniu – naczelnik urzędu
+            skarbowego może nałożyć, w drodze decyzji, na tego podatnika karę pieniężną w wysokości 500 zł za każdy
+            błąd, o którym mowa w ust. 3f.
+          article: "art. 109 ust. 3h"
+        - title: "Dz.U. 2026 poz. 1263 (błędy uniemożliwiające weryfikację i wezwanie)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          quote: >-
+            3f. W przypadku stwierdzenia przez naczelnika urzędu skarbowego w przesłanej ewidencji błędów, które
+            uniemożliwiają przeprowadzenie weryfikacji prawidłowości transakcji, naczelnik urzędu skarbowego wzywa
+            podatnika do ich skorygowania, wskazując te błędy. 3g. Podatnik w terminie 14 dni od dnia doręczenia
+            wezwania, o którym mowa w ust. 3f, przesyła, na zasadach określonych w art. 99 ust. 11c, do naczelnika
+            urzędu skarbowego ewidencję skorygowaną w zakresie błędów wskazanych w wezwaniu lub składa wyjaśnienia
+            wskazujące, że ewidencja nie zawiera błędów, o których mowa w wezwaniu.
+          article: "art. 109 ust. 3f i 3g"
+        - title: "Dz.U. 2026 poz. 1263 (korekta ewidencji po stwierdzeniu błędu i wyłączenie kary)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          quote: >-
+            3e. W terminie 14 dni od dnia: 1) stwierdzenia przez podatnika, że przesłana ewidencja zawiera błędy lub
+            dane niezgodne ze stanem faktycznym, lub 2) zmiany danych zawartych w przesłanej ewidencji – podatnik jest
+            obowiązany przesłać korektę ewidencji na zasadach określonych w art. 99 ust. 11c.
+          article: "art. 109 ust. 3e"
+        - title: "Dz.U. 2026 poz. 1263 (wyłączenie kary przy odpowiedzialności karnej skarbowej)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          quote: "3i. Przepisu ust. 3h nie stosuje się do podatnika będącego osobą fizyczną prowadzącą działalność gospodarczą, który za ten sam czyn ponosi odpowiedzialność za wykroczenie skarbowe lub przestępstwo skarbowe."
+          article: "art. 109 ust. 3i"
+        - title: "podatki.gov.pl (MF), JPK_VAT z deklaracją – pytania i odpowiedzi (kilka oznaczeń GTU dla jednej faktury)"
+          url: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_vat-z-deklaracja/pytania-i-odpowiedzi
+          kind: control
+          quote: "Tak. Struktura pliku przewiduje możliwość stosowania wielu oznaczeń GTU dla jednej faktury bez dzielenia jej na kilka wpisów."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), JPK_VAT z deklaracją – pytania i odpowiedzi (GTU a nabycia z podatkiem należnym)"
+          url: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_vat-z-deklaracja/pytania-i-odpowiedzi
+          kind: control
+          confirms: [step_1]
+          quote: "Kody grup towarów i usług, które służą do oznaczania w nowym JPK_VAT z deklaracją pozycji w ewidencji sprzedaży (od GTU_01 do GTU_13), nie mają zastosowania do nabyć, które u podatnika – nabywcy skutkują zapisami po stronie sprzedażowej (np. WNT czy import usług)."
+          as_of: 2026-12-06
+        - title: "podatki.gov.pl (MF), JPK_VAT z deklaracją – pytania i odpowiedzi (GTU nie ma na fakturze)"
+          url: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_vat-z-deklaracja/pytania-i-odpowiedzi
+          kind: control
+          quote: "Nie ma obowiązku aby na fakturze zawierać oznaczenia GTU_01-13. Przepisy w zakresie wystawiania faktur nie uległy zmianie."
+          as_of: 2026-12-06
+        - title: "Dz.U. 2025 poz. 1829, rozporządzenie Rady Ministrów w sprawie PKWiU (PKWiU 2015 do celów VAT do końca 2027 r.)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1829/text.pdf
+          quote: >-
+            § 2. Do celów: 1) opodatkowania podatkiem od towarów i usług – do dnia 31 grudnia 2027 r., 2) opodatkowania
+            podatkiem dochodowym od osób prawnych, podatkiem dochodowym od osób fizycznych oraz zryczałtowanym podatkiem
+            dochodowym w formie ryczałtu od przychodów ewidencjonowanych oraz karty podatkowej – do dnia 31 grudnia
+            2028 r. – stosuje się Polską Klasyfikację Wyrobów i Usług (PKWiU) wprowadzoną rozporządzeniem Rady Ministrów
+            z dnia 4 września 2015 r.
+          article: "§ 2"
+        - title: "Dz.U. 2015 poz. 1676, rozporządzenie Rady Ministrów w sprawie PKWiU (PKWiU 2015, grupowania 62.01 i 62.02)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2015/1676/text.pdf
+          quote: >-
+            62.01 USŁUGI ZWIĄZANE Z OPROGRAMOWANIEM 62.01.1 USŁUGI ZWIĄZANE Z PROJEKTOWANIEM I ROZWOJEM TECHNOLOGII
+            INFORMATYCZNYCH 62.01.11 Usługi związane z projektowaniem, programowaniem i rozwojem oprogramowania
+          article: "załącznik, sekcja J, dział 62"
+        - title: "Dz.U. 2015 poz. 1676 (PKWiU 2015, grupowania 62.02.1–62.02.3)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2015/1676/text.pdf
+          quote: >-
+            62.02.1 USŁUGI ZWIĄZANE Z DORADZTWEM W ZAKRESIE SPRZĘTU KOMPUTEROWEGO 62.02.10 Usługi związane z doradztwem
+            w zakresie sprzętu komputerowego 62.02.10.0 Usługi związane z doradztwem w zakresie sprzętu komputerowego
+            62.02.2 USŁUGI ZWIĄZANE Z DORADZTWEM W ZAKRESIE OPROGRAMOWANIA KOMPUTEROWEGO
+          article: "załącznik, sekcja J, dział 62"
+        - title: "Dz.U. 2015 poz. 1676 (PKWiU 2015, grupowanie 62.02.3)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2015/1676/text.pdf
+          quote: "62.02.30 Usługi pomocy technicznej w zakresie technologii informatycznych i sprzętu komputerowego"
+          article: "załącznik, sekcja J, dział 62"
+        - title: "Dz.U. 2015 poz. 1676 (PKWiU 2015, grupowanie 62.09)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2015/1676/text.pdf
+          quote: "62.09 POZOSTAŁE USŁUGI W ZAKRESIE TECHNOLOGII INFORMATYCZNYCH I KOMPUTEROWYCH"
+          article: "załącznik, sekcja J, dział 62"
+        - title: "Dz.U. 2015 poz. 1676 (PKWiU 2015, grupowanie 62.03)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2015/1676/text.pdf
+          quote: >-
+            62.03 USŁUGI ZWIĄZANE Z ZARZĄDZANIEM SIECIĄ I SYSTEMAMI INFORMATYCZNYMI 62.03.1 USŁUGI ZWIĄZANE Z ZARZĄDZANIEM
+            SIECIĄ I SYSTEMAMI INFORMATYCZNYMI
+          article: "załącznik, sekcja J, dział 62"
+      verification:
+        checked_at: 2026-12-06
+        agent_check: 2026-12-06
