@@ -40,9 +40,10 @@ INSTRUCTIONS = (
     "Nie znasz identyfikatora? Wywołaj list_parameters z query (np. query=\"składka zdrowotna\"): szuka w "
     "identyfikatorach i nazwach i zwraca skrót z wartościami. Wartość, której używasz w rozliczeniu, pobierz "
     "przez get_parameter (pełny wynik ze źródłami), a wersje z całego okresu (np. roku) przez get_history. "
-    "Źródła przychodzą bez cytatów, żeby odpowiedź była krótka. Cytaty (quote) dostajesz z argumentem "
-    "quotes=true w get_parameter, get_history, get_schema albo list_parameters na poziomie full: pobierz je, "
-    "gdy chcesz sprawdzić, co dokładnie mówi źródło, np. przy pewności 'niska' albo gdy użytkownik pyta o podstawę. "
+    "Źródła przychodzą bez cytatów, żeby odpowiedź była krótka. Do podania wartości, źródła (tytuł, artykuł, "
+    "adres) i pewności cytaty nie są potrzebne, więc domyślnie o nie nie proś. Argument quotes=true "
+    "(get_parameter, get_history, get_schema, list_parameters na poziomie full) dodaje dosłowne cytaty: użyj go "
+    "tylko wtedy, gdy użytkownik prosi o brzmienie przepisu albo gdy musisz rozstrzygnąć wątpliwość co do wartości. "
     "Terminy w miesiącu albo w roku: deadlines. Schematy deklaracji: get_schema. "
     "Sytuację z pytania (forma opodatkowania, VAT, rodzaj ZUS, zaliczki) podajesz polami profilu tax_form, vat, "
     "zus i zaliczki, także tylko tymi, które znasz; dozwolone wartości zwraca list_profiles. "
@@ -406,8 +407,9 @@ def _page(items: list[BaseModel], cursor: str | None) -> tuple[list[BaseModel], 
 Cursor = Annotated[str | None, Field(description="Kursor z next_cursor poprzedniej strony, z tymi samymi pozostałymi "
                                                  "argumentami. Brak: pierwsza strona.")]
 Quotes = Annotated[bool, Field(description="true: źródła z dosłownymi cytatami (quote), z których wynika wartość "
-                                           "(tylko poziom full). Domyślnie false: źródła bez cytatów, żeby "
-                                           "odpowiedź była krótka. Poproś o cytaty, gdy chcesz sprawdzić źródło.")]
+                                           "(tylko poziom full). Domyślnie false: źródła bez cytatów. Cytaty nie "
+                                           "są potrzebne do podania wartości, źródła i pewności; użyj true tylko, "
+                                           "gdy potrzebujesz brzmienia przepisu.")]
 
 
 @mcp.tool(title="Parametr na dany dzień", annotations=READ_ONLY)
@@ -424,8 +426,8 @@ def get_parameter(
     """Zwraca wartość parametru albo opis zasady obliczeń (kind=rule) obowiązujące w danym dniu.
 
     Użyj, gdy znasz identyfikator i potrzebujesz wartości do rozliczenia: wynik ma źródła, okres
-    obowiązywania i poziom pewności (confidence.level). Źródła są bez cytatów; dosłowne cytaty, z których
-    wynika wartość, daje quotes=true, gdy chcesz sprawdzić źródło. Identyfikator znajdziesz przez
+    obowiązywania i poziom pewności (confidence.level). Źródła są bez cytatów; quotes=true dodaje dosłowne
+    cytaty, gdy potrzebujesz brzmienia przepisu. Identyfikator znajdziesz przez
     list_parameters z argumentem query. Gdy w tym dniu nie obowiązuje żadna wersja, wynik ma
     found=false i powód: nie zgaduj wtedy wartości. Wersje z dłuższego okresu (np. całego roku)
     zwraca get_history. Serwer niczego nie liczy.
@@ -609,7 +611,7 @@ Dla JPK_V7M i JPK_V7K dniem jest pierwszy dzień okresu rozliczeniowego, za któ
 Dla PIT-36, PIT-36L i PIT-28 dniem jest pierwszy dzień roku podatkowego, za który składa się zeznanie.
 Dla ZUS_DRA (wzór formularza, bez schematu XSD) dniem jest dzień złożenia dokumentu.
 Dla pozostałych symboli to, od kiedy stosuje się wersję, opisuje notatka wersji.
-Źródła są bez cytatów; dosłowne cytaty daje quotes=true, gdy chcesz sprawdzić źródło.
+Źródła są bez cytatów; quotes=true dodaje dosłowne cytaty, gdy potrzebujesz brzmienia przepisu.
 {_forms_sentence(FORMS)}
 """
 
@@ -625,8 +627,8 @@ def get_schema(
     form: Annotated[str, Field(description="Symbol deklaracji, np. JPK_V7M albo PIT-36L.")],
     as_of: AsOf = None,
     quotes: Annotated[bool, Field(description="true: źródła z dosłownymi cytatami (quote). Domyślnie false: "
-                                              "źródła bez cytatów. Poproś o cytaty, gdy chcesz sprawdzić "
-                                              "źródło.")] = False,
+                                              "źródła bez cytatów. Użyj true tylko, gdy potrzebujesz "
+                                              "brzmienia przepisu.")] = False,
 ) -> ParameterResult:
     # Opis narzędzia: GET_SCHEMA_DESCRIPTION (lista symboli pochodzi z danych).
     pid = _schema_id(form)

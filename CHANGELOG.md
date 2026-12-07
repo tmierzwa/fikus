@@ -18,8 +18,8 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
   `quote`, dostaje cytaty z powrotem argumentem `quotes=true` (w `list_parameters` i `get_history` razem
   z `detail="full"`; przy innym poziomie `quotes=true` daje błąd z opisem). `deadlines` i `changes` nie
   zwracały cytatów i się nie zmieniają. Biblioteka (`Store.get`) zwraca cytaty jak dotąd.
-- Instrukcje serwera i opisy narzędzi mówią, że cytaty przychodzą tylko z `quotes=true`, i kiedy po nie
-  sięgnąć: gdy trzeba sprawdzić, co dokładnie mówi źródło.
+- Instrukcje serwera i opisy narzędzi mówią, że cytaty przychodzą tylko z `quotes=true` i że agent prosi
+  o nie tylko wtedy, gdy potrzebuje brzmienia przepisu.
 
 ## [0.6.2] - 2026-12-04
 

@@ -107,7 +107,7 @@ Po instalacji wystarczy zapytać agenta zwykłym językiem:
 ## Jak agent korzysta z Fikusa
 
 1. Szuka parametru po słowach: `list_parameters(query="składka zdrowotna", tax_form="liniowy")`. Dostaje skrót: wartość, okres i pewność.
-2. Pobiera wartość, której użyje, na dzień, którego dotyczy obowiązek: `get_parameter(id, as_of)`. Wynik ma źródła i pewność; dosłowne cytaty ze źródeł dostaje z `quotes=true`, gdy chce sprawdzić źródło.
+2. Pobiera wartość, której użyje, na dzień, którego dotyczy obowiązek: `get_parameter(id, as_of)`. Wynik ma źródła i pewność; dosłowne cytaty dostaje z `quotes=true` tylko wtedy, gdy potrzebuje brzmienia przepisu.
 3. Przy zasadzie obliczeń wykonuje kroki sam i pobiera wartości, których kroki używają. Parametry z `see_also`, jeśli są, opisują sprawy, których zasada nie rozstrzyga.
 4. Termin bierze z `deadlines` i sam przesuwa go z dnia wolnego według zasady przesunięcia.
 5. W odpowiedzi podaje źródło i poziom pewności. Przy pewności `niska` mówi, że wartość trzeba sprawdzić.
@@ -131,7 +131,7 @@ Wszystkie narzędzia tylko czytają dane (`readOnlyHint`) i zwracają wynik w `s
 - **Daty** mają format `RRRR-MM-DD`. Bez `as_of` obowiązuje dzisiejsza data w Polsce.
 - **Profil**, czyli sytuację z pytania, podajesz polami `tax_form`, `vat`, `zus` i `zaliczki`, także tylko tymi, które znasz, albo identyfikatorem profilu przykładowego (`profile`), gdy wszystkie jego pola pasują. Brakujące pole niczego nie wyklucza: wynik ma wtedy `profile_partial: true`, a `unresolved_fields` wymienia pola, od których zależy część wyniku (terminy mają też `applies_to`). Gdy dane nie mają osobnych parametrów dla podanej wartości (dziś: VAT zwolniony), wynik ma `scope_warning`. Pola to kategorie z przepisów, a nie dane podatnika.
 - **Poziomy szczegółowości** (`detail`): `index` (tylko `list_parameters`: spis z powiązaniami `related` i `used_by`), `summary` (domyślny w `list_parameters`, `get_history` i `changes`), `standard` (kroki, notatki i źródła bez cytatów) i `full` (domyślny w `get_parameter`); `changes` ma tylko `summary` i `full`. Strona ma do 40 tys. znaków; dalszą część wskazuje `next_cursor`.
-- **Cytaty** (`quote`) przychodzą tylko na żądanie: argument `quotes=true` w `get_parameter`, `get_schema` oraz w `list_parameters` i `get_history` na poziomie `full`. Domyślnie źródła mają tytuł, adres, artykuł, rodzaj, datę stanu prawnego i pola dowodów (`independent`, `confirms`), bez cytatu, bo cytaty potrafią zająć większość odpowiedzi. Cytat przydaje się, gdy chcesz sprawdzić, co dokładnie mówi źródło.
+- **Cytaty** (`quote`) przychodzą tylko na żądanie: argument `quotes=true` w `get_parameter`, `get_schema` oraz w `list_parameters` i `get_history` na poziomie `full`. Domyślnie źródła mają tytuł, adres, artykuł, rodzaj, datę stanu prawnego i pola dowodów (`independent`, `confirms`), bez cytatu, bo cytaty potrafią zająć większość odpowiedzi. Cytat jest potrzebny tylko wtedy, gdy liczy się brzmienie przepisu; do wartości, źródła i pewności wystarcza domyślna odpowiedź.
 - **Błędy.** Przy nieznanym parametrze komunikat podaje do pięciu najbliższych identyfikatorów i wskazuje wyszukiwanie. Zła wartość pola, profil razem z polami albo zła data dają błąd z opisem, co poprawić. Brak wersji na dany dzień nie jest błędem: wynik ma `found: false` i powód w `reason`. Tak samo `get_schema` odpowiada na symbol formularza, którego nie ma w danych.
 
 <details>
