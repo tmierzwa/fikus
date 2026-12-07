@@ -115,7 +115,7 @@
           kind: control
           quote: "kwota ograniczenia rocznej podstawy wymiaru składek na ubezpieczenia emerytalne i rentowe w roku 2027 wynosi 300 990 zł"
           as_of: 2026-11-26
-      verification: {checked_at: 2026-12-07}
+      verification: {checked_at: 2026-12-07, agent_check: 2026-12-07}
 
 - id: zus.stawka.emerytalna
   name: Stopa składki na ubezpieczenie emerytalne
