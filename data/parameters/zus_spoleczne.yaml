@@ -110,12 +110,12 @@
           url: https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf
           quote: "w roku 2027 wynosi 300 990 zł"
           article: art. 19 ust. 1 i 10 ustawy o systemie ubezpieczeń społecznych
-        - title: Bezprawnik, ZUS od stycznia 2027
-          url: https://bezprawnik.pl/zus-od-stycznia/
+        - title: PIT.pl (portal), ZUS zabierze więcej najlepiej zarabiającym. W 2027 roku wzrośnie limit składek emerytalnej i rentowej, 26 listopada 2026 r.
+          url: https://www.pit.pl/aktualnosci/zus-zabierze-wiecej-najlepiej-zarabiajacym-w-2027-roku-wzrosnie-limit-skladek-emerytalnej-i-rentowej
           kind: control
-          quote: "Ta wynosi w 2027 roku 300 990 zł."
+          quote: "kwota ograniczenia rocznej podstawy wymiaru składek na ubezpieczenia emerytalne i rentowe w roku 2027 wynosi 300 990 zł"
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+      verification: {checked_at: 2026-12-07, agent_check: 2026-12-07}
 
 - id: zus.stawka.emerytalna
   name: Stopa składki na ubezpieczenie emerytalne
