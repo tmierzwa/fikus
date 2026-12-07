@@ -15,9 +15,9 @@
           - text: Jeżeli podstawa wymiaru składek emerytalnej i rentowej ze stosunku pracy w przeliczeniu na okres miesiąca jest niższa od minimalnego wynagrodzenia, podlegasz obowiązkowo ubezpieczeniom emerytalnemu i rentowym także z innych tytułów, w tym z działalności.
             uses: [wynagrodzenie.minimalne]
             basis: art. 9 ust. 1a ustawy o systemie ubezpieczeń społecznych
-          - text: ZUS sprawdza warunek z poprzedniego kroku tak. Gdy umowa o pracę, albo łącznie kilka umów o pracę, gwarantuje co najmniej minimalne wynagrodzenie, podlegasz obowiązkowo tylko ze stosunku pracy, także w miesiącu z niższą podstawą, na przykład z powodu zwolnienia lekarskiego albo wypłaty wynagrodzenia w następnym miesiącu (ZUS). Bez takiej gwarancji (na przykład przy niepełnym etacie) poradnik ZUS z 2026 r. w rozdziale III.A porównuje podstawę ze stosunku pracy z minimalnym wynagrodzeniem bez wskazania okresu, a w rozdziale III.C (przy kilku innych tytułach) porównuje ją w przeliczeniu na miesiąc (ZUS), poradnik „Zasady podlegania…” porównuje podstawę z danego miesiąca (ZUS), a według broszury ZUS nie podlegasz obowiązkowo z działalności, gdy w danym miesiącu otrzymasz ze stosunku pracy co najmniej minimalne wynagrodzenie (ZUS). Strona ZUS o zbiegu tytułów podaje przy takiej umowie obowiązek z obu tytułów bez porównania z danego miesiąca (ZUS). Kwotę minimalnego wynagrodzenia przepis określa z zastrzeżeniem art. 18 ust. 9 i 10, które każą proporcjonalnie zmniejszać najniższą podstawę wymiaru składek za miesiąc, w którym nastąpiło objęcie ubezpieczeniami albo ich ustanie, jeżeli trwały one tylko przez część miesiąca, i przy niezdolności do pracy trwającej przez część miesiąca, jeżeli z tego tytułu ubezpieczony spełnia warunki do przyznania zasiłku. Pracownik podlega ubezpieczeniom od dnia nawiązania do dnia ustania stosunku pracy, a osoba prowadząca działalność od dnia jej rozpoczęcia do dnia zaprzestania. Czy przy umowie bez takiej gwarancji porównuje się podstawę z każdego miesiąca, jak przeliczyć na okres miesiąca podstawę za miesiąc, w którym ten stosunek pracy albo działalność zaczęły się albo skończyły albo w którym niezdolność do pracy trwała przez część miesiąca, i czy kwotę minimalnego wynagrodzenia zmniejsza się wtedy według art. 18 ust. 9 albo 10, jest niewyjaśnione (otwarte pytanie do eksperta).
+          - text: ZUS sprawdza warunek z poprzedniego kroku tak. Gdy umowa o pracę, albo łącznie kilka umów o pracę, gwarantuje co najmniej minimalne wynagrodzenie, podlegasz obowiązkowo tylko ze stosunku pracy, także w miesiącu z niższą podstawą, na przykład z powodu zwolnienia lekarskiego (ZUS). Bez takiej gwarancji (na przykład przy niepełnym etacie) poradnik ZUS z 2026 r. porównuje podstawę ze stosunku pracy z minimalnym wynagrodzeniem bez wskazania okresu (rozdział III.A) (ZUS), poradnik „Zasady podlegania…” w przeliczeniu na okres miesiąca (rozdział V, ramka po pkt 1 oraz pkt 2) albo z danego miesiąca (ramka po pkt 2), a w przykładzie 23 (pół etatu bez gwarancji i działalność) podaje obowiązek z obu tytułów bez porównania (ZUS), a według broszury ZUS nie podlegasz obowiązkowo z działalności, gdy w danym miesiącu otrzymasz ze stosunku pracy co najmniej minimalne wynagrodzenie (ZUS). Strona ZUS o zbiegu tytułów podaje przy takiej umowie obowiązek z obu tytułów bez porównania (ZUS). Kwotę minimalnego wynagrodzenia przepis określa z zastrzeżeniem art. 18 ust. 9 i 10, które każą proporcjonalnie zmniejszać najniższą podstawę wymiaru składek za miesiąc, w którym nastąpiło objęcie ubezpieczeniami albo ich ustanie, jeżeli trwały one tylko przez część miesiąca, i przy niezdolności do pracy trwającej przez część miesiąca, jeżeli z tego tytułu ubezpieczony spełnia warunki do przyznania zasiłku. Pracownik podlega ubezpieczeniom od dnia nawiązania do dnia ustania stosunku pracy, a osoba prowadząca działalność od dnia jej rozpoczęcia do dnia zaprzestania. Czy przy umowie bez takiej gwarancji porównuje się podstawę z każdego miesiąca, jak przeliczyć na okres miesiąca podstawę za miesiąc, w którym ten stosunek pracy albo działalność zaczęły się albo skończyły albo w którym niezdolność do pracy trwała przez część miesiąca, i czy kwotę minimalnego wynagrodzenia zmniejsza się wtedy według art. 18 ust. 9 albo 10, jest niewyjaśnione (otwarte pytanie do eksperta).
             uses: [wynagrodzenie.minimalne]
-            basis: art. 9 ust. 1 i 1a, art. 13 pkt 1 i 4 oraz art. 18 ust. 4 pkt 5a, ust. 9 i 10 ustawy o systemie ubezpieczeń społecznych; poradnik ZUS dla osób prowadzących pozarolniczą działalność (2026), rozdział III.A, przykłady 5 i 6, i rozdział III.C; poradnik ZUS „Zasady podlegania…”, rozdział V; broszura ZUS „Kilka działalności zarobkowych”; strona ZUS „Zbieg tytułów do ubezpieczeń społecznych”
+            basis: art. 9 ust. 1 i 1a, art. 13 pkt 1 i 4 oraz art. 18 ust. 4 pkt 5a, ust. 9 i 10 ustawy o systemie ubezpieczeń społecznych; poradnik ZUS dla osób prowadzących pozarolniczą działalność (2026), rozdział III.A, przykłady 5 i 6; poradnik ZUS „Zasady podlegania…”, rozdział V; broszura ZUS „Kilka działalności zarobkowych”; strona ZUS „Zbieg tytułów do ubezpieczeń społecznych”
           - text: Ubezpieczeniu wypadkowemu podlegają obowiązkowo osoby podlegające ubezpieczeniom emerytalnemu i rentowym, a do dobrowolnego ubezpieczenia chorobowego mogą przystąpić osoby wymienione w przepisie, w tym osoby prowadzące działalność, objęte obowiązkowo ubezpieczeniami emerytalnym i rentowymi. Jeżeli z działalności przystąpisz do dobrowolnych ubezpieczeń emerytalnego i rentowych, z tego tytułu podlegasz także ubezpieczeniu wypadkowemu i nie możesz przystąpić do dobrowolnego ubezpieczenia chorobowego (ZUS).
             uses: []
             basis: art. 11 ust. 2 i art. 12 ust. 1 ustawy o systemie ubezpieczeń społecznych; poradnik ZUS dla osób prowadzących pozarolniczą działalność (2026), rozdział III
@@ -157,7 +157,7 @@
             obowiązkowo ubezpieczeniom emerytalnemu i rentowym z innych tytułów.
           as_of: 2026-12-07
           confirms: [step_2]
-        - title: ZUS, poradnik „Zasady podlegania…” (ocena za każdy miesiąc)
+        - title: ZUS, poradnik „Zasady podlegania…” (porównanie w danym miesiącu)
           url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
           quote: >-
             W przypadku pracowników, którzy w umowie o pracę nie mają zagwarantowanego minimalnego wynagrodzenia, objęcie
@@ -165,16 +165,15 @@
             miesiącu podstawa wymiaru składki na ubezpieczenia społeczne z tytułu stosunku pracy jest niższa od kwoty
             minimalnego wynagrodzenia.
           as_of: 2026-12-07
-        - title: ZUS, poradnik „Zasady podlegania…” (przykład 12, pełny etat)
-          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
-          quote: "w pełnym wymiarze czasu pracy (co oznacza, że ma zagwarantowane co najmniej minimalne wynagrodzenie)"
-          as_of: 2026-12-07
-        - title: ZUS, poradnik „Zasady podlegania…” (przykład 12, podstawa „0” w miesiącu)
+        - title: ZUS, poradnik „Zasady podlegania…” (przykład 23, działalność obok umowy bez gwarancji)
           url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
           quote: >-
-            W kwietniu 2022 r. podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe z tytułu stosunku pracy
-            wyniosła „0” (w maju wypłacone zostało wynagrodzenie za kwiecień jak i wynagrodzenie za maj). W kwietniu
-            2022 r. Ewa podlega obowiązkowo ubezpieczeniom społecznym wyłącznie z tytułu stosunku pracy.
+            W umowie o pracę nie ma zagwarantowanego minimalnego wynagrodzenia. Od 1 lutego 2022 r. rozpoczęła
+            prowadzenie pozarolniczej działalności gospodarczej.
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady podlegania…” (przykład 23, obowiązek z działalności)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: "emerytalnemu, rentowym i wypadkowemu z tytułu pozarolniczej działalności gospodarczej."
           as_of: 2026-12-07
         - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność, stan prawny na 1 stycznia 2026 r. (umowa o pracę z gwarancją)
           url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
@@ -215,9 +214,9 @@
           z każdego miesiąca i jak przeliczyć na okres miesiąca (art. 9 ust. 1a) podstawę ze stosunku pracy za miesiąc,
           w którym ten stosunek pracy albo działalność zaczęły się albo skończyły albo w którym niezdolność do pracy trwała przez część
           miesiąca, i czy kwotę minimalnego wynagrodzenia, określoną w art. 18 ust. 4 pkt 5a z zastrzeżeniem ust. 9 i 10,
-          zmniejsza się wtedy proporcjonalnie. Poradnik ZUS „Zasady podlegania…” porównuje podstawę z danego miesiąca, broszura „Kilka działalności
+          zmniejsza się wtedy według art. 18 ust. 9 albo 10. Poradnik ZUS „Zasady podlegania…” porównuje podstawę w przeliczeniu na okres miesiąca, a w innym miejscu z danego miesiąca, a w przykładzie 23 (zbieg z działalnością) podaje obowiązek z obu tytułów bez porównania, broszura „Kilka działalności
           zarobkowych” porównuje wynagrodzenie otrzymane w danym miesiącu, poradnik ZUS z 2026 r. w rozdziale III.A porównuje
-          podstawę bez wskazania okresu, a w rozdziale III.C w przeliczeniu na miesiąc,
+          podstawę bez wskazania okresu,
           o niepełnym miesiącu (art. 13 pkt 1 i 4) żaden z nich nie mówi; strona ZUS o zbiegu tytułów podaje przy takiej umowie
           obowiązek z obu tytułów bez porównania. Pytanie do eksperta: docs/pytania-do-eksperta.md, P81 (4).
 

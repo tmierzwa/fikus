@@ -1097,10 +1097,10 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   nawiązania do dnia ustania stosunku pracy (art. 13 pkt 1), a osoba prowadząca działalność od dnia jej rozpoczęcia do
   dnia zaprzestania (art. 13 pkt 4). Dokumenty
   ZUS uznają zagwarantowane w umowie (także łącznie w kilku umowach) minimalne wynagrodzenie. Bez niego poradnik
-  o zasadach podlegania ubezpieczeniom (aktualizacja 1 stycznia 2023 r., rozdział V, ramka „Ważne!” po pkt 2, i przykład 13) porównuje podstawę z danego miesiąca, broszura „Kilka
+  o zasadach podlegania ubezpieczeniom (aktualizacja 1 stycznia 2023 r., rozdział V) porównuje podstawę „w przeliczeniu na okres miesiąca” (ramka „Ważne!” po pkt 1 oraz pkt 2), a w ramce „Ważne!” po pkt 2 (ogólnie) i w przykładzie 13 (zbieg z umową zlecenia) podstawę z danego miesiąca, a w przykładzie 23 (zbieg umowy o pracę na pół etatu bez gwarancji z działalnością) podaje obowiązek z obu tytułów bez porównania, broszura „Kilka
   działalności zarobkowych” porównuje wynagrodzenie, które osoba „otrzyma w danym miesiącu”, a poradnik dla osób
   prowadzących działalność (stan prawny na 1 stycznia 2026 r.) w rozdziale III.A (przykład 6) porównuje podstawę bez wskazania
-  okresu, a w rozdziale III.C (przy kilku innych tytułach) „w przeliczeniu na miesiąc”. Żaden z nich nie mówi o miesiącu, w którym zatrudnienie albo działalność zaczęły się albo skończyły, ani o niezdolności do
+  okresu, a w rozdziale III.C „w przeliczeniu na miesiąc” (przy umowie zlecenia z innym podmiotem jako drugim innym tytule oraz przy łącznej podstawie z umowy o pracę i umowy zlecenia z własnym pracodawcą). Żaden z nich nie mówi o miesiącu, w którym zatrudnienie albo działalność zaczęły się albo skończyły, ani o niezdolności do
   pracy przez część miesiąca przy umowie bez gwarancji; przeliczenie przy zatrudnieniu przez część miesiąca
   opisuje tylko poradnik o Funduszu Pracy (s. 25–26, przykład 22), i to tylko dla Funduszu Pracy, nie dla zbiegu tytułów: każe przeliczać na pełny miesiąc także przy pracy przez część miesiąca z powodu nieobecności, w tym choroby i zasiłku chorobowego, a nie stosuje przeliczenia przy niepełnym etacie z przychodem niższym od minimalnego wynagrodzenia. Strona ZUS „Zbieg tytułów do
   ubezpieczeń społecznych” podaje przy umowie o pracę bez zagwarantowanego minimalnego wynagrodzenia obowiązek z obu
