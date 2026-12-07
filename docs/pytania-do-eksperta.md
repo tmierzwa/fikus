@@ -1092,21 +1092,29 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   „obliczasz od tej samej kwoty, od jakiej obliczasz składki na obowiązkowe ubezpieczenia emerytalne i rentowe”.
 - Niepełny miesiąc: art. 9 ust. 1a każe porównać podstawę ze stosunku pracy „w przeliczeniu na okres miesiąca”
   z kwotą z art. 18 ust. 4 pkt 5a, którą przepis określa „z zastrzeżeniem ust. 9 i 10” (proporcjonalne zmniejszenie
-  najniższej podstawy za niepełny miesiąc ubezpieczeń i przy niezdolności do pracy przez część miesiąca). Dokumenty
-  ZUS uznają zagwarantowane w umowie (także łącznie w kilku umowach) minimalne wynagrodzenie, a bez niego porównują
-  podstawę z danego miesiąca: poradnik dla osób prowadzących działalność (stan prawny na 1 stycznia 2026 r., rozdział
-  III.A, przykłady 5 i 6), poradnik o zasadach podlegania ubezpieczeniom (aktualizacja 1 stycznia 2023 r., przykłady
-  12 i 13) i broszura „Kilka działalności zarobkowych” („otrzyma w danym miesiącu”). Żaden z nich nie mówi
-  o miesiącu, w którym zatrudnienie zaczęło się albo skończyło; przeliczenie przy zatrudnieniu przez część miesiąca
-  opisuje tylko poradnik o Funduszu Pracy (przykład 22), nie dla zbiegu tytułów.
+  najniższej podstawy za miesiąc, w którym objęcie ubezpieczeniami albo ich ustanie nastąpiło w trakcie miesiąca, i przy
+  niezdolności do pracy trwającej przez część miesiąca, jeżeli ubezpieczony spełnia warunki do przyznania zasiłku). Pracownik podlega ubezpieczeniom od dnia
+  nawiązania do dnia ustania stosunku pracy (art. 13 pkt 1), a osoba prowadząca działalność od dnia jej rozpoczęcia do
+  dnia zaprzestania (art. 13 pkt 4). Dokumenty
+  ZUS uznają zagwarantowane w umowie (także łącznie w kilku umowach) minimalne wynagrodzenie. Bez niego poradnik
+  o zasadach podlegania ubezpieczeniom (aktualizacja 1 stycznia 2023 r., rozdział V, ramka „Ważne!” po pkt 2, i przykład 13) porównuje podstawę z danego miesiąca, broszura „Kilka
+  działalności zarobkowych” porównuje wynagrodzenie, które osoba „otrzyma w danym miesiącu”, a poradnik dla osób
+  prowadzących działalność (stan prawny na 1 stycznia 2026 r.) w rozdziale III.A (przykład 6) porównuje podstawę bez wskazania
+  okresu, a w rozdziale III.C (przy kilku innych tytułach) „w przeliczeniu na miesiąc”. Żaden z nich nie mówi o miesiącu, w którym zatrudnienie albo działalność zaczęły się albo skończyły, ani o niezdolności do
+  pracy przez część miesiąca przy umowie bez gwarancji; przeliczenie przy zatrudnieniu przez część miesiąca
+  opisuje tylko poradnik o Funduszu Pracy (s. 25–26, przykład 22), i to tylko dla Funduszu Pracy, nie dla zbiegu tytułów: każe przeliczać na pełny miesiąc także przy pracy przez część miesiąca z powodu nieobecności, w tym choroby i zasiłku chorobowego, a nie stosuje przeliczenia przy niepełnym etacie z przychodem niższym od minimalnego wynagrodzenia. Strona ZUS „Zbieg tytułów do
+  ubezpieczeń społecznych” podaje przy umowie o pracę bez zagwarantowanego minimalnego wynagrodzenia obowiązek z obu
+  tytułów bez porównania podstawy z danego miesiąca. Poradnik o zasadach podlegania stosuje art. 18 ust. 9 i 10 przy
+  zasiłku przez część miesiąca w zbiegu umowy zlecenia z działalnością.
 - Pytania: (1) jaki kod tytułu ubezpieczenia podaje w bloku X deklaracji ZUS DRA osoba, która
   z działalności podlega tylko ubezpieczeniu zdrowotnemu z powodu umowy o pracę, gdy jej podstawą byłaby najniższa
   podstawa z art. 18 ust. 8, i które bloki deklaracji wypełnia? (2) Czy przy dobrowolnych ubezpieczeniach
   emerytalnym i rentowych z działalności można stosować podstawę Małego ZUS Plus albo preferencyjną, i czy miesiąc,
   w którym z działalności podlega się tylko ubezpieczeniu zdrowotnemu z kodem Małego ZUS Plus, wlicza się do 36
-  miesięcy tej ulgi? (3) Wycofane (Fundusz Pracy, zob. wyżej). (4) Jak przeliczyć na okres miesiąca podstawę ze stosunku pracy bez zagwarantowanego minimalnego wynagrodzenia
-  w miesiącu, w którym zatrudnienie zaczęło się albo skończyło, i czy kwotę minimalnego wynagrodzenia zmniejsza się
-  wtedy proporcjonalnie według art. 18 ust. 9 i 10?
+  miesięcy tej ulgi? (3) Wycofane (Fundusz Pracy, zob. wyżej). (4) Czy przy umowie o pracę bez zagwarantowanego minimalnego wynagrodzenia porównuje się podstawę z każdego
+  miesiąca, jak przeliczyć na okres miesiąca podstawę ze stosunku pracy w miesiącu, w którym zatrudnienie albo działalność zaczęły się albo skończyły albo
+  w którym niezdolność do pracy trwała przez część miesiąca, i czy kwotę minimalnego wynagrodzenia zmniejsza się wtedy
+  proporcjonalnie według art. 18 ust. 9 albo 10?
 
 ## P82. Działalność z podstawą preferencyjną albo Małym ZUS Plus razem z umową zlecenia: zastrzeżenie z art. 9 ust. 2c
 
@@ -1133,7 +1141,11 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   równą minimalnemu wynagrodzeniu) obowiązkowe są ubezpieczenia tylko z działalności, czy z obu tytułów?
   (3) Czy w sytuacji z art. 9 ust. 2a zdanie trzecie można zmienić tytuł obowiązkowych ubezpieczeń (poradnik: „na
   bieżąco”, strona ZUS: tylko na tytuł z podstawą nie niższą od minimalnego wynagrodzenia), skoro ten przepis
-  przewiduje obowiązek z obu tytułów, a prawo zmiany tytułu daje art. 9 ust. 2?
+  przewiduje obowiązek z obu tytułów, a prawo zmiany tytułu daje art. 9 ust. 2? (4) Czy w sytuacji z art. 9 ust. 2a
+  zdanie trzecie obowiązek z obu tytułów ustaje, gdy łączna podstawa z umowy zlecenia i z innych tytułów osiąga
+  minimalne wynagrodzenie (art. 9 ust. 2c zdanie drugie), choć podstawa z wcześniejszego tytułu jest niższa? Strona ZUS
+  uznaje wtedy przy preferencyjnych składkach obowiązek z obu tytułów, gdy podstawa z tytułu, który powstał pierwszy,
+  jest niższa od minimalnego wynagrodzenia.
 
 ## Numeracja
 
