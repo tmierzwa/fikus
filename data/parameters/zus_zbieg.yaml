@@ -6,7 +6,7 @@
   name: Działalność gospodarcza razem z umową o pracę (zbieg tytułów do ubezpieczeń)
   kind: rule
   versions:
-    - valid_from: 2026-01-01
+    - valid_from: 2024-01-01
       value:
         steps:
           - text: Jeżeli jesteś pracownikiem i jednocześnie prowadzisz działalność, obowiązkowo podlegasz ubezpieczeniom emerytalnemu i rentowym tylko z tytułu stosunku pracy. Z tytułu działalności możesz na swój wniosek podlegać tym ubezpieczeniom dobrowolnie.
@@ -27,8 +27,8 @@
       note: >-
         Kroki opisują art. 9 ust. 1 i 1a, art. 11 ust. 2, art. 12 ust. 1, art. 13 pkt 1 i 4, art. 14 ust. 1 i 2a oraz art. 18 ust. 4 pkt 5a oraz ust. 9 i 10 ustawy
         o systemie ubezpieczeń społecznych według tekstu jednolitego Dz.U. 2026 poz. 1474 (stan prawny na 4 października
-        2026 r.). Przepisy te obowiązywały w tym brzmieniu wcześniej; początek 1 stycznia 2026 r. wynika tylko z zakresu
-        pozostałych zasad zbiegu tytułów, a nie ze zmiany przepisu. Zdania z dopiskiem (ZUS) opisują stanowisko ZUS z jego poradników, broszur i stron, a nie brzmienie
+        2026 r.). Początek wersji to data odcięcia danych; przepisy z kroków mają to samo brzmienie
+        w tekstach jednolitych Dz.U. 2023 poz. 1230, 2024 poz. 497, 2025 poz. 350 i 2026 poz. 199. Zdania z dopiskiem (ZUS) opisują stanowisko ZUS z jego poradników, broszur i stron, a nie brzmienie
         ustawy.
       not_covered: >-
         Umowy o pracę i umowy zlecenia lub o dzieło zawartej z własnym pracodawcą albo wykonywanej na jego rzecz (art. 8
@@ -209,7 +209,6 @@
           as_of: 2026-12-07
       verification:
         checked_at: 2026-12-07
-        agent_check: 2026-12-07
         open_issue: >-
           Nie wiadomo, czy przy umowie o pracę bez zagwarantowanego minimalnego wynagrodzenia porównuje się podstawę
           z każdego miesiąca i jak przeliczyć na okres miesiąca (art. 9 ust. 1a) podstawę ze stosunku pracy za miesiąc,

@@ -450,6 +450,7 @@ ZNANE_BRAKI_ODESLAN = {
     ("zasada.ryczalt_podstawa", date(2024, 1, 1), "zus.stawka.wypadkowa_do_9"),
     ("zasada.ryczalt_podstawa", date(2024, 1, 1), "zdrowotna.ryczalt.skladka"),
     ("zasada.dra_obowiazek", date(2024, 11, 1), "schemat.zus_dra"),
+    ("zasada.zus_zbieg_umowa_o_prace", date(2024, 1, 1), "wynagrodzenie.minimalne"),
     ("zasada.dra_obowiazek", date(2024, 11, 1), "zasada.roczne_rozliczenie_zdrowotnej"),
     ("zasada.roczne_rozliczenie_zdrowotnej", date(2025, 1, 1), "zasada.skala_zdrowotna"),
     ("zasada.roczne_rozliczenie_zdrowotnej", date(2025, 1, 1), "zasada.liniowy_zdrowotna"),
@@ -517,10 +518,13 @@ def test_zbieg_tytulow_rules_link_each_other():
     # jest umowa o pracę albo umowa zlecenia (na przykład zlecenie w grudniu 2026 r. i etat od stycznia 2027 r.).
     for pid in ZBIEG:
         r = store.get(pid, date(2027, 1, 31))
-        assert r["found"] and r["valid_from"] == "2026-01-01", pid
+        # Zasada zbiegu z umową o pracę zaczyna się w dacie odcięcia (decyzja opiekuna z 7 grudnia 2026 r.).
+        start = "2024-01-01" if pid == "zasada.zus_zbieg_umowa_o_prace" else "2026-01-01"
+        assert r["found"] and r["valid_from"] == start, pid
         assert set(ZBIEG) - {pid} <= set(r["see_also"]), pid
         assert "art. 36" in r["not_covered"], pid
-        assert store.get(pid, date(2025, 12, 31))["found"] is False, pid
+        before = date(2023, 12, 31) if pid == "zasada.zus_zbieg_umowa_o_prace" else date(2025, 12, 31)
+        assert store.get(pid, before)["found"] is False, pid
 
 
 def test_zbieg_z_umowa_o_prace_rule():
