@@ -671,7 +671,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/108
 - Wpisy: `zasada.przychod_data_uzyskania` (od 2026-01-01), krok o dniu wykonania usługi, oraz `zasada.przychod_w_walucie`
-  (od 2026-01-01), krok o kursie.
+  (od 2026-01-01), kroki 1 i 3 (kurs).
 - Zgłoszone: 2026-11-26.
 - Ustawa o PIT (Dz.U. 2026 poz. 592), art. 14 ust. 1c: datą powstania przychodu jest dzień wydania rzeczy lub wykonania
   usługi, „niepóźniej niż dzień: 1) wystawienia faktury albo 2) uregulowania należności”. Art. 14 ust. 3 pkt 1: do
@@ -696,7 +696,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P34. Przeliczenie przychodu w walucie obcej na ryczałcie
 
 - Dyskusja: https://github.com/tmierzwa/fikus/discussions/109
-- Wpis: `zasada.przychod_w_walucie` (od 2026-01-01), krok o ryczałcie.
+- Wpis: `zasada.przychod_w_walucie` (od 2026-01-01), krok 8 (ryczałt).
 - Zgłoszone: 2026-11-26.
 - Ustawa o PIT (Dz.U. 2026 poz. 592), art. 11a ust. 1: przychody w walutach obcych przelicza się „według kursu średniego
   walut obcych ogłaszanego przez Narodowy Bank Polski z ostatniego dnia roboczego poprzedzającego dzień uzyskania
@@ -717,6 +717,9 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
     do art. 11a ustawy o PIT.
 - Ponowne wyszukiwanie 2026-11-28: CBOSA, zapytanie zryczałtowanym „art. 11a” kurs walut przychód; w 10 sprawdzonych
   orzeczeniach nie znaleziono takiego, które stosuje art. 11a ustawy o PIT na ryczałcie.
+- Ponowne wyszukiwanie 2026-12-07 w sieci (strony podatki.gov.pl o ryczałcie, portale z interpretacjami); nie
+  znaleziono objaśnień podatkowych, interpretacji ogólnej ani nowszej interpretacji, która wskazuje przepis ustawy
+  o ryczałcie odsyłający do art. 11a ustawy o PIT. Pytanie zostaje otwarte.
 
 ## P40. Wzór ZUS DRA dla deklaracji za kwiecień 2026 r. złożonej przed 1 maja 2026 r.
 
@@ -1146,6 +1149,59 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   minimalne wynagrodzenie (art. 9 ust. 2c zdanie drugie), choć podstawa z wcześniejszego tytułu jest niższa? Strona ZUS
   uznaje wtedy przy preferencyjnych składkach obowiązek z obu tytułów, gdy podstawa z tytułu, który powstał pierwszy,
   jest niższa od minimalnego wynagrodzenia.
+
+## P83. Różnica kursowa przy zapłacie na rachunek walutowy, zapłata w częściach i miesiąc różnicy na ryczałcie
+
+- Wpis: `zasada.przychod_w_walucie` (od 2026-01-01), kroki 4, 5 i 7.
+- Zgłoszone: 2026-12-07.
+- Ustawa o PIT (Dz.U. 2026 poz. 592), art. 24c ust. 4: przy obliczaniu różnic kursowych „uwzględnia się kursy faktycznie
+  zastosowane w przypadku sprzedaży lub kupna walut obcych oraz otrzymania należności lub zapłaty zobowiązań”, a gdy
+  „do otrzymanych należności lub zapłaty zobowiązań nie jest możliwe uwzględnienie faktycznie zastosowanego kursu waluty
+  w danym dniu, stosuje się kurs średni ogłaszany przez Narodowy Bank Polski z ostatniego dnia roboczego poprzedzającego
+  ten dzień”. Art. 24c ust. 2 pkt 1 i ust. 3 pkt 1 porównują wartość przychodu należnego po kursie średnim NBP z wartością
+  przychodu w dniu otrzymania („wartości tego przychodu w dniu jego otrzymania”).
+- Ustawa o ryczałcie (Dz.U. 2025 poz. 843), art. 6 ust. 1c: do przychodów z różnic kursowych stosuje się odpowiednio
+  art. 24c, a ujemne różnice „zmniejszają przychody uzyskane w roku podatkowym, w którym powstały te różnice”. Art. 21
+  ust. 1: ryczałt oblicza się „za każdy miesiąc”. Ustawa nie mówi, w którym miesiącu ani według której stawki ujmuje się
+  różnicę.
+- Przejrzane 2026-12-07 (portale, nie są źródłem): starsze interpretacje indywidualne (z lat 2007–2011) przyjmowały
+  przy wpływie na rachunek walutowy kurs kupna waluty banku prowadzącego rachunek; nowsze omówienia przyjmują kurs
+  średni NBP z ostatniego dnia roboczego przed dniem wpływu, bo nie dochodzi do wymiany waluty. Stanowiska się różnią.
+- Pytania:
+  1. Zapłata za fakturę w walucie wpływa na rachunek walutowy podatnika i nie jest wymieniana na złote. Czy wartość
+     w dniu otrzymania ustala się po kursie średnim NBP z ostatniego dnia roboczego przed dniem wpływu (art. 24c ust. 4
+     zdanie drugie), czy po kursie kupna waluty banku, który prowadzi rachunek?
+  2. Który dzień z wyciągu bankowego jest dniem otrzymania: dzień księgowania czy dzień waluty, gdy się różnią?
+  3. Gdy należność wpływa w kilku częściach albo wpływa tylko jej część, czy różnicę ustala się osobno dla każdej części,
+     w dniu jej otrzymania i od jej kwoty w walucie?
+  4. Na ryczałcie: czy różnicę kursową (dodatnią i ujemną) ujmuje się w miesiącu otrzymania zapłaty, czy w miesiącu
+     uzyskania przychodu z faktury? Według której stawki ryczałtu opodatkowuje się dodatnią różnicę i przychody według
+     której stawki zmniejsza ujemna różnica?
+  5. Bank wymienia na złote środki, które wpłynęły na rachunek walutowy, po wpływie (także tego samego dnia, po innym
+     kursie niż kurs średni NBP). Czy ta wymiana zmienia wartość przychodu w dniu otrzymania, czy jest osobną operacją
+     na środkach pieniężnych w walucie (art. 24c ust. 2 i 3 pkt 3)? Czy na ryczałcie ustala się różnice kursowe od
+     takich własnych środków w walucie przy ich wymianie, skoro art. 6 ust. 1c mówi o przychodach z różnic kursowych?
+
+## P84. Opłaty bankowe w księdze: wyciąg jako dowód, dzień poniesienia kosztu i marża przy wymianie waluty
+
+- Wpis: `zasada.koszty_bankowe` (od 2026-01-01), kroki 2, 3, 5 i 6.
+- Zgłoszone: 2026-12-07.
+- Rozporządzenie w sprawie prowadzenia podatkowej księgi przychodów i rozchodów (Dz.U. 2025 poz. 1299), § 7: za dowody
+  księgowe uznaje się również „dowody opłat pocztowych i bankowych”. § 6 ust. 3 pkt 3: dowody z § 7 muszą potwierdzać
+  zdarzenie „zgodnie z jego rzeczywistym przebiegiem” i zawierać co najmniej wymienione tam dane. Rozporządzenie nie
+  wymienia wyciągu bankowego.
+- Ustawa o PIT (Dz.U. 2026 poz. 592), art. 22 ust. 6b: za dzień poniesienia kosztu u podatników z art. 22 ust. 6 „uważa
+  się dzień wystawienia faktury (rachunku) lub innego dowodu stanowiącego podstawę do zaksięgowania (ujęcia) kosztu”.
+  Bank pobiera opłatę z rachunku w jednym dniu, a wyciąg (miesięczny albo dzienny) wystawia w innym.
+- Art. 24c ust. 4: przy różnicach kursowych uwzględnia się kursy faktycznie zastosowane przy sprzedaży lub kupnie walut.
+  Ustawa nie mówi o marży banku zawartej w kursie wymiany.
+- Pytania:
+  1. Czy wyciąg bankowy, także elektroniczny plik wyciągu (na przykład CAMT.053 albo MT940), jest dowodem opłaty bankowej
+     z § 7 pkt 2 rozporządzenia, wystarczającym do wpisu opłaty w kolumnie 15 bez osobnej faktury?
+  2. Który dzień jest dniem poniesienia kosztu opłaty pobranej z rachunku: dzień obciążenia rachunku czy dzień wystawienia
+     wyciągu? Czy odpowiedź zależy od tego, czy księga jest prowadzona metodą z art. 22 ust. 6?
+  3. Czy marża banku zawarta w kursie wymiany waluty jest osobnym kosztem uzyskania przychodów, czy mieści się
+     w różnicach kursowych z art. 24c?
 
 ## Numeracja
 

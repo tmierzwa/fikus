@@ -276,17 +276,35 @@
           - text: Jeżeli rozliczasz się według skali albo podatkiem liniowym, przychodem z działalności są też różnice kursowe, które ustalasz według art. 24c ustawy o PIT. Dodatnia różnica kursowa od przychodu powstaje, gdy wartość przychodu należnego przeliczona po kursie średnim NBP jest niższa od jego wartości w dniu otrzymania według faktycznie zastosowanego kursu z tego dnia; ujemna, gdy jest wyższa. Dodatnie różnice zwiększają przychody, a ujemne – koszty uzyskania przychodów.
             uses: []
             basis: art. 14 ust. 2 pkt 3, art. 14b ust. 1 i art. 24c ust. 1, ust. 2 pkt 1 i ust. 3 pkt 1 ustawy o PIT
+          - text: Różnicę kursową ustalasz z dwóch wartości tej samej kwoty w walucie. Pierwsza to jej wartość po kursie średnim NBP z ostatniego dnia roboczego poprzedzającego dzień uzyskania przychodu. Druga to jej wartość w dniu otrzymania zapłaty według kursu faktycznie zastosowanego tego dnia. Przy obliczaniu różnic uwzględniasz kursy faktycznie zastosowane przy sprzedaży lub kupnie walut obcych oraz przy otrzymaniu należności. Gdy przy otrzymanej należności nie jest możliwe uwzględnienie faktycznie zastosowanego kursu z tego dnia, stosujesz kurs średni NBP z ostatniego dnia roboczego poprzedzającego dzień otrzymania.
+            uses: []
+            basis: art. 24c ust. 2 pkt 1, ust. 3 pkt 1, ust. 4 i 6 ustawy o PIT
+          - text: Jeżeli zapłata wpływa na Twój rachunek w walucie obcej i nie jest wymieniana na złote, który kurs jest drugą wartością, jest niewyjaśnione (otwarte pytanie do eksperta). Może to być kurs średni NBP z ostatniego dnia roboczego poprzedzającego dzień wpływu, bo kursu faktycznie zastosowanego nie ma, albo kurs kupna waluty banku, który prowadzi rachunek. Niewyjaśnione jest też, który dzień z wyciągu bankowego (dzień księgowania czy dzień waluty) jest dniem otrzymania, oraz czy wymiana tych środków na złote przez bank po ich wpływie (także tego samego dnia) zmienia drugą wartość, czy jest osobną operacją na środkach pieniężnych w walucie, od której różnice kursowe ustala się przy ich wypływie.
+            uses: []
+            basis: art. 24c ust. 2 pkt 3, ust. 3 pkt 3 i ust. 4 ustawy o PIT
+          - text: Ustawa nie mówi osobno o zapłacie w częściach ani o zapłacie tylko części należności. Czy wtedy ustalasz różnicę osobno dla każdej otrzymanej części, w dniu jej otrzymania i od jej kwoty w walucie, jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: []
+            basis: art. 24c ust. 2 pkt 1 i ust. 3 pkt 1 ustawy o PIT
           - text: Na ryczałcie od przychodów ewidencjonowanych do przychodów z różnic kursowych stosujesz odpowiednio art. 24c ustawy o PIT, z tym że ujemne różnice kursowe zmniejszają przychody uzyskane w roku podatkowym, w którym powstały.
             uses: []
             basis: art. 6 ust. 1c ustawy o zryczałtowanym podatku dochodowym
+          - text: Na ryczałcie obliczasz ryczałt za każdy miesiąc (albo kwartał, jeżeli wpłacasz kwartalnie). W którym miesiącu ujmujesz dodatnią albo ujemną różnicę kursową (w miesiącu otrzymania zapłaty czy w miesiącu uzyskania przychodu z faktury) i według której stawki ryczałtu, jest niewyjaśnione (otwarte pytanie do eksperta). Niewyjaśnione jest też, czy na ryczałcie ustalasz różnice kursowe od własnych środków w walucie przy ich późniejszej wymianie na złote.
+            uses: [zasada.ryczalt_kwartalnie, ryczalt.stawki]
+            basis: art. 6 ust. 1c i art. 21 ust. 1 i 1a ustawy o zryczałtowanym podatku dochodowym
           - text: Ustawa o ryczałcie nie odsyła wprost do art. 11a ustawy o PIT. Czy na ryczałcie przychód w walucie obcej przeliczasz według art. 11a ust. 1 ustawy o PIT, jest niewyjaśnione (otwarte pytanie do eksperta).
             uses: []
             basis: art. 6 ust. 1 i 1c ustawy o zryczałtowanym podatku dochodowym; art. 11a ust. 1 ustawy o PIT
       note: >-
-        Kursów walut Fikus nie podaje; tabela kursów NBP nie jest źródłem pierwotnym w rozumieniu projektu. Tekst jednolity ustawy o PIT (Dz.U. 2026 poz. 592) zmieniły ustawy Dz.U. 2026 poz. 779 (art. 24a), 846 (art. 25b, 30f, 31d), 1079 (art. 21), 1098 (art. 2, 45ba, 45c, 45cd; uchyla art. 45ce i 45cf), 1123 (art. 21 ust. 1 pkt 67b, art. 22 ust. 1p), 1287 (dodaje art. 52zu), 1347 (uchyla art. 14 ust. 2 pkt 14 lit. b od 1 grudnia 2026 r.), 1354 (art. 14 ust. 2 pkt 10 lit. a od 1 stycznia 2027 r.), 1371 (uchyla art. 14 ust. 2h i 2i, zmienia art. 22p, 23q i 23zf), 1541 (art. 26, 26gb, 26i, 52jb), 1542 (art. 21, 23b, 23z, 26e, 26ga) i 1556 (art. 21 ust. 1 pkt 114a). Żadna z nich nie zmienia art. 11a, art. 14 ust. 2 pkt 3, art. 14b ani art. 24c. Tekst jednolity ustawy o ryczałcie (Dz.U. 2025 poz. 843) zmieniły później ustawy Dz.U. 2026 poz. 779 (dodaje art. 15 ust. 13a o pełnomocnictwie do podpisywania przesyłanej ewidencji), 1098 (art. 37: nowe brzmienie art. 21c, uchyla art. 21d; od 1 stycznia 2027 r.) i 1541 (art. 3: art. 11 ust. 1 i 2; od 1 stycznia 2027 r.); żadna nie zmienia art. 6 ust. 1 i 1c. W tekście ustawy
+        Kursów walut Fikus nie podaje; tabela kursów NBP nie jest źródłem pierwotnym w rozumieniu projektu. Tekst jednolity ustawy o PIT (Dz.U. 2026 poz. 592) zmieniły ustawy Dz.U. 2026 poz. 779 (art. 24a), 846 (art. 25b, 30f, 31d), 1079 (art. 21), 1098 (art. 2, 45ba, 45c, 45cd; uchyla art. 45ce i 45cf), 1123 (art. 21 ust. 1 pkt 67b, art. 22 ust. 1p), 1287 (dodaje art. 52zu), 1347 (uchyla art. 14 ust. 2 pkt 14 lit. b od 1 grudnia 2026 r.), 1354 (art. 14 ust. 2 pkt 10 lit. a od 1 stycznia 2027 r.), 1371 (uchyla art. 14 ust. 2h i 2i, zmienia art. 22p, 23q i 23zf), 1541 (art. 26, 26gb, 26i, 52jb), 1542 (art. 21, 23b, 23z, 26e, 26ga) i 1556 (art. 21 ust. 1 pkt 114a). Żadna z nich nie zmienia art. 11a, art. 14 ust. 2 pkt 3, art. 14b ani art. 24c. Tekst jednolity ustawy o ryczałcie (Dz.U. 2025 poz. 843) zmieniły później ustawy Dz.U. 2026 poz. 779 (dodaje art. 15 ust. 13a o pełnomocnictwie do podpisywania przesyłanej ewidencji), 1098 (art. 37: nowe brzmienie art. 21c, uchyla art. 21d; od 1 stycznia 2027 r.) i 1541 (art. 3: art. 11 ust. 1 i 2; od 1 stycznia 2027 r.); żadna nie zmienia art. 6 ust. 1 i 1c ani art. 21 ust. 1 i 1a. Ustawy Dz.U. 2026 poz. 1585, 1586 i 1609, ogłoszone później, nie zmieniają art. 11a, 14, 14b ani 24c ustawy o PIT ani art. 6 i 21 ustawy o ryczałcie (1585 zmienia w ustawie o ryczałcie art. 4, 11 i 12; 1586 i 1609 zmieniają w ustawie o PIT tylko art. 21). W tekście ustawy
         o ryczałcie nie ma odesłania do art. 11a ustawy o PIT; jej przepisy o przeliczaniu (na przykład art. 4 ust. 2)
         dotyczą kwot wyrażonych w euro. Wersja zaczyna się 1 stycznia 2026 r. razem z zasadą daty uzyskania przychodu; okresu
-        wcześniejszego nie opisuje.
+        wcześniejszego nie opisuje. Drugiego dokumentu urzędowego, który sam podaje kroki tej zasady, nie znaleziono.
+        Korekta z 7 grudnia 2026 r.: dodane kroki 3, 4, 5 i 7; dotychczasowe kroki 3 i 4 to kroki 6 i 8.
+      not_covered: >-
+        Sposobu ustalania różnic kursowych od kosztów (art. 24c ust. 2 i 3 pkt 2 ustawy o PIT), od środków pieniężnych
+        w walucie przy ich wypływie z rachunku (art. 24c ust. 2 i 3 pkt 3), od kredytów i pożyczek (pkt 4 i 5), kolejności wyceny środków w walucie (art. 24c ust. 8),
+        wezwania organu podatkowego do zmiany faktycznie zastosowanego kursu (art. 24c ust. 5) ani różnic
+        kursowych ustalanych na podstawie przepisów o rachunkowości (art. 14b ust. 2).
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (kurs dla przychodu)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
@@ -308,14 +326,41 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           quote: "przychodu należnego wyrażonego w walucie obcej po przeliczeniu na złote według kursu średniego ogłaszanego przez Narodowy Bank Polski jest wyższa od wartości tego przychodu w dniu jego otrzymania"
           article: art. 24c ust. 3 pkt 1
+        - title: Dz.U. 2026 poz. 592 (kursy faktycznie zastosowane)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "Przy obliczaniu różnic kursowych, o których mowa w ust. 2 i 3, uwzględnia się kursy faktycznie zastosowane w przypadku sprzedaży lub kupna walut obcych oraz otrzymania należności lub zapłaty zobowiązań."
+          article: art. 24c ust. 4 zdanie pierwsze
+        - title: Dz.U. 2026 poz. 592 (kurs średni NBP, gdy nie można uwzględnić kursu faktycznego)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "gdy do otrzymanych należności lub zapłaty zobowiązań nie jest możliwe uwzględnienie faktycznie zastosowanego kursu waluty w danym dniu, stosuje się kurs średni ogłaszany przez Narodowy Bank Polski z ostatniego dnia roboczego poprzedzającego ten dzień"
+          article: art. 24c ust. 4 zdanie drugie
+        - title: Dz.U. 2026 poz. 592 (kurs średni NBP przy różnicach od przychodu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "rozumie się kurs z ostatniego dnia roboczego poprzedzającego dzień uzyskania przychodu lub poniesienia kosztu"
+          article: art. 24c ust. 6
+        - title: Dz.U. 2026 poz. 592 (różnice kursowe od środków pieniężnych w walucie)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "otrzymanych lub nabytych środków lub wartości pieniężnych w walucie obcej w dniu ich wpływu jest niższa od wartości tych środków lub wartości pieniężnych w dniu zapłaty lub innej formy wypływu tych środków lub wartości pieniężnych, według faktycznie zastosowanego kursu waluty z tych dni"
+          article: art. 24c ust. 2 pkt 3
         - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (różnice kursowe na ryczałcie)
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
           quote: "Do przychodów, o których mowa w ust. 1, z tytułu różnic kursowych stosuje się odpowiednio art. 24c ustawy o podatku dochodowym, z tym że ujemne różnice kursowe, o których mowa w art. 24c ustawy o podatku dochodowym, zmniejszają przychody uzyskane w roku podatkowym, w którym powstały te różnice."
           article: art. 6 ust. 1c
+        - title: Dz.U. 2025 poz. 843 (ryczałt obliczany za każdy miesiąc)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "Podatnicy są obowiązani za każdy miesiąc obliczać ryczałt od przychodów ewidencjonowanych"
+          article: art. 21 ust. 1
+        - title: Dz.U. 2025 poz. 843 (ryczałt obliczany kwartalnie)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "Podatnicy mogą obliczać ryczałt od przychodów ewidencjonowanych i wpłacać go na rachunek urzędu skarbowego w terminie do dnia 20 następnego miesiąca po upływie kwartału"
+          article: art. 21 ust. 1a
       verification:
-        checked_at: 2026-11-26
-        agent_check: 2026-11-26
+        checked_at: 2026-12-07
+        agent_check: 2026-12-07
         open_issue: >-
-          P34: czy podatnik na ryczałcie przelicza przychód w walucie obcej według art. 11a ust. 1 ustawy o PIT, skoro ustawa
-          o ryczałcie do niego wprost nie odsyła? P33: od którego dnia liczy się kurs, gdy fakturę wystawiono przed wykonaniem
-          usługi. Zob. docs/pytania-do-eksperta.md.
+          P83: który kurs stosuje się, gdy zapłata za fakturę w walucie wpływa na rachunek walutowy bez wymiany, który dzień
+          z wyciągu jest dniem otrzymania, jak ustala się różnicę przy zapłacie w częściach, czy wymiana tych środków na złote przez
+          bank po wpływie zmienia wartość w dniu otrzymania, w którym miesiącu oraz według której stawki ujmuje się różnicę na
+          ryczałcie i czy na ryczałcie ustala się różnice od własnych środków w walucie przy ich wymianie. P34: czy podatnik na ryczałcie przelicza przychód w walucie obcej
+          według art. 11a ust. 1 ustawy o PIT, skoro ustawa o ryczałcie do niego wprost nie odsyła? P33: od którego dnia
+          liczy się kurs, gdy fakturę wystawiono przed wykonaniem usługi. Zob. docs/pytania-do-eksperta.md.
