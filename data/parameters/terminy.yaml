@@ -257,12 +257,12 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 44 ust. 6
           quote: "Zaliczki miesięczne od dochodów wymienionych w ust. 1, wpłaca się w terminie do 20 dnia każdego miesiąca za miesiąc poprzedni"
-        - title: podatki.gov.pl (MF), Opodatkowanie według skali podatkowej
+        - title: podatki.gov.pl (MF), Opodatkowanie według skali podatkowej, aktualizacja 7.12.2026
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-wedlug-skali-podatkowej
           kind: control
-          quote: "Zaliczki wpłacasz w terminie: do 20. dnia każdego miesiąca za miesiąc poprzedni, a za grudzień – do 20 stycznia następnego roku"
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+          quote: "miesięcznie - do 20. dnia każdego miesiąca za miesiąc poprzedni, a za grudzień do 20 stycznia następnego roku"
+          as_of: 2026-12-07
+      verification: {checked_at: 2026-12-07}
 
 - id: termin.zeznanie_skala
   name: Zeznanie roczne PIT-36 i wpłata różnicy podatku
