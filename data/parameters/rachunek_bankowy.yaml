@@ -1,0 +1,241 @@
+# Rachunek bankowy firmy: opłaty i prowizje bankowe w kosztach oraz odsetki od środków na rachunku.
+# Serwer opisuje zasady krokami z podstawą prawną. Kwot z wyciągu nie liczy; liczy klient.
+
+- id: zasada.koszty_bankowe
+  name: Opłaty i prowizje bankowe w kosztach uzyskania przychodów
+  kind: rule
+  applies_to: {tax_form: [skala, liniowy, ryczalt]}
+  versions:
+    - valid_from: 2026-01-01
+      value:
+        steps:
+          - text: Kosztami uzyskania przychodów są koszty poniesione w celu osiągnięcia przychodów lub zachowania albo zabezpieczenia źródła przychodów, z wyjątkiem kosztów wymienionych w art. 23 ustawy o PIT. Ustawa nie ma osobnego przepisu o opłatach za prowadzenie rachunku, przelewy, kartę ani inne usługi banku; zaliczasz je do kosztów na tej ogólnej zasadzie, gdy są poniesione w tym celu.
+            uses: []
+            basis: art. 22 ust. 1 ustawy o PIT
+          - text: Ustawa nie mówi o marży banku przy wymianie waluty. Przy różnicach kursowych uwzględniasz kursy faktycznie zastosowane przy sprzedaży lub kupnie walut. Czy marża zawarta w kursie wymiany jest osobnym kosztem, czy mieści się w różnicach kursowych, jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: [zasada.przychod_w_walucie]
+            basis: art. 24c ust. 4 ustawy o PIT
+          - text: Zapisów w podatkowej księdze przychodów i rozchodów dokonujesz na podstawie dowodów księgowych. Za dowody księgowe uznaje się również dowody opłat pocztowych i bankowych, jeżeli potwierdzają dokonanie zdarzenia gospodarczego zgodnie z jego rzeczywistym przebiegiem i zawierają co najmniej dane wymienione w § 6 ust. 3 pkt 3 rozporządzenia (między innymi strony albo wystawcę, daty, przedmiot i wartość zdarzenia). Rozporządzenie nie wymienia wyciągu bankowego; czy wyciąg (także elektroniczny plik wyciągu) jest dowodem opłaty bankowej, jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: []
+            basis: § 6 ust. 3 pkt 3, § 7 pkt 2 i § 15 rozporządzenia w sprawie prowadzenia podatkowej księgi przychodów i rozchodów
+          - text: Wydatki wpisujesz do księgi według zasad potrącania kosztów uzyskania przychodów z ustawy o PIT. Opłaty bankowe, które nie są zakupem towarów, kosztem ubocznym zakupu ani wynagrodzeniem, wpisujesz w kolumnie 15 (pozostałe wydatki). W kolumnie 2 wpisujesz datę wynikającą z dowodu, który jest podstawą wpisu, na przykład datę poniesienia wydatku.
+            uses: []
+            basis: § 10 rozporządzenia w sprawie prowadzenia podatkowej księgi przychodów i rozchodów oraz objaśnienia do kolumn 2 i 15 księgi (załącznik nr 1)
+          - text: Koszty uzyskania przychodów potrącasz tylko w roku podatkowym, w którym je poniesiono. Jeżeli księgi nie prowadzisz w sposób opisany w następnym kroku, który dzień jest dniem poniesienia opłaty pobranej z rachunku (dzień obciążenia rachunku czy dzień wystawienia wyciągu), jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: []
+            basis: art. 22 ust. 4 ustawy o PIT
+          - text: Jeżeli księgę prowadzisz stale w każdym roku podatkowym w sposób, który pozwala wyodrębnić koszty odnoszące się tylko do danego roku podatkowego, koszty inne niż bezpośrednio związane z przychodami potrącasz w dacie ich poniesienia; gdy dotyczą okresu dłuższego niż rok podatkowy i nie da się określić, jaka ich część dotyczy danego roku, potrącasz je proporcjonalnie do długości okresu, którego dotyczą. Dniem poniesienia kosztu jest wtedy dzień wystawienia faktury (rachunku) lub innego dowodu, który jest podstawą zaksięgowania kosztu. Który dzień jest nim przy opłacie pobranej z rachunku (dzień obciążenia rachunku czy dzień wystawienia wyciągu), jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: []
+            basis: art. 22 ust. 5c, 6 i 6b ustawy o PIT
+          - text: Na ryczałcie od przychodów ewidencjonowanych podatek pobiera się bez pomniejszania przychodu o koszty uzyskania, więc opłat bankowych nie odliczasz.
+            uses: []
+            basis: art. 12 ust. 2 ustawy o zryczałtowanym podatku dochodowym
+      note: >-
+        Rozporządzenie Ministra Finansów i Gospodarki w sprawie prowadzenia podatkowej księgi przychodów i rozchodów
+        (Dz.U. 2025 poz. 1299) weszło w życie 1 stycznia 2026 r. (§ 25), dlatego wersja zaczyna się tego dnia; okresu
+        wcześniejszego nie opisuje. API ELI Sejmu nie wykazuje aktów zmieniających to rozporządzenie. Tekst jednolity ustawy
+        o PIT (Dz.U. 2026 poz. 592) zmieniły ustawy Dz.U. 2026 poz. 779 (art. 24a), 846 (art. 25b, 30f, 31d), 1079 (art. 21),
+        1098 (art. 2, 45ba, 45c, 45cd; uchyla art. 45ce i 45cf), 1123 (art. 21 ust. 1 pkt 67b, art. 22 ust. 1p), 1287 (dodaje
+        art. 52zu), 1347 (uchyla art. 14 ust. 2 pkt 14 lit. b), 1354 (art. 14 ust. 2 pkt 10 lit. a), 1371 (uchyla art. 14
+        ust. 2h i 2i, zmienia art. 22p, 23q i 23zf), 1541 (art. 26, 26gb, 26i, 52jb), 1542 (art. 21, 23b, 23z, 26e, 26ga)
+        i 1556 (art. 21 ust. 1 pkt 114a); żadna nie zmienia art. 22 ust. 1, 4, 5c, 6 i 6b ani art. 24c. Ustawy zmieniające
+        tekst jednolity ustawy o ryczałcie (Dz.U. 2025 poz. 843): Dz.U. 2026 poz. 779, 1098 i 1541 nie zmieniają art. 12
+        ust. 2. Ustawy Dz.U. 2026 poz. 1585, 1586 i 1609, ogłoszone później, nie zmieniają tych przepisów (1585 dodaje w art. 22 ust. 1ta i 1tb i zmienia art. 23 ust. 1 pkt 4, a w ustawie o ryczałcie art. 4, 11 i 12 ust. 1 pkt 1 i 4 oraz ust. 3; 1586 i 1609 zmieniają w ustawie o PIT tylko art. 21). Drugiego dokumentu urzędowego, który sam podaje kroki tej zasady, nie znaleziono.
+      not_covered: >-
+        Odsetek i prowizji od kredytów i pożyczek, w tym wyłączeń z art. 23 ust. 1 pkt 33 i 38b ustawy o PIT, kosztów przy
+        metodzie kasowej (art. 22 ust. 4a i 4b), kosztów u podatników prowadzących księgi rachunkowe (art. 22 ust. 5d),
+        opłat za rachunek używany także do celów prywatnych, przeliczania opłat bankowych wyrażonych w walucie obcej
+        (art. 11a ust. 2 ustawy o PIT, § 6 ust. 4 rozporządzenia) ani podatku VAT od usług bankowych.
+      see_also: []
+      sources:
+        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (definicja kosztów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "Kosztami uzyskania przychodów są koszty poniesione w celu osiągnięcia przychodów lub zachowania albo zabezpieczenia źródła przychodów, z wyjątkiem kosztów wymienionych w art. 23."
+          article: art. 22 ust. 1
+        - title: Dz.U. 2026 poz. 592 (kursy faktycznie zastosowane)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "uwzględnia się kursy faktycznie zastosowane w przypadku sprzedaży lub kupna walut obcych"
+          article: art. 24c ust. 4
+        - title: Dz.U. 2026 poz. 592 (rok potrącenia kosztów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "Koszty uzyskania przychodów są potrącane tylko w tym roku podatkowym, w którym zostały poniesione"
+          article: art. 22 ust. 4
+        - title: Dz.U. 2026 poz. 592 (koszty inne niż bezpośrednio związane z przychodami)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "Koszty uzyskania przychodów, inne niż koszty bezpośrednio związane z przychodami, są potrącalne w dacie ich poniesienia. Jeżeli koszty te dotyczą okresu przekraczającego rok podatkowy, a nie jest możliwe określenie, jaka ich część dotyczy danego roku podatkowego, w takim przypadku stanowią koszty uzyskania przychodów proporcjonalnie do długości okresu, którego dotyczą."
+          article: art. 22 ust. 5c
+        - title: Dz.U. 2026 poz. 592 (księga prowadzona z wyodrębnieniem kosztów roku)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "pod warunkiem że stale w każdym roku podatkowym księgi te będą prowadzone w sposób umożliwiający wyodrębnienie kosztów uzyskania przychodów odnoszących się tylko do tego roku podatkowego"
+          article: art. 22 ust. 6
+        - title: Dz.U. 2026 poz. 592 (dzień poniesienia kosztu w księdze)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "uważa się dzień wystawienia faktury (rachunku) lub innego dowodu stanowiącego podstawę do zaksięgowania (ujęcia) kosztu"
+          article: art. 22 ust. 6b
+        - title: Dz.U. 2025 poz. 1299, rozporządzenie w sprawie prowadzenia podatkowej księgi przychodów i rozchodów (warunki dowodów z § 7)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+          quote: "inne dowody, wymienione w § 7 i § 8, potwierdzające dokonanie zdarzenia gospodarczego zgodnie z jego rzeczywistym przebiegiem i zawierające co najmniej następujące dane"
+          article: § 6 ust. 3 pkt 3
+        - title: Dz.U. 2025 poz. 1299 (dowody księgowe z § 7)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+          quote: "Za dowody księgowe uznaje się również:"
+          article: § 7
+        - title: Dz.U. 2025 poz. 1299 (dowody opłat bankowych)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+          quote: "dowody opłat pocztowych i bankowych"
+          article: § 7 pkt 2
+        - title: Dz.U. 2025 poz. 1299 (zapisy wydatków na podstawie dowodów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+          quote: "Zapisy w księdze dotyczące wydatków (kosztów) są dokonywane na podstawie dowodów, o których mowa w § 6–9."
+          article: § 15
+        - title: Dz.U. 2025 poz. 1299 (wpis według zasad potrącania kosztów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+          quote: "pozostałe wydatki są wpisywane do księgi według zasad potrącania kosztów uzyskania przychodów określonych w ustawie o podatku dochodowym"
+          article: § 10
+        - title: Dz.U. 2025 poz. 1299 (kolumna 15 księgi)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+          quote: "Kolumna 15 jest przeznaczona do wpisywania pozostałych wydatków (poza wymienionymi w kolumnach 12–14)"
+          article: załącznik nr 1, objaśnienia, pkt 13
+        - title: Dz.U. 2025 poz. 1299 (kolumna 2 księgi)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+          quote: "W kolumnie 2 należy wpisywać datę wynikającą z dowodu stanowiącego podstawę dokonywania wpisu (m.in. datę poniesienia wydatku, otrzymania towaru lub uzyskania przychodu)."
+          article: załącznik nr 1, objaśnienia, pkt 3
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (ryczałt bez kosztów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "Podatek zryczałtowany, o którym mowa w ust. 1, pobiera się bez pomniejszania przychodu o koszty uzyskania."
+          article: art. 12 ust. 2
+      verification:
+        checked_at: 2026-12-07
+        agent_check: 2026-12-07
+        open_issue: >-
+          P83: czy wyciąg bankowy (także elektroniczny plik wyciągu) jest dowodem opłaty bankowej z § 7 pkt 2 rozporządzenia
+          o księdze, który dzień jest dniem poniesienia kosztu przy opłacie pobranej z rachunku (dzień obciążenia czy dzień
+          wystawienia wyciągu), także przy księdze prowadzonej inaczej niż według art. 22 ust. 6 ustawy o PIT, i czy marża banku zawarta w kursie wymiany waluty jest osobnym kosztem. Zob.
+          docs/pytania-do-eksperta.md.
+
+- id: zasada.odsetki_rachunek_firmowy
+  name: Odsetki od środków na rachunku bankowym firmy
+  kind: rule
+  applies_to: {tax_form: [skala, liniowy, ryczalt]}
+  versions:
+    - valid_from: 2026-01-01
+      valid_to: 2026-12-31
+      value:
+        steps:
+          - text: Przychodem z działalności gospodarczej są również odsetki od środków pieniężnych na rachunkach rozliczeniowych w rozumieniu prawa bankowego lub na rachunkach w spółdzielczych kasach oszczędnościowo-kredytowych, prowadzonych w związku z wykonywaną działalnością, w tym odsetki od lokat terminowych oraz innych form oszczędzania, przechowywania lub inwestowania tworzonych na tych rachunkach. Na skali i podatku liniowym opodatkowujesz je razem z innymi przychodami z działalności.
+            uses: [zasada.skala_podatek, zasada.liniowy_podatek]
+            basis: art. 14 ust. 2 pkt 5 ustawy o PIT
+          - text: Odsetki od wkładów oszczędnościowych i środków na rachunkach bankowych są przychodem z kapitałów pieniężnych, od którego pobiera się 19% zryczałtowany podatek, ale oba przepisy zastrzegają art. 14 ust. 2 pkt 5 ustawy o PIT. Odsetki z poprzedniego kroku nie są więc opodatkowane tym podatkiem; dotyczy on odsetek, które nie spełniają warunków art. 14 ust. 2 pkt 5 ustawy o PIT.
+            uses: []
+            basis: art. 17 ust. 1 pkt 2 i art. 30a ust. 1 pkt 3 ustawy o PIT
+          - text: Na ryczałcie od przychodów ewidencjonowanych opodatkowane są przychody z działalności, o których mowa w art. 14 ustawy o PIT. Od przychodów z art. 14 ust. 2 pkt 5 tej ustawy, czyli odsetek od rachunku firmowego, ryczałt wynosi 3,0% przychodów.
+            uses: [ryczalt.stawki]
+            basis: art. 6 ust. 1 i art. 12 ust. 1 pkt 7 lit. e ustawy o zryczałtowanym podatku dochodowym
+      note: >-
+        Wersja zaczyna się 1 stycznia 2026 r. razem z zasadą opłat bankowych; to ograniczenie zakresu danych, a nie dzień wejścia przepisów w życie. Okresu wcześniejszego wersja nie opisuje. Przepisy cytowane
+        są z tekstów jednolitych ustawy o PIT (Dz.U. 2026 poz. 592) i ustawy o ryczałcie (Dz.U. 2025 poz. 843). Ustawy, które
+        zmieniły ustawę o PIT po ogłoszeniu tekstu jednolitego (Dz.U. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347,
+        1354, 1371, 1541, 1542 i 1556), nie zmieniają art. 14 ust. 2 pkt 5, art. 17 ust. 1 pkt 2 ani art. 30a ust. 1 pkt 3;
+        ustawy Dz.U. 2026 poz. 779, 1098 i 1541 nie zmieniają art. 6 ust. 1 ani art. 12 ust. 1 pkt 7 ustawy o ryczałcie.
+        Wersja kończy się 31 grudnia 2026 r., bo ustawa Dz.U. 2026 poz. 1585 od 1 stycznia 2027 r. nadaje nowe brzmienie
+        art. 17 ust. 1 pkt 2 i art. 30a ust. 1 pkt 3 ustawy o PIT.
+        Drugiego dokumentu urzędowego, który sam podaje kroki tej zasady, nie znaleziono.
+      not_covered: >-
+        Daty uzyskania przychodu z odsetek, odsetek od rachunku używanego także do celów prywatnych, odsetek od rachunków
+        w bankach zagranicznych, przeliczania odsetek wyrażonych w walucie obcej, odsetek od należności handlowych (art. 14 ust. 3 pkt 2 ustawy o PIT) ani zwrotu podatku pobranego od odsetek.
+      see_also: []
+      sources:
+        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (odsetki od rachunku firmowego)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "odsetki od środków pieniężnych na rachunkach rozliczeniowych, o których mowa w przepisach prawa bankowego, lub rachunkach w spółdzielczych kasach oszczędnościowo-kredytowych, prowadzonych w związku z wykonywaną działalnością gospodarczą, w tym także odsetki od lokat terminowych oraz innych form oszczędzania, przechowywania lub inwestowania, tworzonych na tych rachunkach"
+          article: art. 14 ust. 2 pkt 5
+        - title: Dz.U. 2026 poz. 592 (przychody z kapitałów pieniężnych)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "odsetki od wkładów oszczędnościowych i środków na rachunkach bankowych lub w innych formach oszczędzania, przechowywania lub inwestowania, z zastrzeżeniem art. 14 ust. 2 pkt 5"
+          article: art. 17 ust. 1 pkt 2
+        - title: Dz.U. 2026 poz. 592 (19% zryczałtowany podatek od odsetek)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "Od uzyskanych dochodów (przychodów) pobiera się 19 % zryczałtowany podatek dochodowy"
+          article: art. 30a ust. 1
+        - title: Dz.U. 2026 poz. 592 (odsetki od środków na rachunku)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "z odsetek lub innych przychodów od środków pieniężnych zgromadzonych na rachunku podatnika lub w innych formach oszczędzania, przechowywania lub inwestowania, prowadzonych przez podmiot uprawniony na podstawie odrębnych przepisów, z zastrzeżeniem art. 14 ust. 2 pkt 5"
+          article: art. 30a ust. 1 pkt 3
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (przychody objęte ryczałtem)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "przedsiębiorstw w spadku z pozarolniczej działalności gospodarczej, o których mowa w art. 7a ust. 4 lub art. 14 ustawy o podatku dochodowym"
+          article: art. 6 ust. 1
+        - title: Dz.U. 2025 poz. 843 (stawka 3,0%)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "3,0 % przychodów:"
+          article: art. 12 ust. 1 pkt 7
+        - title: Dz.U. 2025 poz. 843 (przychody z art. 14 ust. 2 pkt 5 ustawy o PIT)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "o których mowa w art. 14 ust. 2 pkt 2, 5–10 i 19–21 ustawy o podatku dochodowym"
+          article: art. 12 ust. 1 pkt 7 lit. e
+      verification:
+        checked_at: 2026-12-07
+        agent_check: 2026-12-07
+    - valid_from: 2027-01-01
+      value:
+        steps:
+          - text: Przychodem z działalności gospodarczej są również odsetki od środków pieniężnych na rachunkach rozliczeniowych w rozumieniu prawa bankowego lub na rachunkach w spółdzielczych kasach oszczędnościowo-kredytowych, prowadzonych w związku z wykonywaną działalnością, w tym odsetki od lokat terminowych oraz innych form oszczędzania, przechowywania lub inwestowania tworzonych na tych rachunkach. Na skali i podatku liniowym opodatkowujesz je razem z innymi przychodami z działalności.
+            uses: [zasada.skala_podatek, zasada.liniowy_podatek]
+            basis: art. 14 ust. 2 pkt 5 ustawy o PIT
+          - text: Odsetki i inne przychody od środków na rachunkach bankowych są przychodem z kapitałów pieniężnych, od którego pobiera się 19% zryczałtowany podatek, z wyjątkiem przychodów określonych w art. 14 ust. 2 pkt 5 ustawy o PIT. Odsetki z poprzedniego kroku nie są więc opodatkowane tym podatkiem; dotyczy on odsetek, które nie spełniają warunków art. 14 ust. 2 pkt 5.
+            uses: []
+            basis: art. 17 ust. 1 pkt 2 i art. 30a ust. 1 pkt 3 ustawy o PIT w brzmieniu ustawy Dz.U. 2026 poz. 1585
+          - text: Na ryczałcie od przychodów ewidencjonowanych opodatkowane są przychody z działalności, o których mowa w art. 14 ustawy o PIT. Od przychodów z art. 14 ust. 2 pkt 5 tej ustawy, czyli odsetek od rachunku firmowego, ryczałt wynosi 3,0% przychodów.
+            uses: [ryczalt.stawki]
+            basis: art. 6 ust. 1 i art. 12 ust. 1 pkt 7 lit. e ustawy o zryczałtowanym podatku dochodowym
+      note: >-
+        Wersja zaczyna się 1 stycznia 2027 r., gdy wchodzi w życie ustawa Dz.U. 2026 poz. 1585 (art. 6), która nadaje nowe
+        brzmienie art. 17 ust. 1 pkt 2 i art. 30a ust. 1 pkt 3 ustawy o PIT; nowe brzmienie stosuje się do przychodów
+        uzyskanych od tego dnia (art. 4 ust. 1). Pozostałe przepisy cytowane są z tekstów jednolitych ustawy o PIT
+        (Dz.U. 2026 poz. 592) i ustawy o ryczałcie (Dz.U. 2025 poz. 843). Ustawa Dz.U. 2026 poz. 1585 nie zmienia art. 14
+        ust. 2 pkt 5 ani wprowadzenia do wyliczenia w art. 30a ust. 1 ustawy o PIT, a w ustawie o ryczałcie zmienia art. 4,
+        11 i 12 ust. 1 pkt 1 i 4 oraz ust. 3, bez art. 6 ust. 1 i art. 12 ust. 1 pkt 7. Pozostałe ustawy zmieniające (Dz.U.
+        2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347, 1354, 1371, 1541, 1542, 1556, 1586 i 1609) nie zmieniają tych
+        przepisów. Drugiego dokumentu urzędowego, który sam podaje kroki tej zasady, nie znaleziono.
+      not_covered: >-
+        Daty uzyskania przychodu z odsetek, odsetek od rachunku używanego także do celów prywatnych, odsetek od rachunków
+        w bankach zagranicznych, przeliczania odsetek wyrażonych w walucie obcej, ustawowej waloryzacji środków na
+        rachunkach, odsetek od należności handlowych (art. 14 ust. 3 pkt 2 ustawy o PIT) ani zwrotu podatku pobranego od
+        odsetek.
+      see_also: []
+      sources:
+        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (odsetki od rachunku firmowego)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "odsetki od środków pieniężnych na rachunkach rozliczeniowych, o których mowa w przepisach prawa bankowego, lub rachunkach w spółdzielczych kasach oszczędnościowo-kredytowych, prowadzonych w związku z wykonywaną działalnością gospodarczą, w tym także odsetki od lokat terminowych oraz innych form oszczędzania, przechowywania lub inwestowania, tworzonych na tych rachunkach"
+          article: art. 14 ust. 2 pkt 5
+        - title: Dz.U. 2026 poz. 1585, ustawa zmieniająca ustawę o PIT (nowe brzmienie art. 17 ust. 1 pkt 2)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          quote: "odsetki i inne przychody od środków pieniężnych zgromadzonych na rachunkach bankowych lub w innych formach oszczędzania, przechowywania lub inwestowania, w tym z tytułu ustawowej waloryzacji środków pieniężnych zgromadzonych na rachunkach bankowych i imiennych rachunkach członka spółdzielczej kasy oszczędnościowo-kredytowej, z wyjątkiem przychodów określonych w art. 14 ust. 2 pkt 5"
+          article: art. 1 pkt 3 lit. a (art. 17 ust. 1 pkt 2 ustawy o PIT)
+        - title: Dz.U. 2026 poz. 1585 (nowe brzmienie art. 30a ust. 1 pkt 3)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          quote: "z odsetek lub innych przychodów od środków pieniężnych zgromadzonych na rachunku bankowym lub w innych formach oszczędzania, przechowywania lub inwestowania, w tym z tytułu ustawowej waloryzacji środków pieniężnych zgromadzonych na rachunkach bankowych i imiennych rachunkach członka spółdzielczej kasy oszczędnościowo-kredytowej, prowadzonych przez podmiot uprawniony na podstawie odrębnych przepisów, z wyjątkiem przychodów określonych w art. 14 ust. 2 pkt 5"
+          article: art. 1 pkt 13 lit. a (art. 30a ust. 1 pkt 3 ustawy o PIT)
+        - title: Dz.U. 2026 poz. 1585 (wejście w życie)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+          quote: "Ustawa wchodzi w życie z dniem 1 stycznia 2027 r."
+          article: art. 6
+        - title: Dz.U. 2026 poz. 592 (19% zryczałtowany podatek od odsetek)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "Od uzyskanych dochodów (przychodów) pobiera się 19 % zryczałtowany podatek dochodowy"
+          article: art. 30a ust. 1
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (przychody objęte ryczałtem)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "przedsiębiorstw w spadku z pozarolniczej działalności gospodarczej, o których mowa w art. 7a ust. 4 lub art. 14 ustawy o podatku dochodowym"
+          article: art. 6 ust. 1
+        - title: Dz.U. 2025 poz. 843 (stawka 3,0%)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "3,0 % przychodów:"
+          article: art. 12 ust. 1 pkt 7
+        - title: Dz.U. 2025 poz. 843 (przychody z art. 14 ust. 2 pkt 5 ustawy o PIT)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "o których mowa w art. 14 ust. 2 pkt 2, 5–10 i 19–21 ustawy o podatku dochodowym"
+          article: art. 12 ust. 1 pkt 7 lit. e
+      verification:
+        checked_at: 2026-12-07
+        agent_check: 2026-12-07

@@ -507,3 +507,12 @@ def test_gtu_rule_confirms_every_step():
     v = store.params["zasada.jpk_v7_gtu"].versions[-1]
     assert v._unconfirmed_fields() == []
     assert store.get("zasada.jpk_v7_gtu", date(2026, 1, 31))["found"] is False
+
+
+def test_bank_statement_rules_name_their_open_questions():
+    # Staffkey czyta wyciąg bankowy według tych zasad; otwarte pytania muszą być widoczne w wyniku.
+    for pid, question in [("zasada.przychod_w_walucie", "P82"), ("zasada.koszty_bankowe", "P83")]:
+        r = store.get(pid, date(2026, 11, 30))
+        assert r["found"] and question in r["confidence"]["open_issue"], pid
+    r = store.get("zasada.odsetki_rachunek_firmowy", date(2026, 11, 30))
+    assert r["found"] and not r["confidence"]["open_issue"]
