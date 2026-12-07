@@ -183,9 +183,14 @@ class SourceEntry(BaseModel):
 
 
 def _without_quotes(entry: dict, quotes: bool) -> dict:
-    """Wynik bez cytatów źródeł, chyba że klient o nie poprosił (decyzja z 7 grudnia 2026 r.)."""
-    if quotes or "sources" not in entry:
+    """Wynik bez cytatów źródeł, chyba że klient o nie poprosił (decyzja z 7 grudnia 2026 r.).
+
+    Z quotes=true każde źródło ma pole quote, także puste (null) przy źródle bez cytatu, tak jak przed zmianą.
+    """
+    if "sources" not in entry:
         return entry
+    if quotes:
+        return entry | {"sources": [s | {"quote": s.get("quote")} for s in entry["sources"]]}
     return entry | {"sources": [{k: v for k, v in s.items() if k != "quote"} for s in entry["sources"]]}
 
 

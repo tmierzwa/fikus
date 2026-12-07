@@ -312,18 +312,21 @@ def test_every_answer_stays_under_the_hard_limit():
 
 def test_default_answer_has_no_quotes_and_is_shorter_than_with_quotes():
     from fikus.server import store
-    for pid in store.params:
-        args = {"id": pid, "as_of": "2026-11-15"}
+    versions = [(p.id, v.valid_from.isoformat()) for p in store.params.values() for v in p.versions]
+    for pid, day in versions:
+        args = {"id": pid, "as_of": day}
         short, full = _call("get_parameter", args), _call("get_parameter", args | {"quotes": True})
-        assert not short.is_error and not full.is_error, pid
-        if not short.structured_content["found"]:
-            continue
-        assert all("quote" not in s for s in short.structured_content["sources"]), pid
-        assert any(s.get("quote") for s in full.structured_content["sources"]), pid
-        assert len(short.content[0].text) < len(full.content[0].text), pid
+        assert not short.is_error and not full.is_error, (pid, day)
+        assert short.structured_content["found"], (pid, day)
+        assert all("quote" not in s for s in short.structured_content["sources"]), (pid, day)
+        # z quotes=true każde źródło ma pole quote, także puste przy źródle bez cytatu
+        assert all("quote" in s for s in full.structured_content["sources"]), (pid, day)
+        assert any(s["quote"] for s in full.structured_content["sources"]), (pid, day)
+        assert len(short.content[0].text) < len(full.content[0].text), (pid, day)
         # poza cytatami odpowiedź jest ta sama: dowody (confirms), weryfikacja, pewność
         assert short.structured_content == full.structured_content | {
-            "sources": [{k: v for k, v in s.items() if k != "quote"} for s in full.structured_content["sources"]]}, pid
+            "sources": [{k: v for k, v in s.items() if k != "quote"} for s in full.structured_content["sources"]]}, \
+            (pid, day)
 
 
 def test_quotes_come_on_request_in_every_tool_that_returns_full_sources():
