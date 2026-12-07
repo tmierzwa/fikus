@@ -6,6 +6,8 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ## [Niewydane]
 
+## [0.7.0] - 2026-12-07
+
 ### Zmienione
 
 - Cytaty na żądanie (decyzja z 7 grudnia 2026 r.). `get_parameter`, `get_schema` oraz `list_parameters`
@@ -14,7 +16,7 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
   Reszta wyniku (wartość albo kroki, pewność z dowodami i otwartym pytaniem, weryfikacja, notatka,
   `not_covered`, `see_also`) się nie zmienia. Cytaty potrafiły zająć większość odpowiedzi: wynik zasady
   deklaracji JPK_V7 z cytatami ma około 48,6 tys. znaków przy limicie 50 tys., bez cytatów około 32 tys.
-- To zmiana kontraktu API, więc następne wydanie podnosi wersję pomocniczą (0.7.0). Klient, który czyta
+- To zmiana kontraktu API, dlatego to wydanie podnosi wersję pomocniczą. Klient, który czyta
   `quote`, dostaje cytaty z powrotem argumentem `quotes=true` (w `list_parameters` i `get_history` razem
   z `detail="full"`; przy innym poziomie `quotes=true` daje błąd z opisem). `deadlines` i `changes` nie
   zwracały cytatów i się nie zmieniają. Biblioteka (`Store.get`) zwraca cytaty jak dotąd.
