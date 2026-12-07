@@ -15,7 +15,7 @@
           - text: Jeżeli podstawa wymiaru składek emerytalnej i rentowej ze stosunku pracy w przeliczeniu na okres miesiąca jest niższa od minimalnego wynagrodzenia, podlegasz obowiązkowo ubezpieczeniom emerytalnemu i rentowym także z innych tytułów, w tym z działalności.
             uses: [wynagrodzenie.minimalne]
             basis: art. 9 ust. 1a ustawy o systemie ubezpieczeń społecznych
-          - text: ZUS sprawdza warunek z poprzedniego kroku tak. Gdy umowa o pracę, albo łącznie kilka umów o pracę, gwarantuje co najmniej minimalne wynagrodzenie, podlegasz obowiązkowo tylko ze stosunku pracy, także w miesiącu z niższą podstawą, na przykład z powodu zwolnienia lekarskiego (ZUS). Bez takiej gwarancji (na przykład przy niepełnym etacie) poradnik ZUS z 2026 r. porównuje podstawę ze stosunku pracy z minimalnym wynagrodzeniem bez wskazania okresu (rozdział III.A) (ZUS), poradnik „Zasady podlegania…” w przeliczeniu na okres miesiąca (rozdział V, ramka po pkt 1 oraz pkt 2) albo z danego miesiąca (ramka po pkt 2), a w przykładzie 23 (pół etatu bez gwarancji i działalność) podaje obowiązek z obu tytułów bez porównania (ZUS), a według broszury ZUS nie podlegasz obowiązkowo z działalności, gdy w danym miesiącu otrzymasz ze stosunku pracy co najmniej minimalne wynagrodzenie (ZUS). Strona ZUS o zbiegu tytułów podaje przy takiej umowie obowiązek z obu tytułów bez porównania (ZUS). Kwotę minimalnego wynagrodzenia przepis określa z zastrzeżeniem art. 18 ust. 9 i 10, które każą proporcjonalnie zmniejszać najniższą podstawę wymiaru składek za miesiąc, w którym nastąpiło objęcie ubezpieczeniami albo ich ustanie, jeżeli trwały one tylko przez część miesiąca, i przy niezdolności do pracy trwającej przez część miesiąca, jeżeli z tego tytułu ubezpieczony spełnia warunki do przyznania zasiłku. Pracownik podlega ubezpieczeniom od dnia nawiązania do dnia ustania stosunku pracy, a osoba prowadząca działalność od dnia jej rozpoczęcia do dnia zaprzestania. Czy przy umowie bez takiej gwarancji porównuje się podstawę z każdego miesiąca, jak przeliczyć na okres miesiąca podstawę za miesiąc, w którym ten stosunek pracy albo działalność zaczęły się albo skończyły albo w którym niezdolność do pracy trwała przez część miesiąca, i czy kwotę minimalnego wynagrodzenia zmniejsza się wtedy według art. 18 ust. 9 albo 10, jest niewyjaśnione (otwarte pytanie do eksperta).
+          - text: ZUS sprawdza warunek z poprzedniego kroku tak. Gdy umowa o pracę, albo łącznie kilka umów o pracę, gwarantuje co najmniej minimalne wynagrodzenie, podlegasz obowiązkowo tylko ze stosunku pracy, także w miesiącu z niższą podstawą, na przykład z powodu zwolnienia lekarskiego (ZUS). Bez takiej gwarancji (na przykład przy niepełnym etacie) poradnik ZUS z 2026 r. porównuje podstawę ze stosunku pracy z minimalnym wynagrodzeniem bez wskazania okresu (rozdział III.A) (ZUS), poradnik „Zasady podlegania…” w przeliczeniu na okres miesiąca (rozdział V, ramka po pkt 1 oraz pkt 2) albo z danego miesiąca (ramka po pkt 2), a w przykładzie 23 (pół etatu bez gwarancji) podaje obowiązek z obu tytułów bez porównania (ZUS), a według broszury ZUS nie podlegasz obowiązkowo z działalności, gdy w danym miesiącu otrzymasz ze stosunku pracy co najmniej minimalne wynagrodzenie (ZUS). Strona ZUS o zbiegu tytułów podaje przy takiej umowie obowiązek z obu tytułów bez porównania (ZUS). Kwotę minimalnego wynagrodzenia przepis określa z zastrzeżeniem art. 18 ust. 9 i 10, które każą proporcjonalnie zmniejszać najniższą podstawę wymiaru składek za miesiąc, w którym nastąpiło objęcie ubezpieczeniami albo ich ustanie, jeżeli trwały one tylko przez część miesiąca, i przy niezdolności do pracy trwającej przez część miesiąca, jeżeli z tego tytułu ubezpieczony spełnia warunki do przyznania zasiłku. Pracownik podlega ubezpieczeniom od dnia nawiązania do dnia ustania stosunku pracy, a osoba prowadząca działalność od dnia jej rozpoczęcia do dnia zaprzestania. Czy przy umowie bez takiej gwarancji porównuje się podstawę z każdego miesiąca, jak przeliczyć na okres miesiąca podstawę za miesiąc, w którym ten stosunek pracy albo działalność zaczęły się albo skończyły albo w którym niezdolność do pracy trwała przez część miesiąca, i czy kwotę minimalnego wynagrodzenia zmniejsza się wtedy według art. 18 ust. 9 albo 10, jest niewyjaśnione (otwarte pytanie do eksperta).
             uses: [wynagrodzenie.minimalne]
             basis: art. 9 ust. 1 i 1a, art. 13 pkt 1 i 4 oraz art. 18 ust. 4 pkt 5a, ust. 9 i 10 ustawy o systemie ubezpieczeń społecznych; poradnik ZUS dla osób prowadzących pozarolniczą działalność (2026), rozdział III.A, przykłady 5 i 6; poradnik ZUS „Zasady podlegania…”, rozdział V; broszura ZUS „Kilka działalności zarobkowych”; strona ZUS „Zbieg tytułów do ubezpieczeń społecznych”
           - text: Ubezpieczeniu wypadkowemu podlegają obowiązkowo osoby podlegające ubezpieczeniom emerytalnemu i rentowym, a do dobrowolnego ubezpieczenia chorobowego mogą przystąpić osoby wymienione w przepisie, w tym osoby prowadzące działalność, objęte obowiązkowo ubezpieczeniami emerytalnym i rentowymi. Jeżeli z działalności przystąpisz do dobrowolnych ubezpieczeń emerytalnego i rentowych, z tego tytułu podlegasz także ubezpieczeniu wypadkowemu i nie możesz przystąpić do dobrowolnego ubezpieczenia chorobowego (ZUS).
@@ -25,10 +25,10 @@
             uses: []
             basis: art. 14 ust. 1 i 2a ustawy o systemie ubezpieczeń społecznych
       note: >-
-        Kroki opisują art. 9 ust. 1 i 1a, art. 11 ust. 2, art. 12 ust. 1, art. 13 pkt 1 i 4, art. 14 ust. 1 i 2a oraz art. 18 ust. 4 pkt 5a, 9 i 10 ustawy
+        Kroki opisują art. 9 ust. 1 i 1a, art. 11 ust. 2, art. 12 ust. 1, art. 13 pkt 1 i 4, art. 14 ust. 1 i 2a oraz art. 18 ust. 4 pkt 5a oraz ust. 9 i 10 ustawy
         o systemie ubezpieczeń społecznych według tekstu jednolitego Dz.U. 2026 poz. 1474 (stan prawny na 4 października
-        2026 r.). Wersja zaczyna się 1 stycznia 2026 r., tak jak pozostałe zasady zbiegu tytułów; okresu sprzed 2026 r.
-        nie obejmuje. Zdania z dopiskiem (ZUS) opisują stanowisko ZUS z jego poradników, broszur i stron, a nie brzmienie
+        2026 r.). Przepisy te obowiązywały w tym brzmieniu wcześniej; początek 1 stycznia 2026 r. wynika tylko z zakresu
+        pozostałych zasad zbiegu tytułów, a nie ze zmiany przepisu. Zdania z dopiskiem (ZUS) opisują stanowisko ZUS z jego poradników, broszur i stron, a nie brzmienie
         ustawy.
       not_covered: >-
         Umowy o pracę i umowy zlecenia lub o dzieło zawartej z własnym pracodawcą albo wykonywanej na jego rzecz (art. 8
@@ -175,7 +175,7 @@
           url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
           quote: "emerytalnemu, rentowym i wypadkowemu z tytułu pozarolniczej działalności gospodarczej."
           as_of: 2026-12-07
-        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność, stan prawny na 1 stycznia 2026 r. (umowa o pracę z gwarancją)
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (umowa o pracę z gwarancją)
           url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
           quote: "w umowie o pracę masz zagwarantowane co najmniej minimalne wynagrodzenie"
           as_of: 2026-12-07
@@ -191,7 +191,7 @@
           url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
           quote: "W styczniu 2024 roku pani Maria była na zwolnieniu lekarskim."
           as_of: 2026-12-07
-        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 5, tylko ubezpieczenie zdrowotne z działalności)
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 5, z działalności tylko zdrowotne)
           url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
           quote: "Z tytułu prowadzenia działalności gospodarczej pani Maria podlega obowiązkowo tylko ubezpieczeniu zdrowotnemu."
           as_of: 2026-12-07
@@ -209,6 +209,7 @@
           as_of: 2026-12-07
       verification:
         checked_at: 2026-12-07
+        agent_check: 2026-12-07
         open_issue: >-
           Nie wiadomo, czy przy umowie o pracę bez zagwarantowanego minimalnego wynagrodzenia porównuje się podstawę
           z każdego miesiąca i jak przeliczyć na okres miesiąca (art. 9 ust. 1a) podstawę ze stosunku pracy za miesiąc,
