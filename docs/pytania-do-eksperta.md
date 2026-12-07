@@ -1061,7 +1061,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 ## P81. Działalność razem z umową o pracę: kod tytułu w ZUS DRA i Mały ZUS Plus przy dobrowolnych ubezpieczeniach z działalności, niepełny miesiąc zatrudnienia
 
 - Wpisy: `zasada.zus_zbieg_skladki` (od 2026-01-01, pytania 1–2: kroki 6 i 5) i `zasada.zus_zbieg_umowa_o_prace`
-  (od 2026-01-01, pytanie 4: krok 3).
+  (od 2024-01-01, pytanie 4: krok 3).
 - Zgłoszone: 2026-12-07.
 - Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 9 ust. 1: pracownik, który spełnia warunki do
   obowiązkowych ubezpieczeń emerytalnego i rentowych z innych tytułów, jest obejmowany ubezpieczeniami „tylko z tytułu

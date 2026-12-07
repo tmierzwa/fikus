@@ -27,7 +27,7 @@
       note: >-
         Kroki opisują art. 9 ust. 1 i 1a, art. 11 ust. 2, art. 12 ust. 1, art. 13 pkt 1 i 4, art. 14 ust. 1 i 2a oraz art. 18 ust. 4 pkt 5a oraz ust. 9 i 10 ustawy
         o systemie ubezpieczeń społecznych według tekstu jednolitego Dz.U. 2026 poz. 1474 (stan prawny na 4 października
-        2026 r.). Początek wersji to data odcięcia danych; przepisy z kroków mają to samo brzmienie
+        2026 r.). Początek wersji to data odcięcia danych; przepisy z kroków mają to samo brzmienie (poza pisownią „nie wcześniej” w art. 14 ust. 1)
         w tekstach jednolitych Dz.U. 2023 poz. 1230, 2024 poz. 497, 2025 poz. 350 i 2026 poz. 199. Zdania z dopiskiem (ZUS) opisują stanowisko ZUS z jego poradników, broszur i stron, a nie brzmienie
         ustawy.
       not_covered: >-
@@ -35,12 +35,12 @@
         ust. 2a i art. 18 ust. 1a ustawy o systemie ubezpieczeń społecznych), więcej niż jednego innego tytułu obok
         stosunku pracy z podstawą niższą od minimalnego wynagrodzenia (art. 9 ust. 1b), zasiłku macierzyńskiego (art. 9
         ust. 1c–1e), urlopu wychowawczego (art. 9 ust. 6), prawa do emerytury lub renty (art. 9 ust. 4–5), ulgi na start
-        (art. 18 Prawa przedsiębiorców; opisuje ją zasada ulgi na start), zawieszenia działalności (art. 13 pkt 4, art. 36a i 36aa), ustania
+        (art. 18 Prawa przedsiębiorców), zawieszenia działalności (art. 13 pkt 4, art. 36a i 36aa), ustania
         dobrowolnych ubezpieczeń emerytalnego i rentowych (art. 14 ust. 2), początku i ustania dobrowolnego ubezpieczenia
         chorobowego (art. 14 ust. 1a i 2),
         zgłoszeń, wyrejestrowań i zmian kodu tytułu ubezpieczenia w ZUS przy zmianie tytułu ubezpieczeń (art. 36), zbiegu
-        działalności z umową zlecenia (opisuje go zasada zbiegu z umową zlecenia) ani składki zdrowotnej, Funduszu Pracy,
-        Małego ZUS Plus i deklaracji ZUS DRA przy kilku tytułach (opisuje je zasada składek przy kilku tytułach).
+        działalności z umową zlecenia (art. 9 ust. 2 i 2a) ani składki zdrowotnej, Funduszu Pracy,
+        Małego ZUS Plus i deklaracji ZUS DRA przy kilku tytułach.
       see_also:
         - zasada.zus_zbieg_umowa_zlecenia
         - zasada.zus_zbieg_skladki
