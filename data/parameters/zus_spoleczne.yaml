@@ -298,12 +298,64 @@
   name: Minimalne wynagrodzenie za pracę
   unit: PLN/miesiąc
   versions:
+    - valid_from: 2024-01-01
+      valid_to: 2024-06-30
+      value: 4242
+      note: >-
+        Kwota obowiązująca od 1 stycznia do 30 czerwca 2024 r. Początek wersji to data odcięcia danych; rozporządzenie
+        ustala tę kwotę od 1 stycznia 2024 r. i wchodzi w życie tego dnia.
+      sources:
+        - title: Dz.U. 2023 poz. 1893, rozporządzenie Rady Ministrów z 14 września 2023 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2024 r.
+          url: https://api.sejm.gov.pl/eli/acts/DU/2023/1893/text.pdf
+          article: § 1
+          quote: "Od dnia 1 stycznia 2024 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4242 zł."
+          as_of: 2026-12-07
+        - title: ZUS, komunikat o nowych wysokościach składek na ubezpieczenia społeczne w 2024 r.
+          url: https://www.zus.pl/-/nowe-wysoko%C5%9Bci-sk%C5%82adek-na-ubezpieczenia-spo%C5%82eczne-w-2024-r.
+          independent: true
+          quote: "Od 1 stycznia do 30 czerwca 2024 r. minimalne wynagrodzenie za pracę wynosi 4.242 zł."
+          as_of: 2026-12-07
+      verification: {checked_at: 2026-12-07}
+    - valid_from: 2024-07-01
+      valid_to: 2024-12-31
+      value: 4300
+      note: >-
+        Kwota obowiązująca od 1 lipca do 31 grudnia 2024 r.
+      sources:
+        - title: Dz.U. 2023 poz. 1893, rozporządzenie Rady Ministrów z 14 września 2023 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2024 r.
+          url: https://api.sejm.gov.pl/eli/acts/DU/2023/1893/text.pdf
+          article: § 3
+          quote: "Od dnia 1 lipca 2024 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4300 zł."
+          as_of: 2026-12-07
+        - title: ZUS, komunikat o nowych wysokościach składek na ubezpieczenia społeczne w 2024 r.
+          url: https://www.zus.pl/-/nowe-wysoko%C5%9Bci-sk%C5%82adek-na-ubezpieczenia-spo%C5%82eczne-w-2024-r.
+          independent: true
+          quote: "Od 1 lipca do 31 grudnia 2024 r. minimalne wynagrodzenie za pracę wynosi 4.300 zł."
+          as_of: 2026-12-07
+      verification: {checked_at: 2026-12-07}
+    - valid_from: 2025-01-01
+      valid_to: 2025-12-31
+      value: 4666
+      note: >-
+        Kwota obowiązująca w całym 2025 r.
+      sources:
+        - title: Dz.U. 2024 poz. 1362, rozporządzenie Rady Ministrów z 12 września 2024 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2025 r.
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/1362/text.pdf
+          article: § 1
+          quote: "Od dnia 1 stycznia 2025 r. ustala się minimalne wynagrodzenie za pracę w wysokości 4666 zł."
+          as_of: 2026-12-07
+        - title: ZUS, komunikat o nowych wysokościach składek na ubezpieczenia społeczne w 2025 r.
+          url: https://www.zus.pl/-/nowe-wysoko%C5%9Bci-sk%C5%82adek-na-ubezpieczenia-spo%C5%82eczne-w-2025-r.
+          independent: true
+          quote: "Od 1 stycznia do 31 grudnia 2025 r. minimalne wynagrodzenie za pracę wynosi 4.666 zł."
+          as_of: 2026-12-07
+      verification: {checked_at: 2026-12-07}
     - valid_from: 2026-01-01
       valid_to: 2026-12-31
       value: 4806
       note: >-
         Kwota obowiązująca w całym 2026 r. Od niej liczy się podstawę preferencyjną składek społecznych i próg obowiązku
-        opłacania Funduszu Pracy. Wcześniejszych wersji nie wprowadzono.
+        opłacania Funduszu Pracy.
       sources:
         - title: Dz.U. 2025 poz. 1242, rozporządzenie Rady Ministrów z 11 września 2025 r. w sprawie minimalnego wynagrodzenia w 2026 r.
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/1242/text.pdf
