@@ -1058,6 +1058,40 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Pytanie: (1) czy do zwrotu wykazanego w deklaracji za I kwartał 2026 r. stosuje się termin 40 dni, czy
   dotychczasowy termin 60 dni (i pole P_57 wariantu 2)? (2) Który okres obejmuje art. 87 ust. 6c pkt 2?
 
+## P81. Działalność razem z umową o pracę: kod tytułu w ZUS DRA, Mały ZUS Plus i Fundusz Pracy przy dobrowolnych ubezpieczeniach z działalności, niepełny miesiąc zatrudnienia
+
+- Wpis: `zasada.zus_zbieg_tytulow` (od 2026-01-01, kroki 3, 14, 16 i 17).
+- Zgłoszone: 2026-12-07.
+- Ustawa o systemie ubezpieczeń społecznych (Dz.U. 2026 poz. 1474), art. 9 ust. 1: pracownik, który spełnia warunki do
+  obowiązkowych ubezpieczeń emerytalnego i rentowych z innych tytułów, jest obejmowany ubezpieczeniami „tylko z tytułu
+  stosunku pracy” i może dobrowolnie być objęty nimi „również z innych tytułów”. Z działalności podlega obowiązkowo
+  ubezpieczeniu zdrowotnemu (art. 66 ust. 1 pkt 1 lit. c ustawy o świadczeniach opieki zdrowotnej), z zastrzeżeniem
+  zwolnień z art. 82 ust. 8–9b tej ustawy.
+- Kod tytułu ubezpieczenia: załącznik nr 24 do rozporządzenia Dz.U. 2026 poz. 518, stosowany od 30 kwietnia 2026 r., nie ma kodu dla osoby prowadzącej
+  działalność, która z działalności podlega tylko ubezpieczeniu zdrowotnemu z powodu umowy o pracę. Kody 05 10, 05 70
+  i 05 90 opisują podstawę składek na ubezpieczenia społeczne, a 05 40 dotyczy osoby z art. 18 ust. 1 Prawa
+  przedsiębiorców (ulga na start). Poradniki ZUS (ZUS DRA, ogólne zasady wypełniania dokumentów ubezpieczeniowych, ABC
+  płatnika składek dla jednoosobowej działalności) nie podają kodu ani bloków deklaracji ZUS DRA dla tej sytuacji.
+- Mały ZUS Plus: art. 18c ust. 1 dotyczy ubezpieczonego prowadzącego działalność gospodarczą i nie mówi, czy podstawę
+  według tej ulgi (albo preferencyjną z art. 18a) można stosować do dobrowolnych ubezpieczeń z art. 9 ust. 1.
+- Fundusz Pracy: art. 259 ust. 1 pkt 4 ustawy o rynku pracy i służbach zatrudnienia (tekst jednolity Dz.U. 2026 poz. 1575) wymienia osoby
+  „podlegające ubezpieczeniom emerytalnemu i rentowym”, bez słowa „obowiązkowo”. Poradnik ZUS o Funduszu Pracy (stan
+  na 1 czerwca 2025 r.) sumuje podstawy z tytułów, z których ubezpieczony „podlega obowiązkowo”.
+- Niepełny miesiąc: art. 9 ust. 1a każe porównać podstawę ze stosunku pracy „w przeliczeniu na okres miesiąca”.
+  Poradnik ZUS o zasadach podlegania ubezpieczeniom (aktualizacja 1 stycznia 2023 r.) uznaje zagwarantowane w umowie
+  minimalne wynagrodzenie, a bez niego porównuje podstawę z danego miesiąca; przeliczenie przy zatrudnieniu przez część
+  miesiąca opisuje tylko poradnik o Funduszu Pracy (przykład 22), nie dla zbiegu tytułów. Strona ZUS „Zbieg tytułów do
+  ubezpieczeń społecznych” i przykład 23 w poradniku o zasadach podlegania ubezpieczeniom (zatrudnienie na pół etatu bez
+  zagwarantowanego minimalnego wynagrodzenia) podają przy takiej umowie obowiązek z obu tytułów bez porównania podstawy
+  z danego miesiąca, więc poradnik nie jest w tej sprawie spójny.
+- Pytania: (1) jaki kod tytułu ubezpieczenia podaje w bloku X deklaracji ZUS DRA osoba, która
+  z działalności podlega tylko ubezpieczeniu zdrowotnemu z powodu umowy o pracę, i które bloki deklaracji wypełnia?
+  (2) Czy przy dobrowolnych ubezpieczeniach emerytalnym i rentowych z działalności można stosować podstawę Małego ZUS
+  Plus albo preferencyjną? (3) Czy od podstawy dobrowolnych ubezpieczeń z działalności należy się składka na Fundusz
+  Pracy? (4) Jak przeliczyć na okres miesiąca podstawę ze stosunku pracy bez zagwarantowanego minimalnego wynagrodzenia
+  w miesiącu, w którym zatrudnienie zaczęło się albo skończyło, i czy przy braku zagwarantowanego minimalnego
+  wynagrodzenia obowiązek z działalności ocenia się za każdy miesiąc osobno?
+
 ## Numeracja
 
 Numerów pytań nie używamy ponownie, także po rozstrzygnięciu pytania. Numery z luk w numeracji

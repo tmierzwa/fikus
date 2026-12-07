@@ -507,3 +507,22 @@ def test_gtu_rule_confirms_every_step():
     v = store.params["zasada.jpk_v7_gtu"].versions[-1]
     assert v._unconfirmed_fields() == []
     assert store.get("zasada.jpk_v7_gtu", date(2026, 1, 31))["found"] is False
+
+
+def test_zbieg_tytulow_rule_covers_employment_mandate_and_health():
+    # Klient ustala na tej zasadzie, z którego tytułu ubezpieczenia społeczne są obowiązkowe, gdy obok działalności
+    # jest umowa o pracę albo umowa zlecenia (na przykład zlecenie w grudniu 2026 r. i etat od stycznia 2027 r.).
+    r = store.get("zasada.zus_zbieg_tytulow", date(2027, 1, 31))
+    assert r["found"] and r["valid_from"] == "2026-01-01"
+    steps = r["value"]["steps"]
+    bases = " ".join(s["basis"] for s in steps)
+    for art in ("art. 9 ust. 1 ", "art. 9 ust. 1a", "art. 9 ust. 2a i 2c", "art. 82 ust. 1", "art. 18c ust. 11c"):
+        assert art in bases, art
+    assert {"zasada.zus_fundusz_pracy", "zasada.liniowy_zdrowotna", "zasada.skala_zdrowotna",
+            "zus.kod.tytul_ubezpieczenia"} <= set(r["see_also"])
+    assert "art. 8" in r["not_covered"] and "art. 36" in r["not_covered"]
+    # Kod tytułu w ZUS DRA przy samej składce zdrowotnej z działalności jest otwartym pytaniem: pewność niska.
+    assert r["confidence"]["level"] == "niska" and "P81" in r["confidence"]["open_issue"]
+    assert sum("otwarte pytanie do eksperta" in s["text"] for s in steps) == 4
+    assert len(steps) == 17
+    assert store.get("zasada.zus_zbieg_tytulow", date(2025, 12, 31))["found"] is False
