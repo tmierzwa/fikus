@@ -118,6 +118,103 @@
   kind: rule
   applies_to: {tax_form: [skala, liniowy, ryczalt]}
   versions:
+    - valid_from: 2024-01-01
+      valid_to: 2025-12-31
+      value:
+        steps:
+          - text: Przychodem z działalności gospodarczej są również odsetki od środków pieniężnych na rachunkach rozliczeniowych w rozumieniu prawa bankowego lub na rachunkach w spółdzielczych kasach oszczędnościowo-kredytowych, prowadzonych w związku z wykonywaną działalnością, w tym odsetki od lokat terminowych oraz innych form oszczędzania, przechowywania lub inwestowania tworzonych na tych rachunkach.
+            uses: []
+            basis: art. 14 ust. 2 pkt 5 ustawy o PIT
+          - text: Odsetki od wkładów oszczędnościowych i środków na rachunkach bankowych są przychodem z kapitałów pieniężnych, od którego pobiera się 19% zryczałtowany podatek, ale oba przepisy zastrzegają art. 14 ust. 2 pkt 5 ustawy o PIT. Odsetki z poprzedniego kroku nie są więc opodatkowane tym podatkiem; dotyczy on odsetek, które nie spełniają warunków art. 14 ust. 2 pkt 5 ustawy o PIT.
+            uses: []
+            basis: art. 17 ust. 1 pkt 2 i art. 30a ust. 1 pkt 3 ustawy o PIT
+          - text: Na ryczałcie od przychodów ewidencjonowanych opodatkowane są przychody z działalności, o których mowa w art. 14 ustawy o PIT. Od przychodów z art. 14 ust. 2 pkt 5 tej ustawy, czyli odsetek od rachunku firmowego, ryczałt wynosi 3,0% przychodów.
+            uses: [ryczalt.stawki]
+            basis: art. 6 ust. 1 i art. 12 ust. 1 pkt 7 lit. e ustawy o zryczałtowanym podatku dochodowym
+      note: >-
+        Przepisy cytowane są z tekstów jednolitych ustawy o PIT (Dz.U. 2026 poz. 592) i ustawy o ryczałcie (Dz.U. 2025 poz. 843).
+        Wersja kończy się 31 grudnia 2025 r., bo od 1 stycznia 2026 r. krok 1 odsyła do zasad obliczania podatku na
+        skali i podatku liniowym, które dane opisują od tego dnia; brzmienie przepisów się wtedy nie zmienia.
+        Teksty jednolite Dz.U. 2024 poz. 226 (ustawa o PIT, zmiany ogłoszone przed 6 lutego 2024 r.) i Dz.U. 2024
+        poz. 776 (ustawa o ryczałcie, zmiany ogłoszone przed 11 kwietnia 2024 r.) mają to samo brzmienie art. 14 ust. 2
+        pkt 5, art. 17 ust. 1 pkt 2, art. 30a ust. 1 pkt 3 ustawy o PIT oraz art. 12 ust. 1 pkt 7 lit. e ustawy
+        o ryczałcie. Art. 6 ust. 1 ustawy o ryczałcie zmieniła od 1 stycznia 2025 r. ustawa Dz.U. 2024 poz. 1593
+        (zastrzeżenie ust. 1e–1g zamiast ust. 1e i 1f; ust. 1g dotyczy metody kasowej); cytowany fragment o przychodach
+        z art. 14 ustawy o PIT brzmi w obu tekstach jednolitych tak samo, a zmiana nie dotyczy kroku 3. Obecne brzmienie art. 12 ust. 1 pkt 7 lit. e ustawy o ryczałcie obowiązuje od 1 stycznia
+        2024 r. (ustawa Dz.U. 2023 poz. 1414, według odnośnika w tekście jednolitym Dz.U. 2024 poz. 776). Data początku
+        obowiązywania (2024-01-01) to data odcięcia danych.
+        Drugiego dokumentu urzędowego, który sam podaje kroki tej zasady, nie znaleziono.
+      not_covered: >-
+        Daty uzyskania przychodu z odsetek, odsetek od rachunku używanego także do celów prywatnych, odsetek od rachunków
+        w bankach zagranicznych, przeliczania odsetek wyrażonych w walucie obcej, naliczonych, lecz nieotrzymanych odsetek od należności (art. 14 ust. 3 pkt 2 ustawy o PIT), stawki ryczałtu, gdy ewidencja nie pozwala ustalić przychodów z każdego rodzaju działalności (art. 12 ust. 3 ustawy o zryczałtowanym podatku dochodowym), ani zwrotu podatku pobranego od odsetek.
+      see_also: [zasada.ryczalt_podstawa]
+      sources:
+        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (odsetki od rachunku firmowego)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "odsetki od środków pieniężnych na rachunkach rozliczeniowych, o których mowa w przepisach prawa bankowego, lub rachunkach w spółdzielczych kasach oszczędnościowo-kredytowych, prowadzonych w związku z wykonywaną działalnością gospodarczą, w tym także odsetki od lokat terminowych oraz innych form oszczędzania, przechowywania lub inwestowania, tworzonych na tych rachunkach"
+          article: art. 14 ust. 2 pkt 5
+        - title: Dz.U. 2026 poz. 592 (przychody z kapitałów pieniężnych)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "odsetki od wkładów oszczędnościowych i środków na rachunkach bankowych lub w innych formach oszczędzania, przechowywania lub inwestowania, z zastrzeżeniem art. 14 ust. 2 pkt 5"
+          article: art. 17 ust. 1 pkt 2
+        - title: Dz.U. 2026 poz. 592 (19% zryczałtowany podatek od odsetek)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "Od uzyskanych dochodów (przychodów) pobiera się 19 % zryczałtowany podatek dochodowy"
+          article: art. 30a ust. 1
+        - title: Dz.U. 2026 poz. 592 (odsetki od środków na rachunku)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "z odsetek lub innych przychodów od środków pieniężnych zgromadzonych na rachunku podatnika lub w innych formach oszczędzania, przechowywania lub inwestowania, prowadzonych przez podmiot uprawniony na podstawie odrębnych przepisów, z zastrzeżeniem art. 14 ust. 2 pkt 5"
+          article: art. 30a ust. 1 pkt 3
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (przychody objęte ryczałtem)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "przedsiębiorstw w spadku z pozarolniczej działalności gospodarczej, o których mowa w art. 7a ust. 4 lub art. 14 ustawy o podatku dochodowym"
+          article: art. 6 ust. 1
+        - title: Dz.U. 2025 poz. 843 (stawka 3,0%)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "3,0 % przychodów:"
+          article: art. 12 ust. 1 pkt 7
+        - title: Dz.U. 2025 poz. 843 (przychody z art. 14 ust. 2 pkt 5 ustawy o PIT)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "o których mowa w art. 14 ust. 2 pkt 2, 5–10 i 19–21 ustawy o podatku dochodowym"
+          article: art. 12 ust. 1 pkt 7 lit. e
+        - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (to samo brzmienie w dniu odcięcia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          quote: "odsetki od środków pieniężnych na rachunkach rozliczeniowych, o których mowa w przepisach prawa bankowego, lub rachunkach w spółdzielczych kasach oszczędnościowo-kredytowych, prowadzonych w związku z wykonywaną działalnością gospodarczą, w tym także odsetki od lokat terminowych oraz innych form oszczędzania, przechowywania lub inwestowania, tworzonych na tych rachunkach"
+          article: art. 14 ust. 2 pkt 5
+          as_of: 2024-02-05
+        - title: Dz.U. 2024 poz. 226 (art. 17 ust. 1 pkt 2 w dniu odcięcia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          quote: "odsetki od wkładów oszczędnościowych i środków na rachunkach bankowych lub w innych formach oszczędzania, przechowywania lub inwestowania, z zastrzeżeniem art. 14 ust. 2 pkt 5"
+          article: art. 17 ust. 1 pkt 2
+          as_of: 2024-02-05
+        - title: Dz.U. 2024 poz. 226 (19% zryczałtowany podatek w dniu odcięcia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          quote: "Od uzyskanych dochodów (przychodów) pobiera się 19% zryczałtowany podatek dochodowy"
+          article: art. 30a ust. 1
+          as_of: 2024-02-05
+        - title: Dz.U. 2024 poz. 226 (art. 30a ust. 1 pkt 3 w dniu odcięcia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
+          quote: "z odsetek lub innych przychodów od środków pieniężnych zgromadzonych na rachunku podatnika lub w innych formach oszczędzania, przechowywania lub inwestowania, prowadzonych przez podmiot uprawniony na podstawie odrębnych przepisów, z zastrzeżeniem art. 14 ust. 2 pkt 5"
+          article: art. 30a ust. 1 pkt 3
+          as_of: 2024-02-05
+        - title: Dz.U. 2024 poz. 776, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (art. 6 ust. 1 w dniu odcięcia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
+          quote: "przedsiębiorstw w spadku z pozarolniczej działalności gospodarczej, o których mowa w art. 7a ust. 4 lub art. 14 ustawy"
+          article: art. 6 ust. 1
+          as_of: 2024-04-10
+        - title: Dz.U. 2024 poz. 776 (stawka 3,0% w dniu odcięcia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
+          quote: "3,0 % przychodów:"
+          article: art. 12 ust. 1 pkt 7
+          as_of: 2024-04-10
+        - title: Dz.U. 2024 poz. 776 (lit. e w dniu odcięcia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
+          quote: "o których mowa w art. 14 ust. 2 pkt 2, 5–10 i 19–21 ustawy o podatku dochodowym"
+          article: art. 12 ust. 1 pkt 7 lit. e
+          as_of: 2024-04-10
+      verification:
+        checked_at: 2026-12-07
+        agent_check: 2026-12-07
     - valid_from: 2026-01-01
       valid_to: 2026-12-31
       value:
@@ -132,18 +229,20 @@
             uses: [ryczalt.stawki]
             basis: art. 6 ust. 1 i art. 12 ust. 1 pkt 7 lit. e ustawy o zryczałtowanym podatku dochodowym
       note: >-
-        Wersja zaczyna się 1 stycznia 2026 r. razem z zasadą opłat bankowych; to ograniczenie zakresu danych, a nie dzień wejścia przepisów w życie. Okresu wcześniejszego wersja nie opisuje. Przepisy cytowane
-        są z tekstów jednolitych ustawy o PIT (Dz.U. 2026 poz. 592) i ustawy o ryczałcie (Dz.U. 2025 poz. 843). Ustawy, które
+        Przepisy cytowane są z tekstów jednolitych ustawy o PIT (Dz.U. 2026 poz. 592) i ustawy o ryczałcie (Dz.U. 2025 poz. 843). Ustawy, które
         zmieniły ustawę o PIT po ogłoszeniu tekstu jednolitego (Dz.U. 2026 poz. 779, 846, 1079, 1098, 1123, 1287, 1347,
-        1354, 1371, 1541, 1542 i 1556), nie zmieniają art. 14 ust. 2 pkt 5, art. 17 ust. 1 pkt 2 ani art. 30a ust. 1 pkt 3;
-        ustawy Dz.U. 2026 poz. 779, 1098 i 1541 nie zmieniają art. 6 ust. 1 ani art. 12 ust. 1 pkt 7 ustawy o ryczałcie.
+        1354, 1371, 1541, 1542, 1556, 1586 i 1609), nie zmieniają art. 14 ust. 2 pkt 5, art. 17 ust. 1 pkt 2, art. 30a
+        ust. 1 pkt 3 ani wstępu do wyliczenia w art. 30a ust. 1; ustawę Dz.U. 2026 poz. 1585 opisuje zdanie o końcu wersji. Ustawy Dz.U. 2026 poz. 779, 1098 i 1541
+        nie zmieniają art. 6 ust. 1 ani art. 12 ust. 1 pkt 7 ustawy o ryczałcie.
         Wersja kończy się 31 grudnia 2026 r., bo ustawa Dz.U. 2026 poz. 1585 od 1 stycznia 2027 r. nadaje nowe brzmienie
         art. 17 ust. 1 pkt 2 i art. 30a ust. 1 pkt 3 ustawy o PIT.
+        Wersja zaczyna się 1 stycznia 2026 r., od kiedy krok 1 odsyła do zasad obliczania podatku na skali i podatku
+        liniowym; brzmienie cytowanych przepisów jest takie samo jak w poprzedniej wersji w brzmieniu obowiązującym od 1 stycznia 2025 r.
         Drugiego dokumentu urzędowego, który sam podaje kroki tej zasady, nie znaleziono.
       not_covered: >-
         Daty uzyskania przychodu z odsetek, odsetek od rachunku używanego także do celów prywatnych, odsetek od rachunków
-        w bankach zagranicznych, przeliczania odsetek wyrażonych w walucie obcej, odsetek od należności handlowych (art. 14 ust. 3 pkt 2 ustawy o PIT) ani zwrotu podatku pobranego od odsetek.
-      see_also: []
+        w bankach zagranicznych, przeliczania odsetek wyrażonych w walucie obcej, naliczonych, lecz nieotrzymanych odsetek od należności (art. 14 ust. 3 pkt 2 ustawy o PIT), stawki ryczałtu, gdy ewidencja nie pozwala ustalić przychodów z każdego rodzaju działalności (art. 12 ust. 3 ustawy o zryczałtowanym podatku dochodowym), ani zwrotu podatku pobranego od odsetek.
+      see_also: [zasada.przychod_w_walucie, zasada.ryczalt_podstawa]
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (odsetki od rachunku firmowego)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
@@ -189,7 +288,7 @@
             uses: [ryczalt.stawki]
             basis: art. 6 ust. 1 i art. 12 ust. 1 pkt 7 lit. e ustawy o zryczałtowanym podatku dochodowym
       note: >-
-        Wersja zaczyna się 1 stycznia 2027 r., gdy wchodzi w życie ustawa Dz.U. 2026 poz. 1585 (art. 6), która nadaje nowe
+        Wersja zaczyna się 1 stycznia 2027 r., gdy wchodzą w życie art. 1 pkt 3 lit. a tiret pierwsze i pkt 13 lit. a ustawy Dz.U. 2026 poz. 1585 (art. 6), które nadają nowe
         brzmienie art. 17 ust. 1 pkt 2 i art. 30a ust. 1 pkt 3 ustawy o PIT; nowe brzmienie stosuje się do przychodów
         uzyskanych od tego dnia (art. 4 ust. 1). Pozostałe przepisy cytowane są z tekstów jednolitych ustawy o PIT
         (Dz.U. 2026 poz. 592) i ustawy o ryczałcie (Dz.U. 2025 poz. 843). Ustawa Dz.U. 2026 poz. 1585 nie zmienia art. 14
@@ -200,9 +299,9 @@
       not_covered: >-
         Daty uzyskania przychodu z odsetek, odsetek od rachunku używanego także do celów prywatnych, odsetek od rachunków
         w bankach zagranicznych, przeliczania odsetek wyrażonych w walucie obcej, ustawowej waloryzacji środków na
-        rachunkach, odsetek od należności handlowych (art. 14 ust. 3 pkt 2 ustawy o PIT) ani zwrotu podatku pobranego od
+        rachunkach, naliczonych, lecz nieotrzymanych odsetek od należności (art. 14 ust. 3 pkt 2 ustawy o PIT), stawki ryczałtu, gdy ewidencja nie pozwala ustalić przychodów z każdego rodzaju działalności (art. 12 ust. 3 ustawy o zryczałtowanym podatku dochodowym), ani zwrotu podatku pobranego od
         odsetek.
-      see_also: []
+      see_also: [zasada.przychod_w_walucie, zasada.ryczalt_podstawa]
       sources:
         - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (odsetki od rachunku firmowego)
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
