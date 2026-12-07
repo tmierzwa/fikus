@@ -254,3 +254,18 @@
   for: DU/2021/2269
   checked_at: 2026-11-26
   note: "ustawa o zmianie ustawy o elektromobilności z 2021 r. (art. 4): w art. 1 uchyla pkt 19 lit. a oraz pkt 20 i 21, w art. 41 uchyla pkt 3a i 5; nie dotyka art. 3, art. 30 ani art. 41 pkt 4"
+- act: DU/2026/1585
+  for: DU/2026/592
+  checked_at: 2026-12-07
+  note: "ustawa o PIT (art. 1): zmienia art. 2 ust. 1 pkt 7, art. 11 ust. 1, art. 17 ust. 1 pkt 2 i 3a (dodaje ust. 1j), dodaje art. 19 ust. 2a, zmienia art. 21 ust. 1 pkt 130, 130b, 130c i 130d, dodaje art. 22 ust. 1ta i 1tb, zmienia art. 22b ust. 2 pkt 1, art. 22h ust. 3, dodaje art. 22i ust. 9, zmienia art. 23 ust. 1 pkt 4 lit. b i c, art. 23s ust. 1 pkt 1, art. 24 ust. 5d i 5e, art. 30a ust. 1 pkt 3 (dodaje ust. 19a), art. 30h ust. 2 (dodaje ust. 2a), art. 41 ust. 24 i 24b oraz art. 52a ust. 1 pkt 1 i ust. 4; nie dotyka innych artykułów. Wersje oparte na art. 23 ust. 1 pkt 4 (koszty.samochod.limity, zasada.amortyzacja) oraz art. 22h i 22i (zasada.amortyzacja) cytują tę ustawę. amortyzacja.srodek_niskocenny.limit opiera się na art. 22f ust. 3, którego nowelizacja nie zmienia; zmiana art. 22h ust. 3 dotyczy tylko odesłania do art. 22i. Pozostałe zmienione przepisy nie są podstawą żadnego parametru"
+- act: DU/2026/1585
+  for: DU/2025/843
+  checked_at: 2026-12-07
+  note: "ustawa o ryczałcie (art. 3): w art. 4 ust. 1 zmienia pkt 18 (tylko znak na końcu) i dodaje pkt 19 (podmiot powiązany), w art. 11 ust. 17 skreśla odesłanie do art. 23m ust. 1 pkt 4 ustawy o PIT, w art. 12 zmienia ust. 1 pkt 1, wprowadzenie do wyliczenia w ust. 1 pkt 4 i ust. 3 pkt 4; nie dotyka innych przepisów. Wersje oparte na art. 12 ust. 1 i 3 oraz art. 4 ust. 1 pkt 19 (ryczalt.stawki, zasada.ryczalt_podstawa) cytują tę ustawę. ryczalt.zakres_uslug opiera się na literach art. 12 ust. 1, których nowelizacja nie zmienia; art. 4 ust. 1 pkt 18 i art. 11 ust. 17 nie są podstawą żadnego parametru"
+- act: DU/2026/1586
+  for: DU/2026/592
+  checked_at: 2026-12-07
+  note: "ustawa o PIT (art. 1): zmienia tylko art. 21 ust. 1 pkt 157 i ust. 49 (zwolnienie przychodów z fundacji rodzinnej); nie dotyka innych artykułów. Żaden parametr nie opiera się na tych przepisach"
+- act: DU/2026/1609
+  checked_at: 2026-12-07
+  note: "ustawa o pomocy beneficjentom programu „Czyste Powietrze” (art. 11): w ustawie o PIT dodaje tylko art. 21 ust. 1 pkt 161 (zwolnienie umorzonych należności) i zmienia znak na końcu pkt 160; nie dotyka innych artykułów. Żaden parametr nie opiera się na tych przepisach"
