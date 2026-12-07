@@ -262,7 +262,7 @@
           kind: control
           quote: "miesięcznie - do 20. dnia każdego miesiąca za miesiąc poprzedni, a za grudzień do 20 stycznia następnego roku"
           as_of: 2026-12-07
-      verification: {checked_at: 2026-12-07}
+      verification: {checked_at: 2026-12-07, agent_check: 2026-12-07}
 
 - id: termin.zeznanie_skala
   name: Zeznanie roczne PIT-36 i wpłata różnicy podatku
