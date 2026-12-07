@@ -107,7 +107,7 @@ Po instalacji wystarczy zapytać agenta zwykłym językiem:
 ## Jak agent korzysta z Fikusa
 
 1. Szuka parametru po słowach: `list_parameters(query="składka zdrowotna", tax_form="liniowy")`. Dostaje skrót: wartość, okres i pewność.
-2. Pobiera wartość, której użyje, na dzień, którego dotyczy obowiązek: `get_parameter(id, as_of)`. Wynik ma źródła z cytatami i pewność.
+2. Pobiera wartość, której użyje, na dzień, którego dotyczy obowiązek: `get_parameter(id, as_of)`. Wynik ma źródła i pewność; dosłowne cytaty ze źródeł dostaje z `quotes=true`, gdy chce sprawdzić źródło.
 3. Przy zasadzie obliczeń wykonuje kroki sam i pobiera wartości, których kroki używają. Parametry z `see_also`, jeśli są, opisują sprawy, których zasada nie rozstrzyga.
 4. Termin bierze z `deadlines` i sam przesuwa go z dnia wolnego według zasady przesunięcia.
 5. W odpowiedzi podaje źródło i poziom pewności. Przy pewności `niska` mówi, że wartość trzeba sprawdzić.
@@ -120,17 +120,18 @@ Wszystkie narzędzia tylko czytają dane (`readOnlyHint`) i zwracają wynik w `s
 
 | Narzędzie | Co zwraca |
 | --- | --- |
-| `list_parameters(query, profil, ids, kind, as_of, detail, cursor)` | wyszukiwanie parametrów po słowach (bez względu na wielkość liter, polskie znaki i końcówki; najlepiej dopasowane najpierw), sytuacji, rodzaju albo identyfikatorach. Domyślnie skrót: wartość, okres i pewność |
-| `get_parameter(id, as_of, detail)` | wartość albo zasadę obowiązującą danego dnia, ze źródłami, cytatami i pewnością; `detail="standard"` bez cytatów i szczegółów weryfikacji (z listą dowodów pewności) |
-| `get_history(id, start, end, detail, cursor)` | wszystkie wersje parametru, które obowiązują choćby jeden dzień w okresie (np. w roku rozliczenia), od najstarszej. Domyślnie skrót; bez wersji w okresie wynik ma powód w `reason` |
-| `deadlines(year, month, profil)` | reguły terminów w miesiącu albo, bez `month`, w całym roku (każda reguła raz z listą miesięcy `months`), dni wolne i zasadę przesunięcia z jej późniejszymi wersjami (`shift_rule_changes`). Datę liczy klient. Termin JPK zależy od rozliczenia VAT, a termin zaliczki od sposobu jej wpłacania; bez profilu wynik ma wszystkie terminy. Źródła są bez cytatów (pełne daje `get_parameter`) |
-| `get_schema(form, as_of)` | wersję schematu XSD deklaracji z adresem pliku (`xsd_url`) albo wzór formularza |
+| `list_parameters(query, profil, ids, kind, as_of, detail, quotes, cursor)` | wyszukiwanie parametrów po słowach (bez względu na wielkość liter, polskie znaki i końcówki; najlepiej dopasowane najpierw), sytuacji, rodzaju albo identyfikatorach. Domyślnie skrót: wartość, okres i pewność |
+| `get_parameter(id, as_of, detail, quotes)` | wartość albo zasadę obowiązującą danego dnia, ze źródłami, dowodami i pewnością; cytaty ze źródeł tylko z `quotes=true`; `detail="standard"` bez dowodów przy źródłach i szczegółów weryfikacji (z listą dowodów pewności) |
+| `get_history(id, start, end, detail, quotes, cursor)` | wszystkie wersje parametru, które obowiązują choćby jeden dzień w okresie (np. w roku rozliczenia), od najstarszej. Domyślnie skrót; bez wersji w okresie wynik ma powód w `reason` |
+| `deadlines(year, month, profil)` | reguły terminów w miesiącu albo, bez `month`, w całym roku (każda reguła raz z listą miesięcy `months`), dni wolne i zasadę przesunięcia z jej późniejszymi wersjami (`shift_rule_changes`). Datę liczy klient. Termin JPK zależy od rozliczenia VAT, a termin zaliczki od sposobu jej wpłacania; bez profilu wynik ma wszystkie terminy. Źródła są bez cytatów (pełne daje `get_parameter` z `quotes=true`) |
+| `get_schema(form, as_of, quotes)` | wersję schematu XSD deklaracji z adresem pliku (`xsd_url`) albo wzór formularza; cytaty ze źródeł tylko z `quotes=true` |
 | `list_profiles()` | pola profilu (`tax_form`, `vat`, `zus`, `zaliczki`) z dozwolonymi wartościami i profile przykładowe; `covered: false` przy wartości, dla której dane nie mają osobnych parametrów |
 | `changes(since, ids, profil, detail, cursor)` | wersje parametrów sprawdzone od podanej daty (liczy się data sprawdzenia, a nie wejścia przepisu w życie), dla klientów, które przechowują kopię wartości. Domyślnie bez wartości |
 
 - **Daty** mają format `RRRR-MM-DD`. Bez `as_of` obowiązuje dzisiejsza data w Polsce.
 - **Profil**, czyli sytuację z pytania, podajesz polami `tax_form`, `vat`, `zus` i `zaliczki`, także tylko tymi, które znasz, albo identyfikatorem profilu przykładowego (`profile`), gdy wszystkie jego pola pasują. Brakujące pole niczego nie wyklucza: wynik ma wtedy `profile_partial: true`, a `unresolved_fields` wymienia pola, od których zależy część wyniku (terminy mają też `applies_to`). Gdy dane nie mają osobnych parametrów dla podanej wartości (dziś: VAT zwolniony), wynik ma `scope_warning`. Pola to kategorie z przepisów, a nie dane podatnika.
 - **Poziomy szczegółowości** (`detail`): `index` (tylko `list_parameters`: spis z powiązaniami `related` i `used_by`), `summary` (domyślny w `list_parameters`, `get_history` i `changes`), `standard` (kroki, notatki i źródła bez cytatów) i `full` (domyślny w `get_parameter`); `changes` ma tylko `summary` i `full`. Strona ma do 40 tys. znaków; dalszą część wskazuje `next_cursor`.
+- **Cytaty** (`quote`) przychodzą tylko na żądanie: argument `quotes=true` w `get_parameter`, `get_schema` oraz w `list_parameters` i `get_history` na poziomie `full`. Domyślnie źródła mają tytuł, adres, artykuł, rodzaj, datę stanu prawnego i pola dowodów (`independent`, `confirms`), bez cytatu, bo cytaty potrafią zająć większość odpowiedzi. Cytat przydaje się, gdy chcesz sprawdzić, co dokładnie mówi źródło.
 - **Błędy.** Przy nieznanym parametrze komunikat podaje do pięciu najbliższych identyfikatorów i wskazuje wyszukiwanie. Zła wartość pola, profil razem z polami albo zła data dają błąd z opisem, co poprawić. Brak wersji na dany dzień nie jest błędem: wynik ma `found: false` i powód w `reason`. Tak samo `get_schema` odpowiada na symbol formularza, którego nie ma w danych.
 
 <details>
@@ -141,7 +142,7 @@ Wszystkie narzędzia tylko czytają dane (`readOnlyHint`) i zwracają wynik w `s
 
 </details>
 
-Odpowiedź `get_parameter("zdrowotna.minimum")` w skrócie:
+Odpowiedź `get_parameter("zdrowotna.minimum")` w skrócie (z `quotes=true` każde źródło ma też `quote`):
 
 ```jsonc
 {
@@ -150,8 +151,8 @@ Odpowiedź `get_parameter("zdrowotna.minimum")` w skrócie:
   "value": "…", "unit": "PLN/miesiąc",
   "valid_from": "2026-02-01", "valid_to": "2027-01-31",
   "sources": [
-    { "kind": "primary", "title": "Komunikat ZUS …", "url": "https://www.zus.pl/…", "quote": "…" },
-    { "kind": "control", "title": "…", "url": "https://www.biznes.gov.pl/…", "quote": "…" }
+    { "kind": "primary", "title": "Komunikat ZUS …", "url": "https://www.zus.pl/…", "article": null, "as_of": "2026-02-02", "independent": false, "confirms": null },
+    { "kind": "control", "title": "…", "url": "https://www.biznes.gov.pl/…", "article": null, "as_of": "2026-11-26", "independent": false, "confirms": null }
   ],
   "confidence": { "level": "wysoka", "evidence": ["cytat", "drugie_zrodlo", "agent"], "open_issue": null, "open_issue_scope": null, "unconfirmed_fields": null }
 }

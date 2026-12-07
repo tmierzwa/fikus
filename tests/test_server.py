@@ -300,10 +300,62 @@ def test_default_answers_fit_the_budget():
 def test_every_answer_stays_under_the_hard_limit():
     from fikus.server import store
     for pid in store.params:
-        assert _text_len("get_parameter", {"id": pid, "as_of": "2026-11-15"}) <= HARD_LIMIT, pid
+        args = {"id": pid, "as_of": "2026-11-15", "quotes": True}
+        assert _text_len("get_parameter", args) <= HARD_LIMIT, pid
     for detail in ("standard", "full"):
         assert _text_len("list_parameters", {"detail": detail}) <= HARD_LIMIT
+    assert _text_len("list_parameters", {"detail": "full", "quotes": True}) <= HARD_LIMIT
     assert _text_len("changes", {"since": "2024-01-01", "detail": "full"}) <= HARD_LIMIT
+
+
+# --- Cytaty na żądanie (decyzja z 7 grudnia 2026 r.) -------------------------------------------
+
+def test_default_answer_has_no_quotes_and_is_shorter_than_with_quotes():
+    from fikus.server import store
+    for pid in store.params:
+        args = {"id": pid, "as_of": "2026-11-15"}
+        short, full = _call("get_parameter", args), _call("get_parameter", args | {"quotes": True})
+        assert not short.is_error and not full.is_error, pid
+        if not short.structured_content["found"]:
+            continue
+        assert all("quote" not in s for s in short.structured_content["sources"]), pid
+        assert any(s.get("quote") for s in full.structured_content["sources"]), pid
+        assert len(short.content[0].text) < len(full.content[0].text), pid
+        # poza cytatami odpowiedź jest ta sama: dowody (confirms), weryfikacja, pewność
+        assert short.structured_content == full.structured_content | {
+            "sources": [{k: v for k, v in s.items() if k != "quote"} for s in full.structured_content["sources"]]}, pid
+
+
+def test_quotes_come_on_request_in_every_tool_that_returns_full_sources():
+    calls = [("list_parameters", {"ids": ["zdrowotna.minimum"], "detail": "full"}),
+             ("get_history", {"id": "zdrowotna.minimum", "start": "2026-01-01", "detail": "full"}),
+             ("get_schema", {"form": "PIT-36L", "as_of": "2026-01-01"})]
+    for name, args in calls:
+        short = json.loads(_call(name, args).content[0].text)
+        full = json.loads(_call(name, args | {"quotes": True}).content[0].text)
+        items = lambda r: r.get("items", [r])
+        assert all("quote" not in s for i in items(short) for s in i["sources"]), name
+        assert any(s.get("quote") for i in items(full) for s in i["sources"]), name
+
+
+@pytest.mark.parametrize("name,args", [
+    ("get_parameter", {"id": "zdrowotna.minimum", "detail": "standard"}),
+    ("list_parameters", {"ids": ["zdrowotna.minimum"]}),
+    ("get_history", {"id": "zdrowotna.minimum", "start": "2026-01-01", "detail": "standard"}),
+])
+def test_quotes_need_full_detail(name, args):
+    r = _call(name, args | {"quotes": True})
+    assert r.is_error and "detail=\"full\"" in r.content[0].text
+
+
+def test_instructions_and_descriptions_say_how_to_get_quotes():
+    from fikus.server import INSTRUCTIONS
+    assert "quotes=true" in INSTRUCTIONS
+    tools = {t.name: t for t in _run(lambda c: c.list_tools()).tools}
+    for name in ("get_parameter", "list_parameters", "get_history", "get_schema"):
+        assert "quotes" in tools[name].input_schema["properties"], name
+    for name in ("get_parameter", "get_schema"):
+        assert "quotes=true" in tools[name].description, name
 
 
 # --- Profil podawany polami (decyzja z 28 listopada 2026 r.) ----------------------------------
@@ -416,7 +468,9 @@ def test_history_returns_versions_overlapping_the_period():
     assert one["total"] == 1 and one["items"][0]["valid_from"] == "2026-01-01"
     assert all("verification" not in i for i in sc["items"])
     full = _call("get_history", {"id": pid, "start": "2026-01-01", "detail": "full"}).structured_content
-    assert full["items"][0]["sources"][0]["quote"]
+    assert all("quote" not in s for i in full["items"] for s in i["sources"])
+    quoted = _call("get_history", {"id": pid, "start": "2026-01-01", "detail": "full", "quotes": True})
+    assert quoted.structured_content["items"][0]["sources"][0]["quote"]
 
 
 def test_history_errors():
@@ -454,7 +508,8 @@ def test_deadlines_shift_rule_is_standard_and_mid_month_change_is_listed():
     assert sc["shift_rule_changes"] == []
     oct_ = _call("deadlines", {"year": 2026, "month": 10}).structured_content
     assert oct_["shift_rule"]["valid_from"] == "2026-10-01" and oct_["shift_rule_changes"] == []
-    full = _call("get_parameter", {"id": "zasada.przesuniecie_terminu", "as_of": "2026-01-15"}).structured_content
+    full = _call("get_parameter", {"id": "zasada.przesuniecie_terminu", "as_of": "2026-01-15",
+                                   "quotes": True}).structured_content
     assert full["sources"][0]["quote"]
 
 

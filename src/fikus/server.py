@@ -40,6 +40,9 @@ INSTRUCTIONS = (
     "Nie znasz identyfikatora? Wywołaj list_parameters z query (np. query=\"składka zdrowotna\"): szuka w "
     "identyfikatorach i nazwach i zwraca skrót z wartościami. Wartość, której używasz w rozliczeniu, pobierz "
     "przez get_parameter (pełny wynik ze źródłami), a wersje z całego okresu (np. roku) przez get_history. "
+    "Źródła przychodzą bez cytatów, żeby odpowiedź była krótka. Cytaty (quote) dostajesz z argumentem "
+    "quotes=true w get_parameter, get_history, get_schema albo list_parameters na poziomie full: pobierz je, "
+    "gdy chcesz sprawdzić, co dokładnie mówi źródło, np. przy pewności 'niska' albo gdy użytkownik pyta o podstawę. "
     "Terminy w miesiącu albo w roku: deadlines. Schematy deklaracji: get_schema. "
     "Sytuację z pytania (forma opodatkowania, VAT, rodzaj ZUS, zaliczki) podajesz polami profilu tax_form, vat, "
     "zus i zaliczki, także tylko tymi, które znasz; dozwolone wartości zwraca list_profiles. "
@@ -166,6 +169,31 @@ def _brief(sources: list[dict]) -> list[dict]:
             for s in sources]
 
 
+class SourceEntry(BaseModel):
+    """Źródło z dowodami, bez cytatu (poziom full bez quotes=true)."""
+    model_config = STRICT
+    kind: Literal["primary", "control"]
+    title: str
+    url: str
+    article: str | None = None
+    as_of: date | None = None
+    independent: bool = False
+    confirms: list[str] | None = None
+
+
+def _without_quotes(entry: dict, quotes: bool) -> dict:
+    """Wynik bez cytatów źródeł, chyba że klient o nie poprosił (decyzja z 7 grudnia 2026 r.)."""
+    if quotes or "sources" not in entry:
+        return entry
+    return entry | {"sources": [{k: v for k, v in s.items() if k != "quote"} for s in entry["sources"]]}
+
+
+def _check_quotes(quotes: bool, detail: str) -> None:
+    if quotes and detail != "full":
+        raise ToolError(f"Cytaty (quotes=true) są tylko na poziomie full, a podano detail={detail!r}. "
+                        "Podaj detail=\"full\" albo pomiń quotes.")
+
+
 class ParameterResult(BaseModel):
     """Wersja parametru obowiązująca w danym dniu (poziom standard albo full) albo informacja, że jej nie ma."""
     model_config = STRICT
@@ -177,7 +205,9 @@ class ParameterResult(BaseModel):
     value: Any = Field(None, description="Wartość. Dla kind=rule: kroki zasady (steps) z podstawą prawną.")
     valid_from: date | None = None
     valid_to: date | None = Field(None, description="Brak oznacza, że wersja obowiązuje do odwołania.")
-    sources: list[SourceBrief | Source] = Field([], description="Źródła. Na poziomie standard bez cytatów (quote).")
+    sources: list[SourceBrief | SourceEntry | Source] = Field([], description=(
+        "Źródła. Cytat (quote) tylko z argumentem quotes=true; na poziomie standard bez cytatów i bez "
+        "pól dowodów (independent, confirms)."))
     confidence: Confidence | None = None
     verification: dict[str, Any] | None = Field(None, description="Dowody zapisane przy wersji (tylko poziom full).")
     note: str | None = None
@@ -375,6 +405,9 @@ def _page(items: list[BaseModel], cursor: str | None) -> tuple[list[BaseModel], 
 
 Cursor = Annotated[str | None, Field(description="Kursor z next_cursor poprzedniej strony, z tymi samymi pozostałymi "
                                                  "argumentami. Brak: pierwsza strona.")]
+Quotes = Annotated[bool, Field(description="true: źródła z dosłownymi cytatami (quote), z których wynika wartość "
+                                           "(tylko poziom full). Domyślnie false: źródła bez cytatów, żeby "
+                                           "odpowiedź była krótka. Poproś o cytaty, gdy chcesz sprawdzić źródło.")]
 
 
 @mcp.tool(title="Parametr na dany dzień", annotations=READ_ONLY)
@@ -383,19 +416,23 @@ def get_parameter(
                                          "Nie znasz go: list_parameters z argumentem query.")],
     as_of: AsOf = None,
     detail: Annotated[Literal["standard", "full"], Field(
-        description="full (domyślnie): ze źródłami, cytatami i szczegółami weryfikacji; standard: źródła bez cytatów, bez szczegółów weryfikacji, z poziomem pewności i listą dowodów. "
+        description="full (domyślnie): ze źródłami, dowodami i szczegółami weryfikacji; standard: źródła bez cytatów i "
+                    "dowodów, bez szczegółów weryfikacji, z poziomem pewności i listą dowodów. "
                     "Skrót kilku parametrów naraz: list_parameters z ids.")] = "full",
+    quotes: Quotes = False,
 ) -> ParameterResult:
     """Zwraca wartość parametru albo opis zasady obliczeń (kind=rule) obowiązujące w danym dniu.
 
-    Użyj, gdy znasz identyfikator i potrzebujesz wartości do rozliczenia: wynik ma źródła z cytatami,
-    okres obowiązywania i poziom pewności (confidence.level). Identyfikator znajdziesz przez
+    Użyj, gdy znasz identyfikator i potrzebujesz wartości do rozliczenia: wynik ma źródła, okres
+    obowiązywania i poziom pewności (confidence.level). Źródła są bez cytatów; dosłowne cytaty, z których
+    wynika wartość, daje quotes=true, gdy chcesz sprawdzić źródło. Identyfikator znajdziesz przez
     list_parameters z argumentem query. Gdy w tym dniu nie obowiązuje żadna wersja, wynik ma
     found=false i powód: nie zgaduj wtedy wartości. Wersje z dłuższego okresu (np. całego roku)
     zwraca get_history. Serwer niczego nie liczy.
     """
     _require_parameter(id)
-    return ParameterResult.model_validate(store.view(id, as_of or _today(), detail))
+    _check_quotes(quotes, detail)
+    return ParameterResult.model_validate(_without_quotes(store.view(id, as_of or _today(), detail), quotes))
 
 
 @mcp.tool(title="Wyszukiwanie i lista parametrów", annotations=READ_ONLY)
@@ -416,7 +453,9 @@ def list_parameters(
     as_of: AsOf = None,
     detail: Annotated[Detail, Field(description="index: spis bez wartości, z powiązaniami; summary (domyślnie): "
                                                 "wartość, okres i pewność; standard: także kroki zasad, notatki "
-                                                "i źródła bez cytatów; full: wszystko.")] = "summary",
+                                                "i źródła bez cytatów i dowodów; full: wszystko (cytaty tylko z "
+                                                "quotes=true).")] = "summary",
+    quotes: Quotes = False,
     cursor: Cursor = None,
 ) -> ParameterList:
     """Wyszukuje parametry i zwraca je w wersji obowiązującej w danym dniu.
@@ -429,10 +468,11 @@ def list_parameters(
     przychodzi stronami (next_cursor).
     """
     prof, partial = _resolve_profile(profile, tax_form=tax_form, vat=vat, zus=zus, zaliczki=zaliczki)
+    _check_quotes(quotes, detail)
     for pid in ids or []:
         _require_parameter(pid)
-    entries = store.list_view(as_of or _today(), detail, ids=ids, query=query, kind=kind,
-                              profile=prof, partial=partial)
+    entries = [_without_quotes(e, quotes) for e in store.list_view(
+        as_of or _today(), detail, ids=ids, query=query, kind=kind, profile=prof, partial=partial)]
     page, nxt = _page([_item(e, detail) for e in entries], cursor)
     hint = None
     if not entries and query:
@@ -516,7 +556,8 @@ def get_history(
     end: Annotated[date | None, Field(description="Ostatni dzień okresu. Brak: wszystkie późniejsze wersje.")] = None,
     detail: Annotated[Literal["summary", "standard", "full"], Field(
         description="summary (domyślnie): wartość, okres i pewność; standard: także kroki, notatki i źródła "
-                    "bez cytatów; full: wszystko.")] = "summary",
+                    "bez cytatów i dowodów; full: wszystko (cytaty tylko z quotes=true).")] = "summary",
+    quotes: Quotes = False,
     cursor: Cursor = None,
 ) -> HistoryResult:
     """Zwraca wszystkie wersje parametru, które obowiązują choćby jeden dzień w podanym okresie.
@@ -528,8 +569,9 @@ def get_history(
     _require_parameter(id)
     if end is not None and end < start:
         raise ToolError("Koniec okresu jest wcześniejszy niż jego początek.")
+    _check_quotes(quotes, detail)
     p = store.params[id]
-    entries = store.history(id, start, end, detail)
+    entries = [_without_quotes(e, quotes) for e in store.history(id, start, end, detail)]
     page, nxt = _page([_item(e, detail) for e in entries], cursor)
     reason = None
     if not entries:
@@ -567,6 +609,7 @@ Dla JPK_V7M i JPK_V7K dniem jest pierwszy dzień okresu rozliczeniowego, za któ
 Dla PIT-36, PIT-36L i PIT-28 dniem jest pierwszy dzień roku podatkowego, za który składa się zeznanie.
 Dla ZUS_DRA (wzór formularza, bez schematu XSD) dniem jest dzień złożenia dokumentu.
 Dla pozostałych symboli to, od kiedy stosuje się wersję, opisuje notatka wersji.
+Źródła są bez cytatów; dosłowne cytaty daje quotes=true, gdy chcesz sprawdzić źródło.
 {_forms_sentence(FORMS)}
 """
 
@@ -581,13 +624,16 @@ def _schema_id(form: str) -> str:
 def get_schema(
     form: Annotated[str, Field(description="Symbol deklaracji, np. JPK_V7M albo PIT-36L.")],
     as_of: AsOf = None,
+    quotes: Annotated[bool, Field(description="true: źródła z dosłownymi cytatami (quote). Domyślnie false: "
+                                              "źródła bez cytatów. Poproś o cytaty, gdy chcesz sprawdzić "
+                                              "źródło.")] = False,
 ) -> ParameterResult:
     # Opis narzędzia: GET_SCHEMA_DESCRIPTION (lista symboli pochodzi z danych).
     pid = _schema_id(form)
     if pid not in store.params:
         return ParameterResult(id=pid, found=False,
                                reason=f"brak schematu {form} w danych; dostępne: {', '.join(FORMS)}")
-    return ParameterResult.model_validate(store.get(pid, as_of or _today()))
+    return ParameterResult.model_validate(_without_quotes(store.get(pid, as_of or _today()), quotes))
 
 
 @mcp.tool(title="Zmiany od daty", annotations=READ_ONLY)
