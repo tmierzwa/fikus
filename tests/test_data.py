@@ -509,20 +509,58 @@ def test_gtu_rule_confirms_every_step():
     assert store.get("zasada.jpk_v7_gtu", date(2026, 1, 31))["found"] is False
 
 
-def test_zbieg_tytulow_rule_covers_employment_mandate_and_health():
-    # Klient ustala na tej zasadzie, z którego tytułu ubezpieczenia społeczne są obowiązkowe, gdy obok działalności
+ZBIEG = ("zasada.zus_zbieg_umowa_o_prace", "zasada.zus_zbieg_umowa_zlecenia", "zasada.zus_zbieg_skladki")
+
+
+def test_zbieg_tytulow_rules_link_each_other():
+    # Klient ustala na tych zasadach, z którego tytułu ubezpieczenia społeczne są obowiązkowe, gdy obok działalności
     # jest umowa o pracę albo umowa zlecenia (na przykład zlecenie w grudniu 2026 r. i etat od stycznia 2027 r.).
-    r = store.get("zasada.zus_zbieg_tytulow", date(2027, 1, 31))
-    assert r["found"] and r["valid_from"] == "2026-01-01"
+    for pid in ZBIEG:
+        r = store.get(pid, date(2027, 1, 31))
+        assert r["found"] and r["valid_from"] == "2026-01-01", pid
+        assert set(ZBIEG) - {pid} <= set(r["see_also"]), pid
+        assert "art. 36" in r["not_covered"], pid
+        assert store.get(pid, date(2025, 12, 31))["found"] is False, pid
+
+
+def test_zbieg_z_umowa_o_prace_rule():
+    r = store.get("zasada.zus_zbieg_umowa_o_prace", date(2027, 1, 31))
     steps = r["value"]["steps"]
     bases = " ".join(s["basis"] for s in steps)
-    for art in ("art. 9 ust. 1 ", "art. 9 ust. 1a", "art. 9 ust. 2a i 2c", "art. 82 ust. 1", "art. 18c ust. 11c"):
+    assert "art. 9 ust. 1 " in bases and "art. 9 ust. 1a" in bases
+    assert "art. 8" in r["not_covered"]
+    # Niepełny miesiąc zatrudnienia bez zagwarantowanego minimalnego wynagrodzenia to otwarte pytanie (P81 (4)).
+    assert r["confidence"]["level"] == "niska" and "P81" in r["confidence"]["open_issue"]
+    assert [i for i, s in enumerate(steps, 1) if "otwarte pytanie do eksperta" in s["text"]] == [3]
+
+
+def test_zbieg_z_umowa_zlecenia_rule():
+    r = store.get("zasada.zus_zbieg_umowa_zlecenia", date(2026, 12, 31))
+    steps = r["value"]["steps"]
+    bases = " ".join(s["basis"] for s in steps)
+    assert "art. 9 ust. 2a i 2c" in bases and "art. 13 pkt 2" in bases
+    assert "zasada.maly_zus_plus" in r["see_also"]
+    # Zakres zastrzeżenia z art. 9 ust. 2c przy podstawie preferencyjnej to otwarte pytanie (P82).
+    assert r["confidence"]["level"] == "niska" and "P82" in r["confidence"]["open_issue"]
+    assert [i for i, s in enumerate(steps, 1) if "otwarte pytanie do eksperta" in s["text"]] == [3]
+
+
+def test_zbieg_skladki_rule():
+    r = store.get("zasada.zus_zbieg_skladki", date(2027, 1, 31))
+    steps = r["value"]["steps"]
+    bases = " ".join(s["basis"] for s in steps)
+    for art in ("art. 66 ust. 1", "art. 82 ust. 1", "art. 259", "art. 18c ust. 11c", "art. 265 ust. 1"):
         assert art in bases, art
     assert {"zasada.zus_fundusz_pracy", "zasada.liniowy_zdrowotna", "zasada.skala_zdrowotna",
             "zus.kod.tytul_ubezpieczenia"} <= set(r["see_also"])
-    assert "art. 8" in r["not_covered"] and "art. 36" in r["not_covered"]
     # Kod tytułu w ZUS DRA przy samej składce zdrowotnej z działalności jest otwartym pytaniem: pewność niska.
     assert r["confidence"]["level"] == "niska" and "P81" in r["confidence"]["open_issue"]
-    assert sum("otwarte pytanie do eksperta" in s["text"] for s in steps) == 4
-    assert len(steps) == 17
-    assert store.get("zasada.zus_zbieg_tytulow", date(2025, 12, 31))["found"] is False
+    assert [i for i, s in enumerate(steps, 1) if "otwarte pytanie do eksperta" in s["text"]] == [5, 6]
+
+
+def test_zbieg_tytulow_answers_stay_small():
+    import sys, pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    from test_server import _text_len
+    for pid in ZBIEG:
+        assert _text_len("get_parameter", {"id": pid, "as_of": "2027-01-31"}) <= 25000, pid
