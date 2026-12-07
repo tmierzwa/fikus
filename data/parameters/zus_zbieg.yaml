@@ -1,0 +1,603 @@
+# Zbieg tytułów do ubezpieczeń społecznych (art. 9 ustawy o systemie ubezpieczeń społecznych): działalność gospodarcza
+# razem z umową o pracę, działalność razem z umową zlecenia oraz skutki kilku tytułów dla składki zdrowotnej, Funduszu
+# Pracy, Małego ZUS Plus i deklaracji ZUS DRA.
+
+- id: zasada.zus_zbieg_umowa_o_prace
+  name: Działalność gospodarcza razem z umową o pracę (zbieg tytułów do ubezpieczeń)
+  kind: rule
+  versions:
+    - valid_from: 2024-01-01
+      value:
+        steps:
+          - text: Jeżeli jesteś pracownikiem i jednocześnie prowadzisz działalność, obowiązkowo podlegasz ubezpieczeniom emerytalnemu i rentowym tylko z tytułu stosunku pracy. Z tytułu działalności możesz na swój wniosek podlegać tym ubezpieczeniom dobrowolnie.
+            uses: []
+            basis: art. 9 ust. 1 ustawy o systemie ubezpieczeń społecznych
+          - text: Jeżeli podstawa wymiaru składek emerytalnej i rentowej ze stosunku pracy w przeliczeniu na okres miesiąca jest niższa od minimalnego wynagrodzenia, podlegasz obowiązkowo ubezpieczeniom emerytalnemu i rentowym także z innych tytułów, w tym z działalności.
+            uses: [wynagrodzenie.minimalne]
+            basis: art. 9 ust. 1a ustawy o systemie ubezpieczeń społecznych
+          - text: ZUS sprawdza warunek z poprzedniego kroku tak. Gdy umowa o pracę, albo łącznie kilka umów o pracę, gwarantuje co najmniej minimalne wynagrodzenie, podlegasz obowiązkowo tylko ze stosunku pracy, także w miesiącu z niższą podstawą, na przykład z powodu zwolnienia lekarskiego (ZUS). Bez takiej gwarancji (na przykład przy niepełnym etacie) poradnik ZUS z 2026 r. porównuje podstawę ze stosunku pracy z minimalnym wynagrodzeniem bez wskazania okresu (rozdział III.A) (ZUS), poradnik „Zasady podlegania…” w przeliczeniu na okres miesiąca (rozdział V, ramka po pkt 1 oraz pkt 2) albo z danego miesiąca (ramka po pkt 2), a w przykładzie 23 (pół etatu bez gwarancji) podaje obowiązek z obu tytułów bez porównania (ZUS), a według broszury ZUS nie podlegasz obowiązkowo z działalności, gdy w danym miesiącu otrzymasz ze stosunku pracy co najmniej minimalne wynagrodzenie (ZUS). Strona ZUS o zbiegu tytułów podaje przy takiej umowie obowiązek z obu tytułów bez porównania (ZUS). Kwotę minimalnego wynagrodzenia przepis określa z zastrzeżeniem art. 18 ust. 9 i 10, które każą proporcjonalnie zmniejszać najniższą podstawę wymiaru składek za miesiąc, w którym nastąpiło objęcie ubezpieczeniami albo ich ustanie, jeżeli trwały one tylko przez część miesiąca, i przy niezdolności do pracy trwającej przez część miesiąca, jeżeli z tego tytułu ubezpieczony spełnia warunki do przyznania zasiłku. Pracownik podlega ubezpieczeniom od dnia nawiązania do dnia ustania stosunku pracy, a osoba prowadząca działalność od dnia jej rozpoczęcia do dnia zaprzestania. Czy przy umowie bez takiej gwarancji porównuje się podstawę z każdego miesiąca, jak przeliczyć na okres miesiąca podstawę za miesiąc, w którym ten stosunek pracy albo działalność zaczęły się albo skończyły albo w którym niezdolność do pracy trwała przez część miesiąca, i czy kwotę minimalnego wynagrodzenia zmniejsza się wtedy według art. 18 ust. 9 albo 10, jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: [wynagrodzenie.minimalne]
+            basis: art. 9 ust. 1 i 1a, art. 13 pkt 1 i 4 oraz art. 18 ust. 4 pkt 5a, ust. 9 i 10 ustawy o systemie ubezpieczeń społecznych; poradnik ZUS dla osób prowadzących pozarolniczą działalność (2026), rozdział III.A, przykłady 5 i 6; poradnik ZUS „Zasady podlegania…”, rozdział V; broszura ZUS „Kilka działalności zarobkowych”; strona ZUS „Zbieg tytułów do ubezpieczeń społecznych”
+          - text: Ubezpieczeniu wypadkowemu podlegają obowiązkowo osoby podlegające ubezpieczeniom emerytalnemu i rentowym, a do dobrowolnego ubezpieczenia chorobowego mogą przystąpić osoby wymienione w przepisie, w tym osoby prowadzące działalność, objęte obowiązkowo ubezpieczeniami emerytalnym i rentowymi. Jeżeli z działalności przystąpisz do dobrowolnych ubezpieczeń emerytalnego i rentowych, z tego tytułu podlegasz także ubezpieczeniu wypadkowemu i nie możesz przystąpić do dobrowolnego ubezpieczenia chorobowego (ZUS).
+            uses: []
+            basis: art. 11 ust. 2 i art. 12 ust. 1 ustawy o systemie ubezpieczeń społecznych; poradnik ZUS dla osób prowadzących pozarolniczą działalność (2026), rozdział III
+          - text: Dobrowolne ubezpieczenia emerytalne i rentowe zaczynają się od dnia wskazanego w zgłoszeniu, nie wcześniej jednak niż od dnia, w którym zgłoszenie złożono w ZUS. Za każdy miesiąc trwania tych ubezpieczeń rozliczasz i opłacasz składki.
+            uses: []
+            basis: art. 14 ust. 1 i 2a ustawy o systemie ubezpieczeń społecznych
+      note: >-
+        Kroki opisują art. 9 ust. 1 i 1a, art. 11 ust. 2, art. 12 ust. 1, art. 13 pkt 1 i 4, art. 14 ust. 1 i 2a oraz art. 18 ust. 4 pkt 5a oraz ust. 9 i 10 ustawy
+        o systemie ubezpieczeń społecznych według tekstu jednolitego Dz.U. 2026 poz. 1474 (stan prawny na 4 października
+        2026 r.). Początek wersji to data odcięcia danych; przepisy z kroków mają to samo brzmienie (poza pisownią „nie wcześniej” w art. 14 ust. 1)
+        w tekstach jednolitych Dz.U. 2023 poz. 1230, 2024 poz. 497, 2025 poz. 350 i 2026 poz. 199. Zdania z dopiskiem (ZUS) opisują stanowisko ZUS z jego poradników, broszur i stron, a nie brzmienie
+        ustawy.
+      not_covered: >-
+        Umowy o pracę i umowy zlecenia lub o dzieło zawartej z własnym pracodawcą albo wykonywanej na jego rzecz (art. 8
+        ust. 2a i art. 18 ust. 1a ustawy o systemie ubezpieczeń społecznych), więcej niż jednego innego tytułu obok
+        stosunku pracy z podstawą niższą od minimalnego wynagrodzenia (art. 9 ust. 1b), zasiłku macierzyńskiego (art. 9
+        ust. 1c–1e), urlopu wychowawczego (art. 9 ust. 6), prawa do emerytury lub renty (art. 9 ust. 4–5), ulgi na start
+        (art. 18 Prawa przedsiębiorców), zawieszenia działalności (art. 13 pkt 4, art. 36a i 36aa), ustania
+        dobrowolnych ubezpieczeń emerytalnego i rentowych (art. 14 ust. 2), początku i ustania dobrowolnego ubezpieczenia
+        chorobowego (art. 14 ust. 1a i 2),
+        zgłoszeń, wyrejestrowań i zmian kodu tytułu ubezpieczenia w ZUS przy zmianie tytułu ubezpieczeń (art. 36), zbiegu
+        działalności z umową zlecenia (art. 9 ust. 2 i 2a) ani składki zdrowotnej, Funduszu Pracy,
+        Małego ZUS Plus i deklaracji ZUS DRA przy kilku tytułach.
+      see_also:
+        - zasada.zus_zbieg_umowa_zlecenia
+        - zasada.zus_zbieg_skladki
+        - zasada.ulga_na_start
+      sources:
+        - title: Dz.U. 2026 poz. 1474, ustawa o systemie ubezpieczeń społecznych (art. 9 ust. 1, pracownik)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 1
+          quote: >-
+            spełniające jednocześnie warunki do objęcia ich obowiązkowo ubezpieczeniami emerytalnym i rentowymi z innych
+            tytułów, są obejmowane ubezpieczeniami tylko z tytułu stosunku pracy
+          confirms: [step_1]
+        - title: Dz.U. 2026 poz. 1474 (art. 9 ust. 1, dobrowolnie z innych tytułów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 1
+          quote: "Mogą one dobrowolnie, na swój wniosek, być objęte ubezpieczeniami emerytalnym i rentowymi również z innych tytułów"
+          confirms: [step_1]
+        - title: Dz.U. 2026 poz. 1474 (art. 9 ust. 1a, podstawa ze stosunku pracy)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 1a
+          quote: "Ubezpieczeni wymienieni w ust. 1, których podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe z tytułu stosunku pracy"
+          confirms: [step_2]
+        - title: Dz.U. 2026 poz. 1474 (art. 9 ust. 1a, obowiązek z innych tytułów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 1a
+          quote: >-
+            w przeliczeniu na okres miesiąca jest niższa od określonej w art. 18 ust. 4 pkt 5a, podlegają również
+            obowiązkowo ubezpieczeniom emerytalnemu i rentowym z innych tytułów
+          confirms: [step_2]
+        - title: Dz.U. 2026 poz. 1474 (art. 18 ust. 4 pkt 5a)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 18 ust. 4 pkt 5a
+          quote: "duchownych – stanowi kwota minimalnego wynagrodzenia za pracę, ustalonego na podstawie odrębnych przepisów, zwana dalej „kwotą minimalnego wynagrodzenia”, z zastrzeżeniem ust. 9 i 10"
+          confirms: [step_2]
+        - title: Dz.U. 2026 poz. 1474 (art. 18 ust. 9)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 18 ust. 9
+          quote: "i jeżeli trwały one tylko przez część miesiąca, kwotę najniższej podstawy wymiaru składek zmniejsza się proporcjonalnie"
+        - title: Dz.U. 2026 poz. 1474 (art. 18 ust. 10)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 18 ust. 10
+          quote: "stosuje się odpowiednio w przypadku niezdolności do pracy trwającej przez część miesiąca"
+        - title: Dz.U. 2026 poz. 1474 (art. 13 pkt 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 13 pkt 1
+          quote: "pracownicy – od dnia nawiązania stosunku pracy do dnia ustania tego stosunku"
+        - title: Dz.U. 2026 poz. 1474 (art. 13 pkt 4)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 13 pkt 4
+          quote: "od dnia rozpoczęcia wykonywania działalności do dnia zaprzestania wykonywania tej działalności"
+        - title: Dz.U. 2026 poz. 1474 (art. 11 ust. 2)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 11 ust. 2
+          quote: "Dobrowolnie ubezpieczeniu chorobowemu podlegają na swój wniosek osoby objęte obowiązkowo ubezpieczeniami emerytalnym i rentowymi"
+        - title: Dz.U. 2026 poz. 1474 (art. 12 ust. 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 12 ust. 1
+          quote: "Obowiązkowo ubezpieczeniu wypadkowemu podlegają osoby podlegające ubezpieczeniom emerytalnemu i rentowym."
+        - title: Dz.U. 2026 poz. 1474 (art. 14 ust. 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 14 ust. 1
+          quote: >-
+            Objęcie dobrowolnie ubezpieczeniami emerytalnym i rentowymi albo chorobowym następuje od dnia wskazanego
+            odpowiednio w zgłoszeniu, o którym mowa w art. 36 ust. 10 albo 14, niewcześniej jednak niż od dnia, w którym
+            zgłoszenie zostało złożone w Zakładzie
+          confirms: [step_5]
+        - title: Dz.U. 2026 poz. 1474 (art. 14 ust. 2a)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 14 ust. 2a
+          quote: >-
+            W okresie od dnia objęcia dobrowolnie ubezpieczeniami emerytalnym i rentowymi albo chorobowym do dnia ich
+            ustania płatnik składek jest obowiązany do rozliczania i opłacania składek za każdy miesiąc trwania tych
+            ubezpieczeń
+          confirms: [step_5]
+        - title: ZUS, „Zbieg tytułów do ubezpieczeń społecznych” (umowa o pracę z co najmniej minimalnym wynagrodzeniem)
+          url: https://www.zus.pl/pracujacy/system-ubezpieczen-spolecznych-w-polsce/zbieg-tytulow-do-ubezpieczen-spolecznych
+          quote: >-
+            Pracujesz na podstawie umowy o pracę, masz w niej zagwarantowane co najmniej minimalne wynagrodzenie
+            i jednocześnie wykonujesz umowę zlecenia lub równoważną albo prowadzisz działalność gospodarczą
+            Obowiązkowe są dla Ciebie ubezpieczenia społeczne tylko ze stosunku pracy.
+          as_of: 2026-12-07
+        - title: ZUS, „Zbieg tytułów…” (umowa o pracę bez zagwarantowanego minimalnego wynagrodzenia)
+          url: https://www.zus.pl/pracujacy/system-ubezpieczen-spolecznych-w-polsce/zbieg-tytulow-do-ubezpieczen-spolecznych
+          quote: >-
+            Pracujesz na podstawie umowy o pracę, nie masz w niej zagwarantowanego minimalnego wynagrodzenia
+            i jednocześnie wykonujesz umowę zlecenia albo prowadzisz działalność gospodarczą
+            Ubezpieczenia społeczne są dla Ciebie obowiązkowe zarówno z tytułu umowy o pracę, jak i umowy zlecenia lub
+            prowadzenia działalności.
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady podlegania ubezpieczeniom społecznym i ubezpieczeniu zdrowotnemu oraz ustalania podstaw wymiaru składek”, aktualizacja 1 stycznia 2023 r. (pracownik z innym tytułem)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: >-
+            Pracownicy, członkowie spółdzielni, osoby pobierające świadczenie socjalne, zasiłek socjalny lub
+            wynagrodzenie przysługujące w okresie korzystania ze świadczenia górniczego albo w okresie korzystania ze
+            stypendium na przekwalifikowanie oraz osoby pobierające świadczenie szkoleniowe po ustaniu zatrudnienia
+            spełniający jednocześnie warunki do objęcia obowiązkowo ubezpieczeniami emerytalnym i rentowymi z innych
+            tytułów, są obejmowani ubezpieczeniami tylko z tytułu stosunku pracy
+          as_of: 2026-12-07
+          confirms: [step_1]
+        - title: ZUS, poradnik „Zasady podlegania…” (pracownik dobrowolnie z innych tytułów)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: "Wymienione osoby mogą dobrowolnie, na swój wniosek, być objęte ubezpieczeniami emerytalnym i rentowymi również z innych tytułów"
+          as_of: 2026-12-07
+          confirms: [step_1]
+        - title: ZUS, poradnik „Zasady podlegania…” (podstawa ze stosunku pracy)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: "Ubezpieczeni wymienieni wyżej, których podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe z tytułu stosunku pracy"
+          as_of: 2026-12-07
+          confirms: [step_2]
+        - title: ZUS, poradnik „Zasady podlegania…” (podstawa ze stosunku pracy niższa)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: >-
+            w przeliczeniu na okres miesiąca – jest niższa od kwoty minimalnego wynagrodzenia za pracę, podlegają również
+            obowiązkowo ubezpieczeniom emerytalnemu i rentowym z innych tytułów.
+          as_of: 2026-12-07
+          confirms: [step_2]
+        - title: ZUS, poradnik „Zasady podlegania…” (porównanie w danym miesiącu)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: >-
+            W przypadku pracowników, którzy w umowie o pracę nie mają zagwarantowanego minimalnego wynagrodzenia, objęcie
+            obowiązkiem ubezpieczeń społecznych z innego tytułu w danym miesiącu, jest uzależnione od tego, czy w tym
+            miesiącu podstawa wymiaru składki na ubezpieczenia społeczne z tytułu stosunku pracy jest niższa od kwoty
+            minimalnego wynagrodzenia.
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady podlegania…” (przykład 23, działalność obok umowy bez gwarancji)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: >-
+            W umowie o pracę nie ma zagwarantowanego minimalnego wynagrodzenia. Od 1 lutego 2022 r. rozpoczęła
+            prowadzenie pozarolniczej działalności gospodarczej.
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady podlegania…” (przykład 23, obowiązek z działalności)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: "emerytalnemu, rentowym i wypadkowemu z tytułu pozarolniczej działalności gospodarczej."
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (umowa o pracę z gwarancją)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: "w umowie o pracę masz zagwarantowane co najmniej minimalne wynagrodzenie"
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (umowa o pracę bez gwarancji)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: "podstawa wymiaru składek z tytułu stosunku pracy jest równa co najmniej minimalnemu wynagrodzeniu – jeśli nie masz zagwarantowanego minimalnego wynagrodzenia"
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 5, łączna gwarancja)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: "W umowach o pracę ma łącznie zagwarantowane minimalne wynagrodzenie."
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 5, zwolnienie lekarskie)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: "W styczniu 2024 roku pani Maria była na zwolnieniu lekarskim."
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 5, z działalności tylko zdrowotne)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: "Z tytułu prowadzenia działalności gospodarczej pani Maria podlega obowiązkowo tylko ubezpieczeniu zdrowotnemu."
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (dobrowolne ubezpieczenia z działalności)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: >-
+            Jeżeli natomiast ubezpieczeniom podlegasz dobrowolnie, w przypadku przystąpienia do ubezpieczeń emerytalnego
+            i rentowych, obejmiemy Cię również ubezpieczeniem wypadkowym. W ogóle nie podlegasz ubezpieczeniu chorobowemu.
+          as_of: 2026-12-07
+        - title: ZUS, broszura „Kilka działalności zarobkowych” (umowa o pracę i działalność)
+          url: https://www.zus.pl/documents/10182/3929605/Kilka+dzia%C5%82alno%C5%9Bci+zarobkowych.pdf/ef563c4f-cfe2-dce5-2412-26f43a91280e
+          quote: >-
+            nie ma takiej gwarancji w umowie ale otrzyma w danym miesiącu wynagrodzenie z umowy o pracę w kwocie
+            przynajmniej minimalnego wynagrodzenia
+          as_of: 2026-12-07
+      verification:
+        checked_at: 2026-12-07
+        agent_check: 2026-12-07
+        open_issue: >-
+          Nie wiadomo, czy przy umowie o pracę bez zagwarantowanego minimalnego wynagrodzenia porównuje się podstawę
+          z każdego miesiąca i jak przeliczyć na okres miesiąca (art. 9 ust. 1a) podstawę ze stosunku pracy za miesiąc,
+          w którym ten stosunek pracy albo działalność zaczęły się albo skończyły albo w którym niezdolność do pracy trwała przez część
+          miesiąca, i czy kwotę minimalnego wynagrodzenia, określoną w art. 18 ust. 4 pkt 5a z zastrzeżeniem ust. 9 i 10,
+          zmniejsza się wtedy według art. 18 ust. 9 albo 10. Poradnik ZUS „Zasady podlegania…” porównuje podstawę w przeliczeniu na okres miesiąca, a w innym miejscu z danego miesiąca, a w przykładzie 23 (zbieg z działalnością) podaje obowiązek z obu tytułów bez porównania, broszura „Kilka działalności
+          zarobkowych” porównuje wynagrodzenie otrzymane w danym miesiącu, poradnik ZUS z 2026 r. w rozdziale III.A porównuje
+          podstawę bez wskazania okresu,
+          o niepełnym miesiącu (art. 13 pkt 1 i 4) żaden z nich nie mówi; strona ZUS o zbiegu tytułów podaje przy takiej umowie
+          obowiązek z obu tytułów bez porównania. Pytanie do eksperta: docs/pytania-do-eksperta.md, P81 (4).
+
+- id: zasada.zus_zbieg_umowa_zlecenia
+  name: Działalność gospodarcza razem z umową zlecenia (zbieg tytułów do ubezpieczeń)
+  kind: rule
+  versions:
+    - valid_from: 2026-01-01
+      value:
+        steps:
+          - text: Jeżeli wykonujesz umowę zlecenia i prowadzisz działalność, dla której nie jest właściwa podstawa preferencyjna ani podstawa Małego ZUS Plus (te przypadki opisuje krok 2), a podstawa z umowy zlecenia jest niższa od najniższej podstawy dla osób prowadzących działalność, podlegasz obowiązkowo ubezpieczeniom emerytalnemu i rentowym z działalności, a z umowy zlecenia możesz podlegać im dobrowolnie. Gdy podstawa z umowy wynosi co najmniej tę kwotę, obowiązkowy jest tytuł, który powstał najwcześniej, ale możesz zmienić tytuł obowiązkowych ubezpieczeń albo przystąpić dobrowolnie do ubezpieczeń z pozostałych tytułów, z zastrzeżeniem art. 9 ust. 2c, który opisuje krok 4.
+            uses: [zus.podstawa_minimalna]
+            basis: art. 9 ust. 2 i 2a ustawy o systemie ubezpieczeń społecznych
+          - text: Jeżeli z działalności właściwa jest dla Ciebie podstawa preferencyjna albo podstawa Małego ZUS Plus, przy umowie zlecenia podlegasz obowiązkowo ubezpieczeniom emerytalnemu i rentowym z obu tytułów, z zastrzeżeniem art. 9 ust. 2c, który opisuje krok 4; wyjątek przyjmowany przez ZUS opisuje krok 3.
+            uses: [zus.podstawa_preferencyjna]
+            basis: art. 9 ust. 2a ustawy o systemie ubezpieczeń społecznych
+          - text: Wyjątek dotyczy sytuacji, w której podstawa z tytułu, który powstał wcześniej, osiąga minimalne wynagrodzenie; wtedy późniejszy tytuł nie rodzi obowiązku ubezpieczeń (ZUS). Tytuł obowiązkowych ubezpieczeń możesz zmienić na bieżąco (ZUS). Według strony ZUS o zbiegu tytułów przy podstawie preferencyjnej możesz wtedy z późniejszego tytułu przystąpić dobrowolnie do ubezpieczeń emerytalnego i rentowych, a zmienić tytuł tylko na taki, z którego podstawa nie jest niższa od minimalnego wynagrodzenia (ZUS). Czy art. 9 ust. 2c tak ogranicza obowiązek z obu tytułów z art. 9 ust. 2a, gdy wcześniejsza umowa zlecenia daje co najmniej minimalne wynagrodzenie albo gdy wcześniejsza działalność ma podstawę co najmniej równą minimalnemu wynagrodzeniu, bez względu na podstawę z późniejszej umowy, jest niewyjaśnione (otwarte pytanie do eksperta). Niewyjaśnione jest też, czy w sytuacji z kroku 2 można zmienić tytuł obowiązkowych ubezpieczeń, skoro art. 9 ust. 2a zdanie trzecie przewiduje obowiązek z obu tytułów, a prawo zmiany tytułu daje art. 9 ust. 2, oraz czy w tej sytuacji obowiązek z obu tytułów ustaje, gdy łączna podstawa z umowy zlecenia i z innych tytułów osiąga minimalne wynagrodzenie, choć podstawa z wcześniejszego tytułu jest niższa (ZUS uznaje wtedy obowiązek z obu tytułów) (otwarte pytanie do eksperta).
+            uses: [wynagrodzenie.minimalne]
+            basis: art. 9 ust. 2a i 2c ustawy o systemie ubezpieczeń społecznych; poradnik ZUS „Zasady podlegania…”, rozdział V; strona ZUS „Zbieg tytułów do ubezpieczeń społecznych”
+          - text: W sytuacjach z kroku 1 zdanie drugie i z kroku 2 (art. 9 ust. 2 i ust. 2a zdanie trzecie zastrzegają w nich ust. 2c), jeżeli podstawa z umowy zlecenia w danym miesiącu jest niższa od minimalnego wynagrodzenia, a masz inne tytuły do obowiązkowych ubezpieczeń, podlegasz obowiązkowo ubezpieczeniom emerytalnemu i rentowym także z tych innych tytułów. Nie dotyczy to sytuacji, w której łączna podstawa z umowy zlecenia lub z innych tytułów osiąga minimalne wynagrodzenie.
+            uses: [wynagrodzenie.minimalne]
+            basis: art. 9 ust. 2c ustawy o systemie ubezpieczeń społecznych
+          - text: Jeżeli z umowy zlecenia podlegasz obowiązkowo ubezpieczeniom, podlegasz im od dnia oznaczonego w umowie jako dzień rozpoczęcia jej wykonywania do dnia jej rozwiązania albo wygaśnięcia. W sytuacji z kroku 1 zdanie pierwsze, gdy podstawą z umowy zlecenia jest przychód, a w miesiącu nie wypłacono wynagrodzenia, podstawa z umowy w tym miesiącu wynosi zero i podlegasz obowiązkowo ubezpieczeniom z działalności (ZUS).
+            uses: []
+            basis: art. 13 pkt 2 oraz art. 9 ust. 2a i 2c ustawy o systemie ubezpieczeń społecznych; poradnik ZUS „Zasady podlegania…”, rozdział V
+      note: >-
+        Kroki opisują art. 9 ust. 2, 2a i 2c, art. 13 pkt 2 i art. 18 ust. 4 pkt 5a ustawy o systemie ubezpieczeń
+        społecznych według tekstu jednolitego Dz.U. 2026 poz. 1474 (stan prawny na 4 października 2026 r.). Najniższa
+        podstawa dla osób prowadzących działalność to podstawa z art. 18 ust. 8, czyli 60% prognozowanego przeciętnego
+        wynagrodzenia. Wersja zaczyna się 1 stycznia 2026 r., razem z zasadą Małego ZUS Plus; okresu sprzed 2026 r. nie
+        obejmuje. Zdania z dopiskiem (ZUS) opisują stanowisko ZUS z jego poradników i stron, a nie brzmienie ustawy.
+      not_covered: >-
+        Umowy zlecenia zawartej z własnym pracodawcą albo wykonywanej na jego rzecz (art. 8 ust. 2a i art. 18 ust. 1a
+        ustawy o systemie ubezpieczeń społecznych), umowy zlecenia wykonywanej w ramach prowadzonej działalności, umowy
+        o dzieło, pracy nakładczej (art. 9 ust. 2b), kilku rodzajów działalności (art. 9 ust. 3), prawa do emerytury lub
+        renty (art. 9 ust. 4–5), ulgi na start, zawieszenia działalności, miesiąca, w którym ubezpieczenia trwały tylko przez część miesiąca, i zasiłku
+        chorobowego lub świadczenia rehabilitacyjnego z umowy zlecenia za cały miesiąc lub jego część (art. 18 ust. 9
+        i 10), umowy zlecenia i działalności obok stosunku pracy (art. 9 ust. 1, 1a i 1b; zbieg działalności ze stosunkiem
+        pracy z art. 9 ust. 1 i 1a opisuje zasada zbiegu z umową o pracę), umowy zlecenia ucznia lub studenta do 26 lat (art. 6 ust. 4), kilku umów zlecenia obok działalności (art. 9
+        ust. 2 i 2c), ubezpieczeń chorobowego i wypadkowego
+        z poszczególnych tytułów (art. 11 ust. 2 i art. 12), początku dobrowolnych ubezpieczeń emerytalnego i rentowych
+        i obowiązku opłacania z nich składek (art. 14 ust. 1 i 2a; opisuje je zasada zbiegu z umową o pracę), zasiłku macierzyńskiego
+        (art. 9 ust. 1c), duchownych (art. 9 ust. 7), zgłoszeń, wyrejestrowań i zmian kodu tytułu ubezpieczenia w ZUS przy zmianie tytułu ubezpieczeń
+        (art. 36), warunków i wysokości podstawy preferencyjnej (opisuje je parametr podstawy preferencyjnej) i Małego ZUS Plus
+        (opisuje je zasada Małego ZUS Plus),
+        ani składki zdrowotnej, Funduszu
+        Pracy, Małego ZUS Plus i deklaracji ZUS DRA przy kilku tytułach (opisuje je zasada składek przy kilku tytułach).
+      see_also:
+        - zasada.zus_zbieg_umowa_o_prace
+        - zasada.zus_zbieg_skladki
+        - zasada.maly_zus_plus
+        - zus.podstawa_preferencyjna
+      sources:
+        - title: Dz.U. 2026 poz. 1474, ustawa o systemie ubezpieczeń społecznych (art. 9 ust. 2)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 2
+          quote: >-
+            Osoba spełniająca warunki do objęcia obowiązkowo ubezpieczeniami emerytalnym i rentowymi z kilku tytułów,
+            o których mowa w art. 6 ust. 1 pkt 2, 4–6 i 10, jest objęta obowiązkowo ubezpieczeniami z tego tytułu, który powstał najwcześniej. Może ona jednak
+            dobrowolnie, na swój wniosek, być objęta ubezpieczeniami emerytalnym i rentowymi także z pozostałych,
+            wszystkich lub wybranych, tytułów lub zmienić tytuł ubezpieczeń, z zastrzeżeniem ust. 2c i 7.
+          confirms: [step_1]
+        - title: Dz.U. 2026 poz. 1474 (art. 9 ust. 2a, obowiązek z działalności)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 2a
+          quote: >-
+            prowadząca jednocześnie pozarolniczą działalność, podlega obowiązkowo ubezpieczeniom emerytalnemu i rentowym
+            z tytułu tej działalności, jeżeli z tytułu wykonywania umowy agencyjnej lub umowy zlecenia
+          confirms: [step_1]
+        - title: Dz.U. 2026 poz. 1474 (art. 9 ust. 2a, podstawa niższa od najniższej podstawy z działalności)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 2a
+          quote: >-
+            podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe jest niższa od najniższej podstawy wymiaru
+            składek dla osób prowadzących pozarolniczą działalność, o której mowa w art. 18 ust. 8. Może ona dobrowolnie,
+            na swój wniosek, być objęta ubezpieczeniami emerytalnym i rentowymi również z tytułu, o którym mowa w art. 6
+            ust. 1 pkt 4.
+          confirms: [step_1]
+        - title: Dz.U. 2026 poz. 1474 (art. 9 ust. 2a, podstawa preferencyjna i Mały ZUS Plus)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 2a
+          quote: >-
+            Osoba, o której mowa w art. 6 ust. 1 pkt 4, prowadząca jednocześnie pozarolniczą działalność, dla której właściwa jest podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe, o której mowa w art.
+            18a albo art. 18c, podlega obowiązkowo ubezpieczeniom emerytalnemu i rentowym z obu tytułów, z zastrzeżeniem
+            ust. 2c.
+          confirms: [step_2]
+        - title: Dz.U. 2026 poz. 1474 (art. 9 ust. 2c)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 2c
+          quote: >-
+            Osoba, o której mowa w art. 6 ust. 1 pkt 4, której podstawa wymiaru składek na ubezpieczenia emerytalne
+            i rentowe w danym miesiącu jest niższa od
+            określonej w art. 18 ust. 4 pkt 5a, spełniająca warunki do objęcia obowiązkowo ubezpieczeniami emerytalnym
+            i rentowymi z innych tytułów podlega obowiązkowo ubezpieczeniom emerytalnemu i rentowym również z innych
+            tytułów. Zasady tej nie stosuje się, jeżeli łączna podstawa wymiaru składek z tytułu wykonywania pracy na
+            podstawie umowy, o której mowa w art. 6 ust. 1 pkt 4, lub z innych tytułów osiąga kwotę określoną w art. 18
+            ust. 4 pkt 5a.
+          confirms: [step_4]
+        - title: Dz.U. 2026 poz. 1474 (art. 18 ust. 4 pkt 5a)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 18 ust. 4 pkt 5a
+          quote: "duchownych – stanowi kwota minimalnego wynagrodzenia za pracę, ustalonego na podstawie odrębnych przepisów"
+          confirms: [step_4]
+        - title: Dz.U. 2026 poz. 1474 (art. 13 pkt 2)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 13 pkt 2
+          quote: "zleceniobiorcy – od dnia oznaczonego w umowie jako dzień rozpoczęcia jej wykonywania do dnia rozwiązania lub wygaśnięcia tej umowy"
+        - title: ZUS, „Zbieg tytułów do ubezpieczeń społecznych” (umowa zlecenia i preferencyjne składki)
+          url: https://www.zus.pl/pracujacy/system-ubezpieczen-spolecznych-w-polsce/zbieg-tytulow-do-ubezpieczen-spolecznych
+          quote: >-
+            Wykonujesz umowę zlecenia oraz prowadzisz działalność gospodarczą, z tytułu której opłacasz preferencyjne
+            składki i podstawa wymiaru składek na ubezpieczenia społeczne z tytułu, który powstał pierwszy, jest niższa od
+            kwoty minimalnego wynagrodzenia Obowiązkowe są dla Ciebie ubezpieczenia i z umowy, i działalności.
+          as_of: 2026-12-07
+        - title: ZUS, „Zbieg tytułów…” (zmiana tytułu przy preferencyjnych składkach)
+          url: https://www.zus.pl/pracujacy/system-ubezpieczen-spolecznych-w-polsce/zbieg-tytulow-do-ubezpieczen-spolecznych
+          quote: >-
+            Wykonujesz umowę zlecenia oraz prowadzisz działalność gospodarczą, z tytułu której opłacasz preferencyjne
+            składki i podstawa wymiaru składek na ubezpieczenia społeczne z tytułu, który powstał wcześniej, wynosi co
+            najmniej tyle, ile kwota minimalnego wynagrodzenia Obowiązkowe są tylko ubezpieczenia z wcześniejszego
+            tytułu. Możesz dobrowolnie przystąpić do ubezpieczenia emerytalnego i ubezpieczeń rentowych z późniejszego
+            tytułu. Możesz zmienić tytuł obowiązkowych ubezpieczeń, o ile podstawa wymiaru składek z wybranego tytułu nie jest
+            niższa od kwoty minimalnego wynagrodzenia.
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady podlegania ubezpieczeniom społecznym i ubezpieczeniu zdrowotnemu oraz ustalania podstaw wymiaru składek”, aktualizacja 1 stycznia 2023 r. (najniższa podstawa 60%)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: >-
+            obowiązującej daną osobę najniższej podstawy wymiaru składek dla osób prowadzących pozarolniczą
+            działalność, o której mowa w art. 18 ust. 8 ustawy o s.u.s., tj. 60% prognozowanego przeciętnego
+            wynagrodzenia miesięcznego.
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady podlegania…” (kogo dotyczy zasada przy art. 18a i 18c)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: >-
+            Osoba prowadząca pozarolniczą działalność gospodarczą, dla której minimalną podstawę wymiaru składek na
+            ubezpieczenia emerytalne i rentowe stanowi 30% kwoty minimalnego wynagrodzenia (art. 18a ustawy o s.u.s., tzw.
+            preferencyjne składki) albo ustala podstawę wymiaru składek na zasadach określonych w art. 18c ustawy o s.u.s.
+            („mały ZUS plus”).
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady podlegania…” (art. 18a albo 18c i umowa zlecenia)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: >-
+            Taka osoba obowiązkowo podlega ubezpieczeniom emerytalnemu i rentowym z obu tytułów: prowadzenia działalności
+            i wykonywania umowy zlecenia (umowy agencyjnej albo innej umowy o świadczenie usług), chyba że podstawa
+            wymiaru składek na te ubezpieczenia z tytułu prowadzenia działalności lub wykonywania umowy, z zachowaniem
+            zasady kolejności powstawania tytułów, osiągnie kwotę minimalnego wynagrodzenia. Wówczas kolejny tytuł lub
+            tytuły nie rodzi obowiązku ubezpieczeń. Ubezpieczony może na bieżąco zmienić tytuł do obowiązkowych
+            ubezpieczeń społecznych.
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady podlegania…” (miesiąc bez wypłaty z umowy zlecenia)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+podlegania+ubezpieczeniom+spo%C5%82ecznym+i+ubezpieczeniu+zdrowotnemu+oraz+ustalania+podstawy+wymiaru+sk%C5%82adek.pdf/780a6dc2-67db-48e0-8d02-0d7aa1e28912
+          quote: >-
+            W przypadku, gdy podstawę wymiaru składek z tytułu umowy zlecenia stanowi przychód, w miesiącach, w których
+            nie jest dokonywana wypłata wynagrodzenia (nie powstaje przychód) przez co podstawa wymiaru składek wynosi
+            „0”, osoba podlega obowiązkowo ubezpieczeniom społecznym z tytułu prowadzenia działalności.
+          as_of: 2026-12-07
+      verification:
+        checked_at: 2026-12-07
+        agent_check: 2026-12-07
+        open_issue: >-
+          Art. 9 ust. 2a zdanie trzecie każe przy podstawie preferencyjnej albo Małym ZUS Plus podlegać obowiązkowo
+          ubezpieczeniom z obu tytułów „z zastrzeżeniem ust. 2c”, a art. 9 ust. 2c dotyczy tylko podstawy z umowy
+          zlecenia niższej od minimalnego wynagrodzenia i nie mówi o kolejności powstania tytułów. ZUS (poradnik
+          „Zasady podlegania…”, rozdział V, i strona o zbiegu tytułów) uznaje obowiązek tylko z wcześniejszego tytułu,
+          gdy jego podstawa osiąga minimalne wynagrodzenie. Nie wiadomo, czy tak jest, gdy wcześniejsza umowa zlecenia
+          daje co najmniej minimalne wynagrodzenie, a także gdy wcześniejsza działalność ma podstawę co najmniej równą
+          minimalnemu wynagrodzeniu, bez względu na podstawę z późniejszej umowy. Nie wiadomo też, czy przy art. 9
+          ust. 2a zdanie trzecie można zmienić tytuł obowiązkowych ubezpieczeń, skoro prawo zmiany tytułu daje art. 9
+          ust. 2, ani czy obowiązek z obu tytułów ustaje, gdy łączna podstawa osiąga minimalne wynagrodzenie (art. 9 ust. 2c
+          zdanie drugie), choć podstawa z wcześniejszego tytułu jest niższa, a ZUS uznaje wtedy obowiązek z obu tytułów.
+          Pytanie do eksperta: docs/pytania-do-eksperta.md, P82.
+
+- id: zasada.zus_zbieg_skladki
+  name: Kilka tytułów do ubezpieczeń przy działalności gospodarczej (składka zdrowotna, Fundusz Pracy, Mały ZUS Plus, ZUS DRA)
+  kind: rule
+  versions:
+    - valid_from: 2026-01-01
+      value:
+        steps:
+          - text: Ubezpieczeniu zdrowotnemu podlegają obowiązkowo osoby prowadzące działalność, które spełniają warunki do objęcia ubezpieczeniami społecznymi. Z działalności podlegasz obowiązkowo ubezpieczeniu zdrowotnemu także wtedy, gdy ubezpieczeniom emerytalnemu i rentowym z działalności podlegasz dobrowolnie (ZUS). Gdy z powodu umowy o pracę z zagwarantowanym co najmniej minimalnym wynagrodzeniem nie zgłaszasz się z działalności do ubezpieczeń społecznych, zgłaszasz się z niej tylko do ubezpieczenia zdrowotnego (ZUS).
+            uses: []
+            basis: art. 66 ust. 1 pkt 1 lit. c ustawy o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych; poradnik ZUS „ABC płatnika składek…”
+          - text: Jeżeli uzyskujesz przychody z więcej niż jednego tytułu do ubezpieczenia zdrowotnego, składkę zdrowotną opłaca się z każdego z tych tytułów odrębnie.
+            uses: []
+            basis: art. 82 ust. 1 ustawy o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych
+          - text: Obowiązkowe składki na Fundusz Pracy opłaca się za okres trwania obowiązkowych ubezpieczeń emerytalnego i rentowych. Do łącznej podstawy, od której zależy składka na Fundusz Pracy przy kilku tytułach, ZUS wlicza podstawy z tytułów, z których podlegasz obowiązkowo ubezpieczeniom emerytalnemu i rentowym (ZUS). Składkę na Fundusz Pracy opłaca się za osoby objęte obowiązkowo ubezpieczeniami emerytalnym i rentowymi i oblicza od tej samej kwoty, od której oblicza się składki na obowiązkowe ubezpieczenia emerytalne i rentowe (ZUS).
+            uses: [zasada.zus_fundusz_pracy]
+            basis: art. 259 ust. 1 pkt 4 i ust. 2 oraz art. 265 ust. 1 ustawy o rynku pracy i służbach zatrudnienia; poradnik ZUS o Funduszu Pracy; strona ZUS o Funduszu Pracy
+          - text: Do 36 miesięcy korzystania z Małego ZUS Plus wlicza się jako pełny każdy miesiąc, w którym ustalałeś z działalności podstawę składek emerytalnej i rentowej według tej ulgi, a do 60 miesięcy prowadzenia działalności każdy miesiąc, w którym prowadziłeś działalność choć jeden dzień.
+            uses: [zus.maly_zus_plus.okres_korzystania]
+            basis: art. 18c ust. 11c ustawy o systemie ubezpieczeń społecznych
+          - text: Czy w miesiącach, w których z działalności podlegasz ubezpieczeniom emerytalnemu i rentowym dobrowolnie, możesz ustalać podstawę tych składek według Małego ZUS Plus albo podstawy preferencyjnej, jest niewyjaśnione (otwarte pytanie do eksperta). Pracownika na pełen etat, który z działalności podlega tylko ubezpieczeniu zdrowotnemu i chce korzystać z Małego ZUS Plus, ZUS w przykładzie zgłasza do ubezpieczenia zdrowotnego z kodem tytułu 05 90 albo 05 92, a 24 miesiące podstawy preferencyjnej liczy także w miesiącach, w których z działalności podlegasz tylko ubezpieczeniu zdrowotnemu (ZUS). Czy taki miesiąc wlicza się do 36 miesięcy korzystania z Małego ZUS Plus z kroku 4, jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: [zus.podstawa_preferencyjna]
+            basis: art. 9 ust. 1, art. 18a ust. 1, art. 18c ust. 1 i 11c ustawy o systemie ubezpieczeń społecznych; poradnik ZUS dla osób prowadzących pozarolniczą działalność (2026), przykłady 62 i 94
+          - text: W przykładach ZUS osoba, która z działalności podlega tylko ubezpieczeniu zdrowotnemu, bo pracuje na pełen etat, w okresie ulgi na start ma kod 05 40, a po niej zmienia go na 05 70 (przykład 94); w przykładzie 62 jej dotychczasowy kod to „np. 05 10 xx albo 01 10 xx”, a chcąc korzystać z Małego ZUS Plus, zgłasza się do ubezpieczenia zdrowotnego z kodem 05 90 albo 05 92 (ZUS). Wykaz kodów tytułu ubezpieczenia obowiązujący od 30 kwietnia 2026 r. nie ma osobnego kodu dla tej sytuacji. Jaki kod wpisujesz przy najniższej podstawie z art. 18 ust. 8 i które bloki deklaracji ZUS DRA wypełniasz, gdy z działalności opłacasz tylko składkę zdrowotną, jest niewyjaśnione (otwarte pytanie do eksperta).
+            uses: []
+            basis: art. 18 ust. 8 ustawy o systemie ubezpieczeń społecznych; poradnik ZUS dla osób prowadzących pozarolniczą działalność (2026), przykłady 62 i 94; załącznik nr 24 do rozporządzenia w sprawie wzorów dokumentów ubezpieczeniowych (Dz.U. 2026 poz. 518)
+      note: >-
+        Kroki opisują art. 66 i 82 ustawy o świadczeniach opieki zdrowotnej według tekstu jednolitego Dz.U. 2025
+        poz. 1461, art. 259 i 265 ustawy o rynku pracy i służbach zatrudnienia według tekstu jednolitego Dz.U. 2026 poz. 1575,
+        art. 9 ust. 1, art. 18 ust. 8, art. 18a i 18c ustawy o systemie ubezpieczeń społecznych według tekstu jednolitego Dz.U. 2026
+        poz. 1474 (stan prawny na 4 października 2026 r.) oraz załącznik nr 24 do rozporządzenia w sprawie wzorów
+        dokumentów ubezpieczeniowych (Dz.U. 2026 poz. 518), który stosuje się od 30 kwietnia 2026 r. Wersja zaczyna się
+        1 stycznia 2026 r., razem z zasadą Małego ZUS Plus i zasadą Funduszu Pracy, do których odsyła; okresu sprzed
+        2026 r. nie obejmuje. Zdania z dopiskiem (ZUS) opisują stanowisko ZUS z jego poradników i stron, a nie brzmienie
+        przepisów.
+      not_covered: >-
+        Tego, z których tytułów podlegasz obowiązkowo ubezpieczeniom społecznym (opisują to zasady zbiegu z umową o pracę
+        i z umową zlecenia), zwolnień ze składki zdrowotnej (art. 82 ust. 8–9b ustawy o świadczeniach opieki
+        zdrowotnej), wysokości składki zdrowotnej (opisują ją zasady składki zdrowotnej), oświadczenia o łącznej
+        podstawie składki na Fundusz Pracy (opisuje je zasada Funduszu Pracy), pozostałych warunków i podstawy Małego ZUS
+        Plus (opisuje je zasada Małego ZUS Plus), warunków i okresu ulgi na start (art. 18 Prawa przedsiębiorców; opisuje je zasada ulgi na start), zawieszenia działalności, terminów i formularzy zgłoszeń,
+        wyrejestrowań i zmian kodu tytułu ubezpieczenia w ZUS (art. 36 ustawy o systemie ubezpieczeń społecznych), znaczenia
+        poszczególnych kodów tytułu ubezpieczenia (opisuje je wykaz kodów), obowiązku składania deklaracji ZUS DRA i pól
+        bloków składki zdrowotnej w tej deklaracji (opisują je zasady deklaracji ZUS DRA) ani kodów tytułu ubezpieczenia
+        za okresy sprzed 30 kwietnia 2026 r. (§ 5 rozporządzenia Dz.U. 2026 poz. 518).
+      see_also:
+        - zasada.zus_zbieg_umowa_o_prace
+        - zasada.zus_zbieg_umowa_zlecenia
+        - zasada.zus_fundusz_pracy
+        - zasada.liniowy_zdrowotna
+        - zasada.skala_zdrowotna
+        - zasada.ryczalt_zdrowotna_prog
+        - zasada.ryczalt_zdrowotna_prog_poprzedni_rok
+        - zasada.maly_zus_plus
+        - zasada.ulga_na_start
+        - zus.kod.tytul_ubezpieczenia
+        - zasada.dra_obowiazek
+        - zasada.dra_bloki_zdrowotne
+      sources:
+        - title: Dz.U. 2025 poz. 1461, ustawa o świadczeniach opieki zdrowotnej (art. 66 ust. 1 pkt 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 66 ust. 1 pkt 1 lit. c
+          quote: "osoby spełniające warunki do objęcia ubezpieczeniami społecznymi lub ubezpieczeniem społecznym rolników, które są:"
+        - title: Dz.U. 2025 poz. 1461 (art. 66 ust. 1 pkt 1 lit. c)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 66 ust. 1 pkt 1 lit. c
+          quote: "osobami prowadzącymi działalność pozarolniczą lub osobami z nimi współpracującymi"
+        - title: Dz.U. 2025 poz. 1461 (art. 82 ust. 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 82 ust. 1
+          quote: >-
+            W przypadku gdy ubezpieczony uzyskuje przychody z więcej niż jednego tytułu do objęcia obowiązkiem
+            ubezpieczenia zdrowotnego, o którym mowa w art. 66 ust. 1, składka na ubezpieczenie zdrowotne opłacana jest
+            z każdego z tych tytułów odrębnie.
+          confirms: [step_2]
+        - title: Dz.U. 2026 poz. 1575, ustawa o rynku pracy i służbach zatrudnienia (art. 259 ust. 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
+          article: art. 259 ust. 1
+          quote: "Obowiązkowe składki na Fundusz Pracy, ustalone od kwot stanowiących podstawę wymiaru składek na ubezpieczenia emerytalne i rentowe"
+        - title: Dz.U. 2026 poz. 1575 (art. 259 ust. 1 pkt 4)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
+          article: art. 259 ust. 1 pkt 4
+          quote: "inne niż wymienione w pkt 1–3 osoby podlegające ubezpieczeniom emerytalnemu i rentowym"
+        - title: Dz.U. 2026 poz. 1575 (art. 259 ust. 2)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
+          article: art. 259 ust. 2
+          quote: >-
+            W przypadku gdy kwoty, o których mowa w ust. 1, pochodzą z różnych źródeł, obowiązek opłacania składek
+            na Fundusz Pracy powstaje wtedy, gdy łączna kwota stanowiąca podstawę wymiaru składek, ustalona zgodnie
+            z ust. 1, wynosi co najmniej minimalne wynagrodzenie za pracę
+        - title: Dz.U. 2026 poz. 1474, ustawa o systemie ubezpieczeń społecznych (art. 18c ust. 11c)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 18c ust. 11c
+          quote: >-
+            Do okresów 36 miesięcy kalendarzowych i 60 miesięcy kalendarzowych prowadzenia pozarolniczej działalności
+            gospodarczej wlicza się jako pełny miesiąc każdy miesiąc kalendarzowy, w którym ubezpieczony odpowiednio ustalał podstawę
+            składek na ubezpieczenia emerytalne i rentowe zgodnie z niniejszym artykułem lub prowadził pozarolniczą
+            działalność gospodarczą przez co najmniej jeden dzień kalendarzowy
+          confirms: [step_4]
+        - title: Dz.U. 2026 poz. 1474 (art. 9 ust. 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 9 ust. 1
+          quote: "Mogą one dobrowolnie, na swój wniosek, być objęte ubezpieczeniami emerytalnym i rentowymi również z innych tytułów"
+        - title: Dz.U. 2026 poz. 1474 (art. 18 ust. 8)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 18 ust. 8
+          quote: "stanowi zadeklarowana kwota, nieniższa jednak niż 60 % prognozowanego przeciętnego wynagrodzenia miesięcznego"
+        - title: Dz.U. 2026 poz. 1474 (art. 18a ust. 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 18a ust. 1
+          quote: >-
+            Podstawę wymiaru składek na ubezpieczenia emerytalne i rentowe ubezpieczonych, o których mowa w art. 8 ust. 6
+            pkt 1, w okresie pierwszych 24 miesięcy kalendarzowych od dnia rozpoczęcia wykonywania działalności
+            gospodarczej stanowi zadeklarowana kwota
+        - title: Dz.U. 2026 poz. 1474 (art. 18c ust. 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text.pdf
+          article: art. 18c ust. 1
+          quote: >-
+            Podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe ubezpieczonego, o którym mowa w art. 8 ust. 6
+            pkt 1, którego roczny przychód z pozarolniczej działalności gospodarczej uzyskany w poprzednim roku
+            kalendarzowym nie przekroczył kwoty 120 000 złotych
+        - title: Dz.U. 2026 poz. 518, rozporządzenie w sprawie wzorów dokumentów ubezpieczeniowych, załącznik nr 24 (kod 05 40)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/518/text.pdf
+          article: załącznik nr 24
+          quote: "05 40 - osoba niepodlegająca ubezpieczeniom społecznym i podlegająca ubezpieczeniu zdrowotnemu, zgodnie z art. 18 ust. 1 ustawy z dnia 6 marca 2018 r. - Prawo przedsiębiorców"
+        - title: ZUS, poradnik „Zasady podlegania ubezpieczeniom społecznym i ubezpieczeniu zdrowotnemu oraz ustalania podstawy wymiaru składek. Poradnik dla osób prowadzących pozarolniczą działalność…”, stan prawny na 1 stycznia 2026 r. (przykład 62)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: >-
+            Pani Zenobia od 1 października 2019 roku jest objęta tylko ubezpieczeniem zdrowotnym z tytułu prowadzenia
+            działalności gospodarczej. Jednocześnie jest pracownicą zatrudnioną na pełen etat.
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 62, kod Małego ZUS Plus)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: "zgłosić się do ubezpieczenia zdrowotnego z kodem rozpoczynającym się cyframi 05 90 albo 05 92"
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 62, dotychczasowy kod)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: "wyrejestrować się z dotychczasowego kodu tytułu ubezpieczenia np. (05 10 xx albo 01 10 xx)"
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 94)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: >-
+            z tytułu działalności gospodarczej pan Piotr podlegał tylko ubezpieczeniu zdrowotnemu. Ubezpieczeniami
+            społecznymi zostanie objęty dopiero po ustaniu stosunku pracy. Okres 24 miesięcy prawa do preferencyjnej
+            podstawy rozpoczął się od 1 listopada 2020 roku
+          as_of: 2026-12-07
+        - title: ZUS, poradnik dla osób prowadzących pozarolniczą działalność (2026) (przykład 94, zmiana kodu)
+          url: https://www.zus.pl/documents/10182/167567/Poradnik_pozarolnicza_dzialalnosc/253af031-8550-40d2-b261-29e5fe81769c
+          quote: "musiał zmienić kod tytułu ubezpieczenia z rozpoczynającego się cyframi 05 40 na 05 70"
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „ABC płatnika składek – jednoosobowa działalność gospodarcza” (zbieg z umową o pracę)
+          url: https://www.zus.pl/documents/10182/167561/ABC_platnika_skladek_skladki_na_ubezpieczenia_wlasne.pdf/cd145d00-c406-48b9-991a-4a427769282a
+          quote: >-
+            Nie musisz się zgłaszać do ubezpieczeń społecznych z tytułu prowadzenia pozarolniczej działalności
+            gospodarczej, gdy: masz równocześnie więcej niż jeden tytuł do ubezpieczeń społecznych, np. umowę o pracę (jeżeli w umowie
+            o pracę masz zagwarantowane co najmniej minimalne wynagrodzenie),
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „ABC płatnika składek…” (ubezpieczenia przy dobrowolnych emerytalnym i rentowych)
+          url: https://www.zus.pl/documents/10182/167561/ABC_platnika_skladek_skladki_na_ubezpieczenia_wlasne.pdf/cd145d00-c406-48b9-991a-4a427769282a
+          quote: "emerytalnego i rentowych – dobrowolnie, — wypadkowego – obowiązkowo (jeżeli jesteś obowiązkowo lub dobrowolnie zgłoszony do ubezpieczeń emerytalnego i rentowych), zdrowotnego – obowiązkowo."
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „ABC płatnika składek…” (zgłoszenie tylko do ubezpieczenia zdrowotnego)
+          url: https://www.zus.pl/documents/10182/167561/ABC_platnika_skladek_skladki_na_ubezpieczenia_wlasne.pdf/cd145d00-c406-48b9-991a-4a427769282a
+          quote: "ZUS ZZA – jeżeli zgłaszasz się jedynie do ubezpieczenia zdrowotnego (gdy występują okoliczności, które wyłączają obowiązek ubezpieczeń społecznych)."
+          as_of: 2026-12-07
+        - title: ZUS, poradnik „Zasady opłacania składek na Fundusz Pracy…”, stan prawny na 1 czerwca 2025 r. (kilka tytułów obowiązkowych)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+op%C5%82acania+sk%C5%82adek+na+Fundusz+Pracy%2C+Fundusz+Gwarantowanych+%C5%9Awiadcze%C5%84+Pracowniczych+oraz+Fundusz+Emerytur+Pomostowych.pdf/92a5c5b1-cf05-4869-8845-538a48fd5129
+          quote: >-
+            Jeżeli ubezpieczony podlega obowiązkowo ubezpieczeniu emerytalnemu i ubezpieczeniom rentowym z więcej niż
+            jednego tytułu, obowiązek opłacania składek na Fundusz Pracy powstaje, gdy łączna kwota, która stanowi
+            podstawę wymiaru składek na ubezpieczenia emerytalne i rentowe z tych tytułów, wyniesie co najmniej
+            minimalne wynagrodzenie za pracę.
+          as_of: 2026-12-07
+        - title: Dz.U. 2026 poz. 1575 (art. 265 ust. 1)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
+          article: art. 265 ust. 1
+          quote: "Obowiązkowe składki na Fundusz Pracy opłaca się za okres trwania obowiązkowych ubezpieczeń emerytalnego i rentowych"
+        - title: ZUS, poradnik „Zasady opłacania składek na Fundusz Pracy…” (okres obowiązkowych ubezpieczeń)
+          url: https://www.zus.pl/documents/10182/167567/Zasady+op%C5%82acania+sk%C5%82adek+na+Fundusz+Pracy%2C+Fundusz+Gwarantowanych+%C5%9Awiadcze%C5%84+Pracowniczych+oraz+Fundusz+Emerytur+Pomostowych.pdf/92a5c5b1-cf05-4869-8845-538a48fd5129
+          quote: >-
+            obowiązkowe składki na Fundusz Pracy (FP) opłaca się za okres trwania obowiązkowego ubezpieczenia
+            emerytalnego i obowiązkowych ubezpieczeń rentowych
+          as_of: 2026-12-07
+        - title: ZUS, „Fundusz Pracy” (za kogo opłaca się składkę)
+          url: https://www.zus.pl/pracujacy/fundusze-pozaubezpieczeniowe/fp
+          quote: "opłacasz składkę na FP za osoby, które objęte są obowiązkowo ubezpieczeniem emerytalnym i ubezpieczeniami rentowymi"
+          as_of: 2026-12-07
+        - title: ZUS, „Fundusz Pracy” (podstawa składki)
+          url: https://www.zus.pl/pracujacy/fundusze-pozaubezpieczeniowe/fp
+          quote: "Składkę tę obliczasz od tej samej kwoty, od jakiej obliczasz składki na obowiązkowe ubezpieczenia emerytalne i rentowe"
+          as_of: 2026-12-07
+        - title: ZUS, „Mały ZUS plus” – nowe zasady od 2026 r., 22 grudnia 2025 r. (liczenie miesięcy)
+          url: https://www.zus.pl/pl/-/%E2%80%9Ema%C5%82y-zus-plus-nowe-zasady-od-2026-r.
+          quote: >-
+            Do okresów 36 miesięcy kalendarzowych ulgi i 60 miesięcy kalendarzowych prowadzenia pozarolniczej
+            działalności gospodarczej wlicza się jako pełny miesiąc każdy miesiąc kalendarzowy, w którym odpowiednio
+            korzystałeś z ulgi lub prowadziłeś pozarolniczą działalność gospodarczą przez co najmniej jeden dzień.
+          as_of: 2026-12-07
+      verification:
+        checked_at: 2026-12-07
+        agent_check: 2026-12-07
+        open_issue: >-
+          Dwie sprawy wymagają interpretacji. 1) W przykładach ZUS (poradnik dla osób prowadzących pozarolniczą
+          działalność, 2026) osoba, która z działalności podlega tylko ubezpieczeniu zdrowotnemu z powodu umowy o pracę,
+          ma kod 05 40 albo 05 70 (przykład 94) albo zgłasza się z kodem 05 90 lub 05 92 (przykład 62), a jako
+          dotychczasowy kod ZUS podaje tylko „np. 05 10 xx albo 01 10 xx”; wykaz kodów obowiązujący od 30 kwietnia 2026 r. (załącznik nr 24 do Dz.U. 2026 poz. 518) nie ma
+          osobnego kodu dla tej sytuacji i nie wiadomo, jaki kod podaje się przy najniższej podstawie z art. 18 ust. 8 ani które bloki deklaracji ZUS DRA wtedy się wypełnia. 2) Art. 18a
+          ust. 1 i art. 18c ust. 1 nie mówią, czy podstawę preferencyjną albo Małego ZUS Plus można stosować do
+          dobrowolnych ubezpieczeń z działalności; ZUS zgłasza z kodem Małego ZUS Plus osobę, która z działalności podlega
+          tylko ubezpieczeniu zdrowotnemu, a art. 18c ust. 11c liczy do 36 miesięcy miesiące ustalania podstawy według
+          tej ulgi, a ZUS liczy miesiące, w których „korzystałeś z ulgi”, więc nie wiadomo, czy taki miesiąc się
+          wlicza. Pytanie do eksperta: docs/pytania-do-eksperta.md, P81 (1)–(2).

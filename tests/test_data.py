@@ -511,8 +511,68 @@ def test_gtu_rule_confirms_every_step():
 
 def test_bank_statement_rules_name_their_open_questions():
     # Staffkey czyta wyciąg bankowy według tych zasad; otwarte pytania muszą być widoczne w wyniku.
-    for pid, question in [("zasada.przychod_w_walucie", "P82"), ("zasada.koszty_bankowe", "P83")]:
+    for pid, question in [("zasada.przychod_w_walucie", "P83"), ("zasada.koszty_bankowe", "P84")]:
         r = store.get(pid, date(2026, 11, 30))
         assert r["found"] and question in r["confidence"]["open_issue"], pid
     r = store.get("zasada.odsetki_rachunek_firmowy", date(2026, 11, 30))
     assert r["found"] and not r["confidence"]["open_issue"]
+
+
+ZBIEG = ("zasada.zus_zbieg_umowa_o_prace", "zasada.zus_zbieg_umowa_zlecenia", "zasada.zus_zbieg_skladki")
+
+
+def test_zbieg_tytulow_rules_link_each_other():
+    # Klient ustala na tych zasadach, z którego tytułu ubezpieczenia społeczne są obowiązkowe, gdy obok działalności
+    # jest umowa o pracę albo umowa zlecenia (na przykład zlecenie w grudniu 2026 r. i etat od stycznia 2027 r.).
+    for pid in ZBIEG:
+        r = store.get(pid, date(2027, 1, 31))
+        # Zasada zbiegu z umową o pracę zaczyna się w dacie odcięcia (decyzja opiekuna z 7 grudnia 2026 r.).
+        start = "2024-01-01" if pid == "zasada.zus_zbieg_umowa_o_prace" else "2026-01-01"
+        assert r["found"] and r["valid_from"] == start, pid
+        assert set(ZBIEG) - {pid} <= set(r["see_also"]), pid
+        assert "art. 36" in r["not_covered"], pid
+        before = date(2023, 12, 31) if pid == "zasada.zus_zbieg_umowa_o_prace" else date(2025, 12, 31)
+        assert store.get(pid, before)["found"] is False, pid
+
+
+def test_zbieg_z_umowa_o_prace_rule():
+    r = store.get("zasada.zus_zbieg_umowa_o_prace", date(2027, 1, 31))
+    steps = r["value"]["steps"]
+    bases = " ".join(s["basis"] for s in steps)
+    assert "art. 9 ust. 1 " in bases and "art. 9 ust. 1a" in bases
+    assert "art. 8" in r["not_covered"]
+    # Niepełny miesiąc zatrudnienia bez zagwarantowanego minimalnego wynagrodzenia to otwarte pytanie (P81 (4)).
+    assert r["confidence"]["level"] == "niska" and "P81" in r["confidence"]["open_issue"]
+    assert [i for i, s in enumerate(steps, 1) if "otwarte pytanie do eksperta" in s["text"]] == [3]
+
+
+def test_zbieg_z_umowa_zlecenia_rule():
+    r = store.get("zasada.zus_zbieg_umowa_zlecenia", date(2026, 12, 31))
+    steps = r["value"]["steps"]
+    bases = " ".join(s["basis"] for s in steps)
+    assert "art. 9 ust. 2a i 2c" in bases and "art. 13 pkt 2" in bases
+    assert "zasada.maly_zus_plus" in r["see_also"]
+    # Zakres zastrzeżenia z art. 9 ust. 2c przy podstawie preferencyjnej to otwarte pytanie (P82).
+    assert r["confidence"]["level"] == "niska" and "P82" in r["confidence"]["open_issue"]
+    assert [i for i, s in enumerate(steps, 1) if "otwarte pytanie do eksperta" in s["text"]] == [3]
+
+
+def test_zbieg_skladki_rule():
+    r = store.get("zasada.zus_zbieg_skladki", date(2027, 1, 31))
+    steps = r["value"]["steps"]
+    bases = " ".join(s["basis"] for s in steps)
+    for art in ("art. 66 ust. 1", "art. 82 ust. 1", "art. 259", "art. 18c ust. 11c", "art. 265 ust. 1"):
+        assert art in bases, art
+    assert {"zasada.zus_fundusz_pracy", "zasada.liniowy_zdrowotna", "zasada.skala_zdrowotna",
+            "zus.kod.tytul_ubezpieczenia"} <= set(r["see_also"])
+    # Kod tytułu w ZUS DRA przy samej składce zdrowotnej z działalności jest otwartym pytaniem: pewność niska.
+    assert r["confidence"]["level"] == "niska" and "P81" in r["confidence"]["open_issue"]
+    assert [i for i, s in enumerate(steps, 1) if "otwarte pytanie do eksperta" in s["text"]] == [5, 6]
+
+
+def test_zbieg_tytulow_answers_stay_small():
+    import sys, pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    from test_server import _text_len
+    for pid in ZBIEG:
+        assert _text_len("get_parameter", {"id": pid, "as_of": "2027-01-31"}) <= 25000, pid
