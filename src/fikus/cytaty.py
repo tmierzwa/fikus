@@ -47,11 +47,8 @@ _HOMEPAGE = "https://github.com/tmierzwa/fikus"
 def user_agent() -> str:
     """Stały nagłówek z nazwą, wersją i kontaktem, jak wymaga API Sejmu (api.sejm.gov.pl/sejm.html,
     „Ograniczenia liczby zapytań”). Ten sam dla sprawdzania cytatów i wykrywania zmian.
-
-    Adres kontaktowy (e-mail) pochodzi ze zmiennej FIKUS_KONTAKT, w CI ze zmiennej repozytorium
-    o tej samej nazwie; bez niej kontaktem jest strona zgłoszeń."""
-    contact = os.environ.get("FIKUS_KONTAKT", "").strip() or f"{_HOMEPAGE}/issues"
-    return f"fikus/{_VERSION} ({_HOMEPAGE}; {contact})"
+    Kontaktem jest strona zgłoszeń w repozytorium."""
+    return f"fikus/{_VERSION} ({_HOMEPAGE}; {_HOMEPAGE}/issues)"
 
 # Najmniejszy odstęp w sekundach między początkami zapytań do serwera, wspólny dla wszystkich wątków.
 # API Sejmu przyjmuje najwyżej 60 zapytań na minutę od jednego klienta.

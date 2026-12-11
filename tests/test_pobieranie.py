@@ -162,12 +162,8 @@ def test_cache_write_failure_leaves_no_temporary_file(opener, monkeypatch, tmp_p
 
 
 def test_user_agent_names_app_version_and_contact(opener, monkeypatch, tmp_path):
-    monkeypatch.delenv("FIKUS_KONTAKT", raising=False)
-    assert re.fullmatch(r"fikus/\S+ \(https://github\.com/tmierzwa/fikus; https://github\.com/tmierzwa/fikus/issues\)",
-                        cytaty.user_agent())
-    monkeypatch.setenv("FIKUS_KONTAKT", "kontakt@example.org")
     ua = cytaty.user_agent()
-    assert ua.endswith("(https://github.com/tmierzwa/fikus; kontakt@example.org)")
+    assert re.fullmatch(r"fikus/\S+ \(https://github\.com/tmierzwa/fikus; https://github\.com/tmierzwa/fikus/issues\)", ua)
     monkeypatch.setattr(cytaty, "CACHE", tmp_path)
     o = opener(_Response([b"<p>tekst</p>"]), _Response([b'{"references": {}}'], ctype="application/json"))
     cytaty.fetch_text("https://example.org/strona")

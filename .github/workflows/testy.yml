@@ -41,8 +41,6 @@ jobs:
           key: zrodla-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: zrodla-
       - run: python scripts/sprawdz_cytaty.py
-        env:
-          FIKUS_KONTAKT: ${{ vars.FIKUS_KONTAKT }}   # e-mail do nagłówka User-Agent (wymóg API Sejmu)
       - name: Zapis pamięci tekstów źródeł
         if: always()
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
@@ -85,5 +83,3 @@ jobs:
       - name: Zmiany w źródłach
         shell: bash      # z pipefail, żeby kod wyjścia skryptu przeszedł przez tee
         run: python scripts/wykryj_zmiany.py | tee -a "$GITHUB_STEP_SUMMARY"
-        env:
-          FIKUS_KONTAKT: ${{ vars.FIKUS_KONTAKT }}   # e-mail do nagłówka User-Agent (wymóg API Sejmu)
