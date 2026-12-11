@@ -317,3 +317,23 @@
   for: DU/2019/1988
   checked_at: 2026-12-11
   note: "rozporządzenie o JPK_V7: zmienia tylko datę w przepisie epizodycznym § 11a (do 30 czerwca 2021 r.)"
+- act: DU/2021/1179
+  for: DU/2019/1988
+  checked_at: 2026-12-11
+  note: "rozporządzenie o JPK_V7: dodaje § 7 pkt 8; w § 10 zmienia ust. 1 pkt 1 i 2 (wprowadzenia do wyliczeń), pkt 7 lit. b i pkt 9, dodaje ust. 2 pkt 1 lit. f, nadaje nowe brzmienie ust. 3 pkt 1 lit. a–j i pkt 2 lit. a–c, dodaje ust. 3a, w ust. 4 uchyla pkt 1, 2 i 13 i dodaje pkt 2a i 2b, dodaje ust. 4a i 4b; w § 11 uchyla ust. 2 pkt 2, zmienia ust. 6 pkt 3 i dodaje ust. 9; § 2 to przepisy przejściowe dla 2021 r. Zmiany w § 10 ust. 1 dotyczą tego, w którym wierszu ewidencji ująć fakturę, a nie związku pól deklaracji z polami ewidencji o tym samym numerze (kroki 2 i 3 zasada.jpk_v7_deklaracja); nie dotyka § 6, § 10 ust. 5 ani załącznika (zasada.vat_zwrot_terminy, kroki 4–7 zasada.jpk_v7_deklaracja). § 10 ust. 3 i 3a opisuje zasada.jpk_v7_gtu, która cytuje to rozporządzenie"
+- act: DU/2021/2382
+  for: DU/2019/1988
+  checked_at: 2026-12-11
+  note: "rozporządzenie o JPK_V7: zmienia § 4 pkt 1 lit. b i pkt 2, § 6 pkt 4 lit. a, § 10 ust. 1 pkt 3 i ust. 2 pkt 1 lit. f oraz w załączniku część I pkt 4.1 zdanie drugie i pkt 6.1. Zmiana § 4 pkt 1 lit. b i § 10 ust. 1 pkt 3 zmienia zakres sprzedaży poza terytorium kraju jednakowo w deklaracji i w ewidencji, więc nie zmienia związku pól o tym samym numerze (krok 2 zasada.jpk_v7_deklaracja); nie dotyka § 10 ust. 3, 3a i 5 ani części I pkt 1.1 załącznika. Pkt 6.1 załącznika opisuje zasada.vat_zwrot_terminy, która cytuje to rozporządzenie"
+- act: DU/2022/2810
+  for: DU/2019/1988
+  checked_at: 2026-12-11
+  note: "rozporządzenie o JPK_V7: w § 10 zmienia ust. 1 pkt 8, ust. 3 pkt 1 lit. h i ust. 5 pkt 1 i 2 (RO i WEW) i dodaje ust. 6; w § 11 zmienia ust. 8 pkt 2 i ust. 9; w załączniku zmienia część II pkt 13. Nie dotyka § 4, § 5, § 6, oznaczenia FP (§ 10 ust. 5 pkt 3, dziś pkt 1 lit. c) ani części I załącznika; część II pkt 13 (zdarzenia w JPK_V7K według miesięcy kwartału) jest zgodna z krokiem 1 zasada.jpk_v7_deklaracja. § 10 ust. 3 pkt 1 lit. h opisuje zasada.jpk_v7_gtu, która cytuje to rozporządzenie"
+- act: DU/2023/794
+  for: DU/2019/1988
+  checked_at: 2026-12-11
+  note: "rozporządzenie o JPK_V7: w § 4 pkt 6 i § 10 ust. 1 pkt 13 zastępuje odesłanie do art. 103 ust. 5b odesłaniem do art. 103 ust. 5ac (to samo pole P_36 i K_36), zmienia tytuł rozdziału 3a i dodaje przepis epizodyczny § 11b. § 11b każe wykazywać dostawy gazu, energii elektrycznej i usługi przenoszenia uprawnień do emisji z art. 145e ust. 1 ustawy o VAT po stronie podatku naliczonego według § 11 ust. 3 pkt 1 lit. b, a po stronie podatku należnego w deklaracji łącznie z danymi z § 4 pkt 1 lit. m, a w ewidencji łącznie z danymi z § 10 ust. 1 pkt 7 lit. e, czyli w polach o tym samym numerze, więc nie zmienia kroków 2 i 3 zasada.jpk_v7_deklaracja (pole deklaracji to suma pól ewidencji o tym samym numerze); to, które czynności trafiają do którego pola, jest poza tą zasadą. § 11b obowiązuje do 31 grudnia 2026 r. (Dz.U. 2025 poz. 245), a art. 145e ust. 1 ustawy o VAT dotyczy okresu do tego samego dnia (tekst jednolity Dz.U. 2026 poz. 1263), więc od 2027 r. nie wymaga nowej wersji. Nie dotyka § 6, § 10 ust. 3, 3a i 5 ani załącznika (zasada.vat_zwrot_terminy, zasada.jpk_v7_gtu)"
+- act: DU/2025/245
+  for: DU/2019/1988
+  checked_at: 2026-12-11
+  note: "rozporządzenie o JPK_V7: zmienia tylko datę końcową w § 11b ust. 1 (z 28 lutego 2025 r. na 31 grudnia 2026 r.). § 11b nie zmienia zasad JPK (zob. wpis dla Dz.U. 2023 poz. 794); kończy się z końcem okresu, którego dotyczy art. 145e ust. 1 ustawy o VAT, więc od 2027 r. nie wymaga nowej wersji"
