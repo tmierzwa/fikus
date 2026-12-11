@@ -589,6 +589,18 @@
           confirms: [step_5]
           quote: "W okresie od dnia 1 lutego 2026 r. do dnia 31 grudnia 2026 r. zawarte w ewidencji oznaczenie „FP” obejmuje fakturę, o której mowa w art. 106h ust. 1 ustawy, oraz fakturę elektroniczną i fakturę w postaci papierowej wystawione przy użyciu kas rejestrujących."
           article: "§ 1 pkt 1 lit. e (§ 11c)"
+        - title: "Dz.U. 2025 poz. 1800 (oznaczenie FP w § 10 ust. 5 pkt 1 lit. c)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1800/text.pdf
+          quote: "„FP” – faktura, o której mowa w art. 106h ust. 1 ustawy;"
+          article: "§ 1 pkt 1 lit. c tiret trzecie (§ 10 ust. 5 pkt 1 lit. c)"
+        - title: "Dz.U. 2024 poz. 13, rozporządzenie MF zmieniające rozporządzenie w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (dodanie § 11c)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/13/text.pdf
+          quote: "po § 11b dodaje się § 11c w brzmieniu:"
+          article: "§ 1 pkt 5"
+        - title: "Dz.U. 2024 poz. 947, rozporządzenie MF zmieniające rozporządzenie zmieniające (wejście w życie 1 lutego 2026 r.)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/947/text.pdf
+          quote: "w § 6 wyrazy „z dniem 1 lipca 2024 r.” zastępuje się wyrazami „z dniem 1 lutego 2026 r.”"
+          article: "§ 1 pkt 3"
         - title: "Dz.U. 2019 poz. 1988, rozporządzenie MFiIR w sprawie szczegółowego zakresu danych w deklaracjach i ewidencji VAT (zaokrąglenie)"
           url: https://api.sejm.gov.pl/eli/acts/DU/2019/1988/text.pdf
           confirms: [step_6]
@@ -780,6 +792,10 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/947/text.pdf
           quote: "w § 6 wyrazy „z dniem 1 lipca 2024 r.” zastępuje się wyrazami „z dniem 1 lutego 2026 r.”"
           article: "§ 1 pkt 3"
+        - title: "Dz.U. 2025 poz. 1800, rozporządzenie MFiG zmieniające rozporządzenie zmieniające (uchylenie zwrotu z art. 87 ust. 5b w nowym brzmieniu § 1 pkt 6)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1800/text.pdf
+          quote: "w pkt 6.1 uchyla się tiret czwarte"
+          article: "§ 1 pkt 1 lit. f (§ 1 pkt 6 lit. a tiret czwarte rozporządzenia Dz.U. 2024 poz. 13)"
         - title: "Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (termin 40 dni)"
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
           confirms: [step_3]
