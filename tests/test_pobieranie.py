@@ -220,3 +220,42 @@ def test_retry_after_formats():
     assert cytaty._retry_after(_too_many("Thu, 01 Jan 2015 00:00:00 GMT")) == 0
     later = time.strftime("%a, %d %b %Y %H:%M:%S GMT", time.gmtime(time.time() + 60))
     assert 55 < cytaty._retry_after(_too_many(later)) <= 60
+
+
+_PRZERWA = "<html><title>Przerwa serwisowa - biznes.gov.pl</title><p>Prace serwisowe</p>" \
+           "<p>Strona Biznes.gov.pl jest czasowo niedostępna.</p></html>"
+
+
+def test_maintenance_page_is_an_error_and_is_not_cached(opener, monkeypatch, tmp_path):
+    monkeypatch.setattr(cytaty, "CACHE", tmp_path)
+    o = opener(_Response([_PRZERWA.encode()]), _Response(["<p>Limit wynosi 100 zł</p>".encode()]))
+    with pytest.raises(ValueError, match="przerwy serwisowej"):
+        cytaty.fetch_text("https://example.org/strona")
+    assert cytaty.cached_text("https://example.org/strona") is None
+    assert "Limit wynosi" in cytaty.fetch_text("https://example.org/strona")   # po przerwie
+    assert o.calls == 2
+
+
+def test_cached_maintenance_page_is_dropped(opener, monkeypatch, tmp_path):
+    monkeypatch.setattr(cytaty, "CACHE", tmp_path)
+    p = cytaty._cache_path("https://example.org/strona")
+    p.write_text(cytaty.markup_text(_PRZERWA, xml=False), encoding="utf-8")   # zapis sprzed tej zmiany
+    assert cytaty.cached_text("https://example.org/strona") is None and not p.exists()
+    o = opener(_Response(["<p>Limit wynosi 100 zł</p>".encode()]))
+    assert "Limit wynosi" in cytaty.fetch_text("https://example.org/strona")
+    assert o.calls == 1
+
+
+def test_long_page_mentioning_maintenance_is_content():
+    page = "Ulga na start | Biznes.gov.pl " + "Treść poradnika. " * 500 + "W razie przerwy serwisowej złóż wniosek później."
+    assert not cytaty._is_maintenance(page)
+    assert cytaty._is_maintenance(cytaty.markup_text(_PRZERWA, xml=False))
+
+
+def test_full_layout_maintenance_page_is_recognised_by_title():
+    page = "<html><title>Prace serwisowe | Biznes.gov.pl - Serwis informacyjno-usługowy</title>" \
+           "<p>Strona Biznes.gov.pl jest czasowo niedostępna.</p>" + "<p>Menu serwisu</p>" * 2000 + "</html>"
+    text = cytaty.markup_text(page, xml=False)
+    assert len(text) > cytaty._MAINTENANCE_MAX and cytaty._is_maintenance(text)
+    psz = "<p>Informacja</p><p>Serwis jest niedostępny z powodu zaplanowanych działań.</p>"
+    assert cytaty._is_maintenance(cytaty.markup_text(psz, xml=False))

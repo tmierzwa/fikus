@@ -249,17 +249,47 @@ def _read_cached(p: Path) -> str:
     return p.read_text(encoding="utf-8")
 
 
+# Strona przerwy serwisowej zamiast treści (biznes.gov.pl zwraca ją z kodem 200). Bywa krótka albo ma pełny
+# układ serwisu z tytułem „Prace serwisowe”. Rozpoznaje ją fraza w tytule (na początku tekstu) albo w krótkim
+# tekście; prawdziwe strony urzędów mają dziesiątki tysięcy znaków, więc wzmianka o pracach w treści to treść.
+_MAINTENANCE = re.compile(r"(?i)przerwa\s+serwisowa|prace\s+serwisowe|czasowo\s+niedostępn"
+                          r"|serwis\s+jest\s+niedostępny")
+_MAINTENANCE_MAX = 5000
+_MAINTENANCE_HEAD = 200
+
+
+def _is_maintenance(text: str) -> bool:
+    head = " ".join(text[:4 * _MAINTENANCE_HEAD].split())[:_MAINTENANCE_HEAD]
+    return bool(_MAINTENANCE.search(head)) or (
+        len(text) <= _MAINTENANCE_MAX and bool(_MAINTENANCE.search(text)))
+
+
+def _cached(p: Path) -> str | None:
+    """Tekst z pamięci podręcznej albo None. Zapisaną wcześniej stronę przerwy serwisowej usuwa,
+    żeby następne pobranie wzięło prawdziwą treść."""
+    if not p.exists():
+        return None
+    text = _read_cached(p)
+    if not _is_maintenance(text):
+        return text
+    with _lock:
+        p.unlink(missing_ok=True)
+        _read_cached.cache_clear()
+    return None
+
+
 def cached_text(url: str) -> str | None:
-    p = _cache_path(text_url(url))
-    return _read_cached(p) if p.exists() else None
+    return _cached(_cache_path(text_url(url)))
 
 
 def fetch_text(url: str) -> str:
-    """Pobiera tekst źródła (z pamięci podręcznej, jeśli jest)."""
+    """Pobiera tekst źródła (z pamięci podręcznej, jeśli jest).
+
+    Strona przerwy serwisowej to błąd pobrania: nie trafia do pamięci podręcznej."""
     turl = text_url(url)
     p = _cache_path(turl)
-    if p.exists():
-        return _read_cached(p)
+    if (cached := _cached(p)) is not None:
+        return cached
     body, ctype = fetch_bytes(turl, {"User-Agent": user_agent()}, MAX_BYTES)
     if body[:5] == b"%PDF-" or "pdf" in ctype:
         with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
@@ -269,6 +299,8 @@ def fetch_text(url: str) -> str:
                                   capture_output=True).stdout.decode("utf-8", "replace")
     else:
         text = markup_text(body.decode("utf-8", "replace"), _is_xml(body, ctype))
+    if _is_maintenance(text):
+        raise ValueError(f"{turl} zwraca stronę przerwy serwisowej zamiast treści")
     p.parent.mkdir(parents=True, exist_ok=True)
     # Plik tymczasowy i zamiana nazwy: inny wątek albo przerwany przebieg nie zobaczy połowy tekstu.
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=p.parent, suffix=".tmp",
