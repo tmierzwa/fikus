@@ -88,29 +88,29 @@
           article: art. 6 ust. 2
           quote: "podatek określa się na imię obojga małżonków w podwójnej wysokości podatku obliczonego od połowy łącznych dochodów małżonków"
           as_of: 2025-01-08
-        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (sposób obliczenia)
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 10.12.2026 (sposób obliczenia)
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
-          quote: "sumujesz uzyskane przez Was dochody (po uprzednim dokonaniu przysługujących odliczeń od dochodu odrębnie przez każdego z Was), tak ustaloną sumę dochodów dzielisz przez 2"
-          as_of: 2026-11-26
-        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (wniosek w zeznaniu)
+          quote: "sumujesz uzyskane przez Was dochody (po uprzednim odliczeniu przysługujących ulg od dochodu każdego z Was), tak ustaloną sumę dochodów dzielisz przez 2"
+          as_of: 2026-12-11
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 10.12.2026 (wniosek w zeznaniu)
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
-          quote: "złożycie wniosek o wspólne opodatkowanie dochodów, wyrażony w zeznaniu podatkowym PIT-37 lub PIT-36"
-          as_of: 2026-11-26
-        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (zeznanie po terminie)
+          quote: "w zeznaniu podatkowym PIT-37 lub PIT-36 złożycie wniosek o wspólne opodatkowanie dochodów"
+          as_of: 2026-12-11
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 10.12.2026 (zeznanie po terminie)
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
           quote: "Złożenie zeznania po ustawowym terminie nie pozbawia Cię prawa do skorzystania z preferencyjnego rozliczenia."
-          as_of: 2026-11-28
-        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (korekta na wspólne rozliczenie)
+          as_of: 2026-12-11
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 10.12.2026 (korekta na wspólne rozliczenie)
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
-          quote: "Tak, możecie dokonać korekty i rozliczyć się wspólnie."
-          as_of: 2026-11-28
-        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (korekta na rozliczenie indywidualne)
+          quote: "Tak, możecie złożyć korektę i rozliczyć się wspólnie."
+          as_of: 2026-12-11
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 10.12.2026 (korekta na rozliczenie indywidualne)
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
-          quote: "Tak, możecie dokonać korekty i rozliczyć się indywidualnie."
-          as_of: 2026-11-28
+          quote: "Tak, możecie złożyć korektę i rozliczyć się indywidualnie."
+          as_of: 2026-12-11
       verification:
-        checked_at: 2026-11-28
-        agent_check: 2026-11-28
+        checked_at: 2026-12-11
+        agent_check: 2026-12-11
 
 - id: zasada.samotny_rodzic_opodatkowanie
   name: Opodatkowanie dochodów osoby samotnie wychowującej dzieci (warunki i sposób ustalenia podatku)
@@ -283,25 +283,25 @@
           article: art. 6 ust. 8
           quote: "Sposób opodatkowania, o którym mowa w ust. 2 i 4d, nie ma zastosowania, w przypadku gdy chociażby jeden z małżonków, osoba samotnie wychowująca dziecko lub jej dziecko"
           as_of: 2025-01-08
-        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (wyłączenia)
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 10.12.2026 (wyłączenia)
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
           quote: "nie stosowało przepisów dotyczących 19% podatku liniowego lub ustawy o zryczałtowanym podatku dochodowym (z wyjątkiem przepisów dotyczących przychodów z najmu lub dzierżawy prowadzonych poza działalnością gospodarczą)"
-          as_of: 2026-11-26
+          as_of: 2026-12-11
         - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (wyłączenia)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
           quote: "19% podatku liniowego lub przepisy ustawy o zryczałtowanym podatku dochodowym (z wyłączeniem przychodów z najmu lub dzierżawy prowadzonych poza działalnością gospodarczą)"
           as_of: 2026-11-26
-        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 24.06.2026 (rok bez przychodów na podatku liniowym)
+        - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 10.12.2026 (rok bez przychodów na podatku liniowym)
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
-          quote: "Tak, możecie złożyć wspólne zeznanie pod warunkiem, że w 2025 roku ze swojej działalności gospodarczej opodatkowanej podatkiem liniowym"
-          as_of: 2026-11-28
+          quote: "Tak, możecie złożyć wspólne zeznanie, pod warunkiem, że z działalności gospodarczej opodatkowanej podatkiem liniowym: nie osiągnąłeś przychodów, ani nie poniosłeś kosztów uzyskania przychodów, ani nie byłeś zobowiązany lub nie korzystałeś z uprawnienia do zwiększania lub pomniejszenia podstawy opodatkowania albo przychodów, ani nie byłeś zobowiązany albo nie korzystałeś z uprawnienia do dokonywania innych doliczeń lub odliczeń."
+          as_of: 2026-12-11
         - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (rok bez przychodów na podatku liniowym)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
           quote: "Tak, możesz rozliczyć się preferencyjnie pod warunkiem, że w 2025 roku ze swojej działalności gospodarczej opodatkowanej podatkiem liniowym"
           as_of: 2026-11-28
       verification:
-        checked_at: 2026-11-28
-        agent_check: 2026-11-28
+        checked_at: 2026-12-11
+        agent_check: 2026-12-11
         open_issue: >-
           Przepis wyłącza łączne opodatkowanie przy stosowaniu podatku liniowego albo ryczałtu „w zakresie” przychodów,
           kosztów i odliczeń z roku podatkowego. Strony MF opisują tylko rok bez przychodów, kosztów i odliczeń przy
