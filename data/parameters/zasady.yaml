@@ -713,12 +713,11 @@
       note: >-
         Wersja zaczyna się razem ze stawkami Funduszu Pracy i Funduszu Solidarnościowego na 2026 r. Te przepisy
         obowiązują wcześniej (ustawa o rynku pracy i służbach zatrudnienia od 1 czerwca 2025 r.), ale okresu sprzed
-        2026 r. ta wersja nie obejmuje. Ustawa o rynku pracy nie ma jeszcze tekstu jednolitego; cytowany jest tekst
-        ogłoszony, a jej nowelizacje nie zmieniają art. 259–261. Korekta z 27 listopada 2026 r.: zmienione kroki
+        2026 r. ta wersja nie obejmuje. Ustawa o rynku pracy jest cytowana z tekstu jednolitego Dz.U. 2026 poz. 1575. Korekta z 27 listopada 2026 r.: zmienione kroki
         (pięć kroków podzielonych na dziewięć, zmienione brzmienie kroków 1, 3 i 4).
       sources:
-        - title: Dz.U. 2025 poz. 620, ustawa z 20 marca 2025 r. o rynku pracy i służbach zatrudnienia
-          url: https://api.sejm.gov.pl/eli/acts/DU/2025/620/text.pdf
+        - title: Dz.U. 2026 poz. 1575, tekst jednolity ustawy o rynku pracy i służbach zatrudnienia
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
           article: art. 259 ust. 1
           quote: >-
             Obowiązkowe składki na Fundusz Pracy, ustalone od kwot stanowiących podstawę wymiaru składek na
@@ -726,31 +725,31 @@
             z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych, wynoszących w przeliczeniu na okres
             miesiąca co najmniej minimalne wynagrodzenie za pracę, opłacają
           confirms: [step_1]
-        - title: Dz.U. 2025 poz. 620, ustawa o rynku pracy i służbach zatrudnienia (różne źródła)
-          url: https://api.sejm.gov.pl/eli/acts/DU/2025/620/text.pdf
+        - title: Dz.U. 2026 poz. 1575, tekst jednolity ustawy o rynku pracy i służbach zatrudnienia (różne źródła)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
           article: art. 259 ust. 2
           quote: >-
             W przypadku gdy kwoty, o których mowa w ust. 1, pochodzą z różnych źródeł, obowiązek opłacania składek
             na Fundusz Pracy powstaje wtedy, gdy łączna kwota stanowiąca podstawę wymiaru składek, ustalona zgodnie
             z ust. 1, wynosi co najmniej minimalne wynagrodzenie za pracę
           confirms: [step_2]
-        - title: Dz.U. 2025 poz. 620, ustawa o rynku pracy i służbach zatrudnienia (oświadczenie)
-          url: https://api.sejm.gov.pl/eli/acts/DU/2025/620/text.pdf
+        - title: Dz.U. 2026 poz. 1575, tekst jednolity ustawy o rynku pracy i służbach zatrudnienia (oświadczenie)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
           article: art. 259 ust. 3
           quote: >-
             Osoba, do której ma zastosowanie przepis ust. 2, składa stosowne oświadczenie każdemu pracodawcy lub
             w terenowej jednostce organizacyjnej Zakładu Ubezpieczeń Społecznych, jeżeli sama opłaca składki na
             ubezpieczenia społeczne.
           confirms: [step_3]
-        - title: Dz.U. 2025 poz. 620, ustawa o rynku pracy i służbach zatrudnienia (wiek)
-          url: https://api.sejm.gov.pl/eli/acts/DU/2025/620/text.pdf
+        - title: Dz.U. 2026 poz. 1575, tekst jednolity ustawy o rynku pracy i służbach zatrudnienia (wiek)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
           article: art. 261
           quote: >-
             Obowiązkowe składki na Fundusz Pracy opłaca się za osoby wymienione w art. 259 ust. 1, które nie
             osiągnęły wieku wynoszącego co najmniej 55 lat w przypadku kobiet i co najmniej 60 lat w przypadku mężczyzn.
           confirms: [step_5]
-        - title: Dz.U. 2025 poz. 620, ustawa o rynku pracy i służbach zatrudnienia (miesiąc zwolnienia)
-          url: https://api.sejm.gov.pl/eli/acts/DU/2025/620/text.pdf
+        - title: Dz.U. 2026 poz. 1575, tekst jednolity ustawy o rynku pracy i służbach zatrudnienia (miesiąc zwolnienia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text.pdf
           article: art. 259 ust. 1 pkt 4 lit. o
           quote: >-
             4) inne niż wymienione w pkt 1–3 osoby podlegające ubezpieczeniom emerytalnemu i rentowym lub
@@ -863,7 +862,7 @@
             dobrowolne ubezpieczenie chorobowe; Fundusz Pracy i Fundusz Solidarnościowy.
           as_of: 2026-11-27
           confirms: [step_6, step_9]
-      verification: {checked_at: 2026-11-27, agent_check: 2026-11-27}
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: zasada.liniowy_zdrowotna
   name: Składka zdrowotna przy podatku liniowym
