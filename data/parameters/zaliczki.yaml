@@ -24,11 +24,11 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 5a pkt 20
           quote: "nie przekroczyła w poprzednim roku podatkowym wyrażonej w złotych kwoty odpowiadającej równowartości 2 000 000 euro"
-        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 24.06.2026
+        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 9.12.2026
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-podatkiem-liniowym
           kind: control
           quote: "nie przekroczyła w poprzednim roku podatkowym wyrażonej w złotych kwoty odpowiadającej równowartości 2 000 000 euro"
-          as_of: 2026-11-26
+          as_of: 2026-12-11
         - title: biznes.gov.pl, Skala podatkowa, aktualizacja 07.01.2026
           url: https://www.biznes.gov.pl/pl/portal/00264
           kind: control
@@ -39,7 +39,7 @@
           article: art. 5a pkt 20
           quote: "nie przekroczyła w poprzednim roku podatkowym wyrażonej w złotych kwoty odpowiadającej równowartości 2 000 000 euro"
           as_of: 2024-02-05
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: ryczalt.kwartalnie.limit_euro
   name: Limit przychodu za poprzedni rok uprawniający do kwartalnego opłacania ryczałtu (w euro)
@@ -62,11 +62,11 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
           article: art. 21 ust. 1b
           quote: "w roku poprzedzającym rok podatkowy – nie przekroczyły kwoty stanowiącej równowartość 200 000 euro"
-        - title: podatki.gov.pl (MF), Opodatkowanie ryczałtem od przychodów ewidencjonowanych, aktualizacja 16.02.2026
+        - title: podatki.gov.pl (MF), Opodatkowanie ryczałtem od przychodów ewidencjonowanych, aktualizacja 9.12.2026
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-ryczaltem-od-przychodow-ewidencjonowanych
           kind: control
-          quote: "Twoje przychody z działalności prowadzonej samodzielnie albo przychody spółki - w roku poprzedzającym rok podatkowy - nie przekroczyły kwoty stanowiącej równowartość 200 000 euro"
-          as_of: 2026-11-26
+          quote: "Twoje przychody z działalności prowadzonej samodzielnie albo przychody spółki w poprzednim roku podatkowym nie przekroczyły równowartości 200 000 euro"
+          as_of: 2026-12-11
         - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
@@ -77,7 +77,7 @@
           article: art. 21 ust. 1b
           quote: "w roku poprzedzającym rok podatkowy – nie przekroczyły kwoty stanowiącej równowartość 200 000 euro"
           as_of: 2024-04-10
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: termin.zaliczka_kwartalna_pit
   name: Zaliczka kwartalna na PIT (skala albo liniowy) za kwartał
@@ -96,17 +96,17 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 44 ust. 6 zdanie drugie i trzecie
           quote: "Zaliczki kwartalne podatnicy wpłacają w terminie do 20 dnia każdego miesiąca następującego po kwartale, za który wpłacana jest zaliczka. Zaliczkę za ostatni miesiąc lub ostatni kwartał roku podatkowego podatnik wpłaca w terminie do 20 stycznia następnego roku podatkowego"
-        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 24.06.2026
+        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 9.12.2026
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-podatkiem-liniowym
           kind: control
-          quote: "do 20. dnia każdego miesiąca następującego po kwartale, za który wpłacasz zaliczkę, a za ostatni kwartał roku podatkowego – do 20 stycznia następnego roku"
-          as_of: 2026-11-26
+          quote: "kwartalnie - do 20. dnia każdego miesiąca następującego po kwartale, za który wpłacasz zaliczkę, a za ostatni kwartał roku podatkowego do 20 stycznia następnego roku"
+          as_of: 2026-12-11
         - title: Dz.U. 2024 poz. 226, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (to samo brzmienie w dniu odcięcia)
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/226/text.pdf
           article: art. 44 ust. 6 zdanie drugie i trzecie
           quote: "Zaliczki kwartalne podatnicy wpłacają w terminie do 20 dnia każdego miesiąca następującego po kwartale, za który wpłacana jest zaliczka. Zaliczkę za ostatni miesiąc lub ostatni kwartał roku podatkowego podatnik wpłaca w terminie do 20 stycznia następnego roku podatkowego"
           as_of: 2024-02-05
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: termin.ryczalt_kwartal
   name: Ryczałt za kwartał
@@ -125,11 +125,11 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
           article: art. 21 ust. 1a
           quote: "w terminie do dnia 20 następnego miesiąca po upływie kwartału, za który ryczałt ma być opłacony, a za ostatni kwartał roku podatkowego – w terminie do dnia 20 stycznia następnego roku podatkowego"
-        - title: podatki.gov.pl (MF), Opodatkowanie ryczałtem od przychodów ewidencjonowanych, aktualizacja 16.02.2026
+        - title: podatki.gov.pl (MF), Opodatkowanie ryczałtem od przychodów ewidencjonowanych, aktualizacja 9.12.2026
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-ryczaltem-od-przychodow-ewidencjonowanych
           kind: control
-          quote: "do 20. dnia każdego miesiąca następującego po kwartale, za który wpłacasz ryczałt, a za ostatni kwartał roku podatkowego – do 20 stycznia następnego roku"
-          as_of: 2026-11-26
+          quote: "kwartalnie - do 20. dnia każdego miesiąca następującego po kwartale, za który wpłacasz ryczałt, a za ostatni kwartał roku podatkowego do 20 stycznia następnego roku"
+          as_of: 2026-12-11
         - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
@@ -140,7 +140,7 @@
           article: art. 21 ust. 1a
           quote: "w terminie do dnia 20 następnego miesiąca po upływie kwartału, za który ryczałt ma być opłacony, a za ostatni kwartał roku podatkowego – w terminie do dnia 20 stycznia następnego roku podatkowego"
           as_of: 2024-04-10
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: zasada.zaliczki_kwartalne_pit
   name: Zaliczki kwartalne na PIT (skala i podatek liniowy)
@@ -217,13 +217,13 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 44 ust. 6
           quote: "Zaliczki kwartalne podatnicy wpłacają w terminie do 20 dnia każdego miesiąca następującego po kwartale, za który wpłacana jest zaliczka"
-        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 24.06.2026 (kroki 1 i 2)
+        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 9.12.2026 (kroki 1 i 2)
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-podatkiem-liniowym
-          quote: "Zaliczki kwartalne możesz wpłacać tylko wtedy, gdy: rozpoczynasz prowadzenie działalności gospodarczej albo jesteś małym podatnikiem"
-          as_of: 2026-11-26
+          quote: "Zaliczki kwartalne możesz wpłacać, jeśli: rozpoczynasz prowadzenie działalności gospodarczej albo jesteś małym podatnikiem"
+          as_of: 2026-12-11
       verification:
-        checked_at: 2026-11-28
-        agent_check: 2026-11-28
+        checked_at: 2026-12-11
+        agent_check: 2026-12-11
         open_issue_scope: edge_case
         open_issue: >-
           Art. 44 ust. 3g wymienia „podatnicy rozpoczynający prowadzenie działalności gospodarczej, o których mowa
@@ -314,13 +314,13 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 30c ust. 2 pkt 2 i ust. 2a
           quote: "Wysokość składek i wpłat, o których mowa w ust. 2, ustala się na podstawie dokumentów stwierdzających ich poniesienie"
-        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 24.06.2026 (krok 5)
+        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 9.12.2026 (krok 5)
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-podatkiem-liniowym
-          quote: "Jeżeli chcesz wpłacać zaliczki uproszczone, obliczone od dochodu z pozarolniczej działalności gospodarczej wykazanego przez Ciebie w latach ubiegłych, wpłacasz je w terminie do 20. dnia każdego miesiąca za miesiąc poprzedni"
-          as_of: 2026-11-26
+          quote: "Możesz również wpłacać zaliczki uproszczone, obliczane na podstawie dochodu z działalności gospodarczej wykazanego przez Ciebie w latach ubiegłych. Wpłacasz je w terminie do 20. dnia każdego miesiąca za miesiąc poprzedni, a za grudzień do 20 stycznia następnego roku."
+          as_of: 2026-12-11
       verification:
-        checked_at: 2026-11-28
-        agent_check: 2026-11-28
+        checked_at: 2026-12-11
+        agent_check: 2026-12-11
         open_issue_scope: edge_case
         open_issue: >-
           Art. 44 ust. 6b pkt 2 każe sięgnąć do zeznania sprzed dwóch lat, gdy „w zeznaniu, o którym mowa w pkt 1”
@@ -384,13 +384,13 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
           article: art. 4 ust. 2
           quote: "Kwoty wyrażone w euro przelicza się na walutę polską według średniego kursu euro ogłaszanego przez Narodowy Bank Polski na pierwszy dzień roboczy października roku poprzedzającego rok podatkowy"
-        - title: podatki.gov.pl (MF), Opodatkowanie ryczałtem od przychodów ewidencjonowanych, aktualizacja 16.02.2026 (kroki 1–3)
+        - title: podatki.gov.pl (MF), Opodatkowanie ryczałtem od przychodów ewidencjonowanych, aktualizacja 9.12.2026 (części kroków 1–3)
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-ryczaltem-od-przychodow-ewidencjonowanych
-          quote: "Ryczałt kwartalny możesz wpłacać tylko wtedy, gdy: rozpoczynasz prowadzenie działalności gospodarczej albo Twoje przychody z działalności prowadzonej samodzielnie albo przychody spółki"
-          as_of: 2026-11-26
+          quote: "kwartalnie - do 20. dnia każdego miesiąca następującego po kwartale, za który wpłacasz ryczałt, a za ostatni kwartał roku podatkowego do 20 stycznia następnego roku. Ryczałt kwartalnie możesz wpłacać, jeśli: rozpoczynasz prowadzenie działalności gospodarczej albo Twoje przychody z działalności prowadzonej samodzielnie albo przychody spółki w poprzednim roku podatkowym nie przekroczyły równowartości 200 000 euro."
+          as_of: 2026-12-11
       verification:
-        checked_at: 2026-11-28
-        agent_check: 2026-11-28
+        checked_at: 2026-12-11
+        agent_check: 2026-12-11
         open_issue_scope: edge_case
         open_issue: >-
           Art. 21 ust. 1b pozwala na kwartalne opłacanie ryczałtu „podatnikom rozpoczynającym prowadzenie działalności,
