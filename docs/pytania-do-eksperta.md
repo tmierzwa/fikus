@@ -468,10 +468,11 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   poniesionych kosztów uzyskania przychodów, zobowiązania lub uprawnienia do zwiększania lub pomniejszenia
   podstawy opodatkowania” albo innych doliczeń lub odliczeń. Przepis obejmuje też kartę podatkową, bo odsyła do całej
   ustawy o zryczałtowanym podatku dochodowym (zasada to opisuje).
-- podatki.gov.pl (Wspólne rozliczenie małżonków; Osoba samotnie wychowująca dziecko; aktualizacja 24.06.2026): rok,
-  w którym przy działalności na podatku liniowym nie było przychodów, kosztów ani odliczeń („zerowy” PIT-36L), nie wyklucza
-  łącznego opodatkowania. O ryczałcie od przychodów ewidencjonowanych, karcie podatkowej i zmianie formy w trakcie roku
-  strony MF nie piszą.
+- podatki.gov.pl (Wspólne rozliczenie małżonków, aktualizacja 10.12.2026; Osoba samotnie wychowująca dziecko,
+  aktualizacja 11.12.2026): rok, w którym przy działalności na podatku liniowym nie było przychodów, kosztów ani odliczeń
+  („zerowy” PIT-36L), nie wyklucza łącznego opodatkowania. Strona o osobie samotnie wychowującej dziecko podaje też, że
+  przychody dziecka z działalności na ryczałcie od przychodów ewidencjonowanych wykluczają rozliczenie preferencyjne.
+  O roku bez przychodów na ryczałcie, karcie podatkowej i zmianie formy w trakcie roku strony MF nie piszą.
 - biznes.gov.pl (strona 00264, portal, nie źródło pierwotne): zmiana w trakcie roku z podatku liniowego albo ryczałtu od
   przychodów ewidencjonowanych na zasady ogólne wyklucza wspólne rozliczenie za ten rok; ogólnie wspólnego rozliczenia
   „nie wyłącza złożenie PIT zero”. O zmianie karty podatkowej na skalę w trakcie roku nie pisze.
@@ -503,13 +504,13 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 - Wpis: `zasada.samotny_rodzic_opodatkowanie` (od 2025-01-01), krok o wniosku (krok 5).
 - Zgłoszone: 2026-11-26. Zawężone: 2026-11-28: zeznanie po terminie, korektę zeznań małżonków w obie strony,
   korektę zeznania indywidualnego na rozliczenie osoby samotnie wychowującej dzieci i to, że dzieci nie trzeba samotnie
-  wychowywać przez cały rok, opisuje MF (podatki.gov.pl, Wspólne rozliczenie małżonków; Osoba samotnie wychowująca dziecko;
-  aktualizacja 24.06.2026). Obie zasady podają to w krokach z oznaczeniem „(MF)”.
+  wychowywać przez cały rok, opisuje MF (podatki.gov.pl, Wspólne rozliczenie małżonków, aktualizacja 10.12.2026; Osoba
+  samotnie wychowująca dziecko, aktualizacja 11.12.2026). Obie zasady podają to w krokach z oznaczeniem „(MF)”.
 - Ustawa o PIT (Dz.U. 2026 poz. 592), art. 6 ust. 4c: podatek ustala się na wniosek wyrażony w rocznym zeznaniu
   podatkowym. Przepis nie mówi o korekcie.
-- podatki.gov.pl (Osoba samotnie wychowująca dziecko): po złożeniu zeznania indywidualnego „możesz dokonać korekty
-  i rozliczyć się jako osoba samotnie wychowująca dziecko”. Korekty w drugą stronę strona nie opisuje. Strona o małżonkach
-  opisuje obie strony („możecie dokonać korekty i rozliczyć się indywidualnie”).
+- podatki.gov.pl (Osoba samotnie wychowująca dziecko): po złożeniu zeznania indywidualnego „możesz złożyć korektę
+  zeznania i rozliczyć się jako osoba samotnie wychowująca dziecko”. Korekty w drugą stronę strona nie opisuje. Strona o małżonkach
+  opisuje obie strony („możecie złożyć korektę i rozliczyć się indywidualnie”).
 - Pytanie: czy osoba, która w zeznaniu rozliczyła się jako osoba samotnie wychowująca dzieci, może korektą zeznania
   zrezygnować z tego sposobu opodatkowania i rozliczyć się indywidualnie? Na jakiej podstawie?
 - Materiały dla eksperta (nie rozstrzygają pytania):

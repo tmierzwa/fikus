@@ -182,26 +182,26 @@
           article: art. 6 ust. 4d
           quote: "podatek jest określany w podwójnej wysokości podatku obliczonego od połowy dochodów osoby samotnie wychowującej dzieci"
           as_of: 2025-01-08
-        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (sposób obliczenia)
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 11.12.2026 (sposób obliczenia)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
           quote: "dzielisz uzyskane przez Ciebie dochody (po uprzednim dokonaniu przysługujących odliczeń od dochodu) przez 2"
-          as_of: 2026-11-26
-        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (wniosek w zeznaniu)
+          as_of: 2026-12-11
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 11.12.2026 (wniosek w zeznaniu)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
           quote: "złożysz wniosek o preferencyjne rozliczenie w zeznaniu PIT-37 lub PIT-36"
-          as_of: 2026-11-26
-        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (zeznanie po terminie)
+          as_of: 2026-12-11
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 11.12.2026 (zeznanie po terminie)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
           quote: "Złożenie zeznania po ustawowym terminie nie pozbawia Cię prawa do skorzystania z preferencyjnego rozliczenia."
-          as_of: 2026-11-28
-        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (korekta na rozliczenie preferencyjne)
+          as_of: 2026-12-11
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 11.12.2026 (korekta na rozliczenie preferencyjne)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
-          quote: "Tak, możesz dokonać korekty i rozliczyć się jako osoba samotnie wychowująca dziecko."
-          as_of: 2026-11-28
-        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (część roku)
+          quote: "Tak, możesz złożyć korektę zeznania i rozliczyć się jako osoba samotnie wychowująca dziecko."
+          as_of: 2026-12-11
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 11.12.2026 (część roku)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
-          quote: "Nie musisz przez cały rok samotnie wychowywać dziecka."
-          as_of: 2026-11-28
+          quote: "Nie musisz samotnie wychowywać dziecka przez cały rok."
+          as_of: 2026-12-11
       verification:
         checked_at: 2026-11-28
         agent_check: 2026-11-28
@@ -287,18 +287,18 @@
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
           quote: "nie stosowało przepisów dotyczących 19% podatku liniowego lub ustawy o zryczałtowanym podatku dochodowym (z wyjątkiem przepisów dotyczących przychodów z najmu lub dzierżawy prowadzonych poza działalnością gospodarczą)"
           as_of: 2026-12-11
-        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (wyłączenia)
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 11.12.2026 (wyłączenia)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
           quote: "19% podatku liniowego lub przepisy ustawy o zryczałtowanym podatku dochodowym (z wyłączeniem przychodów z najmu lub dzierżawy prowadzonych poza działalnością gospodarczą)"
-          as_of: 2026-11-26
+          as_of: 2026-12-11
         - title: podatki.gov.pl (MF), Wspólne rozliczenie małżonków, aktualizacja 10.12.2026 (rok bez przychodów na podatku liniowym)
           url: https://podatki.gov.pl/poradniki-i-informatory/wspolne-rozliczenie-malzonkow
           quote: "Tak, możecie złożyć wspólne zeznanie, pod warunkiem, że z działalności gospodarczej opodatkowanej podatkiem liniowym: nie osiągnąłeś przychodów, ani nie poniosłeś kosztów uzyskania przychodów, ani nie byłeś zobowiązany lub nie korzystałeś z uprawnienia do zwiększania lub pomniejszenia podstawy opodatkowania albo przychodów, ani nie byłeś zobowiązany albo nie korzystałeś z uprawnienia do dokonywania innych doliczeń lub odliczeń."
           as_of: 2026-12-11
-        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 24.06.2026 (rok bez przychodów na podatku liniowym)
+        - title: podatki.gov.pl (MF), Osoba samotnie wychowująca dziecko, aktualizacja 11.12.2026 (rok bez przychodów na podatku liniowym)
           url: https://podatki.gov.pl/poradniki-i-informatory/osoba-samotnie-wychowujaca-dziecko
-          quote: "Tak, możesz rozliczyć się preferencyjnie pod warunkiem, że w 2025 roku ze swojej działalności gospodarczej opodatkowanej podatkiem liniowym"
-          as_of: 2026-11-28
+          quote: "Tak, możesz rozliczyć się preferencyjnie pod warunkiem, że z działalności gospodarczej opodatkowanej podatkiem liniowym: przez cały rok podatkowy nie osiągnąłeś przychodów, ani nie poniosłeś kosztów uzyskania przychodów"
+          as_of: 2026-12-11
       verification:
         checked_at: 2026-12-11
         agent_check: 2026-12-11
