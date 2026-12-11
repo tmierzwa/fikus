@@ -66,12 +66,12 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
           quote: "wpłacać go na rachunek urzędu skarbowego w terminie do dnia 20 następnego miesiąca"
           article: art. 21 ust. 1
-        - title: podatki.gov.pl (MF), Opodatkowanie ryczałtem od przychodów ewidencjonowanych
+        - title: podatki.gov.pl (MF), Opodatkowanie ryczałtem od przychodów ewidencjonowanych, aktualizacja 9.12.2026
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-ryczaltem-od-przychodow-ewidencjonowanych
           kind: control
-          quote: "Ryczałt wpłacasz w terminie: do 20. dnia każdego miesiąca za miesiąc poprzedni, a za grudzień – do 20 stycznia następnego roku"
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+          quote: "Ryczałt wpłacasz miesięcznie lub kwartalnie: miesięcznie - do 20. dnia każdego miesiąca za miesiąc poprzedni, a za grudzień do 20 stycznia następnego roku"
+          as_of: 2026-12-11
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: termin.zaliczka_liniowy
   name: Zaliczka na PIT liniowy za miesiąc
@@ -89,12 +89,12 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           quote: "Zaliczki miesięczne od dochodów wymienionych w ust. 1, wpłaca się w terminie do 20 dnia każdego miesiąca za miesiąc poprzedni"
           article: art. 44 ust. 6
-        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 24.06.2026
+        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 9.12.2026
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-podatkiem-liniowym
           kind: control
-          quote: "Zaliczki wpłacasz w terminie: do 20. dnia każdego miesiąca za miesiąc poprzedni, a za grudzień – do 20 stycznia następnego roku"
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+          quote: "Zaliczki wpłacasz miesięcznie lub kwartalnie: miesięcznie - do 20. dnia każdego miesiąca za miesiąc poprzedni, a za grudzień do 20 stycznia następnego roku"
+          as_of: 2026-12-11
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: termin.roczne_rozliczenie_zdrowotnej
   name: Roczne rozliczenie składki zdrowotnej (w DRA za kwiecień)

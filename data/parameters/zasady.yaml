@@ -167,15 +167,15 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 44 ust. 6j
           quote: "Zaliczkę obliczoną zgodnie z ust. 6h podatnik może obniżyć o kwotę stanowiącą 19 % składki na ubezpieczenie zdrowotne"
-        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 24.06.2026
+        - title: podatki.gov.pl (MF), Opodatkowanie podatkiem liniowym, aktualizacja 9.12.2026
           url: https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/opodatkowanie-podatkiem-liniowym
-          quote: "możesz zaliczać do kosztów uzyskania przychodów lub odliczać od dochodu składki na ubezpieczenie zdrowotne (do wysokości limitu)"
-          as_of: 2026-11-26
+          quote: "możesz zaliczać składki na ubezpieczenie zdrowotne do kosztów uzyskania przychodów lub odliczać je od dochodu - do wysokości obowiązującego limitu"
+          as_of: 2026-12-11
         - title: podatki.gov.pl (MF), Odliczenie składek na ubezpieczenie zdrowotne PIT, aktualizacja 23.11.2026 (podatek liniowy)
           url: https://podatki.gov.pl/ulgi-i-odliczenia/odliczenie-skladek-na-ubezpieczenie-zdrowotne-pit
           quote: "Odliczasz składki na ubezpieczenie zdrowotne, które zapłaciłeś(-aś) w danym roku podatkowym"
           as_of: 2026-11-26
-      verification: {checked_at: 2026-11-27}
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: zasada.skala_podatek
   name: Podatek według skali i zaliczki miesięczne

@@ -29,12 +29,12 @@
           quote: "preferencyjne opodatkowanie 5% stawką podatkową dochodów uzyskiwanych przez podatnika z kwalifikowanych praw własności intelektualnej"
           independent: true
           as_of: 2019-07-15
-        - title: podatki.gov.pl (MF), IP BOX – Rozliczenie dochodów z kwalifikowanych praw własności intelektualnej PIT, aktualizacja 24.06.2026
+        - title: podatki.gov.pl (MF), IP BOX – Rozliczenie dochodów z kwalifikowanych praw własności intelektualnej PIT, aktualizacja 9.12.2026
           url: https://podatki.gov.pl/poradniki-i-informatory/ip-box-rozliczenie-dochodow-z-kwalifikowanych-praw-wlasnosci-intelektualnej-pit
           kind: control
-          quote: "5% podatek oblicz od podstawy opodatkowania."
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-27}
+          quote: "Podatek według stawki 5% oblicz od podstawy opodatkowania."
+          as_of: 2026-12-11
+      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
 
 - id: zasada.ip_box
   name: Opodatkowanie kwalifikowanych dochodów z kwalifikowanych praw własności intelektualnej (IP Box)
