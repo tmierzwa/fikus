@@ -108,6 +108,8 @@ jobs:
           python-version: "3.13"
       - name: Świeże źródła urzędowe i testy przed wydaniem
         shell: bash
+        env:
+          FIKUS_KONTAKT: ${{ vars.FIKUS_KONTAKT }}   # e-mail do nagłówka User-Agent (wymóg API Sejmu)
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils

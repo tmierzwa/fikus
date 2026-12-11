@@ -65,6 +65,8 @@ class _Response:
 @pytest.fixture
 def net(monkeypatch, tmp_path):
     monkeypatch.setattr(cytaty, "CACHE", tmp_path)
+    monkeypatch.setattr(cytaty, "MIN_INTERVAL", {})     # tu liczy się liczba połączeń, nie ich tempo
+    monkeypatch.setattr(cytaty, "_next_slot", {})
     cytaty._read_cached.cache_clear()
 
     def install(pages, delay=0.05):
