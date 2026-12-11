@@ -269,3 +269,51 @@
 - act: DU/2026/1609
   checked_at: 2026-12-07
   note: "ustawa o pomocy beneficjentom programu „Czyste Powietrze” (art. 11): w ustawie o PIT dodaje tylko art. 21 ust. 1 pkt 161 (zwolnienie umorzonych należności) i zmienia znak na końcu pkt 160; nie dotyka innych artykułów. Żaden parametr nie opiera się na tych przepisach"
+- act: DU/2026/1618
+  for: DU/2025/1461
+  checked_at: 2026-12-11
+  note: "ustawa o świadczeniach (art. 1): zmienia art. 48 ust. 1b oraz art. 97 ust. 3 pkt 3e i ust. 3k i 3l (finansowanie programów polityki zdrowotnej); nie dotyka art. 79–82"
+- act: DU/2026/1605
+  for: DU/2026/1474
+  checked_at: 2026-12-11
+  note: "ustawa o systemie ubezpieczeń społecznych (art. 4, od 1 stycznia 2028 r.): uchyla art. 36d ust. 2 pkt 4 i zmienia art. 36d ust. 3 (zaświadczenia i oświadczenia o pomocy de minimis dołączane do wniosku o zwolnienie z art. 17a, czyli wakacje składkowe); żaden parametr nie opiera się na art. 36d"
+- act: DU/2026/1605
+  for: DU/2026/1575
+  checked_at: 2026-12-11
+  note: "ustawa o rynku pracy i służbach zatrudnienia (art. 19, od 1 stycznia 2028 r.): uchyla art. 138 ust. 8 pkt 1 (prace interwencyjne i roboty publiczne); nie dotyka przepisów o składce na Fundusz Pracy"
+- act: DU/2026/846
+  for: DU/2026/622
+  checked_at: 2026-12-11
+  note: "Ordynacja podatkowa (art. 1): zmienia art. 12 § 5, 14b, 17, 17a, 18c, 21, 52, 59, 60, 62, 62b, 63 § 3, 67a, 67d, 74, 75, 76b, 77, 78, 79, 80, 81, 81b, 86a–86o, 117ba, 119m, 119zzl, 133, 138a, 138c, 138d, 144, 144b, 145, 148, 151, 153, 154a, 165, 210, 213, 228, 274, 293, 294, 295c, 296, 297, 297b, 297d, 297e, 298, 299, 299a–299e, 306h, dodaje art. 199b, 299aa i 299k; nie dotyka art. 63 § 1. Nowy art. 117ba § 3a (pełnomocnictwo do podpisania zawiadomienia z art. 117ba § 3 pkt 2) nie zmienia kroku 5 zasady zasada.platnosci_gotowkowe_koszty, który wymienia to zawiadomienie. Zmianę art. 12 § 5 obsługuje wersja zasada.przesuniecie_terminu od 2026-10-01"
+- act: DU/2025/842
+  for: DU/2025/327
+  checked_at: 2026-12-11
+  note: "rozporządzenie o przesyłaniu deklaracji: dodaje § 8 pkt 9c, § 10 pkt 3 lit. baa i § 11 pkt 38c oraz w § 12 ust. 2 dopisuje pkt 38c do wprowadzenia do wyliczenia (deklaracja akcyzowa AKC-ZC); nie dotyka danych autoryzujących dla deklaracji PIT"
+- act: DU/2017/2453
+  for: DU/2015/1676
+  checked_at: 2026-12-11
+  note: "PKWiU 2015: zmienia datę w § 3 i w załączniku tylko sekcję P (Edukacja); nie dotyka działu 62"
+- act: DU/2018/2440
+  for: DU/2015/1676
+  checked_at: 2026-12-11
+  note: "PKWiU 2015: zmienia tylko datę w § 3 (stosowanie PKWiU 2008 do 2019 r.); nie dotyka załącznika"
+- act: DU/2019/2554
+  for: DU/2015/1676
+  checked_at: 2026-12-11
+  note: "PKWiU 2015: nowe brzmienie § 3 (stosowanie PKWiU 2008 do 2020 r.); nie dotyka załącznika"
+- act: DU/2020/556
+  for: DU/2015/1676
+  checked_at: 2026-12-11
+  note: "PKWiU 2015: zmienia datę w § 3 pkt 1 i dodaje § 3a (stosowanie PKWiU 2008 do 2020 r.); nie dotyka załącznika"
+- act: DU/2020/576
+  for: DU/2019/1988
+  checked_at: 2026-12-11
+  note: "rozporządzenie o JPK_V7: dodaje rozdział 3a z przepisem epizodycznym § 11a (paragony do 31 grudnia 2020 r.) i zmienia datę wejścia w życie w § 12; oba przepisy dotyczą okresów przed 2024 r."
+- act: DU/2020/1127
+  for: DU/2019/1988
+  checked_at: 2026-12-11
+  note: "rozporządzenie o JPK_V7: zmienia tylko datę wejścia w życie w § 12 (1 października 2020 r.)"
+- act: DU/2020/2326
+  for: DU/2019/1988
+  checked_at: 2026-12-11
+  note: "rozporządzenie o JPK_V7: zmienia tylko datę w przepisie epizodycznym § 11a (do 30 czerwca 2021 r.)"
