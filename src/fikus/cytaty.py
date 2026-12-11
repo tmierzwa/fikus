@@ -252,14 +252,19 @@ def _read_cached(p: Path) -> str:
     return p.read_text(encoding="utf-8")
 
 
-# Strona przerwy serwisowej zamiast treści (biznes.gov.pl zwraca ją z kodem 200). Jest krótka, a prawdziwe
-# strony urzędów mają dziesiątki tysięcy znaków, więc limit długości chroni treść, która o pracach wspomina.
-_MAINTENANCE = re.compile(r"(?i)przerwa\s+serwisowa|prace\s+serwisowe|czasowo\s+niedostępn")
+# Strona przerwy serwisowej zamiast treści (biznes.gov.pl zwraca ją z kodem 200). Bywa krótka albo ma pełny
+# układ serwisu z tytułem „Prace serwisowe”. Rozpoznaje ją fraza w tytule (na początku tekstu) albo w krótkim
+# tekście; prawdziwe strony urzędów mają dziesiątki tysięcy znaków, więc wzmianka o pracach w treści to treść.
+_MAINTENANCE = re.compile(r"(?i)przerwa\s+serwisowa|prace\s+serwisowe|czasowo\s+niedostępn"
+                          r"|serwis\s+jest\s+niedostępny")
 _MAINTENANCE_MAX = 5000
+_MAINTENANCE_HEAD = 200
 
 
 def _is_maintenance(text: str) -> bool:
-    return len(text) <= _MAINTENANCE_MAX and bool(_MAINTENANCE.search(text))
+    head = " ".join(text[:4 * _MAINTENANCE_HEAD].split())[:_MAINTENANCE_HEAD]
+    return bool(_MAINTENANCE.search(head)) or (
+        len(text) <= _MAINTENANCE_MAX and bool(_MAINTENANCE.search(text)))
 
 
 def _cached(p: Path) -> str | None:

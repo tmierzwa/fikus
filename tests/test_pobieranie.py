@@ -251,6 +251,15 @@ def test_cached_maintenance_page_is_dropped(opener, monkeypatch, tmp_path):
 
 
 def test_long_page_mentioning_maintenance_is_content():
-    page = "Ulga na start. " * 500 + "W razie przerwy serwisowej złóż wniosek później."
+    page = "Ulga na start | Biznes.gov.pl " + "Treść poradnika. " * 500 + "W razie przerwy serwisowej złóż wniosek później."
     assert not cytaty._is_maintenance(page)
     assert cytaty._is_maintenance(cytaty.markup_text(_PRZERWA, xml=False))
+
+
+def test_full_layout_maintenance_page_is_recognised_by_title():
+    page = "<html><title>Prace serwisowe | Biznes.gov.pl - Serwis informacyjno-usługowy</title>" \
+           "<p>Strona Biznes.gov.pl jest czasowo niedostępna.</p>" + "<p>Menu serwisu</p>" * 2000 + "</html>"
+    text = cytaty.markup_text(page, xml=False)
+    assert len(text) > cytaty._MAINTENANCE_MAX and cytaty._is_maintenance(text)
+    psz = "<p>Informacja</p><p>Serwis jest niedostępny z powodu zaplanowanych działań.</p>"
+    assert cytaty._is_maintenance(cytaty.markup_text(psz, xml=False))
