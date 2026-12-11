@@ -141,3 +141,33 @@ def test_cache_write_failure_leaves_no_temporary_file(opener, monkeypatch, tmp_p
     with pytest.raises(OSError):
         cytaty.fetch_text("https://example.org/strona")
     assert list(tmp_path.glob("*.tmp")) == []
+
+
+_PRZERWA = "<html><title>Przerwa serwisowa - biznes.gov.pl</title><p>Prace serwisowe</p>" \
+           "<p>Strona Biznes.gov.pl jest czasowo niedostępna.</p></html>"
+
+
+def test_maintenance_page_is_an_error_and_is_not_cached(opener, monkeypatch, tmp_path):
+    monkeypatch.setattr(cytaty, "CACHE", tmp_path)
+    o = opener(_Response([_PRZERWA.encode()]), _Response(["<p>Limit wynosi 100 zł</p>".encode()]))
+    with pytest.raises(ValueError, match="przerwy serwisowej"):
+        cytaty.fetch_text("https://example.org/strona")
+    assert cytaty.cached_text("https://example.org/strona") is None
+    assert "Limit wynosi" in cytaty.fetch_text("https://example.org/strona")   # po przerwie
+    assert o.calls == 2
+
+
+def test_cached_maintenance_page_is_dropped(opener, monkeypatch, tmp_path):
+    monkeypatch.setattr(cytaty, "CACHE", tmp_path)
+    p = cytaty._cache_path("https://example.org/strona")
+    p.write_text(cytaty.markup_text(_PRZERWA, xml=False), encoding="utf-8")   # zapis sprzed tej zmiany
+    assert cytaty.cached_text("https://example.org/strona") is None and not p.exists()
+    o = opener(_Response(["<p>Limit wynosi 100 zł</p>".encode()]))
+    assert "Limit wynosi" in cytaty.fetch_text("https://example.org/strona")
+    assert o.calls == 1
+
+
+def test_long_page_mentioning_maintenance_is_content():
+    page = "Ulga na start. " * 500 + "W razie przerwy serwisowej złóż wniosek później."
+    assert not cytaty._is_maintenance(page)
+    assert cytaty._is_maintenance(cytaty.markup_text(_PRZERWA, xml=False))
