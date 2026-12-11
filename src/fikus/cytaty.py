@@ -20,6 +20,8 @@ import urllib.request
 from collections import Counter, deque
 from collections.abc import Callable, Iterable
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from email.utils import parsedate_to_datetime
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -34,6 +36,21 @@ _SOCKET_TIMEOUT = 30.0          # limit jednej operacji na gnieździe (połącze
 _CHUNK = 64 * 1024
 FETCH_WORKERS = 6               # równoległe pobrania razem
 FETCH_PER_HOST = 2              # równoległe połączenia z jednym serwerem, żeby nie obciążać urzędów
+
+try:
+    _VERSION = version("fikus")
+except PackageNotFoundError:
+    _VERSION = "0+unknown"
+# Stały nagłówek z nazwą, wersją i kontaktem, jak wymaga API Sejmu (api.sejm.gov.pl/sejm.html,
+# „Ograniczenia liczby zapytań”). Ten sam dla sprawdzania cytatów i wykrywania zmian.
+USER_AGENT = f"fikus/{_VERSION} (https://github.com/tmierzwa/fikus; https://github.com/tmierzwa/fikus/issues)"
+
+# Najmniejszy odstęp w sekundach między początkami zapytań do serwera, wspólny dla wszystkich wątków.
+# API Sejmu przyjmuje najwyżej 60 zapytań na minutę od jednego klienta.
+MIN_INTERVAL = {"api.sejm.gov.pl": 1.1}
+RETRY_AFTER_DEFAULT = 5.0       # czekanie po 429 bez czytelnego nagłówka Retry-After
+_next_slot: dict[str, float] = {}   # serwer → najwcześniejsza chwila (monotonic) następnego zapytania
+_slot_lock = threading.Lock()
 
 _lock = threading.Lock()        # zapis do indeks.tsv i jednorazowe włączenie truststore
 _truststore_done = False
@@ -70,21 +87,63 @@ def _retryable(e: Exception) -> bool:
     if isinstance(e, TotalTimeout):
         return False
     if isinstance(e, urllib.error.HTTPError):
-        return e.code >= 500
+        return e.code >= 500 or e.code == 429
     if isinstance(e, urllib.error.URLError):
         return isinstance(e.reason, OSError)       # nie: przekierowanie poza https
     return isinstance(e, (TimeoutError, ConnectionError))
 
 
+def _retry_after(e: urllib.error.HTTPError) -> float:
+    """Czas czekania po 429 z nagłówka Retry-After (sekundy albo data HTTP)."""
+    value = (e.headers.get("Retry-After") if e.headers is not None else None) or ""
+    value = value.strip()
+    if value.isdigit():
+        return float(value)
+    try:
+        return max(0.0, parsedate_to_datetime(value).timestamp() - time.time())
+    except (TypeError, ValueError, IndexError, OverflowError):
+        return RETRY_AFTER_DEFAULT
+
+
+def _push_back(host: str, wait: float) -> None:
+    """Żaden wątek nie zapyta serwera wcześniej niż za `wait` sekund (po 429)."""
+    with _slot_lock:
+        _next_slot[host] = max(_next_slot.get(host, 0.0), time.monotonic() + wait)
+
+
+def _wait_turn(url: str, deadline: float, timeout: float) -> None:
+    """Czeka na kolejkę do serwera: odstęp z MIN_INTERVAL i czas z ostatniego 429.
+
+    Czekanie liczy się do łącznego limitu; gdy kolejka przypadłaby po nim, zgłasza TotalTimeout
+    bez rezerwowania miejsca."""
+    host = urlsplit(url).hostname or ""
+    with _slot_lock:
+        now = time.monotonic()
+        slot = max(now, _next_slot.get(host, 0.0))
+        if slot >= deadline:
+            raise TotalTimeout(f"pobieranie {url} trwa ponad {timeout:g} s (kolejka do {host})")
+        if host in MIN_INTERVAL or slot > now:
+            _next_slot[host] = max(_next_slot.get(host, 0.0), slot + MIN_INTERVAL.get(host, 0.0))
+    if slot > now:
+        time.sleep(slot - now)
+
+
 def _fetch_once(url: str, headers: dict[str, str], max_bytes: int, deadline: float,
                 timeout: float) -> tuple[bytes, str]:
+    _wait_turn(url, deadline, timeout)
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         raise TotalTimeout(f"pobieranie {url} trwa ponad {timeout:g} s")
     req = urllib.request.Request(url, headers=headers)
     # Opener powstaje dopiero tutaj, po truststore: HTTPSHandler tworzy kontekst SSL przy budowie.
     opener = urllib.request.build_opener(_HttpsOnlyRedirects)
-    with opener.open(req, timeout=min(remaining, _SOCKET_TIMEOUT)) as r:
+    try:
+        r = opener.open(req, timeout=min(remaining, _SOCKET_TIMEOUT))
+    except urllib.error.HTTPError as e:
+        if e.code == 429:                  # wstrzymuje wszystkie wątki pytające ten serwer
+            _push_back(urlsplit(url).hostname or "", _retry_after(e))
+        raise
+    with r:
         ctype = r.headers.get("Content-Type", "")
         chunks: list[bytes] = []
         size = 0
@@ -119,7 +178,9 @@ def fetch_bytes(url: str, headers: dict[str, str], max_bytes: int,
     """Pobiera adres https:// z łącznym limitem czasu i limitem rozmiaru. Zwraca treść i Content-Type.
 
     Po błędzie sieci, błędzie serwera (5xx) albo przekroczeniu czasu jednej operacji próbuje jeszcze
-    raz. Obie próby mieszczą się w jednym łącznym limicie czasu; po jego przekroczeniu nie ma drugiej."""
+    raz. Po 429 (za dużo zapytań) czeka czas z Retry-After i wstrzymuje też inne wątki pytające ten
+    serwer. Czekanie w kolejce do serwera (MIN_INTERVAL) i obie próby mieszczą się w jednym łącznym
+    limicie czasu; po jego przekroczeniu nie ma drugiej próby."""
     if not url.startswith("https://"):     # build_opener obsługuje też file:// i http://
         raise ValueError(f"dozwolone są tylko adresy https://, a nie {url!r}")
     _use_truststore()
@@ -130,6 +191,11 @@ def fetch_bytes(url: str, headers: dict[str, str], max_bytes: int,
     except Exception as e:                 # noqa: BLE001
         if not _retryable(e):
             raise
+        if isinstance(e, urllib.error.HTTPError) and e.code == 429:
+            wait = _retry_after(e)
+            if time.monotonic() + wait >= deadline:
+                raise TotalTimeout(f"pobieranie {url}: serwer każe czekać {wait:g} s (429), "
+                                   f"a łączny limit to {limit:g} s") from e
     return _fetch_once(url, headers, max_bytes, deadline, limit)
 
 
@@ -189,7 +255,7 @@ def fetch_text(url: str) -> str:
     p = _cache_path(turl)
     if p.exists():
         return _read_cached(p)
-    body, ctype = fetch_bytes(turl, {"User-Agent": "fikus-sprawdz-cytaty/0.1"}, MAX_BYTES)
+    body, ctype = fetch_bytes(turl, {"User-Agent": USER_AGENT}, MAX_BYTES)
     if body[:5] == b"%PDF-" or "pdf" in ctype:
         with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
             f.write(body)

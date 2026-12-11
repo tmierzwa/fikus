@@ -1,10 +1,12 @@
-"""Pobieranie źródeł: łączny limit czasu, limit rozmiaru i ponowna próba (bez sieci)."""
+"""Pobieranie źródeł: łączny limit czasu, limit rozmiaru, ponowna próba i tempo zapytań (bez sieci)."""
+import re
+import threading
 import time
 import urllib.error
 
 import pytest
 
-from fikus import cytaty
+from fikus import cytaty, zmiany
 
 
 class _Response:
@@ -30,13 +32,29 @@ class _Opener:
     def __init__(self, *results):
         self.results = list(results)
         self.calls = 0
+        self.requests = []
+        self.times = []
 
     def open(self, req, timeout):
         self.calls += 1
+        self.requests.append(req)
+        self.times.append(time.monotonic())
         r = self.results.pop(0)
         if isinstance(r, Exception):
             raise r
         return r
+
+
+@pytest.fixture(autouse=True)
+def _fresh_queue(monkeypatch):
+    """Każdy test zaczyna z pustą kolejką do serwerów i bez odstępów dla example.org."""
+    monkeypatch.setattr(cytaty, "_next_slot", {})
+    monkeypatch.setattr(cytaty, "MIN_INTERVAL", {})
+
+
+def _too_many(retry_after=None):
+    headers = {} if retry_after is None else {"Retry-After": retry_after}
+    return urllib.error.HTTPError("https://example.org/a", 429, "Too Many Requests", headers, None)
 
 
 @pytest.fixture
@@ -141,3 +159,63 @@ def test_cache_write_failure_leaves_no_temporary_file(opener, monkeypatch, tmp_p
     with pytest.raises(OSError):
         cytaty.fetch_text("https://example.org/strona")
     assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_user_agent_names_app_version_and_contact(opener, monkeypatch, tmp_path):
+    assert re.fullmatch(r"fikus/\S+ \(https://github\.com/tmierzwa/fikus; \S+\)", cytaty.USER_AGENT)
+    monkeypatch.setattr(cytaty, "CACHE", tmp_path)
+    o = opener(_Response([b"<p>tekst</p>"]), _Response([b'{"references": {}}'], ctype="application/json"))
+    cytaty.fetch_text("https://example.org/strona")
+    zmiany.fetch_act("DU/2025/1")
+    assert [r.get_header("User-agent") for r in o.requests] == [cytaty.USER_AGENT] * 2
+
+
+def test_requests_to_rate_limited_host_are_spaced_across_threads(opener, monkeypatch):
+    monkeypatch.setattr(cytaty, "MIN_INTERVAL", {"example.org": 0.2})
+    o = opener(*(_Response([b"ok"]) for _ in range(4)))
+    threads = [threading.Thread(target=cytaty.fetch_bytes, args=("https://example.org/a", {}, 100, 5))
+               for _ in range(3)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    times = sorted(o.times)
+    assert len(times) == 3
+    assert all(b - a >= 0.19 for a, b in zip(times, times[1:]))
+    start = time.monotonic()
+    cytaty.fetch_bytes("https://example.net/a", {}, 100, timeout=5)   # inny serwer nie czeka
+    assert time.monotonic() - start < 0.1
+
+
+def test_queue_wait_counts_toward_total_timeout(opener, monkeypatch):
+    monkeypatch.setattr(cytaty, "MIN_INTERVAL", {"example.org": 5.0})
+    o = opener(_Response([b"ok"]), _Response([b"ok"]))
+    cytaty.fetch_bytes("https://example.org/a", {}, 100, timeout=1)
+    start = time.monotonic()
+    with pytest.raises(TimeoutError, match="kolejka"):
+        cytaty.fetch_bytes("https://example.org/b", {}, 100, timeout=1)
+    assert o.calls == 1 and time.monotonic() - start < 0.1
+
+
+def test_too_many_requests_waits_for_retry_after(opener):
+    o = opener(_too_many("1"), _Response([b"ok"]))
+    assert cytaty.fetch_bytes("https://example.org/a", {}, 100, timeout=5)[0] == b"ok"
+    assert o.calls == 2 and 0.95 <= o.times[1] - o.times[0] < 2
+    assert cytaty._next_slot["example.org"] >= o.times[0] + 0.95    # wstrzymane także inne wątki
+
+
+def test_too_many_requests_beyond_total_timeout_is_not_retried(opener):
+    o = opener(_too_many("30"), _Response([b"ok"]))
+    start = time.monotonic()
+    with pytest.raises(TimeoutError, match="429"):
+        cytaty.fetch_bytes("https://example.org/a", {}, 100, timeout=2)
+    assert o.calls == 1 and time.monotonic() - start < 0.5
+
+
+def test_retry_after_formats():
+    assert cytaty._retry_after(_too_many("7")) == 7
+    assert cytaty._retry_after(_too_many()) == cytaty.RETRY_AFTER_DEFAULT
+    assert cytaty._retry_after(_too_many("jutro")) == cytaty.RETRY_AFTER_DEFAULT
+    assert cytaty._retry_after(_too_many("Thu, 01 Jan 2015 00:00:00 GMT")) == 0
+    later = time.strftime("%a, %d %b %Y %H:%M:%S GMT", time.gmtime(time.time() + 60))
+    assert 55 < cytaty._retry_after(_too_many(later)) <= 60

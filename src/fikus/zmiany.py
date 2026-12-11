@@ -22,7 +22,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
-from .cytaty import fetch_bytes
+from .cytaty import USER_AGENT, fetch_bytes
 from .store import Store, load_yaml    # load_yaml odrzuca powtórzony klucz
 
 API = "https://api.sejm.gov.pl/eli/acts/"
@@ -64,8 +64,7 @@ def _check_shape(act: str, meta: object) -> dict:
 
 def fetch_act(act: str) -> dict:
     """Metadane aktu z API ELI."""
-    body, _ = fetch_bytes(API + act, {"User-Agent": "fikus-wykryj-zmiany/0.1",
-                                      "Accept": "application/json"}, MAX_BYTES)
+    body, _ = fetch_bytes(API + act, {"User-Agent": USER_AGENT, "Accept": "application/json"}, MAX_BYTES)
     return json.loads(body)
 
 
