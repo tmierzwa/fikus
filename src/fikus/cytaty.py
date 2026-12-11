@@ -41,9 +41,17 @@ try:
     _VERSION = version("fikus")
 except PackageNotFoundError:
     _VERSION = "0+unknown"
-# Stały nagłówek z nazwą, wersją i kontaktem, jak wymaga API Sejmu (api.sejm.gov.pl/sejm.html,
-# „Ograniczenia liczby zapytań”). Ten sam dla sprawdzania cytatów i wykrywania zmian.
-USER_AGENT = f"fikus/{_VERSION} (https://github.com/tmierzwa/fikus; https://github.com/tmierzwa/fikus/issues)"
+_HOMEPAGE = "https://github.com/tmierzwa/fikus"
+
+
+def user_agent() -> str:
+    """Stały nagłówek z nazwą, wersją i kontaktem, jak wymaga API Sejmu (api.sejm.gov.pl/sejm.html,
+    „Ograniczenia liczby zapytań”). Ten sam dla sprawdzania cytatów i wykrywania zmian.
+
+    Adres kontaktowy (e-mail) pochodzi ze zmiennej FIKUS_KONTAKT, w CI ze zmiennej repozytorium
+    o tej samej nazwie; bez niej kontaktem jest strona zgłoszeń."""
+    contact = os.environ.get("FIKUS_KONTAKT", "").strip() or f"{_HOMEPAGE}/issues"
+    return f"fikus/{_VERSION} ({_HOMEPAGE}; {contact})"
 
 # Najmniejszy odstęp w sekundach między początkami zapytań do serwera, wspólny dla wszystkich wątków.
 # API Sejmu przyjmuje najwyżej 60 zapytań na minutę od jednego klienta.
@@ -255,7 +263,7 @@ def fetch_text(url: str) -> str:
     p = _cache_path(turl)
     if p.exists():
         return _read_cached(p)
-    body, ctype = fetch_bytes(turl, {"User-Agent": USER_AGENT}, MAX_BYTES)
+    body, ctype = fetch_bytes(turl, {"User-Agent": user_agent()}, MAX_BYTES)
     if body[:5] == b"%PDF-" or "pdf" in ctype:
         with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
             f.write(body)
