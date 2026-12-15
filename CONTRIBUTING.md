@@ -90,7 +90,8 @@ uruchamia się go za zgodą opiekuna. Zasady liczenia pewności opisuje [docs/pe
   każdym PR (z zapisanymi tekstami źródeł), a po scaleniu do `main` i co tydzień pobiera teksty od nowa.
 - `scripts/wykryj_zmiany.py` działa co tydzień i pyta API ELI Sejmu o cytowane akty: zgłasza akty
   uchylone, nowsze teksty jednolite, nowelizacje po cytowanym tekście i wersje, które kończą się
-  w ciągu 60 dni bez następczyni.
+  w ciągu 60 dni bez następczyni. Uchylonego aktu nie zgłasza, gdy ta sama wersja cytuje też akt,
+  który go uchylił, a nowelizacji, gdy wersja cytuje samą nowelizację.
 
 Gdy skrypt coś znajdzie, zadanie kończy się na czerwono. Nowelizację, która zmienia wartość, obsługujemy
 nową wersją parametru. Przejrzaną nowelizację bez wpływu na wartości wpisz do `data/zmiany_sprawdzone.yaml`
