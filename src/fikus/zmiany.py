@@ -4,7 +4,7 @@ Skrypt pyta API ELI Sejmu (api.sejm.gov.pl/eli) o każdy akt cytowany jako źró
 w wersji, która obowiązuje dziś albo zacznie obowiązywać później. Wersje zamknięte pomija,
 bo ich źródła mają prawo być nieaktualne. Zgłasza:
 
-- akt, który przestał obowiązywać;
+- akt, który przestał obowiązywać, chyba że ta sama wersja cytuje też akt, który go uchylił;
 - nowszy tekst jednolity niż cytowany;
 - nowelizacje opublikowane po cytowanym tekście jednolitym (z obu list ELI: nowelizacji po tym
   tekście i aktów zmieniających akt bazowy) albo zmiany aktu, który tekstu jednolitego nie ma, z pominięciem tych, które ktoś już przejrzał i zapisał w
@@ -84,15 +84,21 @@ def load_reviewed(path: Path) -> set[str]:
 
 def check_act(act: str, params: set[str], fetch: Fetch, reviewed: set[str],
               handled: dict[str, set[str]] | None = None) -> list[Finding]:
-    """Zmiany jednego aktu. `handled` to nowelizacje obsłużone w danym parametrze („nowelizacja@akt”
-    według identyfikatora parametru): nowelizacja trafia do wyniku tylko z parametrami, które jej nie cytują."""
+    """Zmiany jednego aktu. `handled` to akty cytowane obok danego aktu w parametrze („akt2@akt”
+    według identyfikatora parametru): nowelizacja albo uchylenie trafia do wyniku tylko z parametrami,
+    które nie cytują nowelizacji albo aktu uchylającego."""
     ps = tuple(sorted(params))
     handled = handled or {}
     meta = fetch(act)
     refs = meta.get("references", {})
     out: list[Finding] = []
     if meta.get("inForce") != "IN_FORCE":
-        out.append(Finding("nie_obowiazuje", act, ps, f"status w ELI: {meta.get('status')}"))
+        # Akt uchylający cytowany w tej samej wersji co uchylony akt (np. przepis, który każe dalej
+        # stosować starą klasyfikację) oznacza, że parametr już uwzględnia uchylenie.
+        repealers = [r["id"] for r in refs.get("Akty uchylające", [])]
+        open_for = tuple(p for p in ps if not any(f"{r}@{act}" in handled.get(p, ()) for r in repealers))
+        if open_for:
+            out.append(Finding("nie_obowiazuje", act, open_for, f"status w ELI: {meta.get('status')}"))
 
     base = [r["id"] for r in refs.get("Tekst jednolity dla aktu", [])]
     if base:                                   # cytujemy tekst jednolity: czy jest nowszy?

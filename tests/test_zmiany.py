@@ -126,6 +126,19 @@ def test_amendment_cited_in_the_same_version_is_handled():
         ("DU/2025/1461", "DU/2025/1739, wchodzi w życie 2025-11-21")]
 
 
+def test_repealed_act_cited_with_its_repealing_act_is_handled():
+    old_url = "https://api.sejm.gov.pl/eli/acts/DU/2015/1676/text.pdf"
+    with_repealer = _param("a", old_url)
+    with_repealer["versions"][0]["sources"].append(
+        {"title": "akt uchylający", "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1829/text.pdf"})
+    old = {"inForce": "NOT_IN_FORCE", "status": "uchylony",
+           "references": {"Akty uchylające": [{"id": "DU/2025/1829", "date": "2026-01-01"}]}}
+    new = {"inForce": "IN_FORCE", "references": {}}
+    f = _fake({"DU/2015/1676": old, "DU/2025/1829": new})
+    out = detect(_store(with_repealer, _param("b", old_url)), TODAY, fetch=f)
+    assert [(x.kind, x.act, x.params) for x in out] == [("nie_obowiazuje", "DU/2015/1676", ("b",))]
+
+
 def test_reviewed_entry_can_be_scoped_to_one_act(tmp_path):
     p = tmp_path / "z.yaml"
     p.write_text("- {act: DU/2026/986, for: DU/2025/1461, checked_at: 2026-11-26, note: x}\n", encoding="utf-8")
