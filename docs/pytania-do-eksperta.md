@@ -581,13 +581,19 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   a nie to, który to dzień.
 - Otwarte zostaje: czy dzień zaprowadzenia ksiąg w rozumieniu MF to dzień założenia księgi z § 19 rozporządzenia
   (1 stycznia albo dzień rozpoczęcia działalności)? Kiedy za zaprowadzoną uważa się ewidencję lub wykaz środków trwałych
-  oraz wartości niematerialnych i prawnych? Pytanie 134 wymienia w tytule JPK_ST i JPK_ST_KR,
-  ale odpowiedź tego nie mówi. Czy dniem zaprowadzenia ewidencji przychodów na ryczałcie jest dzień z art. 15 ust. 2, zarówno przy działalności
+  oraz wartości niematerialnych i prawnych i czy ten dzień, także gdy przypada w latach 2026–2028, za które rozporządzenia
+  Dz.U. 2026 poz. 1695 i 1697 zwalniają z ich komputerowego prowadzenia i przesyłania, ma znaczenie dla obowiązku ich
+  przesyłania za lata po 2028 r.? Pytanie 134 wymienia w tytule JPK_ST i JPK_ST_KR, ale odpowiedź tego nie mówi. Czy dniem zaprowadzenia ewidencji przychodów na ryczałcie jest dzień z art. 15 ust. 2, zarówno przy działalności
   prowadzonej od lat, jak i przy rozpoczęciu działalności w trakcie roku? Który sposób rozliczania VAT liczy się przy rozpoczęciu działalności w trakcie roku, gdy rejestracja jako czynny
   podatnik VAT zaczyna działać w innym dniu niż założenie księgi lub ewidencji? Odpowiedź MF tych
   przypadków nie omawia.
 
-- Wpisy: `zasada.jpk_pd_pkpir` (od 2026-07-01) i `zasada.jpk_pd_ryczalt` (od 2026-01-01).
+- Od 16 grudnia 2026 r. rozporządzenia Dz.U. 2026 poz. 1695 i 1697 zwalniają z komputerowego prowadzenia
+  i przesyłania ewidencji i wykazu środków trwałych oraz wartości niematerialnych i prawnych, a przy księgach
+  rachunkowych części ksiąg z danymi tej ewidencji, za lata 2026–2028, bez warunku co do sposobu rozliczania VAT.
+  Dnia zaprowadzenia KPiR ani ewidencji przychodów rozporządzenia nie rozstrzygają.
+
+- Wpisy: `zasada.jpk_pd_pkpir` (od 2026-07-01 i od 2026-12-16) i `zasada.jpk_pd_ryczalt` (od 2026-01-01 i od 2026-12-16).
 - Dotyczy też `schemat.jpk_ewp` (od 2026-01-01), ale tylko pośrednio: od odpowiedzi zależy, za który rok po raz
   pierwszy przesyła się plik JPK_EWP, a nie wariant schematu. Dlatego ten wpis nie ma otwartego pytania.
 - Zgłoszone: 2026-11-26.

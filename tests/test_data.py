@@ -576,3 +576,25 @@ def test_zbieg_tytulow_answers_stay_small():
     from test_server import _text_len
     for pid in ZBIEG:
         assert _text_len("get_parameter", {"id": pid, "as_of": "2027-01-31"}) <= 25000, pid
+
+
+@pytest.mark.parametrize(("param_id", "gazette"), [
+    ("zasada.jpk_pd_pkpir", 1695),
+    ("zasada.jpk_pd_ryczalt", 1697),
+])
+def test_jpk_fixed_asset_relief_preserves_ledger_phase_in(param_id, gazette):
+    change = date(2026, 12, 16)
+    old = store.get(param_id, date(2026, 12, 15))
+    assert str(old["valid_to"]) == "2026-12-15"
+    for as_of in (change, date(2027, 1, 1), date(2028, 12, 31), date(2029, 1, 1)):
+        current = store.get(param_id, as_of)
+        assert str(current["valid_from"]) == "2026-12-16"
+        ledger, monthly, other, relief = current["value"]["steps"]
+        assert "środków trwałych" in ledger["text"]       # obowiązek z ustawy zostaje, zwolnienie to wyjątek
+        assert "po 31 grudnia 2025 r." in monthly["text"]
+        assert "VAT kwartalnie" in other["text"] and "po 31 grudnia 2026 r." in other["text"]
+        assert "Za lata 2026–2028" in relief["text"] and "kroku 1" in relief["text"]
+        assert str(gazette) in relief["basis"]
+        assert "P19" in monthly["text"] and "za lata 2026–2028 obejmuje" in monthly["text"]
+        assert "za lata 2026–2028 obejmuje" in other["text"]
+        assert any(s["url"].endswith(f"/{gazette}/ogl") and s.get("article") == "§ 2" for s in current["sources"])

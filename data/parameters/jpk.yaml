@@ -419,6 +419,7 @@
   applies_to: {tax_form: [liniowy, skala]}
   versions:
     - valid_from: 2026-07-01
+      valid_to: 2026-12-15
       value:
         steps:
           - text: Podatnik prowadzący podatkową księgę przychodów i rozchodów lub ewidencję środków trwałych oraz wartości niematerialnych i prawnych prowadzi je przy użyciu programów komputerowych i po zakończeniu roku podatkowego przesyła je naczelnikowi urzędu skarbowego w postaci elektronicznej odpowiadającej strukturze logicznej, do dnia upływu terminu złożenia zeznania, o którym mowa w art. 45 ust. 1 ustawy o PIT.
@@ -491,6 +492,105 @@
           oraz wartości niematerialnych i prawnych, ani który sposób rozliczania VAT liczy się przy rozpoczęciu działalności
           w trakcie roku, gdy rejestracja jako czynny podatnik VAT zaczyna działać w innym dniu niż założenie księgi.
           Zob. docs/pytania-do-eksperta.md.
+    - valid_from: 2026-12-16
+      value:
+        steps:
+          - text: Podatnik prowadzący podatkową księgę przychodów i rozchodów lub ewidencję środków trwałych oraz wartości niematerialnych i prawnych prowadzi je przy użyciu programów komputerowych i po zakończeniu roku podatkowego przesyła je naczelnikowi urzędu skarbowego w postaci elektronicznej odpowiadającej strukturze logicznej, do dnia upływu terminu złożenia zeznania, o którym mowa w art. 45 ust. 1 ustawy o PIT.
+            uses: [schemat.jpk_pkpir, termin.zeznanie_skala, termin.zeznanie_liniowy]
+            basis: art. 24a ust. 1e pkt 1 ustawy o PIT w brzmieniu od 1 lipca 2026 r.; art. 193a § 2 Ordynacji podatkowej
+          - text: Po raz pierwszy księgę przesyła się za rok podatkowy rozpoczynający się po 31 grudnia 2025 r., jeżeli podatnik jest obowiązany przesyłać ewidencję VAT za każdy miesiąc łącznie z deklaracją (rozliczenie miesięczne VAT). Ten sam przepis obejmuje ewidencję środków trwałych oraz wartości niematerialnych i prawnych, ale za lata 2026–2028 obejmuje ją zwolnienie z kroku 4. Sposób rozliczania VAT ocenia się w dniu zaprowadzenia księgi. Jeżeli w tym dniu księgę trzeba prowadzić przy użyciu programów komputerowych, po zakończeniu roku podatkowego księgę się przesyła; jeżeli w tym dniu takiego obowiązku nie ma, za ten rok się jej nie przesyła (tak wyjaśnia MF, wymieniając w pytaniu także JPK_ST). Księgę zakłada się na dzień 1 stycznia roku podatkowego albo na dzień rozpoczęcia działalności w trakcie roku podatkowego; żadne źródło nie mówi wprost, że to ten sam dzień, który MF nazywa dniem zaprowadzenia ksiąg. Czy to ten sam dzień i który sposób rozliczania VAT liczy się przy rozpoczęciu działalności w trakcie roku, gdy rejestracja jako czynny podatnik VAT zaczyna działać w innym dniu niż założenie księgi, MF nie wyjaśnia. Nie wyjaśnia też, kiedy za zaprowadzoną uważa się ewidencję środków trwałych oraz wartości niematerialnych i prawnych, ani czy ten dzień, także gdy przypada w latach zwolnienia, ma znaczenie dla obowiązku jej przesyłania za lata po 2028 r. To jest niewyjaśnione (otwarte pytanie do eksperta, P19).
+            uses: [schemat.jpk_v7m]
+            basis: art. 66 ust. 1 pkt 1 ustawy z 29 października 2021 r. (Dz.U. 2021 poz. 2105) w brzmieniu nadanym ustawami Dz.U. 2022 poz. 1265 i Dz.U. 2023 poz. 1059; art. 109 ust. 3b ustawy o VAT; § 19 rozporządzenia w sprawie prowadzenia podatkowej księgi przychodów i rozchodów (Dz.U. 2025 poz. 1299)
+          - text: Pozostali podatnicy (w tym rozliczający VAT kwartalnie i niebędący czynnymi podatnikami VAT) przesyłają księgę po raz pierwszy za rok podatkowy rozpoczynający się po 31 grudnia 2026 r. Ten sam przepis obejmuje ewidencję środków trwałych oraz wartości niematerialnych i prawnych, ale za lata 2026–2028 obejmuje ją zwolnienie z kroku 4. Kogo obejmuje ten krok, zależy od niewyjaśnionego dnia zaprowadzenia księgi i sposobu rozliczania VAT z kroku 2, a od kiedy przesyła się ewidencję środków trwałych, od niewyjaśnionych pytań o tę ewidencję z kroku 2 (otwarte pytanie do eksperta, P19).
+            uses: []
+            basis: art. 66 ust. 1 pkt 2 ustawy z 29 października 2021 r. (Dz.U. 2021 poz. 2105) w brzmieniu nadanym ustawami Dz.U. 2022 poz. 1265 i Dz.U. 2023 poz. 1059
+          - text: Za lata 2026–2028 podatnik jest zwolniony z obowiązku prowadzenia przy użyciu programów komputerowych i przesyłania za pomocą środków komunikacji elektronicznej ewidencji środków trwałych oraz wartości niematerialnych i prawnych (art. 22n ust. 2 ustawy o PIT), czyli z tej części obowiązku z kroku 1. Rozporządzenie nie uzależnia zwolnienia od sposobu rozliczania VAT ani od dnia zaprowadzenia ewidencji.
+            uses: []
+            basis: § 1 (pkt 2 i część wspólna wyliczenia) rozporządzenia Ministra Finansów i Gospodarki z 10 grudnia 2026 r. (Dz.U. 2026 poz. 1695)
+      note: >-
+        Brzmienie art. 24a ust. 1e stosowane w tej wersji weszło w życie 1 lipca 2026 r. (Dz.U. 2026 poz. 779, art. 5).
+        Art. 66 ust. 1 pkt 1
+        wszedł w życie 1 stycznia 2026 r., a pkt 2 wchodzi 1 stycznia 2027 r. (art. 89 pkt 7 i 8 ustawy
+        z 29 października 2021 r. w brzmieniu nadanym ustawą Dz.U. 2023 poz. 1059). Ustawa z 29 października 2021 r.
+        nie ma tekstu jednolitego, więc brzmienie art. 66 wynika z ustaw zmieniających. Inne zmiany tej ustawy wymienione w obwieszczeniu (Dz.U. 2021 poz. 2349 i 2427, Dz.U. 2022 poz. 1301, 1719 i 2180, Dz.U. 2023 poz. 1414, Dz.U. 2024 poz. 1593 i 1685, Dz.U. 2025 poz. 222) ani ustawy Dz.U. 2021 poz. 2469 (zmienia tylko art. 15 pkt 8) i Dz.U. 2023 poz. 1598 (zmienia tylko art. 88 ust. 1) nie zmieniają art. 66 ust. 1 ani art. 89 pkt 7 i 8; brzmienie art. 89 pkt 7 i 8 podaje obwieszczenie do tekstu jednolitego Dz.U. 2025 poz. 843. Przepis nie mówi, na który
+        dzień ocenia się sposób rozliczania VAT; MF wyjaśnia na stronie pytań i odpowiedzi o JPK_PD (pytanie 134,
+        dodane 12.11.2025), że ocenia się go w dniu zaprowadzenia ksiąg. Termin zeznania z art. 45 ust. 1 opisują parametry
+        termin.zeznanie_skala (art. 45 ust. 1) i termin.zeznanie_liniowy (art. 45 ust. 1 i 1a pkt 2).
+        Rozporządzenie Dz.U. 2026 poz. 1695 ogłoszono 15 grudnia 2026 r. i weszło w życie następnego dnia (§ 2).
+      not_covered: >-
+        Prowadzenia i przesyłania ksiąg rachunkowych (art. 24a ust. 1e ustawy o PIT, w tym pkt 2) ani zwolnienia dotyczącego
+        ksiąg rachunkowych (§ 1 pkt 1 rozporządzenia Dz.U. 2026 poz. 1695).
+      see_also: []
+      sources:
+        - title: Dz.U. 2026 poz. 1695, rozporządzenie Ministra Finansów i Gospodarki z 10 grudnia 2026 r. (zwolnienie dotyczące środków trwałych i wartości niematerialnych i prawnych)
+          url: https://eli.gov.pl/eli/DU/2026/1695/ogl
+          quote: >-
+            Zwalnia się podmioty, o których mowa w art. 24a ust. 1 i ust. 2 pkt 2 oraz art. 15 ust. 2 ustawy z dnia 26 lipca
+            1991 r. o podatku dochodowym od osób fizycznych, z obowiązku prowadzenia przy użyciu programów komputerowych
+            oraz przesyłania za pomocą środków komunikacji elektronicznej na podstawie art. 24a ust. 1e tej ustawy
+          article: § 1
+        - title: Dz.U. 2026 poz. 1695 (zakres zwolnienia, ewidencja środków trwałych, lata)
+          url: https://eli.gov.pl/eli/DU/2026/1695/ogl
+          quote: "ewidencji środków trwałych oraz wartości niematerialnych i prawnych, o której mowa w art. 22n ust. 2 tej ustawy – za lata 2026–2028."
+          article: § 1 (pkt 2 i część wspólna wyliczenia)
+        - title: Dz.U. 2026 poz. 1695 (data ogłoszenia)
+          url: https://eli.gov.pl/eli/DU/2026/1695/ogl
+          quote: "Warszawa, dnia 15 grudnia 2026 r."
+          article: nagłówek Dziennika Ustaw
+        - title: Dz.U. 2026 poz. 1695 (wejście w życie)
+          url: https://eli.gov.pl/eli/DU/2026/1695/ogl
+          quote: "Rozporządzenie wchodzi w życie z dniem następującym po dniu ogłoszenia."
+          article: § 2
+        - title: Dz.U. 2026 poz. 779, ustawa z 15 maja 2026 r. o zmianie ustawy o PIT, ustawy o CIT i ustawy o ryczałcie
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/779/text.pdf
+          quote: "do dnia upływu terminu złożenia zeznania, o którym mowa w art. 45 ust. 1 – w przypadku podatkowej księgi przychodów i rozchodów oraz ewidencji środków trwałych oraz wartości niematerialnych i prawnych"
+          article: art. 1 pkt 5 (art. 24a ust. 1e), art. 5
+        - title: Dz.U. 2026 poz. 592, tekst jednolity ustawy o podatku dochodowym od osób fizycznych (brzmienie przed 1 lipca 2026 r.)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+          quote: "są obowiązane prowadzić te księgi i ewidencję przy użyciu programów komputerowych oraz przesyłać właściwemu naczelnikowi urzędu skarbowego te księgi i ewidencję po zakończeniu roku podatkowego"
+          article: art. 24a ust. 1e
+        - title: Dz.U. 2022 poz. 1265, ustawa z 9 czerwca 2022 r. (nowe brzmienie art. 66 ustawy z 29 października 2021 r.)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2022/1265/text.pdf
+          quote: "Księgi, ewidencje i wykazy, o których mowa w art. 24a ust. 1e ustawy zmienianej w art. 1 oraz w art. 15 ust. 12 ustawy zmienianej w art. 9, są prowadzone przy użyciu programów komputerowych i przesyłane po raz pierwszy"
+          article: art. 13 pkt 2 (art. 66 ust. 1)
+        - title: Dz.U. 2023 poz. 1059, ustawa z 26 maja 2023 r. (daty w art. 66 ust. 1 ustawy z 29 października 2021 r.)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2023/1059/text.pdf
+          quote: "we wprowadzeniu do wyliczenia wyrazy „okresy rozliczeniowe rozpoczynające” zastępuje się wyrazami „rok podatkowy rozpoczynający”, – w pkt 1 wyrazy „31 grudnia 2024 r.” zastępuje się wyrazami „31 grudnia 2025 r.”, – w pkt 2 wyrazy „31 grudnia 2025 r.” zastępuje się wyrazami „31 grudnia 2026 r.”"
+          article: art. 13 pkt 4 lit. a (art. 66 ust. 1), art. 13 pkt 5 (art. 89 pkt 7 i 8)
+        - title: Dz.U. 2025 poz. 843, obwieszczenie o tekście jednolitym ustawy o ryczałcie (brzmienie art. 89 pkt 7 i 8 ustawy z 29 października 2021 r.)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "art. 66 ust. 1 pkt 1 i ust. 2 pkt 2, które wchodzą w życie z dniem 1 stycznia 2026 r.; 8) art. 66 ust. 1 pkt 2 i ust. 2 pkt 3, które wchodzą w życie z dniem 1 stycznia 2027 r."
+          article: pkt 2 ppkt 1 obwieszczenia (art. 89 pkt 7 i 8)
+        - title: Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (rozliczenie miesięczne)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          quote: "są obowiązani przesyłać, na zasadach określonych w art. 99 ust. 11c, za każdy miesiąc do urzędu skarbowego"
+          article: art. 109 ust. 3b
+        - title: podatki.gov.pl (MF), Broszura informacyjna dotycząca struktury JPK_PKPIR(3) (pierwszy rok i termin przesłania księgi; bez ewidencji środków trwałych)
+          url: https://podatki.gov.pl/media/pbqdgqcp/broszura_informacyjna_dot_jpk_pkpir-3.pdf
+          quote: "31 grudnia 2025 r. - w przypadku podmiotów, które są obowiązane przesyłać ewidencję, o której mowa w art. 109 ust. 3 ustawy VAT, zgodnie z art. 109 ust. 3b tej ustawy[5], tj. podmiotów zobowiązanych przesyłać miesięczne pliki JPK_V7M;"
+          as_of: 2026-11-26
+        - title: podatki.gov.pl (MF), JPK_PD (kto przekazuje)
+          url: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_pd/jpk_pd
+          quote: "31 grudnia 2025 r. – pozostali podatnicy CIT i PIT zobowiązani do składania JPK_VAT za okresy miesięczne, 31 grudnia 2026 r. – pozostali podatnicy, w tym podatnicy zobowiązani do składania JPK_VAT za okresy kwartalne."
+          as_of: 2026-11-26
+        - title: podatki.gov.pl (MF), Pytania i odpowiedzi JPK_PD, pytanie 134, dodane 12.11.2025 (dzień, na który ocenia się rozliczanie VAT miesięcznie)
+          url: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_pd/pytania-i-odpowiedzi-jpk_pd
+          quote: "W dacie zaprowadzenia ksiąg należy zatem sprawdzić, czy księgi te muszą być prowadzone w formie elektronicznej. Jeżeli w dacie zaprowadzenia ksiąg wystąpi obowiązek ich prowadzenia w formie elektronicznej, to po zakończeniu roku podatkowego wystąpi również obowiązek ich przesyłania w formie plików JPK. Jeżeli taki obowiązek nie wystąpi w dacie zaprowadzenia ksiąg podatkowych, to konsekwentnie, nie będzie też obowiązku ich przesyłania w formie plików JPK po zakończeniu roku podatkowego."
+          as_of: 2026-11-27
+        - title: Dz.U. 2025 poz. 1299, rozporządzenie w sprawie prowadzenia podatkowej księgi przychodów i rozchodów (dzień założenia księgi)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+          quote: "Podatnik jest obowiązany założyć księgę, a w razie obowiązku prowadzenia zestawienia sprzedaży (ewidencji sprzedaży) – również to zestawienie, na dzień 1 stycznia roku podatkowego lub na dzień rozpoczęcia działalności w trakcie roku podatkowego."
+          article: § 19
+      verification:
+        checked_at: 2026-12-18
+        open_issue: >-
+          P19: MF wyjaśnia, że obowiązek ocenia się w dniu zaprowadzenia ksiąg, i wymienia w pytaniu JPK_ST, ale nie
+          mówi, czy to dzień założenia księgi z § 19 rozporządzenia, ani który sposób rozliczania VAT liczy się przy
+          rozpoczęciu działalności w trakcie roku, gdy rejestracja jako czynny podatnik VAT zaczyna działać w innym
+          dniu niż założenie księgi. Nie mówi też, kiedy za zaprowadzoną uważa się ewidencję środków trwałych oraz
+          wartości niematerialnych i prawnych, ani czy ten dzień, także gdy przypada w latach zwolnienia 2026–2028
+          (Dz.U. 2026 poz. 1695), ma znaczenie dla obowiązku jej przesyłania za lata po 2028 r. Zob.
+          docs/pytania-do-eksperta.md.
 
 - id: zasada.jpk_pd_ryczalt
   name: Przesyłanie ewidencji na ryczałcie w formie JPK
@@ -498,6 +598,7 @@
   applies_to: {tax_form: [ryczalt]}
   versions:
     - valid_from: 2026-01-01
+      valid_to: 2026-12-15
       value:
         steps:
           - text: Podatnik na ryczałcie prowadzący ewidencję przychodów lub wykaz środków trwałych oraz wartości niematerialnych i prawnych prowadzi tę ewidencję i wykaz przy użyciu programów komputerowych i po zakończeniu roku podatkowego przesyła je naczelnikowi urzędu skarbowego w postaci elektronicznej odpowiadającej strukturze logicznej, do dnia upływu terminu złożenia zeznania rocznego. Ustawa nazywa ewidencję przychodów „ewidencją” (art. 15 ust. 1). Ewidencję przychodów przesyła się w strukturze JPK_EWP.
@@ -580,3 +681,105 @@
           uważa się wykaz środków trwałych oraz wartości niematerialnych i prawnych, ani który sposób rozliczania VAT liczy
           się przy rozpoczęciu działalności w trakcie roku, gdy rejestracja jako czynny podatnik VAT zaczyna działać
           w innym dniu niż zaprowadzenie ewidencji. Zob. docs/pytania-do-eksperta.md.
+    - valid_from: 2026-12-16
+      value:
+        steps:
+          - text: Podatnik na ryczałcie prowadzący ewidencję przychodów lub wykaz środków trwałych oraz wartości niematerialnych i prawnych prowadzi tę ewidencję i wykaz przy użyciu programów komputerowych i po zakończeniu roku podatkowego przesyła je naczelnikowi urzędu skarbowego w postaci elektronicznej odpowiadającej strukturze logicznej, do dnia upływu terminu złożenia zeznania rocznego. Ustawa nazywa ewidencję przychodów „ewidencją” (art. 15 ust. 1). Ewidencję przychodów przesyła się w strukturze JPK_EWP.
+            uses: [termin.zeznanie_ryczalt]
+            basis: art. 15 ust. 1 i 12 ustawy o zryczałtowanym podatku dochodowym; art. 193a § 2 Ordynacji podatkowej
+          - text: Po raz pierwszy ewidencję przychodów przesyła się za rok podatkowy rozpoczynający się po 31 grudnia 2025 r., jeżeli podatnik jest obowiązany przesyłać ewidencję VAT za każdy miesiąc łącznie z deklaracją (rozliczenie miesięczne VAT). Ten sam przepis obejmuje wykaz środków trwałych oraz wartości niematerialnych i prawnych, ale za lata 2026–2028 obejmuje go zwolnienie z kroku 4. Sposób rozliczania VAT ocenia się w dniu zaprowadzenia ewidencji przychodów. Jeżeli w tym dniu ewidencję trzeba prowadzić przy użyciu programów komputerowych, po zakończeniu roku podatkowego przesyła się ją; jeżeli w tym dniu takiego obowiązku nie ma, za ten rok się jej nie przesyła (tak wyjaśnia MF, wymieniając w pytaniu także JPK_ST). Ewidencję przychodów prowadzi się odrębnie za każdy rok podatkowy, a obowiązek jej prowadzenia powstaje od dnia, od którego ma zastosowanie opodatkowanie ryczałtem; żadne źródło nie mówi wprost, że to dzień zaprowadzenia ksiąg, o którym mówi MF. Czy dniem zaprowadzenia ewidencji przychodów jest ten dzień (także przy rozpoczęciu działalności w trakcie roku) i który sposób rozliczania VAT liczy się przy rozpoczęciu działalności w trakcie roku, gdy rejestracja jako czynny podatnik VAT zaczyna działać w innym dniu niż zaprowadzenie ewidencji, MF nie wyjaśnia. Nie wyjaśnia też, kiedy za zaprowadzony uważa się wykaz środków trwałych oraz wartości niematerialnych i prawnych, ani czy ten dzień, także gdy przypada w latach zwolnienia, ma znaczenie dla obowiązku jego przesyłania za lata po 2028 r. To jest niewyjaśnione (otwarte pytanie do eksperta, P19).
+            uses: [schemat.jpk_v7m]
+            basis: art. 66 ust. 1 pkt 1 ustawy z 29 października 2021 r. (Dz.U. 2021 poz. 2105) w brzmieniu nadanym ustawami Dz.U. 2022 poz. 1265 i Dz.U. 2023 poz. 1059; art. 109 ust. 3b ustawy o VAT; art. 15 ust. 1 i 2 ustawy o zryczałtowanym podatku dochodowym
+          - text: Pozostali podatnicy (w tym rozliczający VAT kwartalnie i niebędący czynnymi podatnikami VAT) przesyłają ewidencję przychodów po raz pierwszy za rok podatkowy rozpoczynający się po 31 grudnia 2026 r. Ten sam przepis obejmuje wykaz środków trwałych oraz wartości niematerialnych i prawnych, ale za lata 2026–2028 obejmuje go zwolnienie z kroku 4. Kogo obejmuje ten krok, zależy od niewyjaśnionego dnia zaprowadzenia ewidencji przychodów i sposobu rozliczania VAT z kroku 2, a od kiedy przesyła się wykaz środków trwałych, od niewyjaśnionych pytań o ten wykaz z kroku 2 (otwarte pytanie do eksperta, P19).
+            uses: []
+            basis: art. 66 ust. 1 pkt 2 ustawy z 29 października 2021 r. (Dz.U. 2021 poz. 2105) w brzmieniu nadanym ustawami Dz.U. 2022 poz. 1265 i Dz.U. 2023 poz. 1059
+          - text: Za lata 2026–2028 podatnik jest zwolniony z obowiązku prowadzenia przy użyciu programów komputerowych wykazu środków trwałych oraz wartości niematerialnych i prawnych i jego przesyłania za pomocą środków komunikacji elektronicznej, czyli z tej części obowiązku z kroku 1. Rozporządzenie nie uzależnia zwolnienia od sposobu rozliczania VAT ani od dnia zaprowadzenia wykazu.
+            uses: []
+            basis: § 1 rozporządzenia Ministra Finansów i Gospodarki z 10 grudnia 2026 r. (Dz.U. 2026 poz. 1697)
+      note: >-
+        Art. 15 ust. 12 wszedł w życie 1 stycznia 2026 r. (przypis w tekście jednolitym Dz.U. 2025 poz. 843).
+        Art. 66 ust. 1 pkt 1 wszedł w życie 1 stycznia 2026 r., a pkt 2 wchodzi 1 stycznia 2027 r. Ustawa
+        z 29 października 2021 r. nie ma tekstu jednolitego, więc brzmienie art. 66 wynika z ustaw zmieniających.
+        Inne zmiany tej ustawy wymienione w obwieszczeniu (Dz.U. 2021 poz. 2349 i 2427, Dz.U. 2022 poz. 1301, 1719 i 2180, Dz.U. 2023 poz. 1414, Dz.U. 2024 poz. 1593 i 1685, Dz.U. 2025 poz. 222) ani ustawy Dz.U. 2021 poz. 2469 (zmienia tylko art. 15 pkt 8) i Dz.U. 2023 poz. 1598 (zmienia tylko art. 88 ust. 1) nie zmieniają art. 66 ust. 1 ani art. 89 pkt 7 i 8; brzmienie art. 89 pkt 7 i 8 podaje obwieszczenie do tekstu jednolitego Dz.U. 2025 poz. 843.
+        Art. 15 ust. 1 wprowadza dla ewidencji przychodów nazwę „ewidencja”, której używa ust. 12, a broszura MF
+        o strukturze JPK_EWP(4) podaje wprost, że ryczałtowcy prowadzący ewidencję przychodów przesyłają plik
+        JPK_EWP, i wskazuje art. 15 ust. 12 jako podstawę. Przepis nie mówi, na który dzień ocenia się sposób
+        rozliczania VAT; MF wyjaśnia na stronie pytań i odpowiedzi o JPK_PD (pytanie 134, dodane 12.11.2025), że ocenia
+        się go w dniu zaprowadzenia ksiąg.
+        Rozporządzenie Dz.U. 2026 poz. 1697 ogłoszono 15 grudnia 2026 r. i weszło w życie następnego dnia (§ 2).
+      sources:
+        - title: Dz.U. 2026 poz. 1697, rozporządzenie Ministra Finansów i Gospodarki z 10 grudnia 2026 r. (zwolnienie dotyczące środków trwałych i wartości niematerialnych i prawnych)
+          url: https://eli.gov.pl/eli/DU/2026/1697/ogl
+          quote: >-
+            Zwalnia się podmioty, o których mowa w art. 15 ust. 1 ustawy z dnia 20 listopada 1998 r. o zryczałtowanym
+            podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, z obowiązku prowadzenia przy użyciu
+            programów komputerowych wykazu środków trwałych oraz wartości niematerialnych i prawnych oraz jego przesyłania
+            za pomocą środków komunikacji elektronicznej na podstawie art. 15 ust. 12 tej ustawy – za lata 2026–2028.
+          article: § 1
+        - title: Dz.U. 2026 poz. 1697 (data ogłoszenia)
+          url: https://eli.gov.pl/eli/DU/2026/1697/ogl
+          quote: "Warszawa, dnia 15 grudnia 2026 r."
+          article: nagłówek Dziennika Ustaw
+        - title: Dz.U. 2026 poz. 1697 (wejście w życie)
+          url: https://eli.gov.pl/eli/DU/2026/1697/ogl
+          quote: "Rozporządzenie wchodzi w życie z dniem następującym po dniu ogłoszenia."
+          article: § 2
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "prowadzące ewidencję lub wykaz środków trwałych oraz wartości niematerialnych i prawnych są obowiązane prowadzić tę ewidencję i wykaz przy użyciu programów komputerowych"
+          article: art. 15 ust. 12
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (wejście w życie)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "wejdzie w życie z dniem 1 stycznia 2026 r."
+          article: przypis 8 do art. 15 ust. 12
+        - title: Dz.U. 2022 poz. 1265, ustawa z 9 czerwca 2022 r. (nowe brzmienie art. 66 ustawy z 29 października 2021 r.)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2022/1265/text.pdf
+          quote: "Księgi, ewidencje i wykazy, o których mowa w art. 24a ust. 1e ustawy zmienianej w art. 1 oraz w art. 15 ust. 12 ustawy zmienianej w art. 9, są prowadzone przy użyciu programów komputerowych i przesyłane po raz pierwszy"
+          article: art. 13 pkt 2 (art. 66 ust. 1)
+        - title: Dz.U. 2023 poz. 1059, ustawa z 26 maja 2023 r. (daty w art. 66 ust. 1 ustawy z 29 października 2021 r.)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2023/1059/text.pdf
+          quote: "we wprowadzeniu do wyliczenia wyrazy „okresy rozliczeniowe rozpoczynające” zastępuje się wyrazami „rok podatkowy rozpoczynający”, – w pkt 1 wyrazy „31 grudnia 2024 r.” zastępuje się wyrazami „31 grudnia 2025 r.”, – w pkt 2 wyrazy „31 grudnia 2025 r.” zastępuje się wyrazami „31 grudnia 2026 r.”"
+          article: art. 13 pkt 4 lit. a (art. 66 ust. 1), art. 13 pkt 5 (art. 89 pkt 7 i 8)
+        - title: Dz.U. 2025 poz. 843, obwieszczenie o tekście jednolitym ustawy o ryczałcie (brzmienie art. 89 pkt 7 i 8 ustawy z 29 października 2021 r.)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "art. 66 ust. 1 pkt 1 i ust. 2 pkt 2, które wchodzą w życie z dniem 1 stycznia 2026 r.; 8) art. 66 ust. 1 pkt 2 i ust. 2 pkt 3, które wchodzą w życie z dniem 1 stycznia 2027 r."
+          article: pkt 2 ppkt 1 obwieszczenia (art. 89 pkt 7 i 8)
+        - title: Dz.U. 2026 poz. 1263, tekst jednolity ustawy o podatku od towarów i usług (rozliczenie miesięczne)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+          quote: "są obowiązani przesyłać, na zasadach określonych w art. 99 ust. 11c, za każdy miesiąc do urzędu skarbowego"
+          article: art. 109 ust. 3b
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (nazwa „ewidencja” dla ewidencji przychodów)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "odrębnie za każdy rok podatkowy, ewidencję przychodów, zwaną dalej „ewidencją”"
+          article: art. 15 ust. 1
+        - title: Dz.U. 2025 poz. 843, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (dzień powstania obowiązku prowadzenia ewidencji)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
+          quote: "Obowiązek prowadzenia ewidencji powstaje od dnia, od którego ma zastosowanie opodatkowanie w formie ryczałtu od przychodów ewidencjonowanych."
+          article: art. 15 ust. 2
+        - title: podatki.gov.pl (MF), Broszura informacyjna dotycząca struktury JPK_EWP(4) (pierwszy rok)
+          url: https://podatki.gov.pl/media/0qmfysqh/broszura_informacyjna_dot_jpk_ewp-4.pdf
+          quote: "31 grudnia 2025 r. - w przypadku podmiotów, które są obowiązane przesyłać ewidencję, o której mowa w art. 109 ust. 3 ustawy VAT, zgodnie z art. 109 ust. 3b tej ustawy[4], tj. podmiotów zobowiązanych przesyłać miesięczne pliki JPK_V7M;"
+          as_of: 2026-11-26
+        - title: podatki.gov.pl (MF), Broszura informacyjna dotycząca struktury JPK_EWP(4) (obowiązek przesyłania ewidencji przychodów przez podatników na ryczałcie, podstawa art. 15 ust. 12)
+          url: https://podatki.gov.pl/media/0qmfysqh/broszura_informacyjna_dot_jpk_ewp-4.pdf
+          quote: "osoby fizyczne i przedsiębiorstwa w spadku osiągające przychody z pozarolniczej działalności gospodarczej oraz spółki, których wspólnicy są opodatkowani w formie ryczałtu od przychodów ewidencjonowanych – ewidencji przychodów[1]. Wskazane wyżej podmioty będą zobowiązane przesyłać plik XML zgodny ze strukturą JPK_EWP (zwany dalej „plikiem JPK_EWP”) właściwemu naczelnikowi urzędu skarbowego[2]"
+          as_of: 2026-11-26
+        - title: gov.pl (KAS), Struktury JPK w podatkach dochodowych (data obowiązywania struktur dla pozostałych podatników na ryczałcie, krok 3; nie podaje terminu przesłania ani zakresu z kroku 1, więc nie jest dowodem całej zasady)
+          url: https://www.gov.pl/web/kas/struktury-jpk-w-podatkach-dochodowych
+          quote: "1 stycznia 2027 r. w przypadku pozostałych podatników rozliczających się na podstawie ustawy z dnia 26 lipca 1991 r. o podatku dochodowym od osób fizycznych oraz ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne, w tym podatnicy zobowiązani do składania pliku JPK_V7K"
+          as_of: 2026-11-26
+        - title: podatki.gov.pl (MF), Pytania i odpowiedzi JPK_PD, pytanie 134, dodane 12.11.2025 (dzień, na który ocenia się rozliczanie VAT miesięcznie)
+          url: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_pd/pytania-i-odpowiedzi-jpk_pd
+          quote: "W dacie zaprowadzenia ksiąg należy zatem sprawdzić, czy księgi te muszą być prowadzone w formie elektronicznej. Jeżeli w dacie zaprowadzenia ksiąg wystąpi obowiązek ich prowadzenia w formie elektronicznej, to po zakończeniu roku podatkowego wystąpi również obowiązek ich przesyłania w formie plików JPK. Jeżeli taki obowiązek nie wystąpi w dacie zaprowadzenia ksiąg podatkowych, to konsekwentnie, nie będzie też obowiązku ich przesyłania w formie plików JPK po zakończeniu roku podatkowego."
+          as_of: 2026-11-27
+      verification:
+        checked_at: 2026-12-18
+        open_issue: >-
+          P19: MF wyjaśnia, że obowiązek ocenia się w dniu zaprowadzenia ksiąg, i wymienia w pytaniu JPK_ST, ale nie
+          mówi, czy dniem zaprowadzenia ewidencji przychodów jest dzień, od którego według art. 15 ust. 2 powstaje
+          obowiązek jej prowadzenia (dotyczy to także rozpoczęcia działalności w trakcie roku), ani który sposób
+          rozliczania VAT liczy się przy rozpoczęciu działalności w trakcie roku, gdy rejestracja jako czynny podatnik
+          VAT zaczyna działać w innym dniu niż zaprowadzenie ewidencji. Nie mówi też, kiedy za zaprowadzony uważa się
+          wykaz środków trwałych oraz wartości niematerialnych i prawnych, ani czy ten dzień, także gdy przypada w
+          latach zwolnienia 2026–2028 (Dz.U. 2026 poz. 1697), ma znaczenie dla obowiązku jego przesyłania za lata po
+          2028 r. Zob. docs/pytania-do-eksperta.md.
