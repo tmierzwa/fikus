@@ -223,12 +223,11 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
           article: art. 22f ust. 3
           quote: "Odpisów amortyzacyjnych dokonuje się zgodnie z art. 22h–22m, gdy wartość początkowa środka trwałego albo wartości niematerialnej i prawnej w dniu przyjęcia do używania jest wyższa niż 10 000 zł."
-        - title: biznes.gov.pl, Podstawowe informacje o księgowości i ewidencjach w przedsiębiorstwie, aktualizacja 14.03.2026
-          url: https://www.biznes.gov.pl/pl/portal/00260
-          kind: control
-          quote: "Do ewidencji wpisujesz środki trwałe oraz wartości niematerialne i prawne, których wartość przekracza 10 000 zł"
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+        - title: Dz.U. 2017 poz. 2175, ustawa wprowadzająca próg 10 000 zł w PIT
+          url: https://dziennikustaw.gov.pl/D2017000217501.pdf
+          article: art. 1 pkt 10
+          quote: 'użyte w art. 22d w ust. 1, w art. 22e w ust. 1 i 2, dwukrotnie w art. 22f w ust. 3, dwukrotnie w art. 22g w ust. 17 oraz w art. 22k w ust. 9 wyrazy „3500 zł” zastępuje się wyrazami „10 000 zł”'
+      verification: {checked_at: 2026-12-21, agent_check: 2026-12-21}
 
 - id: amortyzacja.jednorazowa.limit_euro
   name: Roczny limit jednorazowych odpisów amortyzacyjnych dla rozpoczynających działalność i małych podatników (w euro)
