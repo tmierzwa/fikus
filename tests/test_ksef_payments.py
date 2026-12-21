@@ -37,3 +37,31 @@ def test_ksef_payment_rule_separates_mpp_and_ordinary_transfer():
     assert "identyfikator zbiorczy KSeF" in steps[5]["text"]
     assert "wszystkie faktury" in steps[5]["text"]
     assert "wpisz słowo „zaliczka”" in steps[6]["text"]
+
+
+def test_ksef_penalties_are_deferred_without_extending_invoice_exceptions():
+    invoices = "zasada.ksef_obowiazek"
+
+    before = _get(invoices, "2026-12-30")
+    amended = _get(invoices, "2026-12-31")
+    assert before["valid_to"] == "2026-12-30"
+    assert amended["valid_from"] == amended["valid_to"] == "2026-12-31"
+    assert "od 1 stycznia 2028 r." in amended["value"]["steps"][-1]["text"]
+    assert any("art. 145m" in step["basis"] for step in amended["value"]["steps"])
+
+    for day in ("2027-01-01", "2027-12-31"):
+        result = _get(invoices, day)
+        assert result["valid_from"] == "2027-01-01"
+        assert result["valid_to"] == "2027-12-31"
+        steps = result["value"]["steps"]
+        assert "już nie obowiązują" in steps[1]["text"]
+        assert "nie stosuje się jeszcze kar" in steps[-1]["text"]
+        assert all("18,7%" not in step["text"] for step in steps)
+        assert PARAM in result["see_also"]
+
+    result = _get(invoices, "2028-01-01")
+    assert result["valid_from"] == "2028-01-01"
+    penalty = result["value"]["steps"][-1]
+    assert "art. 106ni ust. 1 pkt 1" in penalty["basis"]
+    assert "100%" in penalty["text"] and "18,7%" in penalty["text"]
+    assert _get(PARAM, "2028-01-01")["valid_from"] == "2027-01-01"
