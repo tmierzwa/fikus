@@ -10,6 +10,8 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 - `scripts/sprawdz_cytaty.py` pobiera raz od nowa zapisany tekst źródła, w którym nie ma cytatu. Wcześniej PR
   z cytatem ze zmienionej strony był sprawdzany na jej starej kopii z pamięci podręcznej.
+- CI na `main` zapisuje teksty źródeł dla PR-ów tylko wtedy, gdy pobrało je wszystkie. Wcześniej przebieg,
+  który nie połączył się z częścią serwisów, zostawiał niepełną pamięć i psuł sprawdzenie w kolejnych PR-ach.
 
 ## [0.7.0] - 2026-12-07
 

@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 import pytest
+import yaml
 
 from fikus import cytaty
 
@@ -195,3 +196,31 @@ def test_script_reports_failed_refresh_and_keeps_saved_text(net, monkeypatch, ca
     code, out = _run_script(monkeypatch, capsys, _store({"p": [(url, "nowy tekst", "primary")]}))
     assert code == 1 and "nie da się pobrać" in out
     assert cytaty.cached_text(url) == "stary tekst"
+
+
+@pytest.mark.parametrize(("page", "quote", "code", "complete"), [
+    (b"tekst", "tekst", 0, "true"),
+    (b"tekst", "nie ma", 1, "true"),                # niezgodny cytat, ale tekst jest pobrany
+    (OSError("Network is unreachable"), "tekst", 1, "false"),
+])
+def test_script_reports_if_all_texts_were_fetched(net, monkeypatch, capsys, tmp_path_factory,
+                                                  page, quote, code, complete):
+    """Od tego wyniku zależy, czy przebieg na main zapisze pamięć dla PR-ów."""
+    out = tmp_path_factory.mktemp("gh") / "output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    url = "https://a.gov.pl/strona"
+    net({url: page, "https://a.gov.pl/inna": b"tekst"}, delay=0.0)
+    store = _store({"p": [(url, quote, "primary")], "q": [("https://a.gov.pl/inna", "tekst", "primary")]})
+    assert _run_script(monkeypatch, capsys, store)[0] == code
+    assert out.read_text(encoding="utf-8") == f"komplet={complete}\n"
+
+
+def test_main_saves_only_complete_source_cache():
+    workflow = yaml.load((_SCRIPT.parents[1] / ".github/workflows/testy.yml").read_text(encoding="utf-8"),
+                         Loader=yaml.BaseLoader)
+    steps = workflow["jobs"]["testy"]["steps"]
+    check = next(s for s in steps if "sprawdz_cytaty.py" in s.get("run", ""))
+    save = next(s for s in steps if s.get("uses", "").startswith("actions/cache/save"))
+    assert check["id"] == "cytaty"
+    assert save["if"] == ("always() && (github.event_name == 'pull_request' || "
+                          "steps.cytaty.outputs.komplet == 'true')")
