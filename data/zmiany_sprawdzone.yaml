@@ -320,7 +320,7 @@
 - act: DU/2021/1179
   for: DU/2019/1988
   checked_at: 2026-12-11
-  note: "rozporządzenie o JPK_V7: dodaje § 7 pkt 8; w § 10 zmienia ust. 1 pkt 1 i 2 (wprowadzenia do wyliczeń), pkt 7 lit. b i pkt 9, dodaje ust. 2 pkt 1 lit. f, nadaje nowe brzmienie ust. 3 pkt 1 lit. a–j i pkt 2 lit. a–c, dodaje ust. 3a, w ust. 4 uchyla pkt 1, 2 i 13 i dodaje pkt 2a i 2b, dodaje ust. 4a i 4b; w § 11 uchyla ust. 2 pkt 2, zmienia ust. 6 pkt 3 i dodaje ust. 9; § 2 to przepisy przejściowe dla 2021 r. Zmiany w § 10 ust. 1 dotyczą tego, w którym wierszu ewidencji ująć fakturę, a nie związku pól deklaracji z polami ewidencji o tym samym numerze (kroki 2 i 3 zasada.jpk_v7_deklaracja); nie dotyka § 6, § 10 ust. 5 ani załącznika (zasada.vat_zwrot_terminy, kroki 4–7 zasada.jpk_v7_deklaracja). § 10 ust. 3 i 3a opisuje zasada.jpk_v7_gtu, która cytuje to rozporządzenie"
+  note: "rozporządzenie o JPK_V7: dodaje § 7 pkt 8; w § 10 zmienia ust. 1 pkt 1 i 2 (wprowadzenia do wyliczeń), pkt 7 lit. b i pkt 9, dodaje ust. 2 pkt 1 lit. f, nadaje nowe brzmienie ust. 3 pkt 1 lit. a–j i pkt 2 lit. a–c, dodaje ust. 3a, w ust. 4 uchyla pkt 1, 2 i 13 i dodaje pkt 2a i 2b, dodaje ust. 4a i 4b; w § 11 uchyla ust. 2 pkt 2, zmienia ust. 6 pkt 3 i dodaje ust. 9; § 2 to przepisy przejściowe dla 2021 r. Zmiany w § 10 ust. 1 dotyczą tego, w którym wierszu ewidencji ująć fakturę, a nie związku pól deklaracji z polami ewidencji o tym samym numerze (kroki 2 i 3 zasada.jpk_v7_deklaracja); nie dotyka § 6, § 10 ust. 5 ani załącznika (zasada.vat_zwrot_terminy, kroki zasada.jpk_v7_deklaracja o fakturach FP i o zaokrąglaniu). § 10 ust. 3 i 3a opisuje zasada.jpk_v7_gtu, która cytuje to rozporządzenie"
 - act: DU/2021/2382
   for: DU/2019/1988
   checked_at: 2026-12-11
@@ -331,9 +331,65 @@
   note: "rozporządzenie o JPK_V7: w § 10 zmienia ust. 1 pkt 8, ust. 3 pkt 1 lit. h i ust. 5 pkt 1 i 2 (RO i WEW) i dodaje ust. 6; w § 11 zmienia ust. 8 pkt 2 i ust. 9; w załączniku zmienia część II pkt 13. Nie dotyka § 4, § 5, § 6, oznaczenia FP (§ 10 ust. 5 pkt 3, dziś pkt 1 lit. c) ani części I załącznika; część II pkt 13 (zdarzenia w JPK_V7K według miesięcy kwartału) jest zgodna z krokiem 1 zasada.jpk_v7_deklaracja. § 10 ust. 3 pkt 1 lit. h opisuje zasada.jpk_v7_gtu, która cytuje to rozporządzenie"
 - act: DU/2023/794
   for: DU/2019/1988
-  checked_at: 2026-12-11
-  note: "rozporządzenie o JPK_V7: w § 4 pkt 6 i § 10 ust. 1 pkt 13 zastępuje odesłanie do art. 103 ust. 5b odesłaniem do art. 103 ust. 5ac (to samo pole P_36 i K_36), zmienia tytuł rozdziału 3a i dodaje przepis epizodyczny § 11b. § 11b każe wykazywać dostawy gazu, energii elektrycznej i usługi przenoszenia uprawnień do emisji z art. 145e ust. 1 ustawy o VAT po stronie podatku naliczonego według § 11 ust. 3 pkt 1 lit. b, a po stronie podatku należnego w deklaracji łącznie z danymi z § 4 pkt 1 lit. m, a w ewidencji łącznie z danymi z § 10 ust. 1 pkt 7 lit. e, czyli w polach o tym samym numerze, więc nie zmienia kroków 2 i 3 zasada.jpk_v7_deklaracja (pole deklaracji to suma pól ewidencji o tym samym numerze); to, które czynności trafiają do którego pola, jest poza tą zasadą. § 11b obowiązuje do 31 grudnia 2026 r. (Dz.U. 2025 poz. 245), a art. 145e ust. 1 ustawy o VAT dotyczy okresu do tego samego dnia (tekst jednolity Dz.U. 2026 poz. 1263), więc od 2027 r. nie wymaga nowej wersji. Nie dotyka § 6, § 10 ust. 3, 3a i 5 ani załącznika (zasada.vat_zwrot_terminy, zasada.jpk_v7_gtu)"
+  checked_at: 2027-01-01
+  note: "rozporządzenie o JPK_V7: w § 4 pkt 6 i § 10 ust. 1 pkt 13 zastępuje odesłanie do art. 103 ust. 5b odesłaniem do art. 103 ust. 5ac (to samo pole P_36 i K_36), zmienia tytuł rozdziału 3a i dodaje przepis epizodyczny § 11b. § 11b każe wykazywać dostawy gazu, energii elektrycznej i usługi przenoszenia uprawnień do emisji z art. 145e ust. 1 ustawy o VAT po stronie podatku naliczonego według § 11 ust. 3 pkt 1 lit. b, a po stronie podatku należnego w deklaracji łącznie z danymi z § 4 pkt 1 lit. m, a w ewidencji łącznie z danymi z § 10 ust. 1 pkt 7 lit. e, czyli w polach o tym samym numerze, więc nie zmienia kroków 2 i 3 zasada.jpk_v7_deklaracja (pole deklaracji to suma pól ewidencji o tym samym numerze); to, które czynności trafiają do którego pola, jest poza tą zasadą. § 11b i art. 145e ust. 1 ustawy o VAT obowiązują do 30 czerwca 2030 r. (Dz.U. 2026 poz. 1811 i 1745). Nie dotyka § 6, § 10 ust. 3, 3a i 5 ani załącznika (zasada.vat_zwrot_terminy, zasada.jpk_v7_gtu)"
 - act: DU/2025/245
   for: DU/2019/1988
-  checked_at: 2026-12-11
-  note: "rozporządzenie o JPK_V7: zmienia tylko datę końcową w § 11b ust. 1 (z 28 lutego 2025 r. na 31 grudnia 2026 r.). § 11b nie zmienia zasad JPK (zob. wpis dla Dz.U. 2023 poz. 794); kończy się z końcem okresu, którego dotyczy art. 145e ust. 1 ustawy o VAT, więc od 2027 r. nie wymaga nowej wersji"
+  checked_at: 2027-01-01
+  note: "rozporządzenie o JPK_V7: zmienia tylko datę końcową w § 11b ust. 1 (z 28 lutego 2025 r. na 31 grudnia 2026 r.). § 11b nie zmienia zasad JPK (zob. wpis dla Dz.U. 2023 poz. 794); datę końcową przedłużyło później rozporządzenie Dz.U. 2026 poz. 1811"
+- act: DU/2026/1811
+  for: DU/2019/1988
+  checked_at: 2027-01-01
+  note: "rozporządzenie w sprawie danych w deklaracjach i ewidencji VAT (§ 1): uchyla § 4 pkt 5 i § 10 ust. 1 pkt 12, zmienia § 4 pkt 7, § 10 ust. 1 pkt 6, ust. 2 pkt 2 i ust. 3 pkt 1 lit. e, f i h, § 11 ust. 6, § 11b ust. 1 i 2 oraz załącznik część I pkt 4.2. Zmiany § 4 i § 10 opisują zasada.jpk_v7_deklaracja i zasada.jpk_v7_gtu (wersje od 2027-01-01, cytują to rozporządzenie); § 11 ust. 6 dotyczy tylko dokumentów importowych, a § 11b kieruje kwoty do pól o tych samych numerach, więc zmiany § 11 i § 11b nie zmieniają kroków o polach P i K. Nie dotyka załącznika część I pkt 1.1 (zasada.jpk_v7_deklaracja) ani pkt 6.1 i 6.2 (zasada.vat_zwrot_terminy)"
+- act: DU/2026/1745
+  for: DU/2026/1263
+  checked_at: 2027-01-01
+  note: "ustawa o VAT (art. 1): zmienia art. 106nd ust. 2 pkt 8, art. 106nh ust. 4 i art. 145e ust. 1 (termin do 30 czerwca 2030 r.); nie zmienia żadnego innego przepisu tej ustawy. Odroczenie art. 106ni (art. 2 pkt 2 tej nowelizacji, zmiana ustawy Dz.U. 2023 poz. 1598) opisują wersje zasad KSeF, które cytują tę ustawę"
+- act: DU/2026/1773
+  for: DU/2025/1874
+  checked_at: 2027-01-01
+  note: "rozporządzenie wypadkowe (§ 1): dodaje § 3 ust. 2 i załącznik nr 2b (stopy dla grup działalności dla płatników zgłaszanych w ZUS od 31 grudnia 2026 r. do 31 marca 2027 r.), w § 7 zmienia odesłanie na § 4–6. Najwyższa stopa w załączniku nr 2b to 3,33%, tak jak w załączniku nr 2, więc stopa dla płatnika do 9 ubezpieczonych (50% najwyższej stopy) się nie zmienia; nie dotyka § 6 ust. 2"
+- act: DU/2026/1713
+  for: DU/2025/1461
+  checked_at: 2027-01-01
+  note: "ustawa o świadczeniach (art. 1): zmienia art. 3, 11, 12, 15, 31ha, 31t, 42b, 42d, 42f, 42i, 44, 50a, 54, 61i, 66 ust. 1 pkt 20a i 25, 72 ust. 2, 73 pkt 4, 75, 77 ust. 2 pkt 1, 97, 102, 108, 118, 123, 132, 138, 149, 159, 159a i 188c, dodaje art. 42ia, art. 67 ust. 3b i rozdział 3b w dziale II, uchyla art. 31da i 42h. W art. 81 zmienia ust. 2m, 2q, 2qa, 2s, 2x, 2y, 2zd i 2zf, dodaje ust. 2ma i 2qb, uchyla ust. 2n–2p (od 17 września 2027 r.): zwrot nadpłaty opisują zasada.roczne_rozliczenie_zdrowotnej, zasada.skala_zdrowotna i zasada.liniowy_zdrowotna (wersje od 2027-09-17), a w ust. 2zd i 2zf zmienia tylko odesłania do uchylonych ustępów. Nie dotyka art. 79, 79a, art. 81 ust. 2–2l ani art. 82"
+- act: DU/2026/1713
+  for: DU/2026/1474
+  checked_at: 2027-01-01
+  note: "ustawa o systemie ubezpieczeń społecznych (art. 2): zmienia art. 24 ust. 6a (zaliczanie nienależnie opłaconych składek), w art. 50 dodaje ust. 3 pkt 8a i ust. 18a (udostępnianie danych); nie zmienia innych przepisów tej ustawy"
+- act: DU/2026/1703
+  for: DU/2025/1461
+  checked_at: 2027-01-01
+  note: "ustawa o świadczeniach (art. 2): zmienia tylko art. 97 ust. 3 pkt 17 (zadania Funduszu); nie dotyka art. 79–82"
+- act: DU/2026/1733
+  for: DU/2025/1461
+  checked_at: 2027-01-01
+  note: "ustawa o świadczeniach (art. 30): w art. 47c ust. 1 zmienia interpunkcję w pkt 15 i dodaje pkt 16 i 17 (Karta Rodziny Mundurowej); nie dotyka art. 79–82"
+- act: DU/2026/1733
+  for: DU/2026/592
+  checked_at: 2027-01-01
+  note: "ustawa o PIT (art. 27): dodaje tylko art. 21 ust. 1 pkt 140a (zwolnienie z opłaty za Kartę Rodziny Mundurowej); nie zmienia innych przepisów tej ustawy"
+- act: DU/2026/1804
+  for: DU/2025/1461
+  checked_at: 2027-01-01
+  note: "ustawa o świadczeniach (art. 1): zmienia art. 11, 31la, 31lb, 31lc, 31o, 48e, 61a, 61d, 61e, 61g, 61j, 61l, 61o, 61u, 61v, 61w, 61y, 97, 99, 102, 103, 106, 107, 112, 132b, 192a i 193, dodaje art. 61ba i 132aa–132ac; nie dotyka art. 79–82"
+- act: DU/2026/1814
+  for: DU/2025/1461
+  checked_at: 2027-01-01
+  note: "ustawa o świadczeniach (art. 4): zmienia art. 5, 31n, 31o, 31s, 61y, 97, 102, 146, 159, 188, 188c i 191; nie dotyka art. 79–82"
+- act: DU/2026/1752
+  for: DU/2026/1474
+  checked_at: 2027-01-01
+  note: "ustawa o systemie ubezpieczeń społecznych (art. 2, doktoranci i osoby na zasiłku macierzyńskim): zmienia art. 4 pkt 2 lit. pa, art. 6 ust. 1 pkt 19, art. 9 ust. 6, art. 11 ust. 1 i 2 (pkt 7b), art. 13 pkt 13 i 15a, art. 16 ust. 8, art. 18 ust. 5b i 15 oraz art. 36 ust. 2a, dodaje art. 18 ust. 17. Zmiana art. 11 ust. 2 dotyczy tylko doktorantów; osoby prowadzące działalność zostają w tym przepisie. Nie dotyka art. 9 ust. 1–2c, art. 18 ust. 8, art. 18a, 18aa, 18c, 19, 22, 36a, 46 ani 47"
+- act: DU/2026/1752
+  for: DU/2025/1644
+  checked_at: 2027-01-01
+  note: "ustawa o ubezpieczeniu wypadkowym (art. 4): zmienia tylko art. 9 ust. 3 pkt 2 (podstawa wymiaru zasiłku, doktoranci); nie dotyka art. 2, 27 ani 28"
+- act: DU/2026/1728
+  for: DU/2026/1575
+  checked_at: 2027-01-01
+  note: "ustawa o rynku pracy i służbach zatrudnienia: zmienia tylko art. 290 ust. 1 (limit wydatków, od 2028 r.); nie dotyka art. 259–261"
+- act: DU/2026/1801
+  for: DU/2026/622
+  checked_at: 2027-01-01
+  note: "Ordynacja podatkowa (art. 2): zmienia tylko art. 84a § 2 pkt 1 i 2; nie dotyka art. 12 ani 63"
