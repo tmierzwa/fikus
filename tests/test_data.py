@@ -504,8 +504,21 @@ def test_free_text_has_no_hidden_characters_or_markup():
 
 def test_gtu_rule_confirms_every_step():
     # Staffkey proponuje oznaczenia GTU z tej zasady: każdy krok ma dwa dokumenty, w tym źródło pierwotne.
-    v = store.params["zasada.jpk_v7_gtu"].versions[-1]
-    assert v._unconfirmed_fields() == []
+    # Od 2027 r. numery pozycji załącznika nr 15 (GTU_05, GTU_06 i GTU_08) podaje na razie tylko rozporządzenie.
+    v2026, v2027 = store.params["zasada.jpk_v7_gtu"].versions
+    assert v2026._unconfirmed_fields() == []
+    assert v2027._unconfirmed_fields() == ["step_5", "step_6"]
+
+
+def test_gtu_rule_follows_new_annex_15_from_2027():
+    # Załącznik nr 15 do ustawy o VAT ma od 1 stycznia 2027 r. nowe numery pozycji (Dz.U. 2026 poz. 1270 i 1811).
+    def steps(d):
+        return " ".join(s["text"] for s in store.get("zasada.jpk_v7_gtu", d)["value"]["steps"])
+    assert "poz. 79–91" in steps(date(2026, 12, 31)) and "poz. 7, 9–11, 67 i 74" in steps(date(2027, 1, 1))
+    assert "poz. 79–91" not in steps(date(2027, 1, 1))
+
+
+def test_gtu_rule_starts_in_february_2026():
     assert store.get("zasada.jpk_v7_gtu", date(2026, 1, 31))["found"] is False
 
 

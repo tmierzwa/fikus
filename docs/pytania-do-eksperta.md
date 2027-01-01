@@ -1212,6 +1212,24 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   3. Czy marża banku zawarta w kursie wymiany waluty jest osobnym kosztem uzyskania przychodów, czy mieści się
      w różnicach kursowych z art. 24c?
 
+## P85. Rozliczenie kwartalne VAT po zmianie załącznika nr 15 od 1 stycznia 2027 r.: paliwa, gaz i dostawy z 2026 r.
+
+- Wpis: `zasada.vat_okres_kwartalny` (od 2027-01-01), kroki 6 i 7.
+- Zgłoszone: 2027-01-01.
+- Ustawa o VAT (Dz.U. 2026 poz. 1263), art. 99 ust. 3a pkt 2: deklaracji kwartalnych nie składają podatnicy, którzy
+  „w danym kwartale lub w poprzedzających go 4 kwartałach” dokonali dostaw towarów z załącznika nr 15 ponad limit.
+  Art. 99 ust. 3b: za taką dostawę nie uznaje się dostawy towarów, „o których mowa w poz. 92 tego załącznika”, na
+  stacjach paliw i przez podatnika dostarczającego gaz przewodowy własną siecią.
+- Ustawa Dz.U. 2026 poz. 1270 (art. 1 pkt 38 i załącznik nr 1) nadała załącznikowi nr 15 nowe brzmienie od 1 stycznia
+  2027 r. Nowy wykaz kończy się na poz. 87. Benzyny silnikowe, oleje napędowe i gazy do napędu silników spalinowych są
+  w poz. 73. Art. 99 ust. 3b nie zmieniła ta ustawa ani ustawy Dz.U. 2026 poz. 1446, 1509, 1556 i 1745.
+- Art. 6 ustawy poz. 1270 każe stosować dotychczasowe brzmienie do dostaw z przełomu roku, przy których dostawa
+  i faktura przypadają po dwóch stronach 1 stycznia 2027 r. O pozostałych dostawach z 2026 r. nie mówi.
+- Pytania:
+  1. Czy od 1 stycznia 2027 r. wyjątek z art. 99 ust. 3b obejmuje dostawy towarów z poz. 73 załącznika nr 15?
+  2. Czy dostawy z kwartałów 2026 r., których nie obejmuje art. 6, ocenia się przy deklaracjach za 2027 r. według załącznika nr 15 w brzmieniu z dnia
+     dostawy, czy w brzmieniu od 1 stycznia 2027 r.?
+
 ## P86. Zwrot nadpłaty składki zdrowotnej z urzędu od 17 września 2027 r. a wcześniejsze rozliczenia
 
 - Wpis: `zasada.roczne_rozliczenie_zdrowotnej` (od 2027-09-17), kroki 5–7.
