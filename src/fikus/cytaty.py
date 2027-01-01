@@ -282,13 +282,14 @@ def cached_text(url: str) -> str | None:
     return _cached(_cache_path(text_url(url)))
 
 
-def fetch_text(url: str) -> str:
-    """Pobiera tekst źródła (z pamięci podręcznej, jeśli jest).
+def fetch_text(url: str, refresh: bool = False) -> str:
+    """Pobiera tekst źródła (z pamięci podręcznej, jeśli jest). `refresh` pomija zapisany tekst
+    i zastępuje go nowym; gdy pobranie się nie uda, zapisany tekst zostaje.
 
     Strona przerwy serwisowej to błąd pobrania: nie trafia do pamięci podręcznej."""
     turl = text_url(url)
     p = _cache_path(turl)
-    if (cached := _cached(p)) is not None:
+    if not refresh and (cached := _cached(p)) is not None:
         return cached
     body, ctype = fetch_bytes(turl, {"User-Agent": user_agent()}, MAX_BYTES)
     if body[:5] == b"%PDF-" or "pdf" in ctype:
@@ -318,6 +319,8 @@ def fetch_text(url: str) -> str:
         raise
     with _lock, (CACHE / "indeks.tsv").open("a", encoding="utf-8") as idx:   # adres → plik, dla weryfikatora
         idx.write(f"{turl}\t{p.name}\n")
+        if refresh:
+            _read_cached.cache_clear()
     return _read_cached(p)
 
 
