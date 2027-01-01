@@ -588,9 +588,9 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2026/420/text.pdf
           article: § 1
           quote: "w załączniku wprowadza się następujące zmiany"
-        - title: biznes.gov.pl, Kasa fiskalna w firmie, aktualizacja 03.05.2026
+        - title: biznes.gov.pl, Kasa fiskalna w firmie, aktualizacja 29.12.2026
           url: https://www.biznes.gov.pl/pl/portal/00243
           kind: control
-          quote: "lub rolników ryczałtowych nie przekroczył 20 tys. zł i jednocześnie nie miałeś obowiązku ewidencjonowania sprzedaży"
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+          quote: "W poprzednim roku podatkowym twój obrót na rzecz osób fizycznych, które nie prowadzą działalności gospodarczej, lub rolników ryczałtowych nie przekroczył 20 tys. zł."
+          as_of: 2027-01-01
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}

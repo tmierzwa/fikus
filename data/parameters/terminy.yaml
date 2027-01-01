@@ -229,17 +229,17 @@
           url: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text.pdf
           article: art. 21 ust. 2 pkt 2
           quote: "należnego ryczałtu od przychodów ewidencjonowanych – w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym"
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (zeznanie roczne)
+        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 23.12.2026 (zeznanie roczne)
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
-          quote: "rozliczają w terminie od 15 lutego do końca kwietnia następnego roku"
-          as_of: 2026-11-26
+          quote: "Jeśli rozliczasz działalność ryczałtem od przychodów ewidencjonowanych, złóż roczne zeznanie od 15 lutego do 30 kwietnia następnego roku."
+          as_of: 2027-01-01
         - title: Dz.U. 2024 poz. 776, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (to samo brzmienie w dniu odcięcia)
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
           article: art. 21 ust. 2 pkt 2
           quote: "należnego ryczałtu od przychodów ewidencjonowanych – w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym"
           as_of: 2024-04-10
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
 
 - id: termin.zaliczka_skala
   name: Zaliczka na PIT według skali za miesiąc
