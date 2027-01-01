@@ -267,12 +267,12 @@
           url: https://eli.gov.pl/eli/DU/2026/62/ogl
           quote: "obowiązkowej składki na Fundusz Pracy, która wynosi 1,0 % podstawy wymiaru składek"
           article: art. 25 (na podstawie art. 260 ustawy o rynku pracy i służbach zatrudnienia)
-        - title: Wortal Publicznych Służb Zatrudnienia (MRPiPS), Stawki, kwoty, wskaźniki obowiązujące od 1 września 2026 r.
-          url: https://psz.praca.gov.pl/rynek-pracy/stawki-kwoty-wskazniki
-          kind: control
-          quote: "Składka na Fundusz Pracy (od 1 stycznia 2021 roku). 1,00%"
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+        - title: ZUS, poradnik „ABC płatnika składek – jednoosobowa działalność gospodarcza”, kwiecień 2026 r. (składki na Fundusz Pracy i Fundusz Solidarnościowy)
+          url: https://www.zus.pl/documents/10182/167561/ABC_platnika_skladek_skladki_na_ubezpieczenia_wlasne.pdf/cd145d00-c406-48b9-991a-4a427769282a
+          independent: true
+          quote: "Stopa procentowa składki na FP wynosi 1%, a na FS 1,45% podstawy ich wymiaru"
+          as_of: 2027-01-01
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
 
 - id: zus.stawka.fundusz_solidarnosciowy
   name: Stopa składki na Fundusz Solidarnościowy
@@ -287,12 +287,12 @@
           url: https://eli.gov.pl/eli/DU/2026/62/ogl
           quote: "obowiązkowej składki na Fundusz Solidarnościowy, która wynosi 1,45 % podstawy wymiaru"
           article: art. 26 (na podstawie art. 4 ust. 2 ustawy o Funduszu Solidarnościowym)
-        - title: Wortal Publicznych Służb Zatrudnienia (MRPiPS), Stawki, kwoty, wskaźniki obowiązujące od 1 września 2026 r.
-          url: https://psz.praca.gov.pl/rynek-pracy/stawki-kwoty-wskazniki
-          kind: control
-          quote: "Składka na Fundusz Solidarnościowy (od 1 stycznia 2021 roku) 1,45%"
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
+        - title: ZUS, poradnik „ABC płatnika składek – jednoosobowa działalność gospodarcza”, kwiecień 2026 r. (składki na Fundusz Pracy i Fundusz Solidarnościowy)
+          url: https://www.zus.pl/documents/10182/167561/ABC_platnika_skladek_skladki_na_ubezpieczenia_wlasne.pdf/cd145d00-c406-48b9-991a-4a427769282a
+          independent: true
+          quote: "Stopa procentowa składki na FP wynosi 1%, a na FS 1,45% podstawy ich wymiaru"
+          as_of: 2027-01-01
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
 
 - id: wynagrodzenie.minimalne
   name: Minimalne wynagrodzenie za pracę

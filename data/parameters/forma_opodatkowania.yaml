@@ -36,17 +36,17 @@
           kind: control
           quote: "z działalności prowadzonej samodzielnie lub wszystkich wspólników spółki, w której masz udziały - nie przekroczyły równowartości 2 000 000 euro"
           as_of: 2026-12-11
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (limit i kurs)
+        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 23.12.2026 (limit)
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
-          quote: "których przychody w poprzednim roku podatkowym nie przekroczyły limitu 2 mln euro, obliczonego według średniego kursu euro ogłaszanego przez Narodowy Bank Polski na pierwszy dzień roboczy października roku poprzedniego"
-          as_of: 2026-11-26
+          quote: "Jeśli w danym roku kontynuujesz działalność, możesz stosować ryczałt, gdy przychody z poprzedniego roku podatkowego nie przekroczyły 2 mln euro."
+          as_of: 2027-01-01
         - title: Dz.U. 2024 poz. 776, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (to samo brzmienie w dniu odcięcia)
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
           article: art. 6 ust. 4 pkt 1
           quote: "uzyskali przychody z tej działalności, prowadzonej wyłącznie samodzielnie, w wysokości nieprzekraczającej 2 000 000 euro"
           as_of: 2024-04-10
-      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
 
 - id: zasada.ryczalt_wylaczenia
   name: Kiedy nie można stosować ryczałtu od przychodów ewidencjonowanych i kiedy traci się do niego prawo

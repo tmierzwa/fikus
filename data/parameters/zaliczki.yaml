@@ -67,17 +67,17 @@
           kind: control
           quote: "Twoje przychody z działalności prowadzonej samodzielnie albo przychody spółki w poprzednim roku podatkowym nie przekroczyły równowartości 200 000 euro"
           as_of: 2026-12-11
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026
+        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 23.12.2026
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
-          quote: "w poprzednim roku, w ramach działalności prowadzonej samodzielnie albo w formie spółki, osiągnąłeś przychody nieprzekraczające 200 tys. euro"
-          as_of: 2026-11-26
+          quote: "w poprzednim roku twoje przychody z samodzielnej działalności albo przychody spółki nie przekroczyły 200 tys. euro"
+          as_of: 2027-01-01
         - title: Dz.U. 2024 poz. 776, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (to samo brzmienie w dniu odcięcia)
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
           article: art. 21 ust. 1b
           quote: "w roku poprzedzającym rok podatkowy – nie przekroczyły kwoty stanowiącej równowartość 200 000 euro"
           as_of: 2024-04-10
-      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
 
 - id: termin.zaliczka_kwartalna_pit
   name: Zaliczka kwartalna na PIT (skala albo liniowy) za kwartał
@@ -130,17 +130,17 @@
           kind: control
           quote: "kwartalnie - do 20. dnia każdego miesiąca następującego po kwartale, za który wpłacasz ryczałt, a za ostatni kwartał roku podatkowego do 20 stycznia następnego roku"
           as_of: 2026-12-11
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026
+        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 23.12.2026
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
-          quote: "za dany kwartał - do 20. dnia następującego po upływie kwartału za ostatni kwartał roku podatkowego - do 20 stycznia następnego roku podatkowego"
-          as_of: 2026-11-26
+          quote: "za dany kwartał – do 20. dnia następnego miesiąca po zakończeniu kwartału za ostatni kwartał roku podatkowego – do 20 stycznia następnego roku podatkowego"
+          as_of: 2027-01-01
         - title: Dz.U. 2024 poz. 776, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (to samo brzmienie w dniu odcięcia)
           url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
           article: art. 21 ust. 1a
           quote: "w terminie do dnia 20 następnego miesiąca po upływie kwartału, za który ryczałt ma być opłacony, a za ostatni kwartał roku podatkowego – w terminie do dnia 20 stycznia następnego roku podatkowego"
           as_of: 2024-04-10
-      verification: {checked_at: 2026-12-11, agent_check: 2026-12-11}
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
 
 - id: zasada.zaliczki_kwartalne_pit
   name: Zaliczki kwartalne na PIT (skala i podatek liniowy)
