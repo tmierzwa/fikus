@@ -1037,6 +1037,14 @@
           confirms: [step_6]
           quote: "6. Kwoty, w części dotyczącej ewidencji, podawane są z dokładnością do 2 miejsc po przecinku – o ile występują (np. 12345.56)."
           as_of: 2026-11-29
+        - title: "Dz.U. 2024 poz. 13 (wejście w życie i wyjątek)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/13/text.pdf
+          quote: "§ 6. Rozporządzenie wchodzi w życie z dniem 1 lipca 2024 r., z wyjątkiem § 1 pkt 3 lit. b tiret drugie w zakresie § 10 ust. 2 pkt 1 lit. e i § 4, które wchodzą w życie z dniem 1 lutego 2024 r."
+          article: "§ 6 (pierwotne brzmienie; datę 1 lipca 2024 r. zmieniło Dz.U. 2024 poz. 947)"
+        - title: "Dz.U. 2024 poz. 947, rozporządzenie MF zmieniające rozporządzenie zmieniające (wejście w życie 1 lutego 2026 r.)"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/947/text.pdf
+          quote: "w § 6 wyrazy „z dniem 1 lipca 2024 r.” zastępuje się wyrazami „z dniem 1 lutego 2026 r.”"
+          article: "§ 1 pkt 3"
       verification:
         checked_at: 2027-01-01
         agent_check: 2027-01-01
