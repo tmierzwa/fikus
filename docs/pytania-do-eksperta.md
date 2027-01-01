@@ -1214,6 +1214,7 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
 
 ## P85. Rozliczenie kwartalne VAT po zmianie załącznika nr 15 od 1 stycznia 2027 r.: paliwa, gaz i dostawy z 2026 r.
 
+- Dyskusja: https://github.com/tmierzwa/fikus/discussions/217
 - Wpis: `zasada.vat_okres_kwartalny` (od 2027-01-01), kroki 6 i 7.
 - Zgłoszone: 2027-01-01.
 - Ustawa o VAT (Dz.U. 2026 poz. 1263), art. 99 ust. 3a pkt 2: deklaracji kwartalnych nie składają podatnicy, którzy
@@ -1227,11 +1228,12 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   i faktura przypadają po dwóch stronach 1 stycznia 2027 r. O pozostałych dostawach z 2026 r. nie mówi.
 - Pytania:
   1. Czy od 1 stycznia 2027 r. wyjątek z art. 99 ust. 3b obejmuje dostawy towarów z poz. 73 załącznika nr 15?
-  2. Czy dostawy z kwartałów 2026 r., których nie obejmuje art. 6, ocenia się przy deklaracjach za 2027 r. według załącznika nr 15 w brzmieniu z dnia
-     dostawy, czy w brzmieniu od 1 stycznia 2027 r.?
+  2. Czy dostawy z kwartałów 2026 r., których nie obejmuje art. 6, ocenia się przy deklaracjach za 2027 r. według
+     załącznika nr 15 w brzmieniu z dnia dostawy, czy w brzmieniu od 1 stycznia 2027 r.?
 
 ## P86. Zwrot nadpłaty składki zdrowotnej z urzędu od 17 września 2027 r. a wcześniejsze rozliczenia
 
+- Dyskusja: https://github.com/tmierzwa/fikus/discussions/218
 - Wpis: `zasada.roczne_rozliczenie_zdrowotnej` (od 2027-09-17), kroki 5–7.
 - Zgłoszone: 2027-01-01.
 - Ustawa Dz.U. 2026 poz. 1713 (art. 1 pkt 25) zmienia art. 81 ustawy o świadczeniach opieki zdrowotnej: ZUS zwraca
