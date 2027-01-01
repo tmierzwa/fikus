@@ -169,3 +169,29 @@ def test_offline_mode_does_not_fetch(net, monkeypatch, capsys):
     assert code == 0
     assert out.startswith("BRAK   p 2026-01-01: brak tekstu w pamięci dla https://a.gov.pl/s0")
     assert out.splitlines()[-1].endswith("niesprawdzone offline: 1")
+
+
+def test_script_refreshes_saved_text_without_quote(net, monkeypatch, capsys):
+    """Zapisana kopia bez cytatu jest pobierana raz od nowa; kopia z cytatem nie jest pobierana."""
+    changed, same, gone = (f"https://a.gov.pl/{n}" for n in ("zmieniona", "bez_zmian", "bez_cytatu"))
+    net({changed: b"stary tekst", same: b"tekst", gone: b"stary tekst"}, delay=0.0)
+    for u in (changed, same, gone):
+        cytaty.fetch_text(u)
+    o = net({changed: b"nowy tekst", same: b"tekst", gone: b"stary tekst"}, delay=0.0)
+    store = _store({"p": [(changed, "nowy tekst", "primary"), (same, "tekst", "control")]})
+    code, out = _run_script(monkeypatch, capsys, store)
+    assert code == 0, out
+    assert o.calls == {changed: 1}
+    code, out = _run_script(monkeypatch, capsys, _store({"p": [(gone, "nowy tekst", "primary")]}))
+    assert code == 1 and "cytatu nie ma" in out
+    assert o.calls == {changed: 1, gone: 1}
+
+
+def test_script_reports_failed_refresh_and_keeps_saved_text(net, monkeypatch, capsys):
+    url = "https://a.gov.pl/strona"
+    net({url: b"stary tekst"}, delay=0.0)
+    cytaty.fetch_text(url)
+    net({url: cytaty.urllib.error.HTTPError(url, 404, "Not Found", {}, None)}, delay=0.0)
+    code, out = _run_script(monkeypatch, capsys, _store({"p": [(url, "nowy tekst", "primary")]}))
+    assert code == 1 and "nie da się pobrać" in out
+    assert cytaty.cached_text(url) == "stary tekst"

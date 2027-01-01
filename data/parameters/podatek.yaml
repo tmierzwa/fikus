@@ -84,66 +84,38 @@
           confirms: [pkt_2b]
           quote: "2b) 12 % przychodów ze świadczenia usług"
           as_of: 2024-04-10
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 1)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_1]
-          quote: "1) 17% w przypadku przychodów osiąganych w zakresie wolnych zawodów"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 2)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_2]
-          quote: "2) 15% w przypadku przychodów osiąganych między innymi w zakresie świadczenia usług"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 2a)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_2a]
-          quote: "3) 14% przychodów ze świadczenia usług"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 2b)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_2b]
-          quote: "4) 12% przychodów ze świadczenia usług"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 3)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_3]
-          quote: "5) 10% przychodów ze świadczenia usług w zakresie kupna i sprzedaży nieruchomości na własny rachunek"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 4)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_4]
-          quote: "6) 8,5% przychodów do kwoty 100 tys. zł oraz 12,5% przychodów od nadwyżki ponad kwotę 100 tys. zł"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 5)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_5]
-          quote: "7) 8,5% w przypadku: przychodów z działalności usługowej"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 6)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_6]
-          quote: "8) 5,5% w przypadku: przychodów z działalności wytwórczej"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 7)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
-          confirms: [pkt_7]
-          quote: "9) 3% w przypadku: działalności gastronomicznej"
-          as_of: 2026-11-28
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (pkt 8)
-          url: https://www.biznes.gov.pl/pl/portal/00263
-          kind: control
+        - title: Dz.U. 2024 poz. 776, tekst jednolity ustawy o zryczałtowanym podatku dochodowym (pkt 8, to samo brzmienie od początku okresu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2024/776/text.pdf
+          article: art. 12 ust. 1 pkt 8
           confirms: [pkt_8]
-          quote: "10) 2% w przypadku przychodów ze sprzedaży produktów roślinnych i zwierzęcych"
-          as_of: 2026-11-28
+          quote: "2 % przychodów, o których mowa w art. 6 ust. 1d."
+          as_of: 2024-04-10
+        - title: podatki.gov.pl (MF), Stawki ryczałtu za lata poprzednie (stawki w latach 2022–2026)
+          url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity/stawki-ryczaltu-od-przychodow-ewidencjonowanych-za-lata-poprzednie-firmowy
+          kind: control
+          confirms: [pkt_1, pkt_2, pkt_2a, pkt_2b, pkt_3, pkt_4, pkt_5, pkt_6, pkt_7]
+          quote: >-
+            Stawki ryczałtu od przychodów ewidencjonowanych w latach 2022-2026 wynosiły: 17% - od przychodów osiąganych
+            w zakresie wolnych zawodów, 15% - od przychodów ze świadczenia niektórych usług niematerialnych, m.in.:
+            pośrednictwa w sprzedaży hurtowej, usług reklamowych, usług fotograficznych, usług związanych z zatrudnieniem,
+            usług kulturalnych i rozrywkowych, 14% - od przychodów ze świadczenia usług: w zakresie opieki zdrowotnej,
+            architektonicznych i inżynierskich, usług badań i analiz technicznych, w zakresie specjalistycznego
+            projektowania, 12% - od przychodów ze świadczenia niektórych usług informatycznych, m.in.: związanych
+            z wydawaniem pakietów oprogramowania systemowego, pakietów oprogramowania użytkowego, związanych z doradztwem
+            w zakresie sprzętu komputerowego, związanych z oprogramowaniem, w zakresie instalowania oprogramowania,
+            związanych z zarządzaniem siecią i systemami informatycznymi, 10% - od przychodów ze świadczenia usług
+            w zakresie kupna i sprzedaży nieruchomości na własny rachunek, 8,5% do 100 000 zł przychodu , od nadwyżki
+            ponad tę kwotę 12,5% przychodu - od przychodów m.in.: z najmu składników majątku związanych z prowadzoną
+            działalnością gospodarczą, ze świadczenia usług związanych z zakwaterowaniem, ze świadczenia usług wynajmu
+            i obsługi nieruchomości własnych lub dzierżawionych, z wykonywania usług w zakresie badań naukowych i prac
+            rozwojowych, 8,5% - od przychodów m.in.: z działalności usługowej, dla której nie została przewidziana inna
+            stawka ryczałtu, w tym od przychodów z działalności gastronomicznej w zakresie sprzedaży napojów o zawartości
+            alkoholu powyżej 1,5%, ze świadczenia usług w zakresie edukacji, z działalności polegającej na wytwarzaniu
+            przedmiotów (wyrobów) z materiału powierzonego przez zamawiającego, z tytułu otrzymanych odszkodowań za szkody
+            w składnikach majątku związanych z działalnością gospodarczą, 5,5% - od przychodów m.in.: z działalności
+            wytwórczej, z robót budowlanych, z przewozów ładunków taborem samochodowym o ładowności powyżej 2 ton,
+            3% - od przychodów m.in.: z działalności usługowej w zakresie handlu, z działalności gastronomicznej
+          as_of: 2027-01-01
         - title: podatki.gov.pl (MF), Stawki ryczałtu za lata poprzednie (koniec okresu)
           url: https://podatki.gov.pl/podatki-firmowe/pit/stawki-i-limity/stawki-ryczaltu-od-przychodow-ewidencjonowanych-za-lata-poprzednie-firmowy
           kind: control
@@ -155,7 +127,7 @@
           article: art. 4 ust. 1
           confirms: [period]
           quote: "(przychodów) uzyskanych od dnia 1 stycznia 2027 r."
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
     - valid_from: 2027-01-01
       value:
         pkt_1: 17
@@ -483,47 +455,41 @@
             b) związanych z doradztwem w zakresie sprzętu komputerowego (PKWiU 62.02.10.0), związanych z oprogramowaniem
             (PKWiU ex 62.01.1)
           as_of: 2024-04-10
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (15%, pierwsza pozycja)
+        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 23.12.2026 (15%, pierwsza pozycja)
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
-          quote: "2) 15% w przypadku przychodów osiąganych między innymi w zakresie świadczenia usług: reprodukcji komputerowych nośników informacji (PKWiU 18.20.30.0)"
-          as_of: 2026-11-26
+          quote: "2) 15% – przychody między innymi ze świadczenia usług reprodukcji komputerowych nośników informacji (PKWiU 18.20.30.0)"
+          as_of: 2027-01-01
           confirms: [pkt_2_lit_a]
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (14%)
+        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 23.12.2026 (14%)
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
           quote: >-
-            3) 14% przychodów ze świadczenia usług: w zakresie opieki zdrowotnej (PKWiU dział 86) architektonicznych
-            i inżynierskich, usług badań i analiz technicznych (PKWiU dział 71) w zakresie specjalistycznego
-            projektowania (PKWiU 74.1).
-          as_of: 2026-11-26
+            3) 14% – przychody ze świadczenia usług w zakresie opieki zdrowotnej (PKWiU dział 86) architektonicznych
+            i inżynierskich oraz badań i analiz technicznych (PKWiU dział 71) w zakresie specjalistycznego projektowania
+            (PKWiU 74.1).
+          as_of: 2027-01-01
           confirms: [pkt_2a_lit_b, pkt_2a_lit_c]
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (12%)
+        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 23.12.2026 (12%)
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
           quote: >-
-            4) 12% przychodów ze świadczenia usług: związanych z wydawaniem: pakietów gier komputerowych
-            (PKWiU ex 58.21.10.0), z wyłączeniem publikowania gier komputerowych w trybie on-line pakietów
-            oprogramowania systemowego (PKWiU 58.29.1) pakietów oprogramowania użytkowego (PKWiU 58.29.2)
-            oprogramowania komputerowego pobieranego z internetu (PKWiU ex 58.29.3), z wyłączeniem pobierania
-            oprogramowania w trybie on-line związanych z doradztwem w zakresie sprzętu komputerowego (PKWiU 62.02.10.0),
-            związanych z oprogramowaniem (PKWiU ex 62.01.1), objętych grupowaniem „Oryginały oprogramowania
-            komputerowego” (PKWiU 62.01.2), związanych z doradztwem w zakresie oprogramowania (PKWiU ex 62.02),
-            w zakresie instalowania oprogramowania (PKWiU ex 62.09.20.0), związanych z zarządzaniem siecią
-            i systemami informatycznymi (PKWiU 62.03.1).
-          as_of: 2026-11-26
+            Stawkę 12% stosujesz do usług związanych z wydawaniem wymienionych produktów: pakietów gier komputerowych,
+            z wyjątkiem publikowania gier komputerowych w trybie online (PKWiU ex 58.21.10.0) pakietów oprogramowania
+            systemowego (PKWiU 58.29.1) pakietów oprogramowania użytkowego (PKWiU 58.29.2) oprogramowania komputerowego
+            pobieranego z internetu, z wyjątkiem pobierania oprogramowania w trybie online (PKWiU ex 58.29.3). Stawkę 12%
+            stosujesz także do usług: związanych z doradztwem w zakresie sprzętu komputerowego (PKWiU 62.02.10.0)
+            związanych z oprogramowaniem (PKWiU ex 62.01.1) objętych grupowaniem „Oryginały oprogramowania komputerowego”
+            (PKWiU 62.01.2) związanych z doradztwem w zakresie oprogramowania (PKWiU ex 62.02) w zakresie instalowania
+            oprogramowania (PKWiU ex 62.09.20.0) związanych z zarządzaniem siecią i systemami informatycznymi
+            (PKWiU 62.03.1).
+          as_of: 2027-01-01
           confirms: [pkt_2b_lit_a, pkt_2b_lit_b]
-        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 07.01.2026 (8,5% i 12,5%, badania naukowe i prace rozwojowe)
+        - title: biznes.gov.pl, Ryczałt od przychodów ewidencjonowanych, aktualizacja 23.12.2026 (badania naukowe i prace rozwojowe)
           url: https://www.biznes.gov.pl/pl/portal/00263
           kind: control
-          quote: >-
-            6) 8,5%przychodów do kwoty 100 tys. zł oraz 12,5% przychodów od nadwyżki ponad kwotę 100 tys. zł z tytułu:
-            przychodów osiągniętych w ramach umów najmu, podnajmu, poddzierżawy oraz umów o podobnym charakterze (te
-            stawki znajdują zastosowanie wyłącznie w odniesieniu do przychodów osiąganych w ramach umów, które nie są
-            zawierane w ramach prowadzonej działalności) świadczenia usług związanych z zakwaterowaniem (PKWiU dział 55)
-            świadczenia usług wynajmu i obsługi nieruchomości własnych lub dzierżawionych (PKWiU 68.20.1) wykonywania
-            usług w zakresie badań naukowych i prac rozwojowych (PKWiU dział 72)
-          as_of: 2026-11-26
+          quote: "z usług w zakresie badań naukowych i prac rozwojowych (PKWiU dział 72)"
+          as_of: 2027-01-01
           confirms: [pkt_4_lit_e]
         - title: LexLege (portal), art. 12 ustawy o zryczałtowanym podatku dochodowym, stan prawny Dz.U. 2025 poz. 843 (pkt 2 lit. e)
           url: https://lexlege.pl/zryczl-pod-os-fiz/art-12/
@@ -545,7 +511,7 @@
             pozostałych w zakresie informacji, gdzie indziej niesklasyfikowanych (PKWiU 63.99)
           as_of: 2026-11-26
           confirms: [pkt_2_lit_i]
-      verification: {checked_at: 2026-11-27, agent_check: 2026-11-27}
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
 
 - id: podatek.liniowy.stawka
   name: Stawka podatku liniowego od dochodów z działalności gospodarczej

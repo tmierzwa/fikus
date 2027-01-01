@@ -24,11 +24,11 @@
           independent: true
           quote: "dla przedsiębiorców, których przychód w poprzednim roku nie przekroczył 120 tys. zł"
           as_of: 2026-11-26
-        - title: biznes.gov.pl, Mały ZUS Plus, aktualizacja 31.12.2025
+        - title: biznes.gov.pl, Mały ZUS Plus, aktualizacja 29.12.2026
           url: https://www.biznes.gov.pl/pl/portal/00284
           kind: control
           quote: "twoje przychody z pozarolniczej działalności gospodarczej prowadzonej przez cały poprzedni rok kalendarzowy nie przekroczyły 120 000 zł"
-          as_of: 2026-11-26
+          as_of: 2027-01-01
       verification: {checked_at: 2026-11-26, agent_check: 2026-11-26}
 
 - id: zus.maly_zus_plus.okres_korzystania
@@ -67,13 +67,13 @@
           quote: "możesz począwszy od stycznia 2026 r. w każdym okresie 60 miesięcy kalendarzowych prowadzenia pozarolniczej działalności gospodarczej płacić mniejsze składki przez 36 miesięcy kalendarzowych"
           confirms: [months, period_months, period]
           as_of: 2026-11-26
-        - title: biznes.gov.pl, Mały ZUS Plus, aktualizacja 31.12.2025
+        - title: biznes.gov.pl, Mały ZUS Plus, aktualizacja 29.12.2026
           url: https://www.biznes.gov.pl/pl/portal/00284
           kind: control
-          quote: "Niższe składki na ubezpieczenia społeczne będzie można płacić maksymalnie przez 36 miesięcy w każdym okresie 60 miesięcy kalendarzowych prowadzenia działalności gospodarczej"
+          quote: "Niższe składki na ubezpieczenia społeczne możesz płacić maksymalnie przez 36 miesięcy w każdym okresie 60 miesięcy kalendarzowych prowadzenia działalności gospodarczej"
           confirms: [months, period_months]
-          as_of: 2026-11-26
-      verification: {checked_at: 2026-11-28, agent_check: 2026-11-28}
+          as_of: 2027-01-01
+      verification: {checked_at: 2027-01-01, agent_check: 2027-01-01}
 
 - id: zasada.maly_zus_plus
   name: Mały ZUS Plus, czyli podstawa składek społecznych zależna od dochodu z poprzedniego roku
