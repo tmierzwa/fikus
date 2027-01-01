@@ -123,6 +123,7 @@
   applies_to: {tax_form: [skala, liniowy, ryczalt]}
   versions:
     - valid_from: 2025-01-01
+      valid_to: 2027-09-16
       value:
         steps:
           - text: Po końcu roku ustalasz roczną składkę zdrowotną od rocznej podstawy i porównujesz ją ze składkami za poszczególne miesiące.
@@ -229,6 +230,151 @@
             następnego roku [38]. Tę różnicę powinieneś dopłacić w terminie opłacania składek za kwiecień
           as_of: 2026-11-27
       verification: {checked_at: 2026-11-27, agent_check: 2026-11-27}
+    - valid_from: 2027-09-17
+      value:
+        steps:
+          - text: Po końcu roku ustalasz roczną składkę zdrowotną od rocznej podstawy i porównujesz ją ze składkami za poszczególne miesiące.
+            uses: [zasada.skala_zdrowotna, zasada.liniowy_zdrowotna, zasada.ryczalt_zdrowotna_prog, zasada.ryczalt_zdrowotna_prog_poprzedni_rok]
+            basis: art. 81 ust. 2, 2b, 2e, 2i i 2j ustawy o świadczeniach opieki zdrowotnej
+          - text: Na skali podatkowej i podatku liniowym rozliczenie dotyczy roku składkowego, który trwa od 1 lutego roku, za który ustalasz dochód, do 31 stycznia roku następnego. Na ryczałcie rozliczenie dotyczy roku kalendarzowego.
+            uses: []
+            basis: art. 81 ust. 2, 2e i 2i ustawy o świadczeniach opieki zdrowotnej
+          - text: Rozliczenie roczne wykazujesz w dokumencie rozliczeniowym za miesiąc, w którym upływa termin złożenia zeznania rocznego, czyli za kwiecień następnego roku. Jeżeli opłacasz składki wyłącznie za siebie, jest to deklaracja ZUS DRA (blok XII); jeżeli opłacasz składki także za inne osoby, wykazujesz je w imiennym raporcie ZUS RCA (blok III.F). Dane wykazujesz odrębnie dla każdej formy opodatkowania, którą stosowałeś.
+            uses: [termin.roczne_rozliczenie_zdrowotnej, schemat.zus_dra, zasada.dra_obowiazek]
+            basis: art. 81 ust. 2k i 2ka ustawy o świadczeniach opieki zdrowotnej; art. 46 ust. 4 pkt 6aa i art. 47 ust. 2 ustawy o systemie ubezpieczeń społecznych
+          - text: Niedopłata to różnica między roczną składką a sumą składek wynikającą ze złożonych dokumentów za poszczególne miesiące. Wykazujesz ją w dokumencie z rozliczeniem rocznym i dopłacasz w terminie płatności składek za ten miesiąc.
+            uses: [termin.roczne_rozliczenie_zdrowotnej]
+            basis: art. 81 ust. 2j, 2k i 2l ustawy o świadczeniach opieki zdrowotnej
+          - text: Nadpłata to różnica między sumą składek wpłaconych za poszczególne miesiące a roczną składką. Nadpłatę, która przekracza dziesięciokrotność kosztów upomnienia w postępowaniu egzekucyjnym w administracji, ZUS zwraca z urzędu, bez Twojego wniosku, jeżeli złożysz rozliczenie roczne w terminie i nie masz zaległości ze zwrotu wypłaconej wcześniej nadpłaty, ze składek ani z nienależnie pobranych świadczeń. ZUS dokonuje zwrotu nie później niż w terminie 3 miesięcy od upływu terminu złożenia zeznania rocznego. Czy te zasady (ten krok i dwa następne) stosuje się też do nadpłat z rozliczeń złożonych przed 17 września 2027 r. i z rozliczeń za wcześniejsze lata, jest niewyjaśnione (otwarte pytanie do eksperta, P86).
+            uses: [termin.roczne_rozliczenie_zdrowotnej]
+            basis: art. 81 ust. 2i ustawy o świadczeniach opieki zdrowotnej; art. 81 ust. 2m, 2q i 2s tej ustawy w brzmieniu nadanym ustawą Dz.U. 2026 poz. 1713
+          - text: Jeżeli nie masz takich zaległości, nadpłata, która nie przekracza dziesięciokrotności kosztów upomnienia, zostaje rozliczona na Twoim koncie płatnika do końca roku, w którym upływa termin złożenia zeznania rocznego. Tak samo ZUS postępuje z nadpłatą, gdy złożysz rozliczenie roczne po terminie, gdy ZUS nie ma numeru Twojego rachunku płatniczego albo gdy rachunek, na który ZUS przekazał zwrot, jest nieaktywny. Do kwoty rozliczonej na koncie stosuje się odpowiednio zasady z art. 24 ustawy o systemie ubezpieczeń społecznych (o nienależnie opłaconych składkach).
+            uses: []
+            basis: art. 81 ust. 2ma i 2qa ustawy o świadczeniach opieki zdrowotnej w brzmieniu nadanym ustawą Dz.U. 2026 poz. 1713; art. 24 ustawy o systemie ubezpieczeń społecznych
+          - text: Jeżeli masz zaległości, nadpłata pokrywa najpierw zaległości ze zwrotu nadpłaty wypłaconej za poprzednie lata, a potem zaległości ze składek pobieranych przez ZUS albo z nienależnie pobranych świadczeń z ubezpieczeń społecznych.
+            uses: []
+            basis: art. 81 ust. 2q–2qb ustawy o świadczeniach opieki zdrowotnej w brzmieniu nadanym ustawą Dz.U. 2026 poz. 1713
+          - text: Według ZUS rozliczenie składasz, jeżeli w roku, którego ono dotyczy, choćby przez jeden dzień podlegałeś ubezpieczeniu zdrowotnemu z tytułu działalności, także wtedy, gdy w tym roku zawiesiłeś albo zakończyłeś działalność. Rozliczenia nie składasz, jeżeli działalność była zawieszona przez cały ten rok. Na skali podatkowej i podatku liniowym liczy się rok składkowy, więc według ZUS rozliczenie za poprzedni rok składasz także wtedy, gdy podlegałeś ubezpieczeniu tylko w styczniu roku następnego (na przykład wznowiłeś albo rozpocząłeś działalność w styczniu).
+            uses: []
+            basis: art. 81 ust. 2, 2ka i 2i ustawy o świadczeniach opieki zdrowotnej; komunikat ZUS „Roczne rozliczenie składki zdrowotnej za 2025 r.” i ZUS FAQ „Zmiany od 2022 r.”
+      note: >-
+        Od 17 września 2027 r. ZUS zwraca nadpłatę bez wniosku (ustawa Dz.U. 2026 poz. 1713, art. 1 pkt 25). Ten przepis
+        wchodzi w życie po upływie 9 miesięcy od ogłoszenia ustawy, a ustawę ogłoszono 16 grudnia 2026 r. Ustawa nie ma
+        przepisu przejściowego dla zmian w art. 81. Pozostałe kroki opisują brzmienie z tekstu jednolitego ustawy
+        o świadczeniach opieki zdrowotnej (Dz.U. 2025 poz. 1461). Zasada nie podaje wysokości kosztów upomnienia.
+        Komunikaty i poradnik ZUS potwierdzają tylko część kroków, a żadne źródło poza przepisami nie podaje całej zasady.
+      not_covered: >-
+        Rocznej podstawy wymiaru i rocznej składki dla poszczególnych form opodatkowania (opisują je zasady składki
+        zdrowotnej dla skali podatkowej, podatku liniowego i ryczałtu od przychodów ewidencjonowanych). Korekty
+        rozliczenia rocznego i dokumentów rozliczeniowych za poszczególne miesiące oraz skutków zwrotu nadpłaty dla
+        rozliczenia (art. 81 ust. 2r i 2y ustawy o świadczeniach opieki zdrowotnej), formy zwrotu, odmowy
+        zwrotu i odwołania ani obowiązku oddania wypłaconej kwoty (art. 81 ust. 2t–2x). Rozliczenia przy zmianie formy
+        opodatkowania w trakcie roku poza tym, co podaje krok o dokumencie rozliczeniowym. Rozliczenia osób, które nie
+        stosują skali podatkowej, podatku liniowego ani ryczałtu od przychodów ewidencjonowanych.
+      see_also: [zasada.skala_zdrowotna, zasada.liniowy_zdrowotna, zasada.ryczalt_zdrowotna_prog]
+      sources:
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (zwrot z urzędu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 1 pkt 25 lit. a (art. 81 ust. 2m)
+          quote: "Zwrotu kwoty, o której mowa w ust. 2i, o ile przekracza ona dziesięciokrotność kwoty kosztów upomnienia w postępowaniu egzekucyjnym w administracji, dokonuje z urzędu Zakład Ubezpieczeń Społecznych pod warunkiem złożenia rozliczenia rocznego przez płatnika składek w terminie przewidzianym na złożenie dokumentu, o którym mowa w ust. 2ka."
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (rozliczenie po terminie albo brak rachunku)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 1 pkt 25 lit. b (art. 81 ust. 2ma)
+          quote: "Przepis ust. 2qa stosuje się w przypadku, gdy płatnik składek złożył rozliczenie roczne po terminie przewidzianym na złożenie dokumentu, o którym mowa w ust. 2ka, albo w Zakładzie Ubezpieczeń Społecznych nie został zewidencjonowany numer rachunku płatniczego płatnika składek"
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (uchylone przepisy o wniosku)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 1 pkt 25 lit. c
+          quote: "uchyla się ust. 2n–2p"
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (zwrot a zaległości)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 1 pkt 25 lit. d (art. 81 ust. 2q)
+          quote: "pod warunkiem braku zaległości z tytułu zwrotu wypłaconej kwoty, o której mowa w ust. 2i, zaległości na koncie płatnika składek z tytułu składek pobieranych przez Zakład Ubezpieczeń Społecznych lub zaległości z tytułu nienależnie pobranych świadczeń z ubezpieczeń społecznych"
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (rozliczenie na koncie płatnika)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 1 pkt 25 lit. d (art. 81 ust. 2qa)
+          quote: "kwota zwrotu podlega rozliczeniu na koncie płatnika składek do końca roku, w którym upływa termin przewidziany na złożenie zeznania"
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (zasady dla kwoty rozliczonej na koncie)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 1 pkt 25 lit. d (art. 81 ust. 2qa)
+          quote: "stosuje się odpowiednio zasady określone w art. 24 ustawy z dnia 13 października 1998 r. o systemie ubezpieczeń społecznych"
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (kolejność pokrywania zaległości)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 1 pkt 25 lit. e (art. 81 ust. 2qb)
+          quote: "w pierwszej kolejności podlega zaliczeniu na poczet zaległości z tytułu zwrotu wypłaconej kwoty, o której mowa w ust. 2i, za poprzednie lata składkowe lub kalendarzowe"
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (termin zwrotu)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 1 pkt 25 lit. f (art. 81 ust. 2s)
+          quote: "niepóźniej niż w terminie 3 miesięcy od dnia upływu terminu przewidzianego na złożenie zeznania"
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (data ogłoszenia)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: strona 1
+          quote: "Warszawa, dnia 16 grudnia 2026 r."
+        - title: Dz.U. 2026 poz. 1713, ustawa zmieniająca ustawę o świadczeniach opieki zdrowotnej (wejście w życie)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+          article: art. 11 pkt 2
+          quote: "art. 1 pkt 25 oraz art. 3, które wchodzą w życie po upływie 9 miesięcy od dnia ogłoszenia"
+        - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (rok składkowy)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 81 ust. 2
+          quote: "Podstawa wymiaru składki w nowej wysokości obowiązuje od 1 lutego danego roku do 31 stycznia roku następnego, zwanego dalej „rokiem składkowym”."
+        - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (ryczałt, rok kalendarzowy)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 81 ust. 2e pkt 1
+          quote: "iloczyn liczby miesięcy w roku kalendarzowym podlegania ubezpieczeniu zdrowotnemu"
+        - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (nadpłata)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 81 ust. 2i
+          quote: "suma wpłaconych za poszczególne miesiące roku składkowego albo roku kalendarzowego"
+        - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (niedopłata)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 81 ust. 2j
+          quote: "a sumą składek na ubezpieczenie zdrowotne wynikającą ze złożonych dokumentów za poszczególne miesiące roku składkowego albo roku kalendarzowego"
+        - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (dokument z rozliczeniem rocznym)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 81 ust. 2k i 2ka
+          quote: "przekazuje roczne rozliczenie składek w dokumencie rozliczeniowym, o którym mowa w ust. 2k"
+        - title: Dz.U. 2025 poz. 1461, tekst jednolity ustawy o świadczeniach opieki zdrowotnej (niedopłata, dokument i termin dopłaty)
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          article: art. 81 ust. 2j–2l
+          quote: >-
+            2j. Ubezpieczony, o którym mowa w ust. 2 lub 2e, wpłaca kwotę stanowiącą różnicę między roczną składką na
+            ubezpieczenie zdrowotne ustaloną od rocznej podstawy, określonej w ust. 2 albo 2e, a sumą składek na
+            ubezpieczenie zdrowotne wynikającą ze złożonych dokumentów za poszczególne miesiące roku składkowego albo
+            roku kalendarzowego. 2k. Kwota, o której mowa w ust. 2j, wykazywana jest w dokumencie rozliczeniowym
+            składanym za miesiąc, w którym upływa termin złożenia zeznania, o którym mowa w art. 45 ust. 1 ustawy z dnia
+            26 lipca 1991 r. o podatku dochodowym od osób fizycznych. 2ka. Ubezpieczony, o którym mowa w ust. 2 lub 2e,
+            przekazuje roczne rozliczenie składek w dokumencie rozliczeniowym, o którym mowa w ust. 2k. 2l. Dopłata,
+            o której mowa w ust. 2j, następuje w terminie płatności składek za miesiąc, o którym mowa w ust. 2k.
+          confirms: [step_4]
+        - title: ZUS, Roczne rozliczenie składki zdrowotnej za 2025 r. (dokumenty)
+          url: https://www.zus.pl/-/roczne-rozliczenie-sk%C5%82adki-zdrowotnej-za-2025-r.
+          quote: "W polach tych bloków przedsiębiorca powinien wykazać dane do wyliczenia rocznej składki odrębnie dla każdej formy opodatkowania (skala podatkowa, podatek liniowy, ryczałt od przychodów ewidencjonowanych)."
+          as_of: 2026-11-26
+        - title: ZUS, Roczne rozliczenie składki zdrowotnej za 2025 r. (DRA albo RCA)
+          url: https://www.zus.pl/-/roczne-rozliczenie-sk%C5%82adki-zdrowotnej-za-2025-r.
+          quote: "ZUS RCA – jeśli opłaca składki za siebie oraz za inne osoby (np. pracowników, zleceniobiorców)."
+          as_of: 2026-11-26
+        - title: ZUS, Roczne rozliczenie składki zdrowotnej za 2025 r. (kiedy rozliczenia nie ma)
+          url: https://www.zus.pl/-/roczne-rozliczenie-sk%C5%82adki-zdrowotnej-za-2025-r.
+          quote: "Osoby, które miały zawieszoną działalność przez cały rok 2025, nie muszą składać rocznego rozliczenia składki zdrowotnej. Wyjątkiem jest sytuacja, gdy działalność została wznowiona w styczniu 2026 r., a przedsiębiorca rozlicza się na zasadach ogólnych."
+          as_of: 2026-11-26
+        - title: ZUS, FAQ „Zmiany od 2022 r.” (rok składkowy w rozliczeniu rocznym na zasadach ogólnych)
+          url: https://www.zus.pl/en/o-zus/o-nas/programy-transformacji-cyfrowej-zus/zmiany-od-2022-r./faq
+          quote: "Rozliczenie roczne za rok 2023 obejmuje okres roku składkowego, który trwa od 1 lutego 2023 do 31 stycznia 2024. Obowiązek jego złożenia dotyczy zatem tych przedsiębiorców, którzy podlegali ubezpieczeniu zdrowotnemu w tym roku składkowym choćby przez 1 dzień."
+          as_of: 2026-11-26
+        - title: ZUS, poradnik „Polski Ład…”, stan prawny na 1 stycznia 2025 r. (rozliczenie roczne)
+          url: https://www.zus.pl/documents/10182/3996913/Polski+%C3%83%E2%80%A6%C3%82%C2%81ad+-+poradnik.pdf/f4f5043f-4487-2e82-e93a-8f8d7cc6c5f9
+          quote: >-
+            Kwota dopłaty stanowi różnicę między roczną składką na ubezpieczenie zdrowotne ustaloną od rocznej
+            podstawy a sumą składek na ubezpieczenie zdrowotne wykazaną w przekazanych do ZUS dokumentach
+            rozliczeniowych. Kwotę dopłaty składek wykazujesz w dokumentach rozliczeniowych, które składasz za kwiecień
+            następnego roku [38]. Tę różnicę powinieneś dopłacić w terminie opłacania składek za kwiecień
+          as_of: 2026-11-27
+      verification:
+        checked_at: 2027-01-01
+        agent_check: 2027-01-01
+        open_issue: "P86: czy zwrot nadpłaty z urzędu i nowe zasady rozliczania nadpłaty (kroki 5–7) stosuje się do nadpłat z rozliczeń złożonych przed 17 września 2027 r. i z rozliczeń za wcześniejsze lata; ustawa Dz.U. 2026 poz. 1713 nie ma dla nich przepisu przejściowego. Zob. docs/pytania-do-eksperta.md."
+        open_issue_scope: edge_case
 
 - id: schemat.zus_dra
   name: Wzór deklaracji rozliczeniowej ZUS DRA

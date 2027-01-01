@@ -1210,6 +1210,24 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   3. Czy marża banku zawarta w kursie wymiany waluty jest osobnym kosztem uzyskania przychodów, czy mieści się
      w różnicach kursowych z art. 24c?
 
+## P86. Zwrot nadpłaty składki zdrowotnej z urzędu od 17 września 2027 r. a wcześniejsze rozliczenia
+
+- Wpis: `zasada.roczne_rozliczenie_zdrowotnej` (od 2027-09-17), kroki 5–7.
+- Zgłoszone: 2027-01-01.
+- Ustawa Dz.U. 2026 poz. 1713 (art. 1 pkt 25) zmienia art. 81 ustawy o świadczeniach opieki zdrowotnej: ZUS zwraca
+  nadpłatę z urzędu, gdy przekracza ona „dziesięciokrotność kwoty kosztów upomnienia” (ust. 2m i 2q), a mniejszą
+  rozlicza na koncie płatnika (ust. 2qa). Ust. 2n–2p o wniosku uchyla. Zmiany wchodzą w życie po upływie 9 miesięcy od
+  ogłoszenia 16 grudnia 2026 r. (art. 11 pkt 2), czyli 17 września 2027 r.
+- Art. 7–10 tej ustawy nie mają przepisu przejściowego dla zmian w art. 81.
+- Dotychczasowy ust. 2qa każe rozliczyć na koncie do końca roku nadpłatę, o której zwrot płatnik nie złożył wniosku
+  w terminie. Termin zwrotu z nowego ust. 2s (3 miesiące od terminu złożenia zeznania) dla rozliczeń za 2026 r. mija
+  przed 17 września 2027 r.
+- Pytania:
+  1. Czy od 17 września 2027 r. ZUS zwraca z urzędu nadpłatę z rozliczenia za 2026 r. złożonego w terminie, gdy płatnik
+     nie złożył wniosku o zwrot, czy rozlicza ją na koncie według dotychczasowego ust. 2qa?
+  2. Według których przepisów załatwia się wnioski o zwrot złożone przed tym dniem i rozliczenia za wcześniejsze lata
+     złożone po tym dniu?
+
 ## Numeracja
 
 Numerów pytań nie używamy ponownie, także po rozstrzygnięciu pytania. Numery z luk w numeracji
