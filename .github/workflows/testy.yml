@@ -40,9 +40,13 @@ jobs:
           path: .cache/zrodla
           key: zrodla-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: zrodla-
-      - run: python scripts/sprawdz_cytaty.py
+      - id: cytaty
+        run: python scripts/sprawdz_cytaty.py
+      # Z main korzystają wszystkie PR-y, więc zapis tylko po pobraniu wszystkich źródeł (także gdy
+      # cytat się nie zgadza). Przebieg przerwany albo bez części stron zostawia poprzednią pamięć.
+      # PR uzupełnia pamięć, którą wczytał, i zapisuje ją tylko dla siebie.
       - name: Zapis pamięci tekstów źródeł
-        if: always()
+        if: always() && (github.event_name == 'pull_request' || steps.cytaty.outputs.komplet == 'true')
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: .cache/zrodla

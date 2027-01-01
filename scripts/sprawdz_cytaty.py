@@ -8,7 +8,10 @@ mogła się zmienić po zapisaniu; cytat musi być w nowym tekście. Potem spraw
 Kończy się kodem 1, jeśli któryś cytat nie zgadza się z tekstem, tekstu nie da się pobrać
 albo któraś wersja nie ma sprawdzonego cytatu ze źródła pierwotnego. W trybie --offline
 brak tekstu w pamięci nie jest błędem, ale jest liczony osobno.
+W GitHub Actions zapisuje wynik kroku „komplet”: true, gdy udało się pobrać teksty wszystkich źródeł
+(także wtedy, gdy któryś cytat się nie zgadza). Na main tylko taki komplet trafia do pamięci dla PR-ów.
 """
+import os
 import sys
 
 from fikus.cytaty import cached_text, fetch_text, prefetch, quote_in, text_url
@@ -17,7 +20,7 @@ from fikus.store import Store
 
 def main() -> int:
     offline = "--offline" in sys.argv
-    bad = missing = ok = absent = 0
+    bad = missing = ok = absent = unfetched = 0
     params = list(Store().params.values())
     errors: dict[str, Exception] = {}
     if not offline:
@@ -40,6 +43,7 @@ def main() -> int:
                 except Exception as e:      # noqa: BLE001
                     print(f"BŁĄD   {p.id} {v.valid_from}: nie da się pobrać {s.url}: {e}")
                     bad += 1
+                    unfetched += 1
                     continue
                 if text is None:
                     print(f"BRAK   {p.id} {v.valid_from}: brak tekstu w pamięci dla {s.url}")
@@ -57,6 +61,9 @@ def main() -> int:
                 print(f"BEZ    {p.id} {v.valid_from}: brak sprawdzonego cytatu ze źródła pierwotnego")
     print(f"\nzgodne cytaty: {ok}, niezgodne: {bad}, wersje bez cytatu pierwotnego: {missing}"
           + (f", niesprawdzone offline: {absent}" if absent else ""))
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        with open(output, "a", encoding="utf-8") as f:
+            f.write(f"komplet={'false' if unfetched or absent else 'true'}\n")
     return 1 if bad or missing else 0
 
 
