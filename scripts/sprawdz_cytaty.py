@@ -3,7 +3,8 @@
 Użycie: python scripts/sprawdz_cytaty.py [--offline]
 --offline: tylko teksty już zapisane w pamięci podręcznej (bez pobierania).
 Najpierw pobiera równolegle teksty, których brakuje w pamięci podręcznej (najwyżej dwa połączenia
-z jednym serwerem), potem sprawdza cytaty po kolei, więc komunikaty mają zawsze tę samą kolejność.
+z jednym serwerem). Zapisany tekst, w którym brakuje któregoś cytatu, pobiera raz od nowa, bo strona
+mogła się zmienić po zapisaniu; cytat musi być w nowym tekście. Potem sprawdza cytaty po kolei, więc komunikaty mają zawsze tę samą kolejność.
 Kończy się kodem 1, jeśli któryś cytat nie zgadza się z tekstem, tekstu nie da się pobrać
 albo któraś wersja nie ma sprawdzonego cytatu ze źródła pierwotnego. W trybie --offline
 brak tekstu w pamięci nie jest błędem, ale jest liczony osobno.
@@ -21,7 +22,11 @@ def main() -> int:
     errors: dict[str, Exception] = {}
     if not offline:
         urls = [text_url(s.url) for p in params for v in p.versions for s in v.sources if s.quote]
-        errors = prefetch(u for u in dict.fromkeys(urls) if cached_text(u) is None)
+        texts = {u: cached_text(u) for u in dict.fromkeys(urls)}
+        stale = {text_url(s.url) for p in params for v in p.versions for s in v.sources
+                 if s.quote and (t := texts[text_url(s.url)]) is not None and not quote_in(s.quote, t)}
+        errors = prefetch((u for u, t in texts.items() if t is None or u in stale),
+                          fetch=lambda u: fetch_text(u, refresh=u in stale))
     for p in params:
         for v in p.versions:
             primary_quoted = False

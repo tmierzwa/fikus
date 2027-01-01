@@ -142,17 +142,19 @@ nie wpisujemy kwot z deklaracji, NIP, PESEL ani informacji o tym, kto jak się r
   objaśnień podatkowych ani interpretacji ogólnej o art. 12 ust. 3; strona MF „Opodatkowanie ryczałtem od przychodów
   ewidencjonowanych” (podatki.gov.pl, aktualizacja 26.11.2026) tego nie omawia.
 - Materiał dla eksperta: biznes.gov.pl, „Ryczałt od przychodów ewidencjonowanych” (https://www.biznes.gov.pl/pl/portal/00263,
-  aktualizacja 07.01.2026) podaje, że bez takiej ewidencji „Organ podatkowy przypisze te przychody do stawki 8,5% zamiast
-  do stawek niższych” oraz: „Zasady tej sankcji nie stosuje się do przychodów, dla których stawka ryczałtu jest wyższa niż
-  8,5%”. Według tej strony stawkę podwyższoną stosuje się więc tylko do przychodów z danego punktu. Portal nie jest
-  objaśnieniem podatkowym MF, więc nie rozstrzyga pytania.
+  aktualizacja 23.12.2026) podaje, że bez takiej ewidencji do łącznej kwoty przychodów „stosujesz co do zasady stawkę 8,5%.
+  W zależności od rodzaju przychodów może obowiązywać wyższa stawka”. W przykładzie pensjonatu ze sprzedażą pamiątek
+  od 1 stycznia 2027 r. stosuje się „stawkę 15% od łącznej kwoty przychodów z noclegów i sprzedaży pamiątek”. Według tej
+  strony stawkę podwyższoną stosuje się więc do wszystkich przychodów. Wersja strony z 07.01.2026 opisywała to odwrotnie
+  („Zasady tej sankcji nie stosuje się do przychodów, dla których stawka ryczałtu jest wyższa niż 8,5%”). Strona nie
+  omawia przychodów z kilku z tych punktów. Portal nie jest objaśnieniem podatkowym MF, więc nie rozstrzyga pytania.
 - Dalsze źródła sprawdzone 2026-11-27, bez rozstrzygnięcia:
   - Interpretacja indywidualna KIS z 25 lipca 2025 r., sygn. 0115-KDST2-1.4011.286.2025.3.JPO
     (https://eureka.mf.gov.pl/informacje/podglad/650518), wiąże tylko wnioskodawcę. Przy jednej ewidencji bez wyodrębnienia
     przychodów z usług objętych stawkami 8,5%, 12% i 15% organ uznał, że „dla wszystkich opisanych usług, będących przedmiotem
     Pana wniosku, znajdzie zastosowanie – zgodnie z art. 12 ust. 3 pkt 2 (…) – stawka ryczałtu w wysokości 15%”. Nie omawia
-    wprost, którą stawkę stosuje się przy przychodach z kilku punktów art. 12 ust. 1, i stoi w opozycji do opisu
-    z biznes.gov.pl.
+    wprost, którą stawkę stosuje się przy przychodach z kilku punktów art. 12 ust. 1, i zgadza się
+    z opisem na biznes.gov.pl z 23.12.2026.
 - Ponowne wyszukiwanie 2026-11-28: Strona MF „Rozliczenie przychodów opodatkowanych ryczałtem” (aktualizacja 26.11.2026, https://podatki.gov.pl/podatki-firmowe/pit/informacje-podstawowe/co-jest-opodatkowane/rozliczenie-przychodow-opodatkowanych-ryczaltem)
   mówi tylko, że ryczałt oblicza się „według stawki właściwej dla przychodów z każdego rodzaju działalności”; skutku
   braku takiej ewidencji nie opisuje. Wyroki w CBOSA (2008–2018) dotyczą dawnego brzmienia art. 12 ust. 3.

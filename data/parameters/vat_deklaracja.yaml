@@ -884,30 +884,24 @@
           confirms: [step_7]
           quote: "Na wniosek podatnika, zawarty w złożonej deklaracji podatkowej, urząd skarbowy jest obowiązany dokonać zwrotu różnicy podatku, o której mowa w ust. 2, na rachunek VAT podatnika w terminie 25 dni, licząc od dnia złożenia rozliczenia."
           article: "art. 87 ust. 6a"
-        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 13.03.2026 (wniosek w deklaracji)"
+        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 30.12.2026 (wniosek w deklaracji)"
           url: https://www.biznes.gov.pl/pl/portal/00249
           kind: control
           confirms: [step_7]
-          quote: "Wniosek o zwrot VAT składa się poprzez wypełnienie odpowiednich pól w części deklaracyjnej pliku JPK_V7M lub JPK_V7K."
-          as_of: 2026-11-29
-        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 13.03.2026 (rachunek VAT, 25 dni)"
+          quote: "Aby wystąpić o zwrot VAT, wypełnij odpowiednie pola w części deklaracyjnej pliku JPK_V7M lub JPK_V7K."
+          as_of: 2027-01-01
+        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 30.12.2026 (rachunek VAT, 25 dni)"
           url: https://www.biznes.gov.pl/pl/portal/00249
           kind: control
           confirms: [step_7]
-          quote: "25 dni - termin skrócony, który ma zastosowanie, gdy podatnik spełnia warunki opisane w art. 87 ust. 6 ustawy o VAT (między innymi jest zarejestrowanym czynnym podatnikiem VAT przez ostatnie 12 miesięcy i złoży potwierdzenia zapłaty faktur przelewami), albo zgodnie z art. 87 ust. 6a ustawy o VAT wniósł o zwrot nadwyżki VAT na rachunek VAT"
-          as_of: 2026-11-29
-        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 13.03.2026 (25 dni od złożenia)"
+          quote: "Jeśli wystąpisz o zwrot na rachunek VAT, urząd zwróci ci nadwyżkę w ciągu 25 dni."
+          as_of: 2027-01-01
+        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 30.12.2026 (25 dni od złożenia)"
           url: https://www.biznes.gov.pl/pl/portal/00249
           kind: control
           confirms: [step_7]
-          quote: "Terminy liczy się od dnia złożenia rozliczenia VAT (pliku JPK), w którym wykazano kwotę nadwyżki podatku VAT naliczonego nad należnym do zwrotu."
-          as_of: 2026-11-29
-        - title: "biznes.gov.pl (MRiT), Odliczenie i zwrot podatku od towarów i usług, aktualizacja 13.03.2026 (rachunek VAT bez warunków z art. 87 ust. 6)"
-          url: https://www.biznes.gov.pl/pl/portal/00249
-          kind: control
-          confirms: [step_8]
-          quote: "Jeśli wystąpisz o zwrot na rachunek VAT, a nie na zwykły rachunek bankowy, nie musisz spełniać dodatkowych warunków określonych w art. 87 ust. 6 ustawy o VAT."
-          as_of: 2026-11-29
+          quote: "Terminy liczy się od dnia złożenia rozliczenia VAT, w którym wykazano kwotę nadwyżki podatku VAT naliczonego nad należnym do zwrotu."
+          as_of: 2027-01-01
         - title: "podatki.gov.pl (MF), Odliczenie i zwrot podatku VAT, aktualizacja 13.10.2026 (rachunek VAT)"
           url: https://www.podatki.gov.pl/vat/abc-vat/odliczenie-podatku-naliczonego-i-zwrot-podatku
           confirms: [step_8]

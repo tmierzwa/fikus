@@ -6,6 +6,11 @@ opisują PR-y i pole `verification`; tu trafiają tylko zmiany w serwerze, model
 
 ## [Niewydane]
 
+### Poprawione
+
+- `scripts/sprawdz_cytaty.py` pobiera raz od nowa zapisany tekst źródła, w którym nie ma cytatu. Wcześniej PR
+  z cytatem ze zmienionej strony był sprawdzany na jej starej kopii z pamięci podręcznej.
+
 ## [0.7.0] - 2026-12-07
 
 ### Zmienione
